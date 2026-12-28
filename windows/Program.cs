@@ -615,19 +615,27 @@ namespace Voltlings
                 {
                     format.FormatFlags |= StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
                     float textWidth = g.MeasureString(text, font, 4000, format).Width;
-                    float gap = Math.Max(2f, band * 0.08f);
+                    float gap = Math.Max(3f, band * 0.12f);
+
+                    // On a dark taskbar the hero gets a thin white edge, like a sticker, so dark hair
+                    // and outlines do not melt into the taskbar. The edge has to fit inside the band.
+                    bool dark = back.GetBrightness() < 0.55f;
+                    float edge = dark ? Math.Max(1f, size.Height / 48f) : 0f;
+                    int tallest = band - 2 * (int)Math.Ceiling(edge);
 
                     // Is there room for the face and the number side by side? The face may shrink a little first.
-                    int face = Math.Max(8, Math.Min(band, size.Width - 2));
-                    float room = size.Width - 2f - gap - textWidth;
-                    bool number = room >= band * 0.74f;
-                    if (number) face = (int)Math.Min(band, room);
+                    int face = Math.Max(8, Math.Min(tallest, size.Width - 2 - 2 * (int)Math.Ceiling(edge)));
+                    float room = size.Width - 2f - 2f * edge - gap - textWidth;
+                    bool number = room >= band * 0.7f;
+                    if (number) face = (int)Math.Min(tallest, room);
 
                     float total = number ? face + gap + textWidth : face;
                     float x = (size.Width - total) / 2f;
                     using (Bitmap icon = TrayIcon(face, hero, b, palette))
                     {
-                        g.DrawImageUnscaled(icon, (int)Math.Round(x), top + (band - face) / 2);
+                        int left = (int)Math.Round(x), up = top + (band - face) / 2;
+                        if (dark) Keyline(g, icon, left, up, edge);
+                        g.DrawImageUnscaled(icon, left, up);
                     }
                     if (number)
                     {
@@ -635,7 +643,7 @@ namespace Voltlings
                         FontFamily family = font.FontFamily;
                         float ascent = fontPx * family.GetCellAscent(font.Style) / family.GetEmHeight(font.Style);
                         float y = top + band / 2f - ascent + fontPx * 0.35f;
-                        Color ink = back.GetBrightness() < 0.55f ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B);
+                        Color ink = dark ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B);
                         using (SolidBrush brush = new SolidBrush(ink))
                         {
                             g.DrawString(text, font, brush, x + face + gap, y, format);
@@ -644,6 +652,34 @@ namespace Voltlings
                 }
             }
             return bitmap;
+        }
+
+        // A white edge around a picture: the picture's own shape in white, nudged in every direction.
+        private static void Keyline(Graphics g, Bitmap picture, float x, float y, float width)
+        {
+            using (ImageAttributes white = new ImageAttributes())
+            {
+                white.SetColorMatrix(new ColorMatrix(new[]
+                {
+                    new float[] { 0, 0, 0, 0, 0 },
+                    new float[] { 0, 0, 0, 0, 0 },
+                    new float[] { 0, 0, 0, 0, 0 },
+                    new float[] { 0, 0, 0, 1, 0 },
+                    new float[] { 1, 1, 1, 0, 1 },
+                }));
+                for (int step = 0; step < 8; step++)
+                {
+                    double angle = step * Math.PI / 4.0;
+                    float dx = (float)Math.Cos(angle) * width, dy = (float)Math.Sin(angle) * width;
+                    PointF[] dest =
+                    {
+                        new PointF(x + dx, y + dy),
+                        new PointF(x + dx + picture.Width, y + dy),
+                        new PointF(x + dx, y + dy + picture.Height),
+                    };
+                    g.DrawImage(picture, dest, new RectangleF(0, 0, picture.Width, picture.Height), GraphicsUnit.Pixel, white);
+                }
+            }
         }
 
         // The colour of a strip of the screen: the middle value, so a few stray pixels do not matter.
@@ -912,12 +948,13 @@ namespace Voltlings
     internal sealed class TrayPick
     {
         public TrayItem Item;
-        public bool Combined;            // on older Windows 11, one button holds network, volume and battery
+        public int Skip;                 // on older Windows 11 one button holds network, volume and battery: the battery starts this far in
+        public int Tier;                 // 1 by name, 2 by the number beside the icon, 3 by its place and number
         public string How = "not found";
 
         public Rectangle Spot
         {
-            get { return Item == null ? Rectangle.Empty : Taskbar.SpotIn(Item.Box, Combined); }
+            get { return Item == null ? Rectangle.Empty : Taskbar.SpotIn(Item.Box, Skip); }
         }
     }
 
@@ -931,7 +968,7 @@ namespace Voltlings
 
         private static readonly object gate = new object();
         private static UIA.AutomationElement tracked;
-        private static bool trackedCombined;
+        private static int trackedSkip;
         private static string trackedHow = "";
         private static string lastNote = "";
 
@@ -1039,11 +1076,10 @@ namespace Voltlings
         }
 
         // Where the battery is inside the item that holds it.
-        public static Rectangle SpotIn(Rectangle box, bool combined)
+        public static Rectangle SpotIn(Rectangle box, int skip)
         {
-            if (!combined) return box;
-            int third = box.Width / 3; // network, volume, battery: the battery is the last of the three
-            return new Rectangle(box.Right - third, box.Top, third, box.Height);
+            skip = Math.Max(0, Math.Min(skip, box.Width - 8));
+            return new Rectangle(box.Left + skip, box.Top, box.Width - skip, box.Height);
         }
 
         // Choose the battery from what the taskbar contains. `word` is how its name starts in English
@@ -1094,12 +1130,40 @@ namespace Voltlings
             if (best != null)
             {
                 pick.Item = best;
-                pick.Combined = bestCombined;
+                pick.Tier = 1;
+                pick.Skip = bestCombined ? best.Box.Width - best.Box.Width / 3 : 0; // network, volume, battery: the last third
                 pick.How = bestCombined ? "found by name, inside the button it shares with network and volume" : "found by name";
+                Sharpen(pick, items);
                 return pick;
             }
 
-            // 2. Windows in another language: the battery is the last button of the group just before
+            // 2. By the number Windows can show beside its battery icon. Inside Windows that piece of
+            //    text is called "BatteryTextBlock" in every language. It is one of the parts kept from
+            //    screen readers, so it is only in the list when everything was read.
+            if (lookingForBattery)
+            {
+                TrayItem number = NumberText(items);
+                if (number != null)
+                {
+                    TrayItem holder = null;
+                    foreach (TrayItem item in tray)
+                    {
+                        if (!item.IsSystem || !item.Box.Contains(number.Box.Left + number.Box.Width / 2, number.Box.Top + number.Box.Height / 2)) continue;
+                        if (holder == null || item.Box.Width * item.Box.Height < holder.Box.Width * holder.Box.Height) holder = item;
+                    }
+                    if (holder != null)
+                    {
+                        pick.Item = holder;
+                        pick.Tier = 2;
+                        pick.How = "found by the number Windows shows beside it";
+                        if (holder.Box.Width > holder.Box.Height * 2) pick.Skip = holder.Box.Width - holder.Box.Width / 3; // room for more than a battery: a shared button
+                        Sharpen(pick, items);
+                        return pick;
+                    }
+                }
+            }
+
+            // 3. Windows in another language: the battery is the last button of the group just before
             //    the clock, and its name holds the charge as a number.
             if (!english && lookingForBattery && percent >= 0)
             {
@@ -1124,12 +1188,33 @@ namespace Voltlings
                     if (candidate.Class.EndsWith("OmniButtonRight", StringComparison.Ordinal) && HasNumber(candidate.Name, percent) && !NamesOtherIcons(candidate.Name))
                     {
                         pick.Item = candidate;
+                        pick.Tier = 3;
                         pick.How = "found by its place before the clock and its number";
                         return pick;
                     }
                 }
             }
             return pick;
+        }
+
+        private static TrayItem NumberText(List<TrayItem> items)
+        {
+            foreach (TrayItem item in items)
+            {
+                if (item.Id == "BatteryTextBlock" && item.Box.Width >= 4 && item.Box.Height >= 4) return item;
+            }
+            return null;
+        }
+
+        // In a shared button, the number (when Windows shows it) says exactly where the battery's
+        // part begins: the icon sits just before the number.
+        private static void Sharpen(TrayPick pick, List<TrayItem> items)
+        {
+            if (pick.Skip <= 0) return;
+            TrayItem number = NumberText(items);
+            if (number == null || !pick.Item.Box.Contains(number.Box.Left + number.Box.Width / 2, number.Box.Top + number.Box.Height / 2)) return;
+            int icon = (int)Math.Round(pick.Item.Box.Height * 28 / 48.0);
+            pick.Skip = Math.Max(0, number.Box.Left - icon - pick.Item.Box.Left);
         }
 
         // Where the battery icon is now, or Rectangle.Empty. Most looks only ask the item found last
@@ -1149,7 +1234,7 @@ namespace Voltlings
                             if (box.Width >= 8 && box.Height >= 8)
                             {
                                 how = trackedHow;
-                                return SpotIn(box, trackedCombined);
+                                return SpotIn(box, trackedSkip);
                             }
                         }
                         catch
@@ -1162,6 +1247,17 @@ namespace Voltlings
                     List<TrayItem> items = Read(false);
                     bool english = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
                     TrayPick pick = Pick(items, word, percent, english);
+                    if (pick.Tier != 1 || pick.Skip > 0)
+                    {
+                        // not plainly found by name: read the hidden parts too, which may settle it
+                        List<TrayItem> everything = Read(true);
+                        TrayPick second = Pick(everything, word, percent, english);
+                        if (second.Item != null)
+                        {
+                            items = everything;
+                            pick = second;
+                        }
+                    }
                     Note(items, pick, word);
                     how = pick.How;
                     if (pick.Item == null)
@@ -1170,7 +1266,7 @@ namespace Voltlings
                         return Rectangle.Empty;
                     }
                     tracked = pick.Item.Element;
-                    trackedCombined = pick.Combined;
+                    trackedSkip = pick.Skip;
                     trackedHow = pick.How;
                     return pick.Spot;
                 }
@@ -1205,6 +1301,7 @@ namespace Voltlings
             foreach (TrayItem item in items)
             {
                 bool other = item.Id == "NotifyItemIcon";
+                if (item.Id == "BatteryTextBlock") lines.Add("the number beside the battery | " + item.Box.Left + "," + item.Box.Top + " " + item.Box.Width + "x" + item.Box.Height);
                 if (!item.IsSystem && !other) continue;
                 string name = other ? "(another app)" : (item == pick.Item || ContainsWord(item.Name, word) ? item.Name.Replace("\r", " ").Replace("\n", " ") : FirstWord(item.Name) + "...");
                 lines.Add(item.Class + " | " + item.Id + " | " + item.Box.Left + "," + item.Box.Top + " " + item.Box.Width + "x" + item.Box.Height + " | " + name);
@@ -1302,11 +1399,18 @@ namespace Voltlings
             Check(report, ref failures, "German, clock and bell in one button", Pick(Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku Akkustatus: 84 % verbleibend", "Uhr 20:50", false), "Battery", 85, false), 1732, 66);
             Check(report, ref failures, "German, number does not match", Pick(Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku Akkustatus: 60 % verbleibend", "Uhr 20:50", true), "Battery", 85, false), -1, 0);
 
+            List<TrayItem> hidden = Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku", "Uhr 20:50", true);
+            hidden.Add(new TrayItem("85 %", "BatteryTextBlock", "TextBlock", 1760, 30));
+            Check(report, ref failures, "German, name without a number, the number beside the icon is listed", Pick(hidden, "Battery", 85, false), 1732, 66);
+
             List<TrayItem> old = new List<TrayItem>();
             old.Add(B("Show Hidden Icons", "SystemTray.NormalButton", 1560, 32));
             old.Add(B("Network Home\nInternet access\nSpeakers (Realtek(R) Audio): 67%\nBattery status: 85% remaining", "SystemTray.OmniButton", 1600, 96));
             old.Add(B("Clock 8:50 PM", "SystemTray.OmniButton", 1696, 102));
             Check(report, ref failures, "English, older Windows 11, shared button", Pick(old, "Battery", 85, true), 1664, 32);
+            old[1].Box = new Rectangle(1570, 1032, 126, 48);
+            old.Add(new TrayItem("85%", "BatteryTextBlock", "TextBlock", 1658, 30));
+            Check(report, ref failures, "English, shared button with the number shown", Pick(old, "Battery", 85, true), 1630, 66);
 
             // what the build machine's own taskbar contained on 28 December 2026 (Windows Server 2025, no battery)
             List<TrayItem> server = new List<TrayItem>();
