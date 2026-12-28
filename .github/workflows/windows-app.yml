@@ -25,33 +25,66 @@ jobs:
       - name: Build
         run: dotnet build windows/Voltlings.Tray.csproj -c Release -o build --nologo
 
-      - name: Draw the test pictures
+      - name: Draw the test pictures and run the checks
         shell: pwsh
         run: |
           $p = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--render-test', 'renders' -Wait -PassThru
           if (Test-Path renders\error.txt) { Get-Content renders\error.txt }
+          if (Test-Path renders\pick-tests.txt) { Get-Content renders\pick-tests.txt }
           if ($p.ExitCode -ne 0) { throw "The render test failed with exit code $($p.ExitCode)." }
           Get-ChildItem renders | Format-Table Name, Length
           Get-Content renders\info.txt
 
-      - name: Run the app and take a screenshot
+      # Runs the app the way a person would. This machine has no battery, so the app is told to
+      # sit on the Network icon instead of the battery icon. Three things are tried in a row:
+      #   1. the previous release is running and the new build is started: it must take over;
+      #   2. the new build finds the icon by itself (screen.png);
+      #   3. the new build is started again, set to "place it by hand": the copy from step 2
+      #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png).
+      - name: Run the app and take screenshots
         shell: pwsh
         continue-on-error: true
         env:
-          # This machine has no battery icon, so the test covers another taskbar icon instead.
           VOLTLINGS_COVER_NAME: ${{ vars.COVER_TEST_NAME || 'Network' }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          Start-Process -FilePath build\Voltlings.exe -ArgumentList '--taskbar-info', "$PWD\renders\taskbar.txt" -Wait
-          $app = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
-          Start-Sleep -Seconds 9
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
-          $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
-          $bitmap = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
-          $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
-          $graphics.CopyFromScreen($screen.Left, $screen.Top, 0, 0, $bitmap.Size)
-          $bitmap.Save("$PWD\renders\screen.png")
-          "still running after 9 seconds: $(-not $app.HasExited)" | Out-File renders\run.txt
-          if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force }
+          function Shot($name) {
+            $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
+            $bitmap = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            $graphics.CopyFromScreen($screen.Left, $screen.Top, 0, 0, $bitmap.Size)
+            $bitmap.Save("$PWD\renders\$name")
+          }
+          $notes = @()
+          Start-Process -FilePath build\Voltlings.exe -ArgumentList '--taskbar-info', "$PWD\renders\taskbar.txt" -Wait
+
+          $old = $null
+          try {
+            gh release download v0.3.0 --repo $env:GITHUB_REPOSITORY --pattern Voltlings-Windows.zip --dir old
+            Expand-Archive old\Voltlings-Windows.zip -DestinationPath old\app
+            $old = Start-Process -FilePath old\app\Voltlings.exe -PassThru
+            Start-Sleep -Seconds 4
+            $notes += "previous release running before the new build starts: $(-not $old.HasExited)"
+          } catch { $notes += "could not start the previous release: $_" }
+
+          $app = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
+          Start-Sleep -Seconds 10
+          if ($old) { $notes += "previous release stopped by the new build: $($old.HasExited)" }
+          $notes += "new build still running after 10 seconds: $(-not $app.HasExited)"
+          Shot 'screen.png'
+          if (Test-Path "$env:APPDATA\Voltlings\taskbar.txt") { Copy-Item "$env:APPDATA\Voltlings\taskbar.txt" renders\taskbar-note.txt }
+
+          Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverManual=1"
+          $second = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
+          Start-Sleep -Seconds 7
+          $notes += "first copy handed over to the second: $($app.HasExited)"
+          $notes += "second copy still running after 7 seconds: $(-not $second.HasExited)"
+          Shot 'screen-byhand.png'
+
+          $notes | Out-File renders\run.txt
+          $notes
+          Get-Process Voltlings -ErrorAction SilentlyContinue | Stop-Process -Force
           if (Test-Path "$env:APPDATA\Voltlings\error.log") { Copy-Item "$env:APPDATA\Voltlings\error.log" renders\error.log }
           if (Test-Path "$env:APPDATA\Voltlings\settings.txt") { Copy-Item "$env:APPDATA\Voltlings\settings.txt" renders\settings.txt }
 

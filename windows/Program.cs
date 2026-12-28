@@ -1,11 +1,14 @@
-// Voltlings for Windows: a battery hero in the taskbar tray.
+// Voltlings for Windows: a battery hero in the taskbar.
 //
 // One small program with no installer. It needs only the .NET Framework that
 // ships with Windows 10 and 11. The artwork is drawn by the same code as the
 // browser extension and stored as pictures inside the program (see tools/make-assets.mjs).
 //
-//   Voltlings.exe                    run normally
-//   Voltlings.exe --render-test DIR  draw test pictures into DIR and quit (used by the build)
+// Windows gives apps no way to change its own battery icon. So the hero is drawn in a small
+// see-through window that sits exactly on top of that icon and lets clicks pass through.
+//
+//   Voltlings.exe                    run normally (a copy that is already running hands over to the new one)
+//   Voltlings.exe --render-test DIR  draw test pictures and run the self-tests into DIR, then quit (used by the build)
 //   Voltlings.exe --demo             run with the card pinned open (used by the build's screenshot)
 //   Voltlings.exe --taskbar-info F   write what the taskbar contains into file F and quit (for troubleshooting)
 
@@ -24,6 +27,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using UIA = System.Windows.Automation;
 
 namespace Voltlings
 {
@@ -52,10 +56,11 @@ namespace Voltlings
         public string WidgetSize = "m";
         public int WidgetX = int.MinValue;
         public int WidgetY = int.MinValue;
-        public bool Cover = true;          // sit on top of the Windows battery icon
-        public bool CoverLocked;           // only used when the spot was chosen by hand
-        public int CoverX = int.MinValue;
-        public int CoverY = int.MinValue;
+        public bool Cover = true;              // sit on top of the Windows battery icon
+        public bool CoverManual;               // the person places it, instead of Voltlings finding the icon
+        public bool CoverLocked;               // placed by hand and fixed there (clicks pass through)
+        public int CoverRight = int.MinValue;  // placed by hand: distance from the taskbar's right end to its left edge
+        public int CoverWide = -1;             // placed by hand: 1 leaves room for the number, 0 does not, -1 not chosen
         public bool FirstRun;
 
         private static string Folder
@@ -95,9 +100,10 @@ namespace Voltlings
                         case "widgetX": if (int.TryParse(value, out number)) s.WidgetX = number; break;
                         case "widgetY": if (int.TryParse(value, out number)) s.WidgetY = number; break;
                         case "cover": s.Cover = value == "1"; break;
+                        case "coverManual": s.CoverManual = value == "1"; break;
                         case "coverLocked": s.CoverLocked = value == "1"; break;
-                        case "coverX": if (int.TryParse(value, out number)) s.CoverX = number; break;
-                        case "coverY": if (int.TryParse(value, out number)) s.CoverY = number; break;
+                        case "coverRight": if (int.TryParse(value, out number)) s.CoverRight = number; break;
+                        case "coverWide": if (int.TryParse(value, out number)) s.CoverWide = number; break;
                     }
                 }
             }
@@ -122,9 +128,10 @@ namespace Voltlings
                     "widgetX=" + WidgetX.ToString(CultureInfo.InvariantCulture),
                     "widgetY=" + WidgetY.ToString(CultureInfo.InvariantCulture),
                     "cover=" + (Cover ? "1" : "0"),
+                    "coverManual=" + (CoverManual ? "1" : "0"),
                     "coverLocked=" + (CoverLocked ? "1" : "0"),
-                    "coverX=" + CoverX.ToString(CultureInfo.InvariantCulture),
-                    "coverY=" + CoverY.ToString(CultureInfo.InvariantCulture),
+                    "coverRight=" + CoverRight.ToString(CultureInfo.InvariantCulture),
+                    "coverWide=" + CoverWide.ToString(CultureInfo.InvariantCulture),
                 });
                 FirstRun = false;
             }
@@ -149,6 +156,20 @@ namespace Voltlings
                 // nothing sensible left to do
             }
         }
+
+        // Replace a small text file next to the settings (used for the taskbar notes).
+        public static void Note(string name, IEnumerable<string> lines)
+        {
+            try
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(Settings.FileIn(name)));
+                File.WriteAllLines(Settings.FileIn(name), lines);
+            }
+            catch
+            {
+                // notes are a convenience only
+            }
+        }
     }
 
     // "Start with Windows" is one value under the current user's Run key. Nothing else is written to the registry.
@@ -168,6 +189,25 @@ namespace Voltlings
             catch
             {
                 return false;
+            }
+        }
+
+        // If "Start with Windows" is on but points at another copy (an older download), point it at this one.
+        public static void FollowThisCopy()
+        {
+            try
+            {
+                string wanted = "\"" + Application.ExecutablePath + "\"";
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(RunKey, true))
+                {
+                    if (key == null) return;
+                    string current = key.GetValue("Voltlings") as string;
+                    if (current != null && !string.Equals(current, wanted, StringComparison.OrdinalIgnoreCase)) key.SetValue("Voltlings", wanted);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Write(ex);
             }
         }
 
@@ -203,6 +243,23 @@ namespace Voltlings
             b.Plugged = !b.HasBattery || status.PowerLineStatus == PowerLineStatus.Online;
             b.SecondsLeft = status.BatteryLifeRemaining;
             return b;
+        }
+
+        // True when Windows 11 is set to show the percentage beside its battery icon (Settings > Power & battery).
+        public static bool PercentShownByWindows()
+        {
+            try
+            {
+                using (RegistryKey key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced", false))
+                {
+                    object value = key == null ? null : key.GetValue("IsBatteryPercentageEnabled");
+                    return value is int && (int)value == 1;
+                }
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 
@@ -517,81 +574,114 @@ namespace Voltlings
             }
         }
 
-        // The small battery that sits on top of the Windows battery icon in the taskbar.
-        // It is opaque, in the taskbar's own colour, so the Windows icon underneath is hidden.
-        public static Bitmap TaskbarBadge(Size size, Hero hero, Battery b, string palette, Color background)
+        // The taskbar battery is drawn in the middle band of the taskbar's height. Windows draws its
+        // own icons inside that band too, so the band is what has to be painted over.
+        public static void BadgeBand(int barHeight, out int top, out int height)
+        {
+            height = Math.Max(12, (int)Math.Round(barHeight * 0.64f));
+            if (height > barHeight - 8) height = Math.Max(8, barHeight - 8);
+            top = (barHeight - height) / 2;
+        }
+
+        // The strip of screen, just above that band, where the taskbar's own colour can be read.
+        // Nothing is ever drawn there, so it always shows the taskbar itself.
+        public static Rectangle BadgeSampleStrip(Rectangle slot)
+        {
+            int top, height;
+            BadgeBand(slot.Height, out top, out height);
+            return new Rectangle(slot.Left + 2, slot.Top + Math.Max(1, top - 3), Math.Max(1, slot.Width - 4), 2);
+        }
+
+        // The battery that sits on top of the Windows battery icon. It is as tall as the taskbar and as
+        // wide as the Windows icon. The middle band is painted in the taskbar's own colour, which hides
+        // the Windows icon; the hero's face (and the number, when there is room) go on top of that.
+        // Above and below the band the picture stays see-through.
+        public static Bitmap TaskbarBadge(Size size, Hero hero, Battery b, string palette, Color back)
         {
             Bitmap bitmap = new Bitmap(Math.Max(1, size.Width), Math.Max(1, size.Height), PixelFormat.Format32bppArgb);
+            int top, band;
+            BadgeBand(size.Height, out top, out band);
             using (Graphics g = Graphics.FromImage(bitmap))
             {
                 Quality(g);
-                g.Clear(Color.FromArgb(255, background));
-                float pad = Math.Max(2f, size.Height * 0.09f);
+                g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+                g.Clear(Color.Transparent);
+                Fill(g, Color.FromArgb(255, back), 0, top, size.Width, band, band * 0.18f);
 
-                if (size.Width >= size.Height * 1.7f)
+                string text = Words.Percent(b) + "%";
+                float fontPx = Math.Max(11f, (float)Math.Round(size.Height * 0.27f));
+                using (Font font = MakeFont("Segoe UI Semibold", fontPx, FontStyle.Regular))
+                using (StringFormat format = (StringFormat)StringFormat.GenericTypographic.Clone())
                 {
-                    // wide enough: the face, then a battery with the number inside (drawn in a 246 x 100 box)
-                    float k = Math.Min((size.Height - pad * 2f) / 100f, (size.Width - 4f) / 246f);
-                    g.TranslateTransform((size.Width - 246f * k) / 2f, (size.Height - 100f * k) / 2f);
-                    g.ScaleTransform(k, k);
-                    using (Bitmap face = Assets.Face(hero, FrameFor(b)))
+                    format.FormatFlags |= StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
+                    float textWidth = g.MeasureString(text, font, 4000, format).Width;
+                    float gap = Math.Max(2f, band * 0.08f);
+
+                    // Is there room for the face and the number side by side? The face may shrink a little first.
+                    int face = Math.Max(8, Math.Min(band, size.Width - 2));
+                    float room = size.Width - 2f - gap - textWidth;
+                    bool number = room >= band * 0.74f;
+                    if (number) face = (int)Math.Min(band, room);
+
+                    float total = number ? face + gap + textWidth : face;
+                    float x = (size.Width - total) / 2f;
+                    using (Bitmap icon = TrayIcon(face, hero, b, palette))
                     {
-                        Draw(g, face, 0, 9, 100, 100);
+                        g.DrawImageUnscaled(icon, (int)Math.Round(x), top + (band - face) / 2);
                     }
-                    Fill(g, Color.White, 106, 20, 128, 60, 18);
-                    float level = Math.Max(0f, Math.Min(1f, b.Level));
-                    float fill = 116f * level;
-                    if (fill > 0.5f) Fill(g, FillColor(b, palette, hero), 112, 26, Math.Max(fill, 8f), 48, 13);
-                    using (GraphicsPath outline = RoundRect(106, 20, 128, 60, 18))
-                    using (Pen pen = new Pen(Ink, 5f))
+                    if (number)
                     {
-                        g.DrawPath(pen, outline);
-                    }
-                    Fill(g, background.GetBrightness() < 0.5f ? Color.White : Ink, 236.5f, 39, 8, 22, 4);
-                    Digits(g, Words.Percent(b) + "%", 170f, 50f, 1.16f);
-                }
-                else
-                {
-                    // narrow: just the face with its level bar
-                    int side = (int)Math.Max(12f, Math.Min(size.Width, size.Height) - pad);
-                    using (Bitmap icon = TrayIcon(side, hero, b, palette))
-                    {
-                        g.DrawImageUnscaled(icon, (size.Width - side) / 2, (size.Height - side) / 2);
+                        // put the middle of the digits (not of the whole line) on the middle of the band
+                        FontFamily family = font.FontFamily;
+                        float ascent = fontPx * family.GetCellAscent(font.Style) / family.GetEmHeight(font.Style);
+                        float y = top + band / 2f - ascent + fontPx * 0.35f;
+                        Color ink = back.GetBrightness() < 0.55f ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B);
+                        using (SolidBrush brush = new SolidBrush(ink))
+                        {
+                            g.DrawString(text, font, brush, x + face + gap, y, format);
+                        }
                     }
                 }
             }
             return bitmap;
         }
 
-        // The taskbar's colour just beside a spot on the screen.
-        public static Color SampleBeside(Rectangle spot)
+        // The colour of a strip of the screen: the middle value, so a few stray pixels do not matter.
+        public static bool Sample(Rectangle strip, out Color color)
         {
+            color = Color.Empty;
+            if (strip.Width < 1 || strip.Height < 1) return false;
             try
             {
-                using (Bitmap strip = new Bitmap(6, 2, PixelFormat.Format32bppArgb))
+                using (Bitmap shot = new Bitmap(strip.Width, strip.Height, PixelFormat.Format32bppArgb))
                 {
-                    using (Graphics g = Graphics.FromImage(strip))
+                    using (Graphics g = Graphics.FromImage(shot))
                     {
-                        g.CopyFromScreen(spot.Left - 8, spot.Top + 4, 0, 0, strip.Size);
+                        g.CopyFromScreen(strip.Left, strip.Top, 0, 0, shot.Size);
                     }
-                    int r = 0, gr = 0, bl = 0, n = 0;
-                    for (int y = 0; y < strip.Height; y++)
+                    int n = shot.Width * shot.Height, i = 0;
+                    byte[] red = new byte[n], green = new byte[n], blue = new byte[n];
+                    for (int y = 0; y < shot.Height; y++)
                     {
-                        for (int x = 0; x < strip.Width; x++)
+                        for (int x = 0; x < shot.Width; x++)
                         {
-                            Color c = strip.GetPixel(x, y);
-                            r += c.R;
-                            gr += c.G;
-                            bl += c.B;
-                            n++;
+                            Color c = shot.GetPixel(x, y);
+                            red[i] = c.R;
+                            green[i] = c.G;
+                            blue[i] = c.B;
+                            i++;
                         }
                     }
-                    return Color.FromArgb(r / n, gr / n, bl / n);
+                    Array.Sort(red);
+                    Array.Sort(green);
+                    Array.Sort(blue);
+                    color = Color.FromArgb(red[n / 2], green[n / 2], blue[n / 2]);
+                    return true;
                 }
             }
             catch
             {
-                return Color.FromArgb(32, 32, 32);
+                return false; // the screen can't be read while it is locked, for example
             }
         }
 
@@ -782,18 +872,76 @@ namespace Voltlings
 
         [DllImport("user32.dll")]
         public static extern bool UnhookWinEvent(IntPtr hook);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr WindowFromPoint(POINT point);
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetAncestor(IntPtr hWnd, uint flags);
     }
 
     // ------------------------------------------------------------------ the Windows taskbar
 
+    // One thing in the taskbar, as Windows describes it to screen readers.
+    internal sealed class TrayItem
+    {
+        public string Name = "", Id = "", Class = "";
+        public Rectangle Box;
+        public UIA.AutomationElement Element;
+
+        // Windows' own buttons beside the clock (network, volume, battery, clock...), not other apps' icons.
+        public bool IsSystem
+        {
+            get { return Id == "SystemTrayIcon" || Class.StartsWith("SystemTray.", StringComparison.Ordinal); }
+        }
+
+        public TrayItem()
+        {
+        }
+
+        public TrayItem(string name, string id, string cls, int x, int width)
+        {
+            Name = name;
+            Id = id;
+            Class = cls;
+            Box = new Rectangle(x, 1032, width, 48);
+        }
+    }
+
+    // Which taskbar item is the battery, and how it was recognised.
+    internal sealed class TrayPick
+    {
+        public TrayItem Item;
+        public bool Combined;            // on older Windows 11, one button holds network, volume and battery
+        public string How = "not found";
+
+        public Rectangle Spot
+        {
+            get { return Item == null ? Rectangle.Empty : Taskbar.SpotIn(Item.Box, Combined); }
+        }
+    }
+
+    // Finds the Windows battery icon the way a screen reader does: Windows lists what is in the
+    // taskbar, with a name and a rectangle for each item, and the battery is the item called
+    // "Battery status: ...". Only names and rectangles are read, and nothing is ever clicked or changed.
     internal static class Taskbar
     {
+        // words that show a name also describes the network or the volume
+        private static readonly string[] OtherIcons = { "Network", "Internet", "Wi-Fi", "Ethernet", "Speakers", "Headphones", "Volume" };
+
+        private static readonly object gate = new object();
+        private static UIA.AutomationElement tracked;
+        private static bool trackedCombined;
+        private static string trackedHow = "";
+        private static string lastNote = "";
+
         public static IntPtr Handle()
         {
             return Native.FindWindow("Shell_TrayWnd", null);
         }
 
-        // Where the taskbar is, and whether it is actually showing (it may be set to hide itself).
+        // Where the taskbar is, and whether it is in view. A taskbar that hides itself slides off the
+        // edge of the screen; it only counts as showing once it is fully back.
         public static bool Showing(out Rectangle bounds)
         {
             bounds = Rectangle.Empty;
@@ -802,52 +950,272 @@ namespace Voltlings
             Native.RECT r;
             if (!Native.GetWindowRect(handle, out r)) return false;
             bounds = Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
-            Rectangle seen = Rectangle.Intersect(bounds, Screen.FromHandle(handle).Bounds);
-            return seen.Width >= 16 && seen.Height >= 16;
+            if (bounds.Width < 16 || bounds.Height < 16) return false;
+            Rectangle screen = Screen.FromHandle(handle).Bounds;
+            screen.Inflate(4, 4);
+            return screen.Contains(bounds);
         }
 
-        // Finds an icon in the taskbar by the start of its name, the way a screen reader would.
-        // The Windows battery icon is called "Battery status: ...". Returns Rectangle.Empty if it is not there.
-        public static Rectangle FindIcon(string nameStart)
+        private static Rectangle ToRectangle(System.Windows.Rect r)
         {
-            try
+            if (r.IsEmpty || double.IsNaN(r.X) || double.IsNaN(r.Y) || double.IsNaN(r.Width) || double.IsNaN(r.Height)) return Rectangle.Empty;
+            if (double.IsInfinity(r.X) || double.IsInfinity(r.Y) || double.IsInfinity(r.Width) || double.IsInfinity(r.Height)) return Rectangle.Empty;
+            return new Rectangle((int)Math.Round(r.X), (int)Math.Round(r.Y), (int)Math.Round(r.Width), (int)Math.Round(r.Height));
+        }
+
+        // Everything in the taskbar. `raw` also lists the parts Windows normally keeps from screen readers.
+        public static List<TrayItem> Read(bool raw)
+        {
+            List<TrayItem> items = new List<TrayItem>();
+            IntPtr handle = Handle();
+            if (handle == IntPtr.Zero) return items;
+            UIA.AutomationElement root = UIA.AutomationElement.FromHandle(handle);
+            UIA.CacheRequest request = new UIA.CacheRequest();
+            request.Add(UIA.AutomationElement.NameProperty);
+            request.Add(UIA.AutomationElement.AutomationIdProperty);
+            request.Add(UIA.AutomationElement.ClassNameProperty);
+            request.Add(UIA.AutomationElement.BoundingRectangleProperty);
+            if (raw) request.TreeFilter = UIA.Automation.RawViewCondition;
+            UIA.AutomationElementCollection all;
+            using (request.Activate())
             {
-                IntPtr handle = Handle();
-                if (handle == IntPtr.Zero) return Rectangle.Empty;
-                System.Windows.Automation.AutomationElement root = System.Windows.Automation.AutomationElement.FromHandle(handle);
-                System.Windows.Automation.AutomationElementCollection all =
-                    root.FindAll(System.Windows.Automation.TreeScope.Descendants, System.Windows.Automation.Condition.TrueCondition);
-                Rectangle best = Rectangle.Empty;
-                foreach (System.Windows.Automation.AutomationElement element in all)
-                {
-                    string name;
-                    System.Windows.Rect box;
-                    try
-                    {
-                        name = element.Current.Name;
-                        box = element.Current.BoundingRectangle;
-                    }
-                    catch
-                    {
-                        continue;
-                    }
-                    if (string.IsNullOrEmpty(name) || box.IsEmpty || double.IsInfinity(box.Width) || double.IsInfinity(box.Height)) continue;
-                    if (!name.StartsWith(nameStart, StringComparison.OrdinalIgnoreCase)) continue;
-                    Rectangle rect = new Rectangle((int)Math.Round(box.X), (int)Math.Round(box.Y), (int)Math.Round(box.Width), (int)Math.Round(box.Height));
-                    if (rect.Width < 10 || rect.Height < 10) continue;
-                    // the smallest match is the icon itself, not a group around it
-                    if (best.IsEmpty || rect.Width * rect.Height < best.Width * best.Height) best = rect;
-                }
-                return best;
+                all = root.FindAll(UIA.TreeScope.Descendants, UIA.Condition.TrueCondition);
             }
-            catch (Exception ex)
+            foreach (UIA.AutomationElement element in all)
             {
-                Log.Write(ex);
-                return Rectangle.Empty;
+                TrayItem item = new TrayItem();
+                try
+                {
+                    item.Name = element.Cached.Name ?? "";
+                    item.Id = element.Cached.AutomationId ?? "";
+                    item.Class = element.Cached.ClassName ?? "";
+                    item.Box = ToRectangle(element.Cached.BoundingRectangle);
+                    item.Element = element;
+                }
+                catch
+                {
+                    continue;
+                }
+                items.Add(item);
+            }
+            return items;
+        }
+
+        private static bool ContainsWord(string text, string word)
+        {
+            return text.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static bool NamesOtherIcons(string name)
+        {
+            foreach (string word in OtherIcons)
+            {
+                if (ContainsWord(name, word)) return true;
+            }
+            return false;
+        }
+
+        // True when the text holds this number (give or take one) as a number of its own, as in "85 %".
+        public static bool HasNumber(string text, int wanted)
+        {
+            int i = 0;
+            while (i < text.Length)
+            {
+                if (text[i] < '0' || text[i] > '9')
+                {
+                    i++;
+                    continue;
+                }
+                int value = 0, digits = 0;
+                while (i < text.Length && text[i] >= '0' && text[i] <= '9')
+                {
+                    if (digits < 4) value = value * 10 + (text[i] - '0');
+                    digits++;
+                    i++;
+                }
+                if (digits <= 3 && Math.Abs(value - wanted) <= 1) return true;
+            }
+            return false;
+        }
+
+        // Where the battery is inside the item that holds it.
+        public static Rectangle SpotIn(Rectangle box, bool combined)
+        {
+            if (!combined) return box;
+            int third = box.Width / 3; // network, volume, battery: the battery is the last of the three
+            return new Rectangle(box.Right - third, box.Top, third, box.Height);
+        }
+
+        // Choose the battery from what the taskbar contains. `word` is how its name starts in English
+        // ("Battery"); `percent` is the charge Windows reports (or -1); `english` says whether Windows
+        // is shown in English. This is plain logic with no Windows calls, so the build can test it.
+        public static TrayPick Pick(List<TrayItem> items, string word, int percent, bool english)
+        {
+            TrayPick pick = new TrayPick();
+            bool lookingForBattery = string.Equals(word, "Battery", StringComparison.OrdinalIgnoreCase);
+
+            // the old-style tray area (Windows 10); on Windows 11 the buttons say what they are themselves
+            Rectangle oldTray = Rectangle.Empty;
+            foreach (TrayItem item in items)
+            {
+                if (item.Class == "TrayNotifyWnd") oldTray = item.Box;
+            }
+
+            List<TrayItem> tray = new List<TrayItem>();
+            foreach (TrayItem item in items)
+            {
+                if (item.Box.Width < 8 || item.Box.Height < 8) continue;
+                if (item.Id == "NotifyItemIcon") continue;                                      // another app's icon
+                if (item.Id.StartsWith("Appid:", StringComparison.OrdinalIgnoreCase)) continue; // an open app
+                if (item.Class.StartsWith("Taskbar.", StringComparison.Ordinal)) continue;
+                if (item.Class == "TrayNotifyWnd") continue;
+                bool inOldTray = !oldTray.IsEmpty && oldTray.Contains(item.Box.Left + item.Box.Width / 2, item.Box.Top + item.Box.Height / 2);
+                if (item.IsSystem || inOldTray) tray.Add(item);
+            }
+
+            // 1. By name.
+            TrayItem best = null;
+            int bestScore = -1;
+            bool bestCombined = false;
+            foreach (TrayItem item in tray)
+            {
+                if (!ContainsWord(item.Name, word)) continue;
+                bool combined = lookingForBattery && NamesOtherIcons(item.Name);
+                int score = (combined ? 0 : 4) + (ContainsWord(item.Name, word + " status") ? 2 : 0) + (item.IsSystem ? 1 : 0);
+                bool better = score > bestScore;
+                if (score == bestScore && best != null && item.Box.Width * item.Box.Height < best.Box.Width * best.Box.Height) better = true;
+                if (better)
+                {
+                    best = item;
+                    bestScore = score;
+                    bestCombined = combined;
+                }
+            }
+            if (best != null)
+            {
+                pick.Item = best;
+                pick.Combined = bestCombined;
+                pick.How = bestCombined ? "found by name, inside the button it shares with network and volume" : "found by name";
+                return pick;
+            }
+
+            // 2. Windows in another language: the battery is the last button of the group just before
+            //    the clock, and its name holds the charge as a number.
+            if (!english && lookingForBattery && percent >= 0)
+            {
+                List<TrayItem> row = new List<TrayItem>();
+                foreach (TrayItem item in tray)
+                {
+                    if (item.IsSystem) row.Add(item);
+                }
+                row.Sort(delegate(TrayItem a, TrayItem b) { return a.Box.Left.CompareTo(b.Box.Left); });
+                int clock = -1;
+                for (int k = row.Count - 1; k >= 0; k--)
+                {
+                    string cls = row[k].Class;
+                    if (cls.IndexOf("ShowDesktop", StringComparison.Ordinal) >= 0) continue;
+                    if (cls.EndsWith("OmniButtonRight", StringComparison.Ordinal) && k > 0 && row[k - 1].Class.EndsWith("OmniButtonLeft", StringComparison.Ordinal)) clock = k - 1; // bell, with the clock before it
+                    else if (cls.StartsWith("SystemTray.OmniButton", StringComparison.Ordinal)) clock = k;
+                    break;
+                }
+                if (clock > 0)
+                {
+                    TrayItem candidate = row[clock - 1];
+                    if (candidate.Class.EndsWith("OmniButtonRight", StringComparison.Ordinal) && HasNumber(candidate.Name, percent) && !NamesOtherIcons(candidate.Name))
+                    {
+                        pick.Item = candidate;
+                        pick.How = "found by its place before the clock and its number";
+                        return pick;
+                    }
+                }
+            }
+            return pick;
+        }
+
+        // Where the battery icon is now, or Rectangle.Empty. Most looks only ask the item found last
+        // time where it is (one quick question); `full` reads the whole taskbar again.
+        public static Rectangle Find(string word, int percent, bool full, out string how)
+        {
+            how = "not found";
+            lock (gate)
+            {
+                try
+                {
+                    if (!full && tracked != null)
+                    {
+                        try
+                        {
+                            Rectangle box = ToRectangle(tracked.Current.BoundingRectangle);
+                            if (box.Width >= 8 && box.Height >= 8)
+                            {
+                                how = trackedHow;
+                                return SpotIn(box, trackedCombined);
+                            }
+                        }
+                        catch
+                        {
+                            // the item is gone (the taskbar was rebuilt); look again from scratch
+                        }
+                        tracked = null;
+                    }
+
+                    List<TrayItem> items = Read(false);
+                    bool english = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en";
+                    TrayPick pick = Pick(items, word, percent, english);
+                    Note(items, pick, word);
+                    how = pick.How;
+                    if (pick.Item == null)
+                    {
+                        tracked = null;
+                        return Rectangle.Empty;
+                    }
+                    tracked = pick.Item.Element;
+                    trackedCombined = pick.Combined;
+                    trackedHow = pick.How;
+                    return pick.Spot;
+                }
+                catch (Exception ex)
+                {
+                    Log.Write(ex);
+                    tracked = null;
+                    return Rectangle.Empty;
+                }
             }
         }
 
-        // Writes every named item in the taskbar to a text file. Useful when the battery icon is not found.
+        private static string FirstWord(string name)
+        {
+            string text = name.Trim();
+            int cut = text.IndexOfAny(new[] { ' ', '\r', '\n', '\t', ':' });
+            if (cut > 0) text = text.Substring(0, cut);
+            return text.Length > 16 ? text.Substring(0, 16) : text;
+        }
+
+        // Keeps a short note about the last look (taskbar.txt, next to the settings) so a wrong or
+        // missing result can be understood later. It lists Windows' own tray buttons only: full names
+        // for the battery, the first word for the others, and no names at all for other apps' icons.
+        private static void Note(List<TrayItem> items, TrayPick pick, string word)
+        {
+            List<string> lines = new List<string>();
+            Rectangle bar;
+            bool showing = Showing(out bar);
+            lines.Add("Voltlings looked for the Windows battery icon in the taskbar.");
+            lines.Add("result: " + pick.How + (pick.Item != null ? ", at " + pick.Spot : ""));
+            lines.Add("windows " + Environment.OSVersion.Version + ", language " + CultureInfo.CurrentUICulture.Name + ", taskbar " + bar + (showing ? "" : " (not in view)"));
+            foreach (TrayItem item in items)
+            {
+                bool other = item.Id == "NotifyItemIcon";
+                if (!item.IsSystem && !other) continue;
+                string name = other ? "(another app)" : (item == pick.Item || ContainsWord(item.Name, word) ? item.Name.Replace("\r", " ").Replace("\n", " ") : FirstWord(item.Name) + "...");
+                lines.Add(item.Class + " | " + item.Id + " | " + item.Box.Left + "," + item.Box.Top + " " + item.Box.Width + "x" + item.Box.Height + " | " + name);
+            }
+            string text = string.Join("\n", lines.ToArray());
+            if (text == lastNote) return;
+            lastNote = text;
+            Log.Note("taskbar.txt", lines);
+        }
+
+        // Writes everything in the taskbar to a text file, names included (--taskbar-info).
         public static void Dump(string path)
         {
             List<string> lines = new List<string>();
@@ -857,25 +1225,22 @@ namespace Voltlings
                 bool showing = Showing(out bounds);
                 lines.Add("taskbar showing: " + showing + ", bounds: " + bounds);
                 lines.Add("screen: " + Screen.PrimaryScreen.Bounds + ", working area: " + Screen.PrimaryScreen.WorkingArea);
-                lines.Add("battery icon found at: " + FindIcon("Battery"));
-                IntPtr handle = Handle();
-                if (handle != IntPtr.Zero)
+                lines.Add("language: " + CultureInfo.CurrentUICulture.Name + ", windows " + Environment.OSVersion.Version);
+                string word = Environment.GetEnvironmentVariable("VOLTLINGS_COVER_NAME");
+                if (string.IsNullOrEmpty(word)) word = "Battery";
+                foreach (bool raw in new[] { false, true })
                 {
-                    System.Windows.Automation.AutomationElement root = System.Windows.Automation.AutomationElement.FromHandle(handle);
-                    System.Windows.Automation.AutomationElementCollection all =
-                        root.FindAll(System.Windows.Automation.TreeScope.Descendants, System.Windows.Automation.Condition.TrueCondition);
-                    lines.Add("items: " + all.Count);
-                    foreach (System.Windows.Automation.AutomationElement element in all)
+                    List<TrayItem> items = Read(raw);
+                    lines.Add("");
+                    lines.Add((raw ? "everything" : "what screen readers are shown") + ": " + items.Count + " items");
+                    if (!raw)
                     {
-                        try
-                        {
-                            System.Windows.Automation.AutomationElement.AutomationElementInformation info = element.Current;
-                            lines.Add(info.ControlType.ProgrammaticName + " | name: " + info.Name + " | id: " + info.AutomationId + " | class: " + info.ClassName + " | box: " + info.BoundingRectangle);
-                        }
-                        catch (Exception ex)
-                        {
-                            lines.Add("(unreadable item: " + ex.Message + ")");
-                        }
+                        TrayPick pick = Pick(items, word, Words.Percent(Power.Read()), true);
+                        lines.Add("looking for \"" + word + "\": " + pick.How + (pick.Item != null ? ", at " + pick.Spot : ""));
+                    }
+                    foreach (TrayItem item in items)
+                    {
+                        lines.Add(item.Class + " | id: " + item.Id + " | box: " + item.Box.Left + "," + item.Box.Top + " " + item.Box.Width + "x" + item.Box.Height + " | name: " + item.Name.Replace("\r", " ").Replace("\n", " / "));
                     }
                 }
             }
@@ -884,6 +1249,95 @@ namespace Voltlings
                 lines.Add("error: " + ex);
             }
             File.WriteAllLines(path, lines.ToArray());
+        }
+
+        // ---- checks of the choosing logic, run by the build ----
+
+        private static TrayItem B(string name, string cls, int x, int width)
+        {
+            return new TrayItem(name, "SystemTrayIcon", cls, x, width);
+        }
+
+        private static List<TrayItem> Laptop(string network, string volume, string battery, string clock, bool bell)
+        {
+            List<TrayItem> items = new List<TrayItem>();
+            items.Add(new TrayItem("", "TaskbarFrame", "Taskbar.TaskbarFrameAutomationPeer", 0, 1920));
+            items.Add(new TrayItem("Start", "StartButton", "ToggleButton", 700, 44));
+            items.Add(new TrayItem("Battery report - Notepad - 1 running window", "Appid: notepad", "Taskbar.TaskListButtonAutomationPeer", 744, 44));
+            items.Add(B("Show Hidden Icons", "SystemTray.NormalButton", 1560, 32));
+            items.Add(new TrayItem("Headset Battery: 80%", "NotifyItemIcon", "SystemTray.NormalButton", 1592, 32));
+            items.Add(B("ENG IN", "SystemTray.NormalButton", 1624, 52));
+            items.Add(B(network, "SystemTray.OmniButtonLeft", 1676, 28));
+            items.Add(B(volume, battery != null ? "SystemTray.OmniButtonCenter" : "SystemTray.OmniButtonRight", 1704, 28));
+            if (battery != null) items.Add(B(battery, "SystemTray.OmniButtonRight", 1732, 66));
+            if (bell)
+            {
+                items.Add(B(clock, "SystemTray.OmniButtonLeft", 1798, 74));
+                items.Add(B("Notifications", "SystemTray.OmniButtonRight", 1872, 28));
+            }
+            else items.Add(B(clock, "SystemTray.OmniButton", 1798, 102));
+            items.Add(B("Show Desktop", "SystemTray.ShowDesktopButton", 1908, 12));
+            return items;
+        }
+
+        private static void Check(List<string> report, ref int failures, string what, TrayPick pick, int wantedLeft, int wantedWidth)
+        {
+            Rectangle spot = pick.Spot;
+            bool ok = wantedLeft < 0 ? pick.Item == null : (pick.Item != null && spot.Left == wantedLeft && spot.Width == wantedWidth);
+            if (!ok) failures++;
+            report.Add((ok ? "PASS  " : "FAIL  ") + what + ": " + pick.How + (pick.Item != null ? " at x " + spot.Left + ", width " + spot.Width : ""));
+        }
+
+        public static int SelfTest(List<string> report)
+        {
+            int failures = 0;
+            const string net = "Network Home\nInternet access", vol = "Volume Speakers (Realtek(R) Audio): 40%", clock = "Clock 8:50 PM\n12/28/2026";
+
+            Check(report, ref failures, "English, own button, label and tooltip", Pick(Laptop(net, vol, "Battery Battery status: fully charged 100%", clock, true), "Battery", 100, true), 1732, 66);
+            Check(report, ref failures, "English, own button, tooltip only", Pick(Laptop(net, vol, "Battery status: 62% available (plugged in)", clock, true), "Battery", 62, true), 1732, 66);
+            Check(report, ref failures, "English, own button, label Power", Pick(Laptop(net, vol, "Power Battery status: 3 hr 20 min (62%) remaining", clock, false), "Battery", 62, true), 1732, 66);
+            Check(report, ref failures, "English, no battery button (desktop PC)", Pick(Laptop(net, "Volume Speakers: 100%", null, clock, true), "Battery", 100, true), -1, 0);
+            Check(report, ref failures, "German, clock and bell", Pick(Laptop("Netzwerk Zuhause\nInternetzugriff", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku Akkustatus: 85 % verbleibend", "Uhr 20:50\n28.12.2026", true), "Battery", 85, false), 1732, 66);
+            Check(report, ref failures, "German, volume shows the same number", Pick(Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 85 %", "Akku Akkustatus: 85 % verbleibend", "Uhr 20:50", true), "Battery", 85, false), 1732, 66);
+            Check(report, ref failures, "German, clock and bell in one button", Pick(Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku Akkustatus: 84 % verbleibend", "Uhr 20:50", false), "Battery", 85, false), 1732, 66);
+            Check(report, ref failures, "German, number does not match", Pick(Laptop("Netzwerk Zuhause", "Lautst\u00E4rke Lautsprecher: 40 %", "Akku Akkustatus: 60 % verbleibend", "Uhr 20:50", true), "Battery", 85, false), -1, 0);
+
+            List<TrayItem> old = new List<TrayItem>();
+            old.Add(B("Show Hidden Icons", "SystemTray.NormalButton", 1560, 32));
+            old.Add(B("Network Home\nInternet access\nSpeakers (Realtek(R) Audio): 67%\nBattery status: 85% remaining", "SystemTray.OmniButton", 1600, 96));
+            old.Add(B("Clock 8:50 PM", "SystemTray.OmniButton", 1696, 102));
+            Check(report, ref failures, "English, older Windows 11, shared button", Pick(old, "Battery", 85, true), 1664, 32);
+
+            // what the build machine's own taskbar contained on 28 December 2026 (Windows Server 2025, no battery)
+            List<TrayItem> server = new List<TrayItem>();
+            server.Add(new TrayItem("", "", "TrayNotifyWnd", 790, 234));
+            server.Add(B("Show Hidden Icons", "SystemTray.NormalButton", 790, 32));
+            server.Add(new TrayItem("Azure Arc", "NotifyItemIcon", "SystemTray.NormalButton", 822, 32));
+            server.Add(B("Network Network\nInternet access\n\nEthernet 4\nNo internet access", "SystemTray.AccentButton", 854, 28));
+            server.Add(B("Volume No audio device is installed", "SystemTray.OmniButtonRight", 882, 28));
+            server.Add(B("Clock 3:26 PM\n12/28/2026", "SystemTray.OmniButtonLeft", 910, 74));
+            server.Add(B("Notifications No new notifications (Do not disturb on)", "SystemTray.OmniButtonRight", 984, 28));
+            server.Add(B("Show Desktop", "SystemTray.ShowDesktopButton", 1012, 12));
+            Check(report, ref failures, "build machine, looking for Network", Pick(server, "Network", 100, true), 854, 28);
+            Check(report, ref failures, "build machine, looking for Battery", Pick(server, "Battery", 100, true), -1, 0);
+            Check(report, ref failures, "build machine, another language", Pick(server, "Battery", 100, false), -1, 0);
+
+            // Windows 10 keeps its tray buttons in an old-style area and names them by their tooltip
+            List<TrayItem> ten = new List<TrayItem>();
+            ten.Add(new TrayItem("", "", "TrayNotifyWnd", 1600, 320));
+            ten.Add(new TrayItem("Battery saver settings - Settings", "", "", 300, 48));
+            ten.Add(new TrayItem("Speakers: 40%", "", "", 1700, 24));
+            ten.Add(new TrayItem("Battery status: 85% remaining", "", "", 1724, 24));
+            Check(report, ref failures, "Windows 10 style", Pick(ten, "Battery", 85, true), 1724, 24);
+
+            Check(report, ref failures, "empty taskbar", Pick(new List<TrayItem>(), "Battery", 50, true), -1, 0);
+            if (!HasNumber("3 hr 20 min (62%) remaining", 62) || HasNumber("Speakers: 40 %", 85) || HasNumber("2026", 26) || !HasNumber("85 %", 84))
+            {
+                failures++;
+                report.Add("FAIL  reading numbers out of names");
+            }
+            else report.Add("PASS  reading numbers out of names");
+            return failures;
         }
     }
 
@@ -1109,26 +1563,28 @@ namespace Voltlings
         private Battery battery;
         private string lastKey = "";
 
-        // covering the Windows battery icon
-        private readonly string coverName;       // how the Windows icon's name starts
+        // the battery that sits on the Windows battery icon
+        private readonly string coverWord;       // how the Windows icon's name starts
         private readonly bool coverTest;         // the build's test may cover another icon
         private StickerWindow cover;
-        private Rectangle coverSpot = Rectangle.Empty;
-        private Color coverBack = Color.Empty;
-        private bool coverAuto;                  // the spot was found automatically
-        private bool locating;
-        private int misses;
-        private int locateCountdown;
-        private bool hintShown;
+        private Rectangle coverSlot = Rectangle.Empty;   // the part of the taskbar it takes up (full taskbar height)
+        private Color coverBack = Color.FromArgb(32, 32, 32);
+        private string coverKey = "";
+        private bool coverFound;                 // Windows said where its battery icon is
+        private bool coverByHand;                // the person places it instead
+        private bool locating, barWasShowing, hintShown;
+        private int tick, nextLook, lastFullLook, misses;
         private IntPtr foregroundHook = IntPtr.Zero;
         private Native.WinEventProc foregroundCallback;
+        private EventWaitHandle quitSignal;
+        private RegisteredWaitHandle quitWait;
 
         public TrayApp(bool demo)
         {
             settings = Settings.Load();
             string testName = Environment.GetEnvironmentVariable("VOLTLINGS_COVER_NAME");
             coverTest = !string.IsNullOrEmpty(testName);
-            coverName = coverTest ? testName : "Battery";
+            coverWord = coverTest ? testName : "Battery";
             ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
             using (Graphics g = Graphics.FromHwnd(IntPtr.Zero))
             {
@@ -1158,11 +1614,20 @@ namespace Voltlings
             watch.Start();
 
             // Clicking the taskbar brings it to the front; go back on top of it straight away.
-            foregroundCallback = delegate
+            foregroundCallback = delegate { KeepCoverInFront(); };
+            foregroundHook = Native.SetWinEventHook(0x0003, 0x0003, IntPtr.Zero, foregroundCallback, 0, 0, 2);
+
+            // A newer copy asks this one to step aside by setting this signal (see Program.TakeOver).
+            try
             {
-                if (cover != null && cover.Visible) cover.Raise();
-            };
-            foregroundHook = Native.SetWinEventHook(0x0003, 0x0003, IntPtr.Zero, foregroundCallback, 0, 0, 0);
+                quitSignal = new EventWaitHandle(false, EventResetMode.AutoReset, Program.QuitSignal);
+                quitWait = ThreadPool.RegisterWaitForSingleObject(quitSignal, delegate { ui.Post(delegate { Quit(); }, null); }, null, -1, true);
+            }
+            catch (Exception ex)
+            {
+                Log.Write(ex);
+            }
+            Startup.FollowThisCopy();
 
             if (settings.Widget) ShowSticker();
 
@@ -1172,7 +1637,7 @@ namespace Voltlings
                 notify.ShowBalloonTip(
                     9000,
                     "Voltlings is running",
-                    "Your battery hero is in the taskbar. To change it, click the ^ arrow near the clock and right-click the hero there.",
+                    "Your hero now sits on the battery icon in the taskbar. To change it, click the ^ arrow near the clock and right-click the hero there.",
                     ToolTipIcon.None);
             }
 
@@ -1207,7 +1672,8 @@ namespace Voltlings
             notify.Text = Words.Tooltip(hero, battery);
 
             if (sticker != null && sticker.Visible) UpdateSticker();
-            if (cover != null && cover.Visible) UpdateCover();
+            if (cover != null && cover.Visible) PaintCover(false);
+            nextLook = tick; // the Windows icon may have changed width with the number, so look where it is now
             if (card != null && card.Visible) card.SetState(hero, battery, settings.Palette);
         }
 
@@ -1276,7 +1742,6 @@ namespace Voltlings
             if (front == IntPtr.Zero || front == Native.GetDesktopWindow() || front == Native.GetShellWindow()) return false;
             if (sticker != null && sticker.IsHandleCreated && front == sticker.Handle) return false;
             if (card != null && card.IsHandleCreated && front == card.Handle) return false;
-            if (cover != null && cover.IsHandleCreated && front == cover.Handle) return false;
 
             StringBuilder name = new StringBuilder(64);
             Native.GetClassName(front, name, name.Capacity);
@@ -1294,6 +1759,7 @@ namespace Voltlings
 
         private void Watch()
         {
+            tick++;
             bool fullScreen = FullScreenInFront();
 
             if (settings.Widget && sticker != null)
@@ -1302,45 +1768,86 @@ namespace Voltlings
                 else if (!fullScreen && !sticker.Visible) ShowSticker();
             }
 
-            if (!WantCover())
+            Rectangle bar;
+            bool showing = WantCover() && Taskbar.Showing(out bar);
+            if (showing && !barWasShowing)
             {
-                if (cover != null && cover.Visible) cover.Hide();
+                nextLook = tick; // the taskbar just came back: look straight away
+                misses = 0;
+            }
+            barWasShowing = showing;
+            if (!showing)
+            {
+                HideCover();
                 return;
             }
-            if (--locateCountdown <= 0)
+
+            if (settings.CoverManual || coverByHand) PlaceByHand(); // keeps it in line when the taskbar changes
+            if (!settings.CoverManual && tick >= nextLook)
             {
-                locateCountdown = 27; // about every eight seconds
-                Locate();
+                // Cheap looks twice a second follow the icon when the tray shifts; a full look every
+                // 12 seconds makes sure it is still the right item. While nothing has been found yet,
+                // every look is a full one, so those slow down after the first ten seconds.
+                bool full = !coverFound || tick - lastFullLook >= 40;
+                if (full) lastFullLook = tick;
+                nextLook = tick + (coverFound || misses < 16 ? 2 : 100);
+                Locate(full);
             }
-            Rectangle bar;
-            bool show = !fullScreen && !coverSpot.IsEmpty && Taskbar.Showing(out bar);
-            if (!show)
-            {
-                if (cover != null && cover.Visible) cover.Hide();
-            }
-            else if (cover == null || !cover.Visible) UpdateCover();
+
+            if (coverSlot.IsEmpty) return;
+            if (!TaskbarInFront()) HideCover();
+            else if (tick % 2 == 0 || cover == null || !cover.Visible) PaintCover(false);
             else cover.Raise();
         }
 
-        // ---- covering the Windows battery icon ----
+        // ---- the battery on the Windows battery icon ----
         //
         // Windows has no way for an app to change its own battery icon. So a small window with the
-        // hero battery sits exactly on top of it, above the taskbar, and lets clicks pass through.
-        // The icon is found the way a screen reader finds it: by its name, "Battery status: ...".
-        // If it can't be found, the small battery can be dragged into place by hand and locked.
+        // hero sits exactly on top of it, above the taskbar, and lets clicks pass through to Windows.
+        // Windows is asked where its icon is (see Taskbar). If it can't say, or the person prefers,
+        // the small battery is dragged into place by hand and locked there.
 
         private bool WantCover()
         {
             return settings.Cover && (battery.HasBattery || coverTest);
         }
 
-        private void Locate()
+        private void HideCover()
+        {
+            if (cover != null && cover.Visible) cover.Hide();
+        }
+
+        // True when the taskbar itself is what shows at the battery's spot. A full-screen video or game
+        // puts itself in front of the taskbar, and a menu or panel may open over it; the battery must
+        // not show through any of those, so it steps aside until the taskbar is in front again.
+        private bool TaskbarInFront()
+        {
+            if (coverSlot.IsEmpty) return false;
+            IntPtr at = Native.WindowFromPoint(new Native.POINT(coverSlot.Left + coverSlot.Width / 2, coverSlot.Top + coverSlot.Height / 2));
+            if (at == IntPtr.Zero) return false;
+            IntPtr top = Native.GetAncestor(at, 2); // the top-level window it belongs to
+            if (top == IntPtr.Zero) top = at;
+            if (cover != null && cover.IsHandleCreated && top == cover.Handle) return true; // being placed by hand
+            return top == Taskbar.Handle();
+        }
+
+        private void KeepCoverInFront()
+        {
+            if (cover == null || !cover.Visible) return;
+            if (TaskbarInFront()) cover.Raise();
+            else cover.Hide();
+        }
+
+        private void Locate(bool full)
         {
             if (locating) return;
             locating = true;
+            string word = coverWord;
+            int percent = Words.Percent(battery);
             ThreadPool.QueueUserWorkItem(delegate
             {
-                Rectangle found = Taskbar.FindIcon(coverName);
+                string how;
+                Rectangle found = Taskbar.Find(word, percent, full, out how);
                 ui.Post(delegate
                 {
                     locating = false;
@@ -1351,60 +1858,89 @@ namespace Voltlings
 
         private void OnLocated(Rectangle found)
         {
-            if (!WantCover()) return;
-            if (!found.IsEmpty)
+            Rectangle bar;
+            if (!WantCover() || settings.CoverManual || !Taskbar.Showing(out bar)) return;
+
+            Rectangle slot = Rectangle.Intersect(new Rectangle(found.Left, bar.Top, found.Width, bar.Height), bar);
+            if (!found.IsEmpty && slot.Width >= 8 && slot.Width <= bar.Height * 4)
             {
                 misses = 0;
-                bool moved = !coverAuto || found != coverSpot;
-                coverAuto = true;
-                coverSpot = found;
-                // redraw if it moved, or if the taskbar changed colour
-                if (moved || cover == null || !cover.Visible || !SameColor(Painter.SampleBeside(coverSpot), coverBack)) UpdateCover();
+                coverFound = true;
+                coverByHand = false;
+                if (slot != coverSlot)
+                {
+                    coverSlot = slot;
+                    PaintCover(true);
+                }
                 return;
             }
-            if (coverAuto && ++misses < 3) return; // one missed look is not enough to give up the spot
-            bool firstFallback = coverAuto || coverSpot.IsEmpty;
-            coverAuto = false;
-            coverSpot = ManualSpot();
-            if (firstFallback) UpdateCover();
-            if (!hintShown && settings.CoverX == int.MinValue)
+
+            misses++;
+            if (coverFound && misses < 4) return; // one missed look is not enough to give up the spot
+            coverFound = false;
+            if (coverByHand) return;
+            // Give Windows ten seconds (it may still be starting) before asking the person to place it,
+            // unless they have placed it before.
+            if (misses < 16 && settings.CoverRight == int.MinValue)
+            {
+                if (!coverSlot.IsEmpty)
+                {
+                    coverSlot = Rectangle.Empty;
+                    HideCover();
+                }
+                return;
+            }
+            PlaceByHand();
+            if (!hintShown && settings.CoverRight == int.MinValue)
             {
                 hintShown = true;
                 notify.ShowBalloonTip(
-                    12000,
-                    "Put the hero on the Windows battery icon",
-                    "Drag the small battery in the taskbar onto the Windows battery icon. Then right-click it and choose \"Lock the taskbar battery in place\".",
+                    15000,
+                    "Put the hero on the battery icon",
+                    "Voltlings could not find the Windows battery icon by itself. Drag the small hero in the taskbar onto it, then right-click the hero and choose \"Lock the taskbar battery in place\".",
                     ToolTipIcon.None);
             }
         }
 
+        // Where the battery goes when it is placed by hand: a spot measured from the taskbar's right
+        // end, so it stays beside the clock when the screen changes size.
+        private Rectangle ManualSlot(Rectangle bar)
+        {
+            float unit = bar.Height / 48f;
+            if (settings.CoverWide < 0) settings.CoverWide = Power.PercentShownByWindows() ? 1 : 0;
+            int width = (int)Math.Round((settings.CoverWide == 1 ? 66 : 30) * unit);
+            // first guess: just left of the clock and the notification bell, where Windows 11 puts its battery
+            int fromRight = settings.CoverRight != int.MinValue ? settings.CoverRight : (int)Math.Round(116 * unit) + width;
+            int x = Math.Max(bar.Left, Math.Min(bar.Right - width, bar.Right - fromRight));
+            return new Rectangle(x, bar.Top, width, bar.Height);
+        }
+
+        private void PlaceByHand()
+        {
+            Rectangle bar;
+            if (!Taskbar.Showing(out bar)) return;
+            if (Control.MouseButtons != MouseButtons.None && coverByHand && !settings.CoverLocked) return; // it may be mid-drag
+            Rectangle slot = ManualSlot(bar);
+            bool changed = !coverByHand || slot != coverSlot;
+            coverByHand = true;
+            coverFound = false;
+            coverSlot = slot;
+            if (changed) PaintCover(true);
+        }
+
         private static bool SameColor(Color a, Color b)
         {
-            return Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) <= 9;
+            return Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B) <= 3;
         }
 
-        // Where the small battery goes when it has to be placed by hand.
-        private Rectangle ManualSpot()
+        // Draws the battery and puts it in its slot. Unless `force` is set, nothing is redrawn while
+        // the hero, the charge, the slot and the taskbar's colour are all unchanged.
+        private void PaintCover(bool force)
         {
             Rectangle bar;
-            if (!Taskbar.Showing(out bar))
+            if (!WantCover() || coverSlot.IsEmpty || !Taskbar.Showing(out bar) || !TaskbarInFront())
             {
-                Rectangle screen = Screen.PrimaryScreen.Bounds;
-                bar = new Rectangle(screen.Left, screen.Bottom - (int)(48 * dpi), screen.Width, (int)(48 * dpi));
-            }
-            int w = (int)(76 * dpi);
-            int h = Math.Max(20, Math.Min(bar.Height - (int)(10 * dpi), (int)(36 * dpi)));
-            int x = settings.CoverX != int.MinValue ? settings.CoverX : bar.Right - (int)(260 * dpi);
-            int y = settings.CoverY != int.MinValue ? settings.CoverY : bar.Top + (bar.Height - h) / 2;
-            return new Rectangle(x, y, w, h);
-        }
-
-        private void UpdateCover()
-        {
-            Rectangle bar;
-            if (!WantCover() || coverSpot.IsEmpty || !Taskbar.Showing(out bar) || FullScreenInFront())
-            {
-                if (cover != null && cover.Visible) cover.Hide();
+                HideCover();
                 return;
             }
             if (cover == null)
@@ -1413,22 +1949,39 @@ namespace Voltlings
                 cover.Text = "Voltlings taskbar battery";
                 cover.Moved += delegate
                 {
-                    if (coverAuto) return;
-                    settings.CoverX = cover.Left;
-                    settings.CoverY = cover.Top;
+                    Rectangle now;
+                    if (!coverByHand || !Taskbar.Showing(out now)) return;
+                    settings.CoverRight = now.Right - cover.Left;
                     settings.Save();
-                    coverSpot = new Rectangle(cover.Left, cover.Top, coverSpot.Width, coverSpot.Height);
-                    UpdateCover();
+                    coverSlot = ManualSlot(now);
+                    PaintCover(true); // also puts it back in line with the taskbar
                 };
                 cover.MenuRequested += delegate { menu.Show(Cursor.Position); };
             }
-            coverBack = Painter.SampleBeside(coverSpot);
-            using (Bitmap bitmap = Painter.TaskbarBadge(coverSpot.Size, CurrentHero(), battery, settings.Palette, coverBack))
+
+            // The taskbar's colour is read from the screen just above the painted band, so the band
+            // blends in, also when the taskbar is see-through, changes theme or lights up under the mouse.
+            Color sampled;
+            if (Painter.Sample(Painter.BadgeSampleStrip(coverSlot), out sampled) && !SameColor(sampled, coverBack)) coverBack = sampled;
+
+            Hero hero = CurrentHero();
+            bool clickThrough = !coverByHand || settings.CoverLocked;
+            if (!clickThrough && !force && cover.Visible && Control.MouseButtons != MouseButtons.None)
             {
-                cover.Location = coverSpot.Location;
-                cover.SetBitmap(bitmap);
+                cover.Raise(); // it may be mid-drag: leave it where the person is holding it
+                return;
             }
-            cover.SetClickThrough(coverAuto || settings.CoverLocked);
+            string key = coverSlot + "|" + hero.Id + "|" + settings.Palette + "|" + Words.Percent(battery) + "|" + Painter.FrameFor(battery) + "|" + coverBack.ToArgb() + "|" + clickThrough;
+            if (force || key != coverKey || !cover.Visible)
+            {
+                coverKey = key;
+                using (Bitmap bitmap = Painter.TaskbarBadge(coverSlot.Size, hero, battery, settings.Palette, coverBack))
+                {
+                    cover.Location = coverSlot.Location;
+                    cover.SetBitmap(bitmap);
+                }
+                cover.SetClickThrough(clickThrough);
+            }
             if (!cover.Visible) cover.Show();
             cover.Raise();
         }
@@ -1440,6 +1993,8 @@ namespace Voltlings
                 lastKey = "";
                 Refresh(true);
                 if (settings.Widget && sticker != null && sticker.Visible) ShowSticker(); // puts it back on screen if needed
+                nextLook = tick;
+                lastFullLook = tick - 40; // the taskbar moved or changed size: read it afresh
             }, null);
         }
 
@@ -1516,6 +2071,13 @@ namespace Voltlings
             ToolStripMenuItem head = new ToolStripMenuItem(Words.Tooltip(CurrentHero(), battery));
             head.Enabled = false;
             menu.Items.Add(head);
+            if (settings.Cover && coverByHand && !settings.CoverLocked && (battery.HasBattery || coverTest))
+            {
+                // while the taskbar battery is being placed by hand, the next step comes first
+                ToolStripMenuItem lockNow = new ToolStripMenuItem("Lock the taskbar battery in place");
+                lockNow.Click += delegate { ToggleCoverLock(); };
+                menu.Items.Add(lockNow);
+            }
             menu.Items.Add(new ToolStripSeparator());
 
             // one submenu per pack, in the order the packs first appear
@@ -1589,32 +2151,72 @@ namespace Voltlings
             }
             menu.Items.Add(sizes);
 
-            ToolStripMenuItem coverItem = new ToolStripMenuItem("Cover the Windows battery icon");
-            coverItem.Checked = settings.Cover;
-            coverItem.Click += delegate
+            if (battery.HasBattery || coverTest)
             {
-                settings.Cover = !settings.Cover;
-                settings.Save();
-                if (settings.Cover)
-                {
-                    locateCountdown = 27;
-                    Locate();
-                }
-                else if (cover != null) cover.Hide();
-            };
-            menu.Items.Add(coverItem);
+                ToolStripMenuItem taskbar = new ToolStripMenuItem("Taskbar battery");
 
-            if (WantCover() && !coverAuto && !coverSpot.IsEmpty)
-            {
-                // it could not be found automatically, so the person places it
-                ToolStripMenuItem lockItem = new ToolStripMenuItem(settings.CoverLocked ? "Unlock the taskbar battery to move it" : "Lock the taskbar battery in place");
-                lockItem.Click += delegate
+                ToolStripMenuItem coverItem = new ToolStripMenuItem("Show on the Windows battery icon");
+                coverItem.Checked = settings.Cover;
+                coverItem.Click += delegate
                 {
-                    settings.CoverLocked = !settings.CoverLocked;
+                    settings.Cover = !settings.Cover;
                     settings.Save();
-                    UpdateCover();
+                    nextLook = tick;
+                    misses = 0;
+                    if (!settings.Cover) HideCover();
                 };
-                menu.Items.Add(lockItem);
+                taskbar.DropDownItems.Add(coverItem);
+
+                ToolStripMenuItem handItem = new ToolStripMenuItem("Place it by hand");
+                handItem.Checked = coverByHand;
+                handItem.Enabled = settings.Cover;
+                handItem.Click += delegate
+                {
+                    Rectangle bar;
+                    if (!coverByHand)
+                    {
+                        // start from where it is now, unlocked, so it can be nudged
+                        if (!coverSlot.IsEmpty && Taskbar.Showing(out bar))
+                        {
+                            settings.CoverRight = bar.Right - coverSlot.Left;
+                            settings.CoverWide = coverSlot.Width > bar.Height ? 1 : 0;
+                        }
+                        settings.CoverManual = true;
+                        settings.CoverLocked = false;
+                        settings.Save();
+                        PlaceByHand();
+                        PaintCover(true);
+                    }
+                    else
+                    {
+                        settings.CoverManual = false;
+                        settings.Save();
+                        coverByHand = false;
+                        coverSlot = Rectangle.Empty;
+                        HideCover();
+                        misses = 0;
+                        nextLook = tick;
+                    }
+                };
+                taskbar.DropDownItems.Add(handItem);
+
+                if (coverByHand && settings.Cover)
+                {
+                    ToolStripMenuItem lockItem = new ToolStripMenuItem(settings.CoverLocked ? "Unlock it to move it" : "Lock it in place");
+                    lockItem.Click += delegate { ToggleCoverLock(); };
+                    taskbar.DropDownItems.Add(lockItem);
+
+                    ToolStripMenuItem wideItem = new ToolStripMenuItem("Leave room for the number");
+                    wideItem.Checked = !coverSlot.IsEmpty && coverSlot.Width > coverSlot.Height;
+                    wideItem.Click += delegate
+                    {
+                        settings.CoverWide = wideItem.Checked ? 0 : 1;
+                        settings.Save();
+                        PlaceByHand();
+                    };
+                    taskbar.DropDownItems.Add(wideItem);
+                }
+                menu.Items.Add(taskbar);
             }
 
             ToolStripMenuItem startup = new ToolStripMenuItem("Start with Windows");
@@ -1643,10 +2245,24 @@ namespace Voltlings
             menu.Items.Add(exit);
         }
 
+        private void ToggleCoverLock()
+        {
+            settings.CoverLocked = !settings.CoverLocked;
+            if (settings.CoverLocked && settings.CoverRight == int.MinValue)
+            {
+                Rectangle bar;
+                if (!coverSlot.IsEmpty && Taskbar.Showing(out bar)) settings.CoverRight = bar.Right - coverSlot.Left;
+            }
+            settings.Save();
+            PaintCover(true);
+        }
+
         private void Quit()
         {
             timer.Stop();
             watch.Stop();
+            if (quitWait != null) quitWait.Unregister(null);
+            if (quitSignal != null) quitSignal.Close();
             SystemEvents.PowerModeChanged -= OnPowerModeChanged;
             SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
             if (foregroundHook != IntPtr.Zero) Native.UnhookWinEvent(foregroundHook);
@@ -1749,37 +2365,70 @@ namespace Voltlings
                     sheet.Save(Path.Combine(folder, "card.png"), ImageFormat.Png);
                 }
 
-                // the small battery that covers the Windows icon, on dark and light taskbars
-                Size[] badgeSizes = { new Size(64, 32), new Size(76, 36), new Size(92, 44), new Size(112, 54), new Size(32, 36) };
-                Color[] bars = { Color.FromArgb(0x20, 0x1A, 0x17), Color.FromArgb(0xEE, 0xEE, 0xEE) };
-                string[] badgeIds = { "citro", "mocha", "kelvin", "tizzy" };
-                using (Bitmap sheet = new Bitmap(520, 2 * badgeIds.Length * 64 + 10, PixelFormat.Format32bppArgb))
+                // The taskbar battery, drawn over a stand-in for the Windows icon (a plain battery shape and
+                // "100%") on dark, tinted and light taskbars of three heights. The first slot of each row is
+                // left uncovered for comparison; in the others no trace of the stand-in should remain.
+                Color[] bars = { Color.FromArgb(0x1C, 0x1C, 0x1C), Color.FromArgb(0x2A, 0x24, 0x3A), Color.FromArgb(0xF3, 0xF3, 0xF3) };
+                int[] heights = { 48, 60, 72 };
+                string[] badgeIds = { "citro", "mocha", "kelvin", "tizzy", "relay", "lumen" };
+                int sheetHeight = 10;
+                foreach (int h in heights) sheetHeight += (h + 10) * bars.Length;
+                using (Bitmap sheet = new Bitmap(1180, sheetHeight, PixelFormat.Format32bppArgb))
                 using (Graphics g = Graphics.FromImage(sheet))
                 {
-                    g.Clear(Color.FromArgb(0x55, 0x55, 0x55));
-                    int y = 5;
-                    for (int t = 0; t < bars.Length; t++)
+                    Painter.Quality(g);
+                    g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
+                    g.Clear(Color.FromArgb(0x70, 0x70, 0x70));
+                    int y = 10;
+                    foreach (int h in heights)
                     {
-                        for (int i = 0; i < badgeIds.Length; i++)
+                        float unit = h / 48f;
+                        foreach (Color bar in bars)
                         {
-                            using (SolidBrush strip = new SolidBrush(bars[t]))
+                            bool dark = bar.GetBrightness() < 0.55f;
+                            Color glyph = dark ? Color.White : Color.Black;
+                            using (SolidBrush strip = new SolidBrush(bar))
+                            using (Pen edge = new Pen(dark ? Color.FromArgb(0x3A, 0x3A, 0x3A) : Color.FromArgb(0xD0, 0xD0, 0xD0)))
                             {
-                                g.FillRectangle(strip, 0, y, sheet.Width, 58);
+                                g.FillRectangle(strip, 0, y, sheet.Width, h);
+                                g.DrawLine(edge, 0, y, sheet.Width, y);
                             }
-                            int x = 8;
-                            foreach (Size size in badgeSizes)
+                            int x = 12;
+                            for (int i = -1; i < states.Length * 2; i++)
                             {
-                                using (Bitmap badge = Painter.TaskbarBadge(size, Assets.Find(badgeIds[i]), states[(i * 2 + t) % states.Length], "auto", bars[t]))
+                                bool wide = i < 0 || i % 2 == 1;
+                                int w = (int)Math.Round((wide ? 66 : 28) * unit);
+                                // the stand-in for what Windows draws
+                                using (SolidBrush ink = new SolidBrush(glyph))
+                                using (Pen pen = new Pen(glyph, Math.Max(1f, unit)))
+                                using (Font font = new Font("Segoe UI", 12f * unit, FontStyle.Regular, GraphicsUnit.Pixel))
                                 {
-                                    g.DrawImageUnscaled(badge, x, y + (58 - size.Height) / 2);
+                                    float gx = x + 6 * unit, gy = y + h / 2f - 5 * unit;
+                                    g.DrawRectangle(pen, gx, gy, 18 * unit, 10 * unit);
+                                    g.FillRectangle(ink, gx + 2 * unit, gy + 2 * unit, 14 * unit, 6 * unit);
+                                    if (wide) g.DrawString("100%", font, ink, gx + 21 * unit, y + h / 2f - 8.5f * unit);
                                 }
-                                x += size.Width + 16;
+                                if (i >= 0)
+                                {
+                                    int n = i / 2;
+                                    using (Bitmap badge = Painter.TaskbarBadge(new Size(w, h), Assets.Find(badgeIds[n % badgeIds.Length]), states[n], n % 3 == 2 ? "hero" : "auto", bar))
+                                    {
+                                        g.DrawImageUnscaled(badge, x, y);
+                                    }
+                                }
+                                x += w + (int)(14 * unit);
                             }
-                            y += 64;
+                            y += h + 10;
                         }
                     }
                     sheet.Save(Path.Combine(folder, "badge.png"), ImageFormat.Png);
                 }
+
+                // the logic that picks the battery out of the taskbar's contents
+                List<string> checks = new List<string>();
+                int failed = Taskbar.SelfTest(checks);
+                checks.Insert(0, failed == 0 ? "all checks passed" : failed + " check(s) FAILED");
+                File.WriteAllLines(Path.Combine(folder, "pick-tests.txt"), checks.ToArray());
 
                 // what this machine reports
                 Battery now = Power.Read();
@@ -1803,8 +2452,9 @@ namespace Voltlings
                     "read as: level " + now.Level.ToString(CultureInfo.InvariantCulture) + ", plugged " + now.Plugged + ", has battery " + now.HasBattery,
                     "tooltip: " + Words.Tooltip(Assets.Find("citro"), now),
                     "headline: " + Words.Headline(Assets.Find("citro"), State(0.15f, false)) + " " + Words.Detail(State(0.15f, false)),
+                    "windows shows the percentage beside its icon: " + Power.PercentShownByWindows(),
                 });
-                return 0;
+                return failed == 0 ? 0 : 2;
             }
             catch (Exception ex)
             {
@@ -1826,6 +2476,61 @@ namespace Voltlings
 
     internal static class Program
     {
+        public const string QuitSignal = "Voltlings.Tray.Quit";
+        private const string OneCopy = "Voltlings.Tray.SingleInstance";
+
+        private static bool Wait(Mutex mutex, int milliseconds)
+        {
+            try
+            {
+                return mutex.WaitOne(milliseconds);
+            }
+            catch (AbandonedMutexException)
+            {
+                return true; // the other copy ended without letting go; it is ours now
+            }
+        }
+
+        // Another copy is already running, most likely an older version that the person is replacing.
+        // The copy started last wins: ask the other one to quit, and stop it if it does not answer
+        // (the first release did not know how to be asked).
+        private static bool TakeOver(Mutex mutex)
+        {
+            try
+            {
+                EventWaitHandle quit;
+                if (EventWaitHandle.TryOpenExisting(QuitSignal, out quit))
+                {
+                    using (quit)
+                    {
+                        quit.Set();
+                    }
+                    if (Wait(mutex, 3000)) return true;
+                }
+                Process me = Process.GetCurrentProcess();
+                foreach (Process other in Process.GetProcesses())
+                {
+                    try
+                    {
+                        if (other.Id == me.Id || other.SessionId != me.SessionId) continue;
+                        if (!other.ProcessName.StartsWith("Voltlings", StringComparison.OrdinalIgnoreCase)) continue;
+                        other.Kill();
+                        other.WaitForExit(3000);
+                    }
+                    catch
+                    {
+                        // not ours to stop, or already gone
+                    }
+                }
+                return Wait(mutex, 4000);
+            }
+            catch (Exception ex)
+            {
+                Log.Write(ex);
+                return false;
+            }
+        }
+
         [STAThread]
         private static int Main(string[] args)
         {
@@ -1841,9 +2546,9 @@ namespace Voltlings
             bool demo = args.Length >= 1 && args[0] == "--demo";
 
             bool first;
-            using (Mutex mutex = new Mutex(true, "Voltlings.Tray.SingleInstance", out first))
+            using (Mutex mutex = new Mutex(true, OneCopy, out first))
             {
-                if (!first) return 0; // already running
+                if (!first && !TakeOver(mutex)) return 0;
 
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
                 Application.ThreadException += delegate(object sender, ThreadExceptionEventArgs e) { Log.Write(e.Exception); };
@@ -1858,7 +2563,17 @@ namespace Voltlings
                     MessageBox.Show("Voltlings could not start.\n\n" + ex.Message, "Voltlings", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return 1;
                 }
-                GC.KeepAlive(mutex);
+                finally
+                {
+                    try
+                    {
+                        mutex.ReleaseMutex();
+                    }
+                    catch
+                    {
+                        // not held
+                    }
+                }
             }
             return 0;
         }
