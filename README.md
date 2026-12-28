@@ -1,6 +1,6 @@
 # Voltlings: battery heroes
 
-A Chrome extension that shows your laptop battery with a small hero. There are 24 original heroes, and their faces change as the charge drops.
+Voltlings shows your laptop battery with a small hero, in the Chrome toolbar and in the Windows taskbar. There are 24 original heroes, and their faces change as the charge drops.
 
 **Website and live demo:** https://dhriti007.github.io/voltlings/
 
@@ -9,6 +9,7 @@ A Chrome extension that shows your laptop battery with a small hero. There are 2
 - **Toolbar icon:** the hero's face, redrawn whenever the battery changes, with the percentage as a badge.
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
+- **Windows taskbar app:** the hero next to the clock with a level bar, plus a floating battery on the desktop.
 - **Private:** it collects nothing and makes no network requests. See [privacy.html](privacy.html).
 
 The heroes come in two packs:
@@ -16,7 +17,7 @@ The heroes come in two packs:
 - **Power sources:** twelve creatures, each a different kind of power (a lemon battery, a potato battery, the sun, a firefly, and so on).
 - **Everyday heroes:** twelve caped people, each powered by something ordinary (pedal power, a power nap, a coffee kick, a strong signal, and so on).
 
-## Install
+## Install the Chrome extension
 
 Voltlings is built for current versions of Chrome, Edge and other Chromium browsers. Firefox and Safari do not let web code read the battery, so it cannot run there.
 
@@ -25,7 +26,19 @@ Voltlings is built for current versions of Chrome, Edge and other Chromium brows
 3. Click **Load unpacked** and pick the `voltlings` folder.
 4. Click the puzzle-piece button in the toolbar and pin **Voltlings**.
 
-A browser extension cannot replace the battery icon in the Windows taskbar or the macOS menu bar. That needs a desktop app.
+A browser extension only changes things inside the browser. For the Windows taskbar, use the app below.
+
+## Install the Windows app
+
+Works on Windows 10 and 11. Nothing to install: it is one small program.
+
+1. Download `Voltlings-Windows.zip` from the [latest release](../../releases/latest) and unzip it.
+2. Double-click `Voltlings.exe`. The first time, Windows may show "Windows protected your PC", because the app is new and not signed. Click **More info**, then **Run anyway**.
+3. A floating battery with your hero appears in the corner of the screen, and a hero icon with a level bar appears in the taskbar tray. If the tray icon is hidden, click the **^** arrow and drag the hero onto the taskbar.
+
+Right-click the hero to pick another one, change the fill colour, switch the floating battery on or off, or start Voltlings with Windows. Click it for the battery card.
+
+Windows does not let any app replace its own battery icon, and Windows 11 has no setting to hide it, so the hero sits beside it.
 
 ## Moods
 
@@ -55,6 +68,10 @@ extension/            the extension itself (this folder is what gets installed)
   lib/digits.js         outlines of 0-9 and % (generated from the Titan One font)
   popup/                the popup window
   content/widget.js     the floating battery on web pages
+windows/              the Windows taskbar app (C#, one small exe)
+  Program.cs            the whole app
+  assets/               hero pictures, made from the extension's drawing code
+  tools/make-assets.mjs remakes those pictures after you change or add heroes
 index.html, site/     the project website, with a live demo that uses the extension's code
 privacy.html          the privacy policy
 store/                text and images for the Chrome Web Store listing
@@ -90,12 +107,18 @@ The people in `pack-everyday.js` share one body, `person()` in `lib/parts.js`. A
 
 To add a whole pack, make a new pack file, then add it to `PACKS` and `HEROES` in `lib/cast.js`. The popup and the website show a button for it automatically. Only add artwork you made or have the rights to use.
 
+After changing or adding heroes, run `node windows/tools/make-assets.mjs` so the Windows app gets them too. It needs `rsvg-convert` and ImageMagick.
+
+### Build the Windows app
+
+On Windows with the .NET SDK: `dotnet build windows/Voltlings.Tray.csproj -c Release -o build`. Every push that touches `windows/` is also built on GitHub by the "Windows app" workflow, which puts test pictures, a screenshot and the exe on the `ci-renders` branch.
+
 ### Release a new version
 
 1. Change `"version"` in `extension/manifest.json`.
 2. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
-The release workflow builds `voltlings-extension.zip` (for installing by hand) and `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons) and attaches both to a new GitHub release.
+The release workflow builds `voltlings-extension.zip` (for installing by hand), `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons) and `Voltlings-Windows.zip` (the Windows app), and attaches them to a new GitHub release. You can also start it with **Run workflow** on the Actions tab.
 
 ## Permissions
 

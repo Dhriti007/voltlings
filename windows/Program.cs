@@ -644,6 +644,30 @@ namespace Voltlings
 
         [DllImport("user32.dll")]
         public static extern bool DestroyIcon(IntPtr hIcon);
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct RECT
+        {
+            public int Left, Top, Right, Bottom;
+        }
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetForegroundWindow();
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetDesktopWindow();
+
+        [DllImport("user32.dll")]
+        public static extern IntPtr GetShellWindow();
+
+        [DllImport("user32.dll")]
+        public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        public static extern int GetClassName(IntPtr hWnd, StringBuilder className, int maxCount);
+
+        [DllImport("user32.dll")]
+        public static extern int GetWindowLong(IntPtr hWnd, int index);
     }
 
     // ------------------------------------------------------------------ floating battery
@@ -840,11 +864,11 @@ namespace Voltlings
         private readonly NotifyIcon notify = new NotifyIcon();
         private readonly ContextMenuStrip menu = new ContextMenuStrip();
         private readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
+        private readonly System.Windows.Forms.Timer watch = new System.Windows.Forms.Timer();
         private readonly Dictionary<string, Image> thumbs = new Dictionary<string, Image>();
         private readonly Settings settings;
         private readonly SynchronizationContext ui;
         private readonly float dpi;
-        private readonly bool demo;
 
         private StickerWindow sticker;
         private CardForm card;
@@ -854,7 +878,6 @@ namespace Voltlings
 
         public TrayApp(bool demo)
         {
-            this.demo = demo;
             settings = Settings.Load();
             ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
             using (Graphics g = Graphics.FromHwnd(IntPtr.Zero))
@@ -876,6 +899,12 @@ namespace Voltlings
             timer.Tick += delegate { Refresh(false); };
             timer.Start();
             SystemEvents.PowerModeChanged += OnPowerModeChanged;
+            SystemEvents.DisplaySettingsChanged += OnDisplayChanged;
+
+            // Once a second: step aside for full-screen videos and games.
+            watch.Interval = 1000;
+            watch.Tick += delegate { WatchFullScreen(); };
+            watch.Start();
 
             if (settings.Widget) ShowSticker();
 
@@ -978,6 +1007,47 @@ namespace Voltlings
                 sticker.SetBitmap(bitmap);
             }
             if (!sticker.Visible) sticker.Show();
+        }
+
+        // True when the window in front fills its whole screen and has no title bar
+        // (a full-screen video, game or slideshow), so the sticker should not sit on top of it.
+        private bool FullScreenInFront()
+        {
+            IntPtr front = Native.GetForegroundWindow();
+            if (front == IntPtr.Zero || front == Native.GetDesktopWindow() || front == Native.GetShellWindow()) return false;
+            if (sticker != null && sticker.IsHandleCreated && front == sticker.Handle) return false;
+            if (card != null && card.IsHandleCreated && front == card.Handle) return false;
+
+            StringBuilder name = new StringBuilder(64);
+            Native.GetClassName(front, name, name.Capacity);
+            string cls = name.ToString();
+            if (cls == "Progman" || cls == "WorkerW" || cls == "Shell_TrayWnd") return false;
+
+            const int GWL_STYLE = -16, WS_CAPTION = 0x00C00000;
+            if ((Native.GetWindowLong(front, GWL_STYLE) & WS_CAPTION) == WS_CAPTION) return false;
+
+            Native.RECT r;
+            if (!Native.GetWindowRect(front, out r)) return false;
+            Rectangle screen = Screen.FromHandle(front).Bounds;
+            return r.Left <= screen.Left && r.Top <= screen.Top && r.Right >= screen.Right && r.Bottom >= screen.Bottom;
+        }
+
+        private void WatchFullScreen()
+        {
+            if (!settings.Widget || sticker == null) return;
+            bool hide = FullScreenInFront();
+            if (hide && sticker.Visible) sticker.Hide();
+            else if (!hide && !sticker.Visible) ShowSticker();
+        }
+
+        private void OnDisplayChanged(object sender, EventArgs e)
+        {
+            ui.Post(delegate
+            {
+                lastKey = "";
+                Refresh(true);
+                if (settings.Widget && sticker != null && sticker.Visible) ShowSticker(); // puts it back on screen if needed
+            }, null);
         }
 
         private void UpdateSticker()
@@ -1155,7 +1225,9 @@ namespace Voltlings
         private void Quit()
         {
             timer.Stop();
+            watch.Stop();
             SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+            SystemEvents.DisplaySettingsChanged -= OnDisplayChanged;
             notify.Visible = false;
             notify.Dispose();
             if (sticker != null) sticker.Close();

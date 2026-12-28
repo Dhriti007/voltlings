@@ -1,4 +1,4 @@
-# Builds the two zip files and attaches them to a GitHub release.
+# Builds the extension zips and the Windows app and attaches them to a GitHub release.
 #
 # To publish a new version:
 #   1. Change "version" in extension/manifest.json (for example to 0.3.0).
@@ -21,6 +21,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v6
 
@@ -29,6 +32,7 @@ jobs:
         run: |
           version="$(jq -r .version extension/manifest.json)"
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
           if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
             echo "::error::The tag $GITHUB_REF_NAME does not match the manifest version $version."
             exit 1
@@ -48,3 +52,27 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
         run: gh release create "$TAG" dist/*.zip --title "Voltlings $TAG" --generate-notes
+
+  # The Windows taskbar app is built on a Windows machine and added to the same release.
+  windows:
+    needs: release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Build the Windows app
+        run: dotnet build windows/Voltlings.Tray.csproj -c Release -o build --nologo -p:Version=${{ needs.release.outputs.version }}
+
+      - name: Zip it
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build\Voltlings.exe dist\
+          Copy-Item windows\README.txt dist\
+          Compress-Archive -Path dist\* -DestinationPath Voltlings-Windows.zip
+
+      - name: Add it to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "${{ needs.release.outputs.tag }}" Voltlings-Windows.zip --clobber

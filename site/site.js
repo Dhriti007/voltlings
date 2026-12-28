@@ -26,8 +26,11 @@ const state = { hero: 'citro', style: 'sidekick', pack: 'sources', level: 0.85 }
 function wireLinks() {
   if (REPO_URL) {
     const zip = `${REPO_URL}/releases/latest/download/voltlings-extension.zip`;
+    const windowsZip = `${REPO_URL}/releases/latest/download/Voltlings-Windows.zip`;
     $('download').href = zip;
     $('download2').href = zip;
+    $('downloadWin').href = windowsZip;
+    $('downloadWin2').href = windowsZip;
     for (const a of document.querySelectorAll('[data-repo]')) Object.assign(a, { href: REPO_URL, hidden: false });
     for (const a of document.querySelectorAll('[data-releases]')) Object.assign(a, { href: `${REPO_URL}/releases`, hidden: false });
   }
@@ -58,6 +61,8 @@ function draw(pop = false) {
   Object.assign($('tbBadge'), { textContent: words.badge.text });
   Object.assign($('tbBadge').style, { background: words.badge.color, color: words.badge.textColor });
   $('float').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
+  $('winFloat').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
+  $('winTray').innerHTML = toSVG(iconScene(settings, battery(), { bar: true }));
 
   if (pop) {
     const scene = $('scene');

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voltlings: battery heroes for your browser</title>
-  <meta name="description" content="Voltlings puts a small hero in your Chrome toolbar. It shows how much charge your laptop has left, and its face changes as the battery drains.">
+  <meta name="description" content="Voltlings puts a small hero in your Chrome toolbar and your Windows taskbar. It shows how much charge your laptop has left, and its face changes as the battery drains.">
   <link rel="icon" href="extension/icons/icon48.png">
   <link rel="stylesheet" href="site/site.css">
 </head>
@@ -13,7 +13,8 @@
     <div class="bar">
       <a class="wordmark" href="./">Voltlings</a>
       <nav>
-        <a href="#install">Install</a>
+        <a href="#windows">Windows</a>
+        <a href="#install">Chrome</a>
         <a href="privacy.html">Privacy</a>
         <a data-repo hidden>GitHub</a>
       </nav>
@@ -22,11 +23,11 @@
     <div class="hero">
       <div class="pitch">
         <h1>Your laptop battery, with a face.</h1>
-        <p class="lede">Voltlings puts a small hero in your Chrome toolbar. It shows how much charge is left, and its face changes as the battery drains.</p>
+        <p class="lede">Voltlings puts a small hero in your Chrome toolbar and your Windows taskbar. It shows how much charge is left, and its face changes as the battery drains.</p>
         <div class="actions">
           <a class="btn primary" id="store" hidden>Add to Chrome</a>
           <a class="btn primary" id="download" href="#install">Download for Chrome</a>
-          <a class="btn quiet" href="#install">How to install</a>
+          <a class="btn primary" id="downloadWin" href="#windows">Download for Windows</a>
         </div>
       </div>
 
@@ -86,8 +87,33 @@
       </div>
     </section>
 
+    <section id="windows">
+      <h2>On the Windows taskbar</h2>
+      <div class="windows">
+        <div class="desk" aria-hidden="true">
+          <div id="winFloat"></div>
+          <div class="winbar">
+            <span class="chev"></span>
+            <span id="winTray"></span>
+            <span class="sys"></span>
+            <span class="sys"></span>
+            <span class="clock"></span>
+          </div>
+        </div>
+        <div>
+          <p>A small Windows app puts your hero next to the clock, with a level bar under its face, and a floating battery in the corner of the screen. Same heroes, same moods.</p>
+          <ol class="steps">
+            <li><a id="downloadWin2" href="#windows">Download the zip</a> and unzip it.</li>
+            <li>Double-click <strong>Voltlings.exe</strong>. If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+            <li>Right-click the hero to pick another one. If the taskbar icon is hidden, click the <strong>^</strong> arrow and drag the hero onto the taskbar.</li>
+          </ol>
+          <p class="fine">Windows does not let any app replace its own battery icon, so the hero sits beside it. Works on Windows 10 and 11.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="install">
-      <h2>Install it</h2>
+      <h2>Install the Chrome extension</h2>
       <p class="store-line" id="storeLine" hidden>Voltlings is on the Chrome Web Store. <a id="storeLink">Add it to Chrome</a> in one click.</p>
       <p id="manualIntro">Chrome only installs with one click from its own store, so for now it takes four steps.</p>
       <ol class="steps">
@@ -101,7 +127,7 @@
 
     <section class="private">
       <h2>Nothing leaves your browser</h2>
-      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
+      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere, in Chrome and on Windows. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
     </section>
   </main>
 
