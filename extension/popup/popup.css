@@ -1,0 +1,429 @@
+/* Voltlings popup.
+   Laid out like a character-select screen: the chosen hero on a stage in its own
+   colour, the roster and options beside it. The stage is the loud part; the
+   controls stay quiet so the stickers carry the colour. */
+
+@font-face {
+  font-family: 'Titan One';
+  src: url('../fonts/titan-one-latin-400-normal.woff2') format('woff2');
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Gabarito';
+  src: url('../fonts/gabarito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: block;
+}
+
+:root {
+  --ink: #1f1b2e;
+  --soft: #676179;
+  --mist: #f1f0f6;
+  --line: #dedbe9;
+  --focus: #1877e6;
+  --stage: #5b3fd9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  width: 640px;
+  font: 500 13.5px/1.4 'Gabarito', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px 18px;
+  color: #fff;
+  background: radial-gradient(circle at 50% 47%, rgb(255 255 255 / 0.17), transparent 62%), var(--stage);
+  transition: background-color 0.25s ease;
+}
+
+.hero-name {
+  margin: 0;
+  font: 400 38px/1 'Titan One', 'Gabarito', sans-serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgb(31 27 46 / 0.32);
+}
+
+.hero-power {
+  margin: 7px 0 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.stage-art {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  padding: 10px 0;
+}
+
+.stage-art svg {
+  display: block;
+  width: 100%;
+  max-height: 214px;
+}
+
+.stage-art.pop svg {
+  animation: pop 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+.status {
+  margin: 0;
+  min-height: 3.5em;
+  line-height: 1.35;
+}
+
+.status strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.status span {
+  opacity: 0.92;
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 15px 16px 16px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.group-head > span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+
+.styles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.tile input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: var(--mist);
+  transition: background-color 0.15s ease;
+}
+
+.tile-art svg {
+  display: block;
+  width: 84%;
+  height: 84%;
+}
+
+.tile:hover .tile-art {
+  background: color-mix(in srgb, var(--tile) 24%, var(--mist));
+}
+
+/* The chosen tile turns into a little battery: ink outline plus a cap on the side. */
+.tile input:checked + .tile-art {
+  background: var(--tile);
+  box-shadow: inset 0 0 0 2.5px var(--ink);
+}
+
+.tile input:checked + .tile-art::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 5px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+}
+
+.tile input:focus-visible + .tile-art {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.styles .tile-art {
+  aspect-ratio: auto;
+  height: 64px;
+}
+
+.styles .tile-art svg {
+  width: auto;
+  max-width: 88%;
+  height: 48px;
+}
+
+.tile-name {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  text-align: center;
+  color: var(--soft);
+}
+
+.tile input:checked ~ .tile-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.swatches {
+  display: flex;
+  gap: 9px;
+}
+
+.swatch {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1.5px rgb(31 27 46 / 0.16);
+}
+
+.swatch input:checked + span {
+  box-shadow: inset 0 0 0 2.5px var(--ink), inset 0 0 0 5px #fff;
+}
+
+.swatch input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- switches ---------- */
+
+.switches {
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  cursor: pointer;
+}
+
+.switch input {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  border-radius: 11px;
+  background: #c9c5d9;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.switch input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked {
+  background: var(--ink);
+}
+
+.switch input:checked::after {
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 2px 0 4px;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.sizes {
+  padding: 4px 0 2px;
+}
+
+.sizes[hidden] {
+  display: none;
+}
+
+.sizes legend {
+  float: left;
+  margin: 0 auto 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pills label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pills input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pills span {
+  display: block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  background: var(--mist);
+}
+
+.pills input:checked + span {
+  color: #fff;
+  background: var(--ink);
+}
+
+.pills input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- try a level ---------- */
+
+.try {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.try input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+
+.try button {
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12.5px;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.try button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

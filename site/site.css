@@ -1,0 +1,595 @@
+/* Voltlings landing page.
+   Same idea as the extension's popup: the chosen hero owns the stage. The top of
+   the page takes the hero's colour and holds a live demo; everything below is
+   plain ink on white. */
+
+@font-face {
+  font-family: 'Titan One';
+  src: url('../extension/fonts/titan-one-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gabarito';
+  src: url('../extension/fonts/gabarito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1f1b2e;
+  --soft: #676179;
+  --mist: #f1f0f6;
+  --line: #dedbe9;
+  --stage: #5b3fd9;
+  --wide: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 500 18px/1.5 'Gabarito', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid #ffd43b;
+  outline-offset: 3px;
+}
+
+/* ---------- stage ---------- */
+
+.top {
+  padding-bottom: 34px;
+  color: #fff;
+  background: radial-gradient(circle at 74% 36%, rgb(255 255 255 / 0.17), transparent 44%), var(--stage);
+  transition: background-color 0.3s ease;
+}
+
+.bar,
+.hero,
+.picker {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 20px;
+}
+
+.wordmark {
+  font: 400 26px/1 'Titan One', sans-serif;
+  text-decoration: none;
+  text-shadow: 0 2px 0 rgb(31 27 46 / 0.3);
+}
+
+.bar nav a {
+  margin-left: 22px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 36px;
+  align-items: center;
+  padding-block: 26px 10px;
+}
+
+h1 {
+  margin: 0 0 18px;
+  font: 400 clamp(40px, 5.6vw, 68px) / 1.02 'Titan One', sans-serif;
+  letter-spacing: 0.005em;
+  text-shadow: 0 4px 0 rgb(31 27 46 / 0.3);
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 29em;
+  margin: 0 0 28px;
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn.primary {
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn.primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.btn.quiet {
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.8);
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: 300px;
+}
+
+.scene.pop svg {
+  animation: pop 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.92);
+  }
+}
+
+.mood {
+  min-height: 1.5em;
+  margin: 8px 0 6px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.drain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 16px;
+}
+
+.drain input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #fff;
+}
+
+/* ---------- picker ---------- */
+
+.picker {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  justify-content: space-between;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pills label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pills input,
+.tile input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pills span {
+  display: block;
+  padding: 4px 13px;
+  border-radius: 999px;
+  font-size: 15px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.pills input:checked + span {
+  color: var(--ink);
+  background: #fff;
+}
+
+.pills input:focus-visible + span,
+.tile input:focus-visible + .tile-art {
+  outline: 3px solid #ffd43b;
+  outline-offset: 3px;
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 9px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.15);
+  transition: background-color 0.15s ease;
+}
+
+.tile-art svg {
+  display: block;
+  width: 86%;
+  height: 86%;
+}
+
+.tile:hover .tile-art {
+  background: rgb(255 255 255 / 0.3);
+}
+
+/* The chosen tile turns into a little battery: ink outline plus a cap on the side. */
+.tile input:checked + .tile-art {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.tile input:checked + .tile-art::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  width: 6px;
+  height: 18px;
+  margin-top: -9px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+}
+
+/* ---------- sections ---------- */
+
+main section {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 72px 24px 0;
+}
+
+h2 {
+  margin: 0 0 28px;
+  font: 400 36px/1.1 'Titan One', sans-serif;
+}
+
+h3 {
+  margin: 18px 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption p {
+  max-width: 34em;
+  margin: 0;
+  color: var(--soft);
+}
+
+.where {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px 52px;
+  align-items: start;
+}
+
+.where .popup {
+  grid-row: span 2;
+}
+
+.where img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* a plain, generic toolbar strip */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--mist);
+}
+
+.toolbar .addr {
+  flex: 1;
+  height: 30px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.toolbar .ext {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.toolbar .ext svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
+.toolbar .ext b {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.toolbar .dots {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  color: var(--soft);
+  background: currentColor;
+  box-shadow: 0 -9px 0 currentColor, 0 9px 0 currentColor;
+  margin-inline: 4px 6px;
+}
+
+/* a plain, generic web page */
+.page {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  height: 168px;
+  padding: 20px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.page i {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--mist);
+}
+
+.page i:nth-child(1) {
+  width: 46%;
+  height: 16px;
+  background: var(--line);
+}
+
+.page i:nth-child(3) {
+  width: 82%;
+}
+
+.page i:nth-child(4) {
+  width: 38%;
+}
+
+#float {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 172px;
+  filter: drop-shadow(0 2px 5px rgb(20 16 40 / 0.28));
+}
+
+#float svg {
+  display: block;
+  width: 100%;
+}
+
+.steps {
+  max-width: 40em;
+  margin: 22px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 7px 0 0 60px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font: 400 22px/38px 'Titan One', sans-serif;
+  text-align: center;
+  color: #fff;
+  background: var(--stage);
+  transition: background-color 0.3s ease;
+}
+
+code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font: 500 0.92em ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  background: var(--mist);
+}
+
+.store-line {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.private p {
+  max-width: 40em;
+}
+
+.fine {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+footer {
+  max-width: var(--wide);
+  margin: 72px auto 0;
+  padding: 24px 24px 40px;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  margin: 0 0 8px;
+}
+
+footer a {
+  margin-right: 22px;
+  font-weight: 600;
+}
+
+/* ---------- plain text pages (privacy) ---------- */
+
+.doc {
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 40px 24px 0;
+}
+
+.doc h1 {
+  color: var(--ink);
+  font-size: clamp(34px, 5vw, 48px);
+  text-shadow: none;
+}
+
+.doc h2 {
+  margin: 40px 0 12px;
+  font-size: 26px;
+}
+
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.doc th,
+.doc td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.doc .back {
+  font-weight: 600;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .scene svg {
+    height: 240px;
+  }
+
+  .roster {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .where {
+    grid-template-columns: 1fr;
+  }
+
+  .where .popup {
+    grid-row: auto;
+  }
+
+  main section {
+    padding-top: 56px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 460px) {
+  .bar nav a {
+    margin-left: 14px;
+  }
+
+  .roster {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

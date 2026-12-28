@@ -1,0 +1,110 @@
+# Voltlings: battery heroes
+
+A Chrome extension that shows your laptop battery with a small hero. There are 24 original heroes, and their faces change as the charge drops.
+
+![The Voltlings popup: a hero with a battery on the left, and the hero picker and options on the right](site/img/popup-everyday.png)
+
+- **Toolbar icon:** the hero's face, redrawn whenever the battery changes, with the percentage as a badge.
+- **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
+- **Floating battery (optional):** a small draggable battery on web pages. Off by default.
+- **Private:** it collects nothing and makes no network requests. See [privacy.html](privacy.html).
+
+The heroes come in two packs:
+
+- **Power sources:** twelve creatures, each a different kind of power (a lemon battery, a potato battery, the sun, a firefly, and so on).
+- **Everyday heroes:** twelve caped people, each powered by something ordinary (pedal power, a power nap, a coffee kick, a strong signal, and so on).
+
+## Install
+
+Voltlings is built for current versions of Chrome, Edge and other Chromium browsers. Firefox and Safari do not let web code read the battery, so it cannot run there.
+
+1. Download `voltlings-extension.zip` from the [latest release](../../releases/latest) and unzip it somewhere you will keep it.
+2. Open `chrome://extensions` and switch on **Developer mode** (top right).
+3. Click **Load unpacked** and pick the `voltlings` folder.
+4. Click the puzzle-piece button in the toolbar and pin **Voltlings**.
+
+A browser extension cannot replace the battery icon in the Windows taskbar or the macOS menu bar. That needs a desktop app.
+
+## Moods
+
+| Battery | Face |
+| --- | --- |
+| Plugged in | Excited, with a bolt |
+| 80% and up | Fired up |
+| 21% to 79% | Calm |
+| 11% to 20% | Nervous |
+| 10% and under | Knocked out |
+
+Below 21% the fill always turns red, whatever colour is picked. Use **Try a charge level** in the popup to see every mood without draining your battery.
+
+## What is in this repository
+
+```
+extension/            the extension itself (this folder is what gets installed)
+  manifest.json         settings and permissions
+  background.js         keeps the toolbar icon, badge and page widget up to date
+  offscreen.html/.js    hidden page that reads the battery (a service worker cannot)
+  lib/shapes.js         small vector toolkit: path builders, SVG and canvas renderers
+  lib/parts.js          shared parts: moods, faces, capes, and the little person body
+  lib/pack-sources.js   pack 1, "Power sources"
+  lib/pack-everyday.js  pack 2, "Everyday heroes"
+  lib/cast.js           the list of packs and heroes
+  lib/scenes.js         battery styles, colours, toolbar icon, status wording
+  lib/digits.js         outlines of 0-9 and % (generated from the Titan One font)
+  popup/                the popup window
+  content/widget.js     the floating battery on web pages
+index.html, site/     the project website, with a live demo that uses the extension's code
+privacy.html          the privacy policy
+store/                text and images for the Chrome Web Store listing
+.github/workflows/    builds the zip files for each release
+```
+
+All drawings are plain lists of vector paths, so the same hero can be drawn as SVG in the popup, on a canvas for the toolbar icon, and with DOM calls on web pages. There are no image files to manage.
+
+## Work on it
+
+Load the `extension` folder with **Load unpacked** (see Install). After a change, press the reload arrow on the Voltlings card in `chrome://extensions`.
+
+To design at a fixed battery state, open the popup as a page:
+`chrome-extension://<your extension id>/popup/popup.html?level=15&charging=0&left=40`
+
+To preview the website, serve this folder with any static web server, for example `python3 -m http.server`, and open the address it prints.
+
+### Add your own hero
+
+Open a pack file in `extension/lib/`, copy one entry, and change:
+
+- `id`, `name`, `power`: how it is saved and what the popup shows
+- `pack`: which pack it appears in
+- `stage`: the background colour of the popup when it is picked
+- `color`: its signature colour (used by the "Hero's colour" fill)
+- `skin`: the colour of its paws in the Peekaboo style
+- `faceY`: where the middle of its face sits in the 100 x 100 box
+- `draw()`: the shapes, back to front
+
+`draw()` receives `{ mood, level, charging, peek }`, so a hero can react to the battery the way Lumen's bulb dims, Magmo stops erupting and Tizzy's balloon shrinks.
+
+The people in `pack-everyday.js` share one body, `person()` in `lib/parts.js`. A new person only needs colours plus a few shapes for hair, an emblem and props.
+
+To add a whole pack, make a new pack file, then add it to `PACKS` and `HEROES` in `lib/cast.js`. The popup and the website show a button for it automatically. Only add artwork you made or have the rights to use.
+
+### Release a new version
+
+1. Change `"version"` in `extension/manifest.json`.
+2. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
+
+The release workflow builds `voltlings-extension.zip` (for installing by hand) and `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons) and attaches both to a new GitHub release.
+
+## Permissions
+
+| Permission | Why |
+| --- | --- |
+| `offscreen` | Opens the hidden page that reads the battery level. |
+| `storage` | Saves your choices. |
+| `alarms` | Checks once a minute that the icon is still current. |
+| `scripting` | Adds the floating battery to pages, only after you switch it on. |
+| Access to web pages (optional) | Asked for only when you switch on the floating battery, and given back when you switch it off. |
+
+## Credits
+
+Fonts: Titan One by Rodrigo Fuenzalida and Gabarito by Naipe Foundry, both under the SIL Open Font License (see `extension/fonts/`).

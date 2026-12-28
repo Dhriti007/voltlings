@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltlings: battery heroes for your browser</title>
+  <meta name="description" content="Voltlings puts a small hero in your Chrome toolbar. It shows how much charge your laptop has left, and its face changes as the battery drains.">
+  <link rel="icon" href="extension/icons/icon48.png">
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+  <header class="top">
+    <div class="bar">
+      <a class="wordmark" href="./">Voltlings</a>
+      <nav>
+        <a href="#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+        <a data-repo hidden>GitHub</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <div class="pitch">
+        <h1>Your laptop battery, with a face.</h1>
+        <p class="lede">Voltlings puts a small hero in your Chrome toolbar. It shows how much charge is left, and its face changes as the battery drains.</p>
+        <div class="actions">
+          <a class="btn primary" id="store" hidden>Add to Chrome</a>
+          <a class="btn primary" id="download" href="#install">Download for Chrome</a>
+          <a class="btn quiet" href="#install">How to install</a>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div id="scene" class="scene"></div>
+        <p class="mood" id="mood" aria-live="polite"></p>
+        <label class="drain">
+          <span>Drag to drain the battery</span>
+          <input type="range" id="level" min="0" max="100" step="1" value="85">
+        </label>
+      </div>
+    </div>
+
+    <div class="picker">
+      <div class="picker-head">
+        <div class="pills" id="packs" role="radiogroup" aria-label="Hero pack"></div>
+        <div class="pills" id="styles" role="radiogroup" aria-label="Battery shape"></div>
+      </div>
+      <div class="roster" id="roster" role="radiogroup" aria-label="Hero"></div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Where it shows up</h2>
+      <div class="where">
+        <figure class="popup">
+          <img src="site/img/popup-everyday.png" width="1280" height="960" alt="The Voltlings popup: the hero Mocha on the left with a five-block health bar at 85%, and the hero picker, battery shapes and fill colours on the right.">
+          <figcaption>
+            <h3>The popup</h3>
+            <p>Pick from 24 heroes in two packs, four battery shapes and seven fill colours. It also tells you roughly how long the charge will last.</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="toolbar" aria-hidden="true">
+            <span class="addr"></span>
+            <span class="ext"><span id="tbIcon"></span><b id="tbBadge"></b></span>
+            <span class="dots"></span>
+          </div>
+          <figcaption>
+            <h3>The toolbar</h3>
+            <p>The hero's face sits next to your address bar with the percentage on a badge. It is redrawn whenever the battery changes.</p>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="page" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+            <div id="float"></div>
+          </div>
+          <figcaption>
+            <h3>On web pages, if you want</h3>
+            <p>Switch on the floating battery and drag it wherever you like. It is off until you ask for it.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="install">
+      <h2>Install it</h2>
+      <p class="store-line" id="storeLine" hidden>Voltlings is on the Chrome Web Store. <a id="storeLink">Add it to Chrome</a> in one click.</p>
+      <p id="manualIntro">Chrome only installs with one click from its own store, so for now it takes four steps.</p>
+      <ol class="steps">
+        <li><a id="download2" href="#install">Download the zip</a> and unzip it somewhere you will keep it.</li>
+        <li>Open <code>chrome://extensions</code> and switch on <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and pick the <code>voltlings</code> folder.</li>
+        <li>Click the puzzle-piece button in the toolbar and pin <strong>Voltlings</strong>.</li>
+      </ol>
+      <p class="fine">Works in Chrome, Edge and other Chromium browsers. Firefox and Safari do not let web code read the battery.</p>
+    </section>
+
+    <section class="private">
+      <h2>Nothing leaves your browser</h2>
+      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a data-repo hidden>Source code on GitHub</a>
+      <a data-releases hidden>All downloads</a>
+      <a href="privacy.html">Privacy</a>
+    </p>
+    <p class="fine">Fonts: Titan One by Rodrigo Fuenzalida and Gabarito by Naipe Foundry, under the SIL Open Font License.</p>
+  </footer>
+
+  <script type="module" src="site/site.js"></script>
+</body>
+</html>

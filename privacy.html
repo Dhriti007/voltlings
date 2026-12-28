@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltlings privacy policy</title>
+  <link rel="icon" href="extension/icons/icon48.png">
+  <link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+  <main class="doc">
+    <p><a class="back" href="./">Back to Voltlings</a></p>
+    <h1>Privacy policy</h1>
+    <p>Last updated: 27 December 2026</p>
+
+    <p>Voltlings is a browser extension that shows your laptop's battery level with a small hero. This page says what it does with your data. The short version: it collects nothing.</p>
+
+    <h2>What Voltlings reads</h2>
+    <p>Voltlings reads your device's battery level, whether it is charging, and the time estimate your browser provides. It uses these only to draw the toolbar icon, the popup and, if you switch it on, the floating battery on web pages.</p>
+
+    <h2>What Voltlings stores</h2>
+    <p>Your choices (hero, battery shape, fill colour and switches) are saved in your browser's extension storage. If you use browser sync, your browser may sync these choices between your own devices. The latest battery reading and the position of the floating battery are kept on your device only.</p>
+
+    <h2>What Voltlings sends</h2>
+    <p>Nothing. Voltlings makes no network requests. It has no analytics, no advertising, no accounts and no remote code. Nothing is sold or shared, because nothing is collected.</p>
+
+    <h2>The floating battery on web pages</h2>
+    <p>This feature is off by default. When you switch it on, your browser asks for permission to show the battery on the pages you visit. Voltlings uses that permission only to draw the battery on top of the page. It does not read, change or record anything on the pages themselves. Switching the feature off gives the permission back.</p>
+
+    <h2>Permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Why it is needed</th></tr>
+      <tr><td>offscreen</td><td>Opens a hidden page that reads the battery level, because the background script cannot.</td></tr>
+      <tr><td>storage</td><td>Saves your choices.</td></tr>
+      <tr><td>alarms</td><td>Checks once a minute that the toolbar icon is still current.</td></tr>
+      <tr><td>scripting</td><td>Adds the floating battery to pages, only after you switch it on.</td></tr>
+      <tr><td>Access to web pages (optional)</td><td>Asked for only when you switch on the floating battery.</td></tr>
+    </table>
+
+    <h2>Changes and questions</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date. <span id="contact">Questions are welcome through the project's GitHub page.</span></p>
+  </main>
+
+  <footer>
+    <p><a href="./">Voltlings</a><a data-repo hidden>Source code on GitHub</a></p>
+  </footer>
+
+  <script>
+    // On GitHub Pages, link to the repository's issue page.
+    (function () {
+      var host = location.hostname.match(/^([^.]+)\.github\.io$/);
+      var project = location.pathname.split('/').filter(Boolean)[0];
+      if (!host || !project) return;
+      var repo = 'https://github.com/' + host[1] + '/' + project;
+      document.querySelectorAll('[data-repo]').forEach(function (a) { a.href = repo; a.hidden = false; });
+      var contact = document.getElementById('contact');
+      contact.textContent = 'Questions are welcome: ';
+      var link = document.createElement('a');
+      link.href = repo + '/issues';
+      link.textContent = 'open an issue on GitHub';
+      contact.append(link, '.');
+    })();
+  </script>
+</body>
+</html>

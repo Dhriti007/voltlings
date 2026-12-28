@@ -1,0 +1,50 @@
+# Builds the two zip files and attaches them to a GitHub release.
+#
+# To publish a new version:
+#   1. Change "version" in extension/manifest.json (for example to 0.3.0).
+#   2. Commit, then tag the commit with the same number and push the tag:
+#        git tag v0.3.0 && git push origin v0.3.0
+#
+# You can also start it by hand from the Actions tab; it then releases the
+# version currently in the manifest.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Read the version from the manifest
+        id: version
+        run: |
+          version="$(jq -r .version extension/manifest.json)"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME does not match the manifest version $version."
+            exit 1
+          fi
+
+      - name: Build the zips
+        run: |
+          mkdir dist
+          # For the Chrome Web Store and Edge Add-ons: manifest.json at the top level.
+          (cd extension && zip -r -q ../dist/voltlings-store-upload.zip . -x '*.DS_Store')
+          # For people installing by hand: one folder to unzip and load.
+          cp -r extension voltlings
+          zip -r -q dist/voltlings-extension.zip voltlings -x '*.DS_Store'
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: gh release create "$TAG" dist/*.zip --title "Voltlings $TAG" --generate-notes

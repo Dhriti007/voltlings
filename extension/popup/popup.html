@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Voltlings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <section class="stage" aria-live="polite">
+      <header>
+        <h1 class="hero-name" id="heroName"></h1>
+        <p class="hero-power" id="heroPower"></p>
+      </header>
+      <div class="stage-art" id="art"></div>
+      <p class="status">
+        <strong id="headline"></strong>
+        <span id="detail"></span>
+      </p>
+    </section>
+
+    <section class="controls">
+      <div>
+        <div class="group-head">
+          <span id="heroLabel">Hero</span>
+          <div class="pills" id="packs" role="radiogroup" aria-label="Hero pack"></div>
+        </div>
+        <div class="roster" id="roster" role="radiogroup" aria-labelledby="heroLabel"></div>
+      </div>
+
+      <fieldset>
+        <legend>Battery</legend>
+        <div class="styles" id="styles"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fill colour</legend>
+        <div class="swatches" id="swatches"></div>
+      </fieldset>
+
+      <div class="switches">
+        <label class="switch">
+          <span>Number on the toolbar icon</span>
+          <input type="checkbox" id="badge">
+        </label>
+        <label class="switch">
+          <span>Floating battery on web pages</span>
+          <input type="checkbox" id="widget">
+        </label>
+        <p class="note" id="widgetNote" hidden></p>
+        <fieldset class="sizes pills" id="sizes" hidden>
+          <legend>Size on web pages</legend>
+          <label><input type="radio" name="size" value="s"><span>Small</span></label>
+          <label><input type="radio" name="size" value="m"><span>Medium</span></label>
+          <label><input type="radio" name="size" value="l"><span>Large</span></label>
+        </fieldset>
+      </div>
+
+      <div class="try">
+        <label for="try">Try a charge level</label>
+        <input type="range" id="try" min="0" max="100" step="1">
+        <button type="button" id="live" hidden>Back to live</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
