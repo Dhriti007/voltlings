@@ -9,7 +9,7 @@ Voltlings shows your laptop battery with a small hero, in the Chrome toolbar and
 - **Toolbar icon:** the hero's face, redrawn whenever the battery changes, with the percentage as a badge.
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
-- **Windows taskbar app:** the hero next to the clock with a level bar, plus a floating battery on the desktop.
+- **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, with a level bar and the percentage, plus a floating battery on the desktop.
 - **Private:** it collects nothing and makes no network requests. See [privacy.html](privacy.html).
 
 The heroes come in two packs:
@@ -30,15 +30,26 @@ A browser extension only changes things inside the browser. For the Windows task
 
 ## Install the Windows app
 
-Works on Windows 10 and 11. Nothing to install: it is one small program.
+Made for Windows 11. Nothing to install: it is one small program. It should also run on Windows 10, but it has not been tested there.
 
 1. Download `Voltlings-Windows.zip` from the [latest release](../../releases/latest) and unzip it.
 2. Double-click `Voltlings.exe`. The first time, Windows may show "Windows protected your PC", because the app is new and not signed. Click **More info**, then **Run anyway**.
 3. A floating battery with your hero appears in the corner of the screen, and a hero icon with a level bar appears in the taskbar tray. If the tray icon is hidden, click the **^** arrow and drag the hero onto the taskbar.
 
-Right-click the hero to pick another one, change the fill colour, switch the floating battery on or off, or start Voltlings with Windows. Click it for the battery card.
+Your hero appears on the battery icon in the taskbar. Clicks go through to Windows, so the battery icon works as before. To pick another hero, change the fill colour, switch the floating battery on or off, or start Voltlings with Windows, click the **^** arrow near the clock and right-click the hero there (or right-click the floating battery).
 
-Windows does not let any app replace its own battery icon, and Windows 11 has no setting to hide it, so the hero sits beside it.
+To update, download the new zip and double-click the new `Voltlings.exe`. It takes over from the copy that is running.
+
+#### How the taskbar battery works
+
+Windows does not let any app replace its own battery icon, and Windows 11 has no setting to hide it. So Voltlings draws the hero in a small see-through window that sits exactly on top of the icon:
+
+- **Finding the icon:** Voltlings asks Windows where the icon is, the way a screen reader does (UI Automation). On Windows 11 in English it is the tray button whose name contains "Battery". In other languages it looks for the number Windows shows beside the icon, or for the last button before the clock whose name holds the current charge.
+- **Hiding the icon:** the band behind the hero is painted in the taskbar's own colour, read from the screen just above it twice a second.
+- **Staying out of the way:** clicks pass through, and the hero steps aside while a full-screen app, a menu or a panel is in front of the taskbar.
+- **If the icon can't be found:** after ten seconds the hero waits in the taskbar next to the clock. Drag it onto the battery icon, then right-click it and choose **Lock the taskbar battery in place**. The same is available any time under **Taskbar battery > Place it by hand**.
+
+What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when the hero lands in the wrong place.
 
 ## Moods
 

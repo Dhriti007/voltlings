@@ -7,22 +7,38 @@ HOW TO START
    The first time, Windows may show "Windows protected your PC", because the
    app is new and not signed. Click "More info", then "Run anyway".
 
+UPDATING
+Double-click the new Voltlings.exe. It takes over from the copy that is
+running. You can delete the old file afterwards.
+
 WHAT YOU GET
+- Your hero on the battery icon in the taskbar: its face, a level bar and the
+  percentage, right where Windows shows the battery. Clicks go through to
+  Windows, so the battery icon works as before.
 - A floating battery with your hero in the corner of the screen. Drag it
   anywhere. It steps aside for full-screen videos and games.
-- A hero icon with a level bar in the taskbar tray, near the clock.
-  If you can't see it, click the ^ arrow and drag the hero onto the taskbar.
+- A small hero icon in the tray. Windows keeps it under the ^ arrow near the
+  clock. This is where the menu is.
 
 HOW TO USE IT
-- Rest the mouse on the hero in the taskbar to see the percentage and time left.
-- Click it for the battery card.
-- Right-click it (or the floating battery) to pick a hero, a fill colour and a
-  size, to switch the floating battery on or off, and to start Voltlings with
-  Windows.
+- Click the ^ arrow near the clock and right-click the hero there (or
+  right-click the floating battery) to pick a hero or a fill colour, to switch
+  the floating battery or the taskbar battery on or off, and to start
+  Voltlings with Windows.
+- Click the hero under the ^ arrow for the battery card.
+
+IF THE HERO IS NOT ON THE BATTERY ICON
+Voltlings asks Windows where its battery icon is. This works by itself on
+Windows 11 in English. If it can't find the icon, after ten seconds the hero
+waits in the taskbar next to the clock:
+1. Drag the hero onto the Windows battery icon.
+2. Right-click the hero and choose "Lock the taskbar battery in place".
+You can also do this any time: menu > Taskbar battery > Place it by hand.
 
 GOOD TO KNOW
-- Windows does not let any app replace its own battery icon, so the hero sits
-  beside it.
+- Windows does not let any app replace its own battery icon, so the hero is
+  drawn on top of it and covers it.
+- Tested on the Windows 11 taskbar. Not tested on Windows 10.
 - Voltlings collects nothing and never goes online. Your choices are saved in
   %AppData%\Voltlings on your computer.
 - To remove it: right-click the hero, switch off "Start with Windows", choose

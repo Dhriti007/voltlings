@@ -63,6 +63,7 @@ function draw(pop = false) {
   $('float').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
   $('winFloat').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
   $('winTray').innerHTML = toSVG(iconScene(settings, battery(), { bar: true }));
+  $('winPct').textContent = `${words.pct}%`;
 
   if (pop) {
     const scene = $('scene');

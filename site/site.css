@@ -495,8 +495,21 @@ figcaption p {
   transform: rotate(45deg);
 }
 
+.winbat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
 #winTray {
-  width: 28px;
+  width: 30px;
+}
+
+#winPct {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
 }
 
 .winbar .sys {

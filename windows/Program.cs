@@ -602,38 +602,48 @@ namespace Voltlings
             int top, band;
             BadgeBand(size.Height, out top, out band);
             using (Graphics g = Graphics.FromImage(bitmap))
+            using (StringFormat format = (StringFormat)StringFormat.GenericTypographic.Clone())
             {
                 Quality(g);
                 g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
                 g.Clear(Color.Transparent);
                 Fill(g, Color.FromArgb(255, back), 0, top, size.Width, band, band * 0.18f);
+                format.FormatFlags |= StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
 
+                // On a dark taskbar the hero gets a thin white edge, like a sticker, so dark hair
+                // and outlines do not melt into the taskbar. The edge has to fit inside the band.
+                bool dark = back.GetBrightness() < 0.55f;
+                float edge = dark ? Math.Max(1f, size.Height / 48f) : 0f;
+                int margin = 1 + (int)Math.Ceiling(edge);
+                int tallest = band - 2 * (int)Math.Ceiling(edge);
+                float gap = Math.Max(3f, band * 0.12f);
+
+                // Is there room for the face and the number side by side? Try a slightly smaller
+                // number, and let the face shrink a little, before leaving the number out.
                 string text = Words.Percent(b) + "%";
-                float fontPx = Math.Max(11f, (float)Math.Round(size.Height * 0.27f));
-                using (Font font = MakeFont("Segoe UI Semibold", fontPx, FontStyle.Regular))
-                using (StringFormat format = (StringFormat)StringFormat.GenericTypographic.Clone())
+                Font font = null;
+                float fontPx = 0f, textWidth = 0f, room = 0f;
+                bool number = false;
+                foreach (float share in new[] { 0.27f, 0.25f, 0.23f })
                 {
-                    format.FormatFlags |= StringFormatFlags.NoWrap | StringFormatFlags.NoClip;
-                    float textWidth = g.MeasureString(text, font, 4000, format).Width;
-                    float gap = Math.Max(3f, band * 0.12f);
-
-                    // On a dark taskbar the hero gets a thin white edge, like a sticker, so dark hair
-                    // and outlines do not melt into the taskbar. The edge has to fit inside the band.
-                    bool dark = back.GetBrightness() < 0.55f;
-                    float edge = dark ? Math.Max(1f, size.Height / 48f) : 0f;
-                    int tallest = band - 2 * (int)Math.Ceiling(edge);
-
-                    // Is there room for the face and the number side by side? The face may shrink a little first.
-                    int face = Math.Max(8, Math.Min(tallest, size.Width - 2 - 2 * (int)Math.Ceiling(edge)));
-                    float room = size.Width - 2f - 2f * edge - gap - textWidth;
-                    bool number = room >= band * 0.7f;
-                    if (number) face = (int)Math.Min(tallest, room);
-
+                    if (font != null) font.Dispose();
+                    fontPx = Math.Max(10f, (float)Math.Round(size.Height * share));
+                    font = MakeFont("Segoe UI Semibold", fontPx, FontStyle.Regular);
+                    textWidth = g.MeasureString(text, font, 4000, format).Width;
+                    room = size.Width - 2f * margin - gap - textWidth;
+                    if (room >= band * 0.62f)
+                    {
+                        number = true;
+                        break;
+                    }
+                }
+                try
+                {
+                    int face = number ? (int)Math.Min(tallest, room) : Math.Max(8, Math.Min(tallest, size.Width - 2 * margin));
                     float total = number ? face + gap + textWidth : face;
-                    float x = (size.Width - total) / 2f;
+                    int left = (int)Math.Round((size.Width - total) / 2f), up = top + (band - face) / 2;
                     using (Bitmap icon = TrayIcon(face, hero, b, palette))
                     {
-                        int left = (int)Math.Round(x), up = top + (band - face) / 2;
                         if (dark) Keyline(g, icon, left, up, edge);
                         g.DrawImageUnscaled(icon, left, up);
                     }
@@ -643,12 +653,15 @@ namespace Voltlings
                         FontFamily family = font.FontFamily;
                         float ascent = fontPx * family.GetCellAscent(font.Style) / family.GetEmHeight(font.Style);
                         float y = top + band / 2f - ascent + fontPx * 0.35f;
-                        Color ink = dark ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B);
-                        using (SolidBrush brush = new SolidBrush(ink))
+                        using (SolidBrush brush = new SolidBrush(dark ? Color.White : Color.FromArgb(0x1B, 0x1B, 0x1B)))
                         {
-                            g.DrawString(text, font, brush, x + face + gap, y, format);
+                            g.DrawString(text, font, brush, left + face + gap, y, format);
                         }
                     }
+                }
+                finally
+                {
+                    font.Dispose();
                 }
             }
             return bitmap;
