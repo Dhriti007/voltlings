@@ -23,6 +23,10 @@
   <ItemGroup>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />
+    <!-- for finding the Windows battery icon in the taskbar, the way a screen reader does -->
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
 
   <!-- The artwork lives inside the exe. Each file keeps its plain name, e.g. "faces.png". -->

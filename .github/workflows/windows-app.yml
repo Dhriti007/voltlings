@@ -37,16 +37,20 @@ jobs:
       - name: Run the app and take a screenshot
         shell: pwsh
         continue-on-error: true
+        env:
+          # This machine has no battery icon, so the test covers another taskbar icon instead.
+          VOLTLINGS_COVER_NAME: ${{ vars.COVER_TEST_NAME || 'Network' }}
         run: |
+          Start-Process -FilePath build\Voltlings.exe -ArgumentList '--taskbar-info', "$PWD\renders\taskbar.txt" -Wait
           $app = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
-          Start-Sleep -Seconds 7
+          Start-Sleep -Seconds 9
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
           $bitmap = New-Object System.Drawing.Bitmap $screen.Width, $screen.Height
           $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
           $graphics.CopyFromScreen($screen.Left, $screen.Top, 0, 0, $bitmap.Size)
           $bitmap.Save("$PWD\renders\screen.png")
-          "still running after 7 seconds: $(-not $app.HasExited)" | Out-File renders\run.txt
+          "still running after 9 seconds: $(-not $app.HasExited)" | Out-File renders\run.txt
           if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force }
           if (Test-Path "$env:APPDATA\Voltlings\error.log") { Copy-Item "$env:APPDATA\Voltlings\error.log" renders\error.log }
           if (Test-Path "$env:APPDATA\Voltlings\settings.txt") { Copy-Item "$env:APPDATA\Voltlings\settings.txt" renders\settings.txt }
