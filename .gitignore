@@ -5,3 +5,8 @@ node_modules/
 *.zip
 *.crx
 *.pem
+windows/bin/
+windows/obj/
+build/
+renders/
+results/
