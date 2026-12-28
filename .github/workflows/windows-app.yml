@@ -36,12 +36,13 @@ jobs:
           Get-Content renders\info.txt
 
       # Runs the app the way a person would. This machine has no battery, so the app is told to
-      # sit on the Network icon instead of the battery icon. Four things are tried in a row:
+      # sit on the Network icon instead of the battery icon. Five things are tried in a row:
       #   1. the previous release is running and the new build is started: it must take over;
       #   2. the new build finds the icon by itself (screen.png);
       #   3. the new build is started again, set to "place it by hand": the copy from step 2
       #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png);
-      #   4. once more on the clock, a wide item with text in it (screen-wide.png).
+      #   4. once more on the clock, a wide item with text in it (screen-wide.png);
+      #   5. the taskbar is switched to dark while the app runs (screen-dark.png).
       - name: Run the app and take screenshots
         shell: pwsh
         continue-on-error: true
@@ -91,6 +92,19 @@ jobs:
           $notes += "third copy (on the clock) still running after 7 seconds: $(-not $third.HasExited)"
           Shot 'screen-wide.png'
           if (Test-Path "$env:APPDATA\Voltlings\taskbar.txt") { Copy-Item "$env:APPDATA\Voltlings\taskbar.txt" renders\taskbar-note-wide.txt }
+
+          # 5. the taskbar turns dark while the app is running: the battery must follow its colour
+          try {
+            $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
+            if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+            New-ItemProperty -Path $key -Name SystemUsesLightTheme -Value 0 -PropertyType DWord -Force | Out-Null
+            Add-Type -Namespace Win -Name Msg -MemberDefinition '[DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, IntPtr wParam, string lParam, uint flags, uint timeout, out IntPtr result);'
+            $result = [IntPtr]::Zero
+            [Win.Msg]::SendMessageTimeout([IntPtr]0xffff, 0x1A, [IntPtr]::Zero, 'ImmersiveColorSet', 2, 3000, [ref]$result) | Out-Null
+            Start-Sleep -Seconds 6
+            Shot 'screen-dark.png'
+            $notes += "third copy still running on the dark taskbar: $(-not $third.HasExited)"
+          } catch { $notes += "could not switch to a dark taskbar: $_" }
 
           $notes | Out-File renders\run.txt
           $notes
