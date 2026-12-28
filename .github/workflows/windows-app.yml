@@ -41,6 +41,7 @@ jobs:
       #   2. the new build finds the icon by itself (screen.png);
       #   3. the new build is started again, set to "place it by hand": the copy from step 2
       #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png);
+      #      it is then dragged with the mouse and locked from its menu;
       #   4. once more on the clock, a wide item with text in it (screen-wide.png);
       #   5. the taskbar is switched to dark while the app runs (screen-dark.png).
       - name: Run the app and take screenshots
@@ -59,6 +60,15 @@ jobs:
             $bitmap.Save("$PWD\renders\$name")
           }
           $notes = @()
+          # helpers: which program owns the window at a point of the screen, and a mouse to drag with
+          Add-Type -Namespace Win -Name Probe -MemberDefinition '[StructLayout(LayoutKind.Sequential)] public struct POINT { public int X; public int Y; } [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(POINT p); [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid); [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y); [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);'
+          function OwnerAt($x, $y) {
+            $p = New-Object Win.Probe+POINT; $p.X = $x; $p.Y = $y
+            $h = [Win.Probe]::WindowFromPoint($p); $owner = [uint32]0
+            [Win.Probe]::GetWindowThreadProcessId($h, [ref]$owner) | Out-Null
+            (Get-Process -Id $owner).ProcessName
+          }
+          function Saved() { ((Get-Content "$env:APPDATA\Voltlings\settings.txt") -match '^cover(Manual|Locked|Right)=') -join ', ' }
           Start-Process -FilePath build\Voltlings.exe -ArgumentList '--taskbar-info', "$PWD\renders\taskbar.txt" -Wait
 
           $old = $null
@@ -76,6 +86,13 @@ jobs:
           $notes += "new build still running after 10 seconds: $(-not $app.HasExited)"
           Shot 'screen.png'
           if (Test-Path "$env:APPDATA\Voltlings\taskbar.txt") { Copy-Item "$env:APPDATA\Voltlings\taskbar.txt" renders\taskbar-note.txt }
+          try {
+            # the hero sits on the Network icon; a click there must reach Windows, not Voltlings
+            if ((Get-Content renders\taskbar-note.txt -Raw) -match 'X=(\d+),Y=(\d+),Width=(\d+),Height=(\d+)') {
+              $cx = [int]$Matches[1] + [int]($Matches[3] / 2); $cy = [int]$Matches[2] + [int]($Matches[4] / 2)
+              $notes += "found automatically: a click on the hero at $cx,$cy lands in: $(OwnerAt $cx $cy)"
+            }
+          } catch { $notes += "could not check the click: $_" }
 
           Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverManual=1"
           $second = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
@@ -83,6 +100,33 @@ jobs:
           $notes += "first copy handed over to the second: $($app.HasExited)"
           $notes += "second copy still running after 7 seconds: $(-not $second.HasExited)"
           Shot 'screen-byhand.png'
+          try {
+            # placed by hand: the hero waits 30 pixels wide, 146 from the right end; drag it 140 to the left and lock it
+            $bar = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $x = $bar.Right - 146 + 15; $y = $bar.Bottom - 24
+            $notes += "by hand, before the drag: the hero at $x,$y belongs to: $(OwnerAt $x $y); saved: $(Saved)"
+            [Win.Probe]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 300
+            [Win.Probe]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Milliseconds 300
+            foreach ($step in 20, 40, 60, 80, 100, 120, 135, 140) { [Win.Probe]::SetCursorPos($x - $step, $y - 6) | Out-Null; Start-Sleep -Milliseconds 120 }
+            [Win.Probe]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep -Seconds 2
+            $x = $x - 140
+            $notes += "after the drag: the hero at $x,$y belongs to: $(OwnerAt $x $y); saved: $(Saved)"
+            Shot 'screen-dragged.png'
+
+            # right-click it and choose "Lock the taskbar battery in place"
+            Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+            [Win.Probe]::SetCursorPos($x, $y) | Out-Null; Start-Sleep -Milliseconds 300
+            [Win.Probe]::mouse_event(8, 0, 0, 0, [UIntPtr]::Zero); [Win.Probe]::mouse_event(16, 0, 0, 0, [UIntPtr]::Zero)
+            Start-Sleep -Seconds 2
+            Shot 'screen-menu.png'
+            $named = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'Lock the taskbar battery in place')
+            $item = [System.Windows.Automation.AutomationElement]::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $named)
+            $notes += "the menu offers to lock it: $([bool]$item)"
+            if ($item) { $item.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }
+            Start-Sleep -Seconds 2
+            $notes += "after locking: a click on the hero at $x,$y lands in: $(OwnerAt $x $y); saved: $(Saved)"
+            Shot 'screen-locked.png'
+          } catch { $notes += "could not finish the by-hand test: $_" }
 
           # 4. the same, sitting on the clock: a wide item with text in it, like a battery icon with its number
           Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverManual=0"
