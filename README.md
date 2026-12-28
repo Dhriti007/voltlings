@@ -47,7 +47,7 @@ Windows does not let any app replace its own battery icon, and Windows 11 has no
 - **Finding the icon:** Voltlings asks Windows where the icon is, the way a screen reader does (UI Automation). On Windows 11 in English it is the tray button whose name contains "Battery". In other languages it looks for the number Windows shows beside the icon, or for the last button before the clock whose name holds the current charge.
 - **Hiding the icon:** the band behind the hero is painted in the taskbar's own colour, read from the screen just above it twice a second.
 - **Staying out of the way:** clicks pass through, and the hero steps aside while a full-screen app, a menu or a panel is in front of the taskbar.
-- **If the icon can't be found:** after ten seconds the hero waits in the taskbar next to the clock. Drag it onto the battery icon, then right-click it and choose **Lock the taskbar battery in place**. The same is available any time under **Taskbar battery > Place it by hand**.
+- **If the icon can't be found:** after half a minute the hero waits in the taskbar next to the clock. Drag it onto the battery icon, then right-click it and choose **Lock the taskbar battery in place**. The same is available any time under **Taskbar battery > Place it by hand**.
 
 What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when the hero lands in the wrong place.
 

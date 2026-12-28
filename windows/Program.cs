@@ -923,6 +923,9 @@ namespace Voltlings
         public static extern bool UnhookWinEvent(IntPtr hook);
 
         [DllImport("user32.dll")]
+        public static extern bool IsProcessDPIAware();
+
+        [DllImport("user32.dll")]
         public static extern IntPtr WindowFromPoint(POINT point);
 
         [DllImport("user32.dll")]
@@ -1001,9 +1004,8 @@ namespace Voltlings
             if (!Native.GetWindowRect(handle, out r)) return false;
             bounds = Rectangle.FromLTRB(r.Left, r.Top, r.Right, r.Bottom);
             if (bounds.Width < 16 || bounds.Height < 16) return false;
-            Rectangle screen = Screen.FromHandle(handle).Bounds;
-            screen.Inflate(4, 4);
-            return screen.Contains(bounds);
+            Rectangle seen = Rectangle.Intersect(bounds, Screen.FromHandle(handle).Bounds);
+            return (long)seen.Width * seen.Height * 10 >= (long)bounds.Width * bounds.Height * 9;
         }
 
         private static Rectangle ToRectangle(System.Windows.Rect r)
@@ -1691,6 +1693,7 @@ namespace Voltlings
         private bool coverByHand;                // the person places it instead
         private bool locating, barWasShowing, hintShown;
         private int tick, nextLook, lastFullLook, misses;
+        private const int Patience = 50;         // looks (0.6 s apart) before giving up on finding the icon
         private IntPtr foregroundHook = IntPtr.Zero;
         private Native.WinEventProc foregroundCallback;
         private EventWaitHandle quitSignal;
@@ -1754,7 +1757,9 @@ namespace Voltlings
                 notify.ShowBalloonTip(
                     9000,
                     "Voltlings is running",
-                    "Your hero now sits on the battery icon in the taskbar. To change it, click the ^ arrow near the clock and right-click the hero there.",
+                    battery.HasBattery
+                        ? "Your hero now sits on the battery icon in the taskbar. To change it, click the ^ arrow near the clock and right-click the hero there."
+                        : "Your hero is in the corner of the screen. Right-click it for heroes and options. Its icon is under the ^ arrow near the clock.",
                     ToolTipIcon.None);
             }
 
@@ -1904,10 +1909,10 @@ namespace Voltlings
             {
                 // Cheap looks twice a second follow the icon when the tray shifts; a full look every
                 // 12 seconds makes sure it is still the right item. While nothing has been found yet,
-                // every look is a full one, so those slow down after the first ten seconds.
+                // every look is a full one, so those slow down after the first half minute.
                 bool full = !coverFound || tick - lastFullLook >= 40;
                 if (full) lastFullLook = tick;
-                nextLook = tick + (coverFound || misses < 16 ? 2 : 100);
+                nextLook = tick + (coverFound || misses < Patience ? 2 : 100);
                 Locate(full);
             }
 
@@ -1996,9 +2001,9 @@ namespace Voltlings
             if (coverFound && misses < 4) return; // one missed look is not enough to give up the spot
             coverFound = false;
             if (coverByHand) return;
-            // Give Windows ten seconds (it may still be starting) before asking the person to place it,
+            // Give Windows half a minute (it may still be starting) before asking the person to place it,
             // unless they have placed it before.
-            if (misses < 16 && settings.CoverRight == int.MinValue)
+            if (misses < Patience && settings.CoverRight == int.MinValue)
             {
                 if (!coverSlot.IsEmpty)
                 {
@@ -2561,6 +2566,7 @@ namespace Voltlings
                     "os: " + Environment.OSVersion,
                     "runtime: " + Environment.Version,
                     "dpi: " + dpi.ToString(CultureInfo.InvariantCulture),
+                    "works in real screen pixels (dpi aware): " + Native.IsProcessDPIAware(),
                     "small icon: " + SystemInformation.SmallIconSize,
                     "battery percent raw: " + status.BatteryLifePercent.ToString(CultureInfo.InvariantCulture),
                     "charge status: " + status.BatteryChargeStatus,

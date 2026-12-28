@@ -29,7 +29,7 @@ HOW TO USE IT
 
 IF THE HERO IS NOT ON THE BATTERY ICON
 Voltlings asks Windows where its battery icon is. This works by itself on
-Windows 11 in English. If it can't find the icon, after ten seconds the hero
+Windows 11 in English. If it can't find the icon, after half a minute the hero
 waits in the taskbar next to the clock:
 1. Drag the hero onto the Windows battery icon.
 2. Right-click the hero and choose "Lock the taskbar battery in place".

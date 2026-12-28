@@ -36,11 +36,12 @@ jobs:
           Get-Content renders\info.txt
 
       # Runs the app the way a person would. This machine has no battery, so the app is told to
-      # sit on the Network icon instead of the battery icon. Three things are tried in a row:
+      # sit on the Network icon instead of the battery icon. Four things are tried in a row:
       #   1. the previous release is running and the new build is started: it must take over;
       #   2. the new build finds the icon by itself (screen.png);
       #   3. the new build is started again, set to "place it by hand": the copy from step 2
-      #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png).
+      #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png);
+      #   4. once more on the clock, a wide item with text in it (screen-wide.png).
       - name: Run the app and take screenshots
         shell: pwsh
         continue-on-error: true
@@ -81,6 +82,15 @@ jobs:
           $notes += "first copy handed over to the second: $($app.HasExited)"
           $notes += "second copy still running after 7 seconds: $(-not $second.HasExited)"
           Shot 'screen-byhand.png'
+
+          # 4. the same, sitting on the clock: a wide item with text in it, like a battery icon with its number
+          Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverManual=0"
+          $env:VOLTLINGS_COVER_NAME = 'Clock'
+          $third = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
+          Start-Sleep -Seconds 7
+          $notes += "third copy (on the clock) still running after 7 seconds: $(-not $third.HasExited)"
+          Shot 'screen-wide.png'
+          if (Test-Path "$env:APPDATA\Voltlings\taskbar.txt") { Copy-Item "$env:APPDATA\Voltlings\taskbar.txt" renders\taskbar-note-wide.txt }
 
           $notes | Out-File renders\run.txt
           $notes
