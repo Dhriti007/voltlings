@@ -2,6 +2,8 @@
 
 A Chrome extension that shows your laptop battery with a small hero. There are 24 original heroes, and their faces change as the charge drops.
 
+**Website and live demo:** https://dhriti007.github.io/voltlings/
+
 ![The Voltlings popup: a hero with a battery on the left, and the hero picker and options on the right](site/img/popup-everyday.png)
 
 - **Toolbar icon:** the hero's face, redrawn whenever the battery changes, with the percentage as a badge.
