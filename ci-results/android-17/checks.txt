@@ -1,3 +1,113 @@
 # Android 17 (API 37), sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
 # adb root: restarting adbd as root, WebView com.google.android.webview, 145.0.7632.218
 
+PASS  it installs
+PASS  it asks for no permission at all
+PASS  the page is there
+PASS  it asks to put the hero on the icon
+PASS  it has the phone's own reading
+PASS  the button opens the Accessibility settings
+
+SERVICE io.github.dhriti007.voltlings/.HeroService 22f58b6 pid=3300 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: on, looks: 6, 60 ms each
+    icon: by name [935,14][1005,48] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 911,0, is 911,0, 118x71, showing
+    battery: 64
+
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+PASS  the window is where it should be
+PASS  the window covers the whole icon
+PASS  100%: the hero knows it
+PASS  92%: the hero knows it
+PASS  64%: the hero knows it
+PASS  35%: the hero knows it
+PASS  16%: the hero knows it
+PASS  5%: the hero knows it
+PASS  charging: the hero is back on the icon
+PASS  the page says it is on
+PASS  the switch takes the hero away
+PASS  and brings it back
+PASS  the page follows the choice
+PASS  fine-tuning moves the hero
+PASS  full screen: the hero steps aside
+PASS  back: it returns
+PASS  back closed only the full screen
+
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 22f58b6 pid=3300 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: on, looks: 74, 75 ms each
+    icon: by name [2255,14][2325,48] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 2400x1080, bar 63, corner 0, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 2231,0, is 2231,0, 118x71, showing
+    battery: 64
+
+PASS  on its side: on the icon, or no status bar
+PASS  upright again: on the icon
+PASS  over a light app: on the icon
+PASS  notifications open: the hero steps aside
+PASS  quick settings open: still aside
+PASS  closed again: it returns
+PASS  screen off: the hero is away
+PASS  screen on again: it is on the icon
+
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 22f58b6 pid=3300 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: on, looks: 164, 105 ms each
+    icon: by description [877,14][940,48] gaps 16 -1, found before
+    panel open: false, bar seen: false, bar shown: false
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 853,0, is 853,0, 111x71, showing
+    battery: 64
+
+PASS  lock screen: on the icon
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 22f58b6 pid=3300 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: on, looks: 177, 104 ms each
+    icon: by name [935,14][1005,48] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 911,0, is 911,0, 118x71, showing
+    battery: 64
+
+PASS  percentage on: the hero covers icon and number
+PASS  percentage off: it follows back
+
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 22f58b6 pid=3300 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: aside, looks: 219, 96 ms each
+    icon: not in view, found before
+    panel open: false, bar seen: false, bar shown: false, camera in use
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 872,0, is 872,0, 110x71, away
+    battery: 64
+
+PASS  it knows that the camera is in use
+PASS  camera and microphone in a web page: it knows
+PASS  no longer in use: the hero has all its room again
+PASS  bigger display size: on the icon
+PASS  nothing went wrong on the way
+PASS  at rest it does nothing
+        looks: 297, 91 ms each; memory TOTAL    62246    20772    16528        0   223744    21660    13098     4875
+PASS  ended by the system: it comes back by itself
+PASS  no crashes
+PASS  after a restart of the phone: on the icon, without opening the app
+        memory without the app's page: TOTAL     9677     6000       52        0   130868    16533     9674     2363
+
+all passed
