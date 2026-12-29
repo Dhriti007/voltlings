@@ -234,8 +234,8 @@ public final class HeroService extends AccessibilityService {
                 return;
             }
             // Newer phones play an animation in this spot when a charger is connected. Let it play; the
-            // hero comes back powered up. Samsung's is wide and green and takes about four seconds.
-            if (battery.plugged && SAMSUNG && Build.VERSION.SDK_INT >= 31) stepAside(4200);
+            // hero comes back powered up.
+            if (battery.plugged && Build.VERSION.SDK_INT >= 31) stepAside(4200);
             keepLooking();
         }
     };
@@ -281,14 +281,19 @@ public final class HeroService extends AccessibilityService {
     // every app that a camera or the microphone is in use (not which app uses it).
 
     private void inUseChanged(boolean started) {
-        // Other phones say when the sign is there (see Finder). Samsung's have not been tried yet, so
-        // there the hero also waits until the sign is surely gone. Not while the phone is locked:
-        // then it is the phone itself that looks for its owner's face, and there is no sign.
-        if (started && SAMSUNG && (keyguard == null || !keyguard.isKeyguardLocked())) stepAside(5500);
+        // Not while the phone is locked: then it is the phone itself that looks for its owner's face,
+        // and there is no sign.
+        if (started && (keyguard == null || !keyguard.isKeyguardLocked())) stepAside(5500);
         keepLooking();
     }
 
-    private void stepAside(int ms) {
+    /**
+     * Makes room for something the phone is about to show in this spot. How it looks is known from
+     * Android 12 to 17 (see Finder), so there the hero only has to be out of the way when it starts.
+     * On a Samsung, which has not been looked at from the inside, it waits until all is surely over.
+     */
+    private void stepAside(int samsung) {
+        int ms = SAMSUNG ? samsung : 1500;
         asideUntil = Math.max(asideUntil, SystemClock.uptimeMillis() + ms);
         main.postDelayed(lateLook, ms + 50);
     }
