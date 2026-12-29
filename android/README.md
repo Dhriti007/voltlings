@@ -50,6 +50,14 @@ way everywhere. What differs:
 The page in the app and the installer use each maker's own names for the settings, and say how to
 stop the phone from closing the app (Xiaomi and realme do that a lot).
 
+## Android 11 and 12
+
+These two do not always tell an accessibility service that the status bar has hidden or come back,
+when no window opened or closed for it (an app that goes full screen and back). So the service
+keeps a second window: one see-through pixel in the corner, which Android tells about the bars.
+It is believed when it says that the bar is hidden, and it blinks now and then while the hero is
+away, which makes Android list the windows afresh.
+
 ## Test
 
 Every push to the test branch builds the app and tries it on virtual phones with Android 11 to 17
