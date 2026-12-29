@@ -1,9 +1,9 @@
 
-===== 2.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 4.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: aside, looks: 40, 83 ms each
+    state: aside, looks: 58, 134 ms each
     icon: not in view
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -12,16 +12,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
      battery_meter_view [901,42][1001,85] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 5.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 6.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 44, 77 ms each
+    state: on, looks: 60, 139 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -30,7 +30,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -38,11 +38,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 6.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 7.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 45, 76 ms each
+    state: on, looks: 60, 139 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -51,7 +51,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -59,11 +59,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 7.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 8.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 45, 76 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -72,7 +72,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -80,11 +80,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 9.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 9.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -93,7 +93,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -101,11 +101,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 10.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -114,7 +114,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -122,11 +122,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 11.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -135,7 +135,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -143,11 +143,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 11.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 12.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -156,7 +156,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -164,11 +164,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 12.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 13.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -177,7 +177,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
@@ -185,11 +185,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
        battery [985,47][1005,81] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 13.3 s
-SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
+===== 14.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c74c44 pid=4216 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 46, 74 ms each
+    state: on, looks: 61, 137 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -198,7 +198,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService aaae31a pid=4579 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,43][154,86] "3:44 PM"
+      clock [50,43][154,86] "3:59 PM"
       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."

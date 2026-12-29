@@ -1,11 +1,11 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 242, 49 ms each, careful
-    icon: not in view, all items asked
-    panel open: false, bar seen: false, told that it is hidden
+    state: aside, looks: 246, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 967,0, is 967,0, 75x92, away
@@ -13,11 +13,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 243, 49 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 247, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -26,11 +26,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 247, 48 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 247, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -39,11 +39,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 248, 48 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 251, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -52,11 +52,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 249, 48 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 252, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -65,11 +65,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 249, 48 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 253, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -78,11 +78,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 254, 47 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 253, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -91,11 +91,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 255, 47 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 257, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -104,11 +104,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 255, 47 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 258, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -117,11 +117,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 260, 46 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 259, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -130,11 +130,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 261, 46 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 259, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
@@ -143,11 +143,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 857766 pid=5686
+SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 261, 46 ms each, careful
-    icon: not in view, all items asked
+    state: aside, looks: 263, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: false, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0

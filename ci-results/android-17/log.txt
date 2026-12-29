@@ -1,150 +1,150 @@
-12-29 15:46:17.440  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:18.225  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:19.225  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:19.310   642  1128 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#326)/@0x64975a8 for 493ef4e Voltlings battery hero
-12-29 15:46:19.317  4555  4555 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#18(BLAST Consumer)18 with slotExpansion=1 for 64 slots
-12-29 15:46:20.352  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:21.066  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:21.771  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:22.489  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:23.167  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:23.803  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:24.432  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:25.210  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:26.032  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:27.136  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:27.951  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:28.652  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:29.636  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:29.757  6514  6514 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-29 15:46:36.821  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:36.862  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:36.886  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:38.560  1311  1339 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 15:46:38.570  1311  1339 D AlphabeticIndexCompat: computeSectionName: cs: Voltlings sectionName: V
-12-29 15:46:38.571  1311  1311 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
-12-29 15:46:38.571  1311  1311 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
-12-29 15:46:38.920   642  1146 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#347)/@0xc12a597 for 493ef4e Voltlings battery hero
-12-29 15:46:38.922  4555  4555 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#19(BLAST Consumer)19 with slotExpansion=1 for 64 slots
-12-29 15:46:41.035  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:43.936  1311  1339 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 15:46:43.952  1311  1339 D AlphabeticIndexCompat: computeSectionName: cs: Voltlings sectionName: V
-12-29 15:46:43.990  1311  1311 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
-12-29 15:46:43.990  1311  1311 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
-12-29 15:46:45.670  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:48.242  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:am start -W -n io.github.dhriti007.voltlings/.MainActivity'
-12-29 15:46:48.268   642  1146 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{527a5b8 #14 type=standard A=10234:io.github.dhriti007.voltlings} activity=ActivityRecord{204730395 u0 io.github.dhriti007.voltlings/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@93099833 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@93099833 skip-bounds-fullscreen
-12-29 15:46:48.268   642  1146 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=io.github.dhriti007.voltlings/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-12-29 15:46:48.278  1061  1114 V WindowManagerShell: Transition requested (#58): android.os.BinderProxy@b79441a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=io.github.dhriti007.voltlings/.MainActivity } baseActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} topActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=317666 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@b7e1b4b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{804a928 io.github.dhriti007.voltlings.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 58 }
-12-29 15:46:48.345   642  1237 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen io.github.dhriti007.voltlings#361)/@0xeb3d1a6 for f70d3cd Splash Screen io.github.dhriti007.voltlings
-12-29 15:46:48.358  1061  1248 I Surface : Creating surface for consumer VRI[voltlings]#15(BLAST Consumer)15 with slotExpansion=1 for 64 slots
-12-29 15:46:48.364   642  2307 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
-12-29 15:46:48.365   642   672 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
-12-29 15:46:48.374   642   673 I ActivityManager: Start proc 7180:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for bound-service {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
-12-29 15:46:48.384   642  2307 D CoreBackPreview: Window{c396f7e u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6f397fb, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
-12-29 15:46:48.389   642  1589 D WindowManager: setClientSurface Surface(name=VRI-io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity#363)/@0xa086a71 for c396f7e io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity
-12-29 15:46:48.516  4555  4563 W ti007.voltlings: Suspending all threads took: 8.229ms
-12-29 15:46:48.522   642   663 V WindowManager: Sent Transition (#58) createdAt=12-29 15:46:48.262 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=io.github.dhriti007.voltlings/.MainActivity } baseActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} topActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=317666 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{625e53a Task{527a5b8 #14 type=standard A=10234:io.github.dhriti007.voltlings}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{ed675eb io.github.dhriti007.voltlings.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 58 }
-12-29 15:46:48.523   642   663 V WindowManager:         {WCT{RemoteToken{625e53a Task{527a5b8 #14 type=standard A=10234:io.github.dhriti007.voltlings}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=14#358)/@0xd33a95c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
-12-29 15:46:48.546   642   663 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity for user 0: +284ms
-12-29 15:46:48.580  4555  4563 I ti007.voltlings: Background young concurrent mark compact GC freed 1067KB AllocSpace bytes, 2(40KB) LOS objects, 19% free, 2972KB/3678KB, paused 8.872ms,558us total 234.082ms
-12-29 15:46:48.678   642   781 I ImeTracker: io.github.dhriti007.voltlings:1066e0ef: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
-12-29 15:46:48.685  4555  4555 I ImeTracker: io.github.dhriti007.voltlings:1066e0ef: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
-12-29 15:46:48.758  1608  1608 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=io.github.dhriti007.voltlings, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-12-29 15:46:48.778   642  1983 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.dhriti007.voltlings and userId: 0
-12-29 15:46:49.581  4555  4587 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 15:46:49.596  4555  4563 I ti007.voltlings: Background concurrent mark compact GC freed 472KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 3182KB/6365KB, paused 172us,543us total 113.160ms
-12-29 15:46:49.842  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:pidof io.github.dhriti007.voltlings'
-12-29 15:46:50.808  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:51.599  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:51.973  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:52.248  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:52.522  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:52.798  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:53.077  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:53.352  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:53.630  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:53.907  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:54.184  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:54.462  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:54.740  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:55.015  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:55.292  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:55.580  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:55.855  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:56.131  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:56.410  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:56.691  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:56.965  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:57.243  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:57.520  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:57.799  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:58.076  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:58.354  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:58.630  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:58.904  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:59.181  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:59.460  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:46:59.737  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:00.022  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:00.317  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:00.595  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:00.871  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:01.147  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:01.423  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:01.711  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:01.987  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:02.265  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:02.543  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:02.820  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:03.098  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:03.375  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:03.653  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:03.933  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:04.212  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:04.491  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:04.770  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:05.049  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:05.330  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:05.611  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:05.892  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:06.171  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:06.451  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:06.737  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:09.210   642   663 V WindowManager:         {WCT{RemoteToken{625e53a Task{527a5b8 #14 type=standard A=10234:io.github.dhriti007.voltlings}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=14#358)/@0xd33a95c sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
-12-29 15:47:10.022  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:10.099  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:13.178  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:33.425  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:33.473  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys meminfo io.github.dhriti007.voltlings | grep -m1 TOTAL'
-12-29 15:47:33.641  4555  4635 I ti007.voltlings: Explicit concurrent mark compact GC freed 524KB AllocSpace bytes, 4(80KB) LOS objects, 24% free, 2846KB/3795KB, paused 60us,333us total 6.672ms
-12-29 15:47:33.657  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:kill -9 $(pidof io.github.dhriti007.voltlings)'
-12-29 15:47:33.684   642   771 W InputDispatcher: channel '493ef4e Voltlings battery hero' ~ Consumer closed input channel or an error occurred.  events=0x9
-12-29 15:47:33.684   642   771 E InputDispatcher: channel '493ef4e Voltlings battery hero' ~ Channel is unrecoverably broken and will be disposed!
-12-29 15:47:33.684   642   771 I WindowManager: WINDOW DIED Window{493ef4e u0 Voltlings battery hero}
-12-29 15:47:33.688   642   771 W InputDispatcher: channel '58ce1ee Voltlings watcher' ~ Consumer closed input channel or an error occurred.  events=0x9
-12-29 15:47:33.688   642   771 E InputDispatcher: channel '58ce1ee Voltlings watcher' ~ Channel is unrecoverably broken and will be disposed!
-12-29 15:47:33.688   642   771 I WindowManager: WINDOW DIED Window{58ce1ee u0 Voltlings watcher}
-12-29 15:47:33.689   642  1587 I ActivityManager: Process io.github.dhriti007.voltlings (pid 4555) has died: vis BFGS
-12-29 15:47:33.691   642  1987 I WindowManager: WIN DEATH: Window{c396f7e u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 15:47:33.692   642  1587 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
-12-29 15:47:33.713   642   749 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 179294097)
-12-29 15:47:34.701   642   673 I ActivityManager: Start proc 7620:io.github.dhriti007.voltlings/u0a234 for bound-service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
-12-29 15:47:34.712  7620  7620 I Zygote  : Process 7620 created for io.github.dhriti007.voltlings
-12-29 15:47:34.712  7620  7620 I ti007.voltlings: Using generational CollectorTypeCMC GC.
-12-29 15:47:34.713  7620  7620 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
-12-29 15:47:34.713  7620  7620 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
-12-29 15:47:34.724  7620  7620 D nativeloader: Configuring clns-9 for other apk /data/app/~~uhCig8xzpqMI--9oGhHzsg==/io.github.dhriti007.voltlings-_7gurHIwc46DWHCvI5Vo_w==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~uhCig8xzpqMI--9oGhHzsg==/io.github.dhriti007.voltlings-_7gurHIwc46DWHCvI5Vo_w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
-12-29 15:47:34.727  7620  7620 V GraphicsEnvironment: io.github.dhriti007.voltlings is not listed in per-application setting
-12-29 15:47:34.852   642  1128 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
-12-29 15:47:35.017   642  1128 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#381)/@0x4bc74c8 for 8cbc6dc Voltlings watcher
-12-29 15:47:35.034  7620  7620 I Surface : Creating surface for consumer VRI[Voltlings watcher]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
-12-29 15:47:35.180  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
-12-29 15:47:35.252   642  1589 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#383)/@0xb145399 for 932aa9d Voltlings battery hero
-12-29 15:47:35.256  7620  7620 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
-12-29 15:47:35.354   642   672 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
-12-29 15:47:35.362  2887  2887 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep -i -E "voltlings|AndroidRuntime" | tail -150'
-12-29 15:47:36.037   642  1589 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#381)/@0xb7c9f0c for 8cbc6dc Voltlings watcher
-12-29 15:47:36.038  7620  7620 I Surface : Creating surface for consumer VRI[Voltlings watcher]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
-12-29 15:47:36.586   642  1128 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#381)/@0xbcd9055 for 8cbc6dc Voltlings watcher
-12-29 15:47:36.588  7620  7620 I Surface : Creating surface for consumer VRI[Voltlings watcher]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+12-29 16:00:59.400  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:00.046  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:00.820  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:01.414  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:02.017  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:02.688   639  1977 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#330)/@0xdc8e296 for da60021 Voltlings battery hero
+12-29 16:01:02.700  4560  4560 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#18(BLAST Consumer)18 with slotExpansion=1 for 64 slots
+12-29 16:01:03.551  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:04.211  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:04.797  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:05.352  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:05.949  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:06.552  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:07.170  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:07.774  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:08.374  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:09.016  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:09.929  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:11.351  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:11.437  6520  6520 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:01:18.671  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:18.710  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:18.729  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:20.115  1285  1335 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:01:20.122  1285  1335 D AlphabeticIndexCompat: computeSectionName: cs: Voltlings sectionName: V
+12-29 16:01:20.123  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
+12-29 16:01:20.123  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
+12-29 16:01:20.638   639  1534 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#351)/@0xba43c47 for da60021 Voltlings battery hero
+12-29 16:01:20.640  4560  4560 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#19(BLAST Consumer)19 with slotExpansion=1 for 64 slots
+12-29 16:01:22.838  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:25.159  1285  1335 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:01:25.178  1285  1335 D AlphabeticIndexCompat: computeSectionName: cs: Voltlings sectionName: V
+12-29 16:01:25.178  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
+12-29 16:01:25.178  1285  1285 D AlphabeticalAppsList: addAppsWithSections: adding sectionName: V with appInfoTitle: Voltlings
+12-29 16:01:27.303  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:29.844  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:am start -W -n io.github.dhriti007.voltlings/.MainActivity'
+12-29 16:01:29.862   639   654 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{9cea78e #14 type=standard A=10234:io.github.dhriti007.voltlings} activity=ActivityRecord{141368201 u0 io.github.dhriti007.voltlings/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@161213940 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@161213940 skip-bounds-fullscreen
+12-29 16:01:29.862  1051  1110 V WindowManagerShell: Transition requested (#64): android.os.BinderProxy@ce2fb68 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=io.github.dhriti007.voltlings/.MainActivity } baseActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} topActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=305198 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@faeeb81} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{1c426 io.github.dhriti007.voltlings.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 64 }
+12-29 16:01:29.862   639   654 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=io.github.dhriti007.voltlings/.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (com.android.shell) (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-29 16:01:29.895   639  2015 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen io.github.dhriti007.voltlings#365)/@0xf5f9143 for 391ae9a Splash Screen io.github.dhriti007.voltlings
+12-29 16:01:29.899   639  1977 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
+12-29 16:01:29.899  1051  1179 I Surface : Creating surface for consumer VRI[voltlings]#16(BLAST Consumer)16 with slotExpansion=1 for 64 slots
+12-29 16:01:29.903   639   671 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
+12-29 16:01:29.927   639   672 I ActivityManager: Start proc 7204:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for bound-service {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
+12-29 16:01:30.028   639  2015 D CoreBackPreview: Window{2a9ce31 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fe904ee, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+12-29 16:01:30.031   639  2015 D WindowManager: setClientSurface Surface(name=VRI-io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity#367)/@0x3cbcd8f for 2a9ce31 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity
+12-29 16:01:30.170   639   660 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity for user 0: +278ms
+12-29 16:01:30.174   639   660 V WindowManager: Sent Transition (#64) createdAt=12-29 16:01:29.855 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=14 effectiveUid=10234 displayId=0 isRunning=true baseIntent=Intent { flg=0x10800000 cmp=io.github.dhriti007.voltlings/.MainActivity } baseActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} topActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} origActivity=null realActivity=ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=305198 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5b6ed23 Task{9cea78e #14 type=standard A=10234:io.github.dhriti007.voltlings}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{735d220 io.github.dhriti007.voltlings.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1080, 2400) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 64 }
+12-29 16:01:30.175   639   660 V WindowManager:         {WCT{RemoteToken{5b6ed23 Task{9cea78e #14 type=standard A=10234:io.github.dhriti007.voltlings}}} m=OPEN f=MOVE_TO_TOP|FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=14#362)/@0x7e5df87 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-29 16:01:30.431   639   769 I ImeTracker: io.github.dhriti007.voltlings:e3814721: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+12-29 16:01:30.431  4560  4560 I ImeTracker: io.github.dhriti007.voltlings:e3814721: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-29 16:01:30.483  1617  1617 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=io.github.dhriti007.voltlings, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-29 16:01:30.485   639  2015 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.dhriti007.voltlings and userId: 0
+12-29 16:01:31.233  4560  4599 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:01:31.403  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:pidof io.github.dhriti007.voltlings'
+12-29 16:01:32.157  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:32.659  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:32.933  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:33.260  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:33.528  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:33.796  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:34.066  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:34.335  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:34.603  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:34.872  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:35.146  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:35.415  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:35.684  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:35.953  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:36.222  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:36.490  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:36.759  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:37.029  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:37.315  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:37.624  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:37.899  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:38.181  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:38.458  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:38.732  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:38.998  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:39.266  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:39.534  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:39.808  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:40.100  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:40.367  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:40.633  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:40.901  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:41.169  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:41.436  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:41.707  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:41.975  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:42.245  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:42.513  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:42.793  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:43.061  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:43.332  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:43.600  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:43.868  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:44.136  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:44.403  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:44.671  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:44.941  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:45.209  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:45.476  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:45.745  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:46.015  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:46.284  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:46.552  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:46.820  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:47.088  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:47.356  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:47.625  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:47.894  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:50.245   639   660 V WindowManager:         {WCT{RemoteToken{5b6ed23 Task{9cea78e #14 type=standard A=10234:io.github.dhriti007.voltlings}}} m=TO_BACK f=FLAG_CHANGED_INTERACTIVE leash=Surface(name=Task=14#362)/@0x7e5df87 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) epz=Point(1080, 2400) d=0 taskParent=-1 winMode=1 userId=0},
+12-29 16:01:51.108  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:51.152  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:01:54.208  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:02:14.334  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:02:14.368  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys meminfo io.github.dhriti007.voltlings | grep -m1 TOTAL'
+12-29 16:02:14.502  4560  5797 I ti007.voltlings: Explicit concurrent mark compact GC freed 760KB AllocSpace bytes, 8(160KB) LOS objects, 24% free, 3026KB/4035KB, paused 45us,284us total 5.537ms
+12-29 16:02:14.517  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:kill -9 $(pidof io.github.dhriti007.voltlings)'
+12-29 16:02:14.536   639   761 W InputDispatcher: channel 'da60021 Voltlings battery hero' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-29 16:02:14.536   639   761 E InputDispatcher: channel 'da60021 Voltlings battery hero' ~ Channel is unrecoverably broken and will be disposed!
+12-29 16:02:14.536   639   761 I WindowManager: WINDOW DIED Window{da60021 u0 Voltlings battery hero}
+12-29 16:02:14.544   639   761 W InputDispatcher: channel 'd6b0f58 Voltlings watcher' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-29 16:02:14.544   639   761 E InputDispatcher: channel 'd6b0f58 Voltlings watcher' ~ Channel is unrecoverably broken and will be disposed!
+12-29 16:02:14.544   639   761 I WindowManager: WINDOW DIED Window{d6b0f58 u0 Voltlings watcher}
+12-29 16:02:14.545   639  1479 I ActivityManager: Process io.github.dhriti007.voltlings (pid 4560) has died: vis BFGS
+12-29 16:02:14.546   639  1141 I WindowManager: WIN DEATH: Window{2a9ce31 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:02:14.546   639  1479 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
+12-29 16:02:14.560   639   733 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 165596079)
+12-29 16:02:15.553   639   672 I ActivityManager: Start proc 7642:io.github.dhriti007.voltlings/u0a234 for bound-service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
+12-29 16:02:15.562  7642  7642 I Zygote  : Process 7642 created for io.github.dhriti007.voltlings
+12-29 16:02:15.562  7642  7642 I ti007.voltlings: Using generational CollectorTypeCMC GC.
+12-29 16:02:15.562  7642  7642 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
+12-29 16:02:15.562  7642  7642 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, pantherlake, default
+12-29 16:02:15.571  7642  7642 D nativeloader: Configuring clns-9 for other apk /data/app/~~yASu7FYncImOBY4oaYm_ZA==/io.github.dhriti007.voltlings-busm-p929EctbOAd-8Ddyw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~yASu7FYncImOBY4oaYm_ZA==/io.github.dhriti007.voltlings-busm-p929EctbOAd-8Ddyw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
+12-29 16:02:15.572  7642  7642 V GraphicsEnvironment: io.github.dhriti007.voltlings is not listed in per-application setting
+12-29 16:02:15.610   639  1479 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
+12-29 16:02:15.717   639   725 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#385)/@0xd1041c1 for 1e88645 Voltlings watcher
+12-29 16:02:15.719  7642  7642 I Surface : Creating surface for consumer VRI[Voltlings watcher]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+12-29 16:02:15.855   639   725 D WindowManager: setClientSurface Surface(name=VRI-Voltlings battery hero#387)/@0x223a843 for f096154 Voltlings battery hero
+12-29 16:02:15.860  7642  7642 I Surface : Creating surface for consumer VRI[Voltlings battery hero]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+12-29 16:02:16.038  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:dumpsys activity service io.github.dhriti007.voltlings/.HeroService'
+12-29 16:02:16.111   639   671 W ActivityManager: Skipping manifest association check for null package. SourceUid: -1, SourcePkg: null, TargetUid: 10234, TargetPkg: io.github.dhriti007.voltlings
+12-29 16:02:16.510  3466  3466 I adbd    : adbd service requested 'shell,v2,raw:logcat -d | grep -i -E "voltlings|AndroidRuntime" | tail -150'
+12-29 16:02:16.529   639   725 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#385)/@0xfcc654a for 1e88645 Voltlings watcher
+12-29 16:02:16.531  7642  7642 I Surface : Creating surface for consumer VRI[Voltlings watcher]#2(BLAST Consumer)2 with slotExpansion=1 for 64 slots
+12-29 16:02:17.289   639   725 D WindowManager: setClientSurface Surface(name=VRI-Voltlings watcher#385)/@0x21fdcbb for 1e88645 Voltlings watcher
+12-29 16:02:17.290  7642  7642 I Surface : Creating surface for consumer VRI[Voltlings watcher]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots

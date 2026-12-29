@@ -1,9 +1,9 @@
 
-===== 2.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 2.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 23, 43 ms each
+    state: aside, looks: 24, 51 ms each
     icon: not in view
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -18,7 +18,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [750,2][977,60] hidden
           mobile_combo [758,2][819,60] hidden "T-Mobile, three bars."
@@ -33,11 +33,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
         - [913,14][976,48] ""
     battery: 45, charging
 
-===== 3.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 3.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 25, 41 ms each
+    state: aside, looks: 26, 48 ms each
     icon: not in view
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -52,7 +52,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [750,2][977,60] hidden
           mobile_combo [758,2][819,60] hidden "T-Mobile, three bars."
@@ -67,11 +67,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
         - [913,14][976,48] ""
     battery: 45, charging
 
-===== 4.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 5.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 26, 56 ms each
+    state: on, looks: 28, 46 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -86,7 +86,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -97,11 +97,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 5.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 6.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 27, 54 ms each
+    state: on, looks: 28, 46 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -116,7 +116,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -127,11 +127,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 6.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 7.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 27, 54 ms each
+    state: on, looks: 29, 45 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -146,7 +146,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -157,11 +157,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 7.3 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 8.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 28, 52 ms each
+    state: on, looks: 29, 45 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -176,7 +176,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -187,11 +187,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 8.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 9.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 28, 52 ms each
+    state: on, looks: 30, 44 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -206,7 +206,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -217,11 +217,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 8.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 10.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 29, 51 ms each
+    state: on, looks: 30, 44 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -236,7 +236,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -247,11 +247,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 9.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 10.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 29, 51 ms each
+    state: on, looks: 30, 44 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -266,7 +266,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."
@@ -277,11 +277,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
+===== 11.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 12428ec pid=4574 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 29, 51 ms each
+    state: on, looks: 30, 44 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -296,7 +296,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e1e8f08 pid=4485 user=0
          status_bar_start_side_content [11,0][184,63]
           - [126,0][126,0] hidden
            - [126,0][126,0]
-          clock [11,2][126,60] "3:44 PM"
+          clock [11,2][126,60] "3:59 PM"
           - [126,0][184,63] "Android System notification: "
          system_icons [789,2][1016,60]
           mobile_combo [797,2][858,60] "T-Mobile, three bars."

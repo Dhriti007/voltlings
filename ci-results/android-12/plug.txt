@@ -1,198 +1,178 @@
 
-===== 0.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 0.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: aside, looks: 30, 34 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 37, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, away
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 1.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 1.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: aside, looks: 30, 34 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 38, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, away
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 1.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 1.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 32, 32 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 38, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 2.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 1.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 32, 32 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 40, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 2.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 2.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 32, 32 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 40, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 2.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 2.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 33, 32 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 42, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 3.3 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 3.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 33, 32 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 42, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 3.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 3.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 34, 31 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 43, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 4.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 4.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 34, 31 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 43, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 4.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9570e5e pid=6246 user=0
+===== 4.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e7318f6 pid=6303 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 35, 30 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
+    state: aside, looks: 44, 0 ms each
+    icon: not in view, never found
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, showing
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [22,3][116,83] "3:44 PM"
+      clock [22,3][116,83] "3:59 PM"
       - [116,3][177,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone signal full."

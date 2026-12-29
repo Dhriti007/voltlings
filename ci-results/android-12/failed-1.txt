@@ -1,23 +1,15 @@
-Window #6: WindowStateAnimator{c4121b8 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-      Window #9: WindowStateAnimator{cac1ef7 StatusBar}
-      Window #13: WindowStateAnimator{cf9b393 Voltlings watcher}
-      Window #14: WindowStateAnimator{1ba6fd0 Voltlings battery hero}
+Window #1: WindowStateAnimator{15e1c48 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+      Window #8: WindowStateAnimator{b974863 StatusBar}
+      Window #12: WindowStateAnimator{4ac07bf Voltlings watcher}
     mPackageName=io.github.dhriti007.voltlings
-  deepestLastOrientationSource=ActivityRecord{743d709 u0 io.github.dhriti007.voltlings/.MainActivity t18}
-  mCurrentFocus=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-  mFocusedApp=ActivityRecord{743d709 u0 io.github.dhriti007.voltlings/.MainActivity t18}
-      mPreferredTopFocusableRootTask=Task{b1ba53b #18 type=standard A=10145:io.github.dhriti007.voltlings U=0 visible=true mode=fullscreen translucent=false sz=1}
-      mLastFocusedRootTask=Task{b1ba53b #18 type=standard A=10145:io.github.dhriti007.voltlings U=0 visible=true mode=fullscreen translucent=false sz=1}
-      * Task{b1ba53b #18 type=standard A=10145:io.github.dhriti007.voltlings U=0 visible=true mode=fullscreen translucent=false sz=1}
-        * ActivityRecord{743d709 u0 io.github.dhriti007.voltlings/.MainActivity t18}
-    mLastBehavior=SHOW_TRANSIENT_BARS_BY_SWIPE
-    mStatusBar=Window{436e617 u0 StatusBar}
-    mFocusedWindow=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-    mTopFullscreenOpaqueWindowState=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-    mTopFullscreenOpaqueOrDimmingWindowState=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+  mCurrentFocus=Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{d6b1132 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t11}
+      * Task{dad0f41 #13 type=standard A=10145:io.github.dhriti007.voltlings U=0 visible=false mode=fullscreen translucent=true sz=2}
+        * ActivityRecord{635cc61 u0 io.github.dhriti007.voltlings/.MainActivity t13}
+    mStatusBar=Window{30b8dd4 u0 StatusBar}
     mForceStatusBar=false mAllowLockscreenWhenOn=false
-        InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,83] visible=false
-        InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2148][1080,2280] visible=false
+        InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,83] visible=true
+        InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2148][1080,2280] visible=true
         InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][0,2280] visible=true
         InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1080,0][1080,2280] visible=true
         InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1080,83] visible=true
@@ -25,61 +17,49 @@ Window #6: WindowStateAnimator{c4121b8 io.github.dhriti007.voltlings/io.github.d
         InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1080,83] visible=true
         InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,2148][1080,2280] visible=true
         InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
-      ITYPE_IME -> Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-      ITYPE_NAVIGATION_BAR -> Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-      ITYPE_STATUS_BAR -> Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+      ITYPE_STATUS_BAR -> Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
     InsetsSourceProviders:
       ImeInsetsSourceProvider
         mSource=InsetsSource type=ITYPE_IME frame=[0,0][0,0] visible=false
-        mControl=InsetsSourceControl type=ITYPE_IME mLeash=Surface(name=Surface(name=f9f4cfb InputMethod)/@0xa5c0165 - animation-leash of insets_animation)/@0x41c68e8 mSurfacePosition=Point(0, 66) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
-        mControlTarget=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+        mControl=InsetsSourceControl type=ITYPE_IME mLeash=Surface(name=Surface(name=fde3526 InputMethod)/@0x4bf14 - animation-leash of insets_animation)/@0xc1776b6 mSurfacePosition=Point(0, 66) mInsetsHint=Insets{left=0, top=0, right=0, bottom=0} mSkipAnimationOnce=false
+        mControlTarget=Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_BOTTOM_TAPPABLE_ELEMENT frame=[0,2148][1080,2280] visible=true
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_TOP_TAPPABLE_ELEMENT frame=[0,0][1080,83] visible=true
-        mWin=Window{436e617 u0 StatusBar}
+        mWin=Window{30b8dd4 u0 StatusBar}
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_BOTTOM_MANDATORY_GESTURES frame=[0,2148][1080,2280] visible=true
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_TOP_MANDATORY_GESTURES frame=[0,0][1080,83] visible=true
-        mWin=Window{436e617 u0 StatusBar}
+        mWin=Window{30b8dd4 u0 StatusBar}
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_RIGHT_GESTURES frame=[1080,0][1080,2280] visible=true
       InsetsSourceProvider
         mSource=InsetsSource type=ITYPE_LEFT_GESTURES frame=[0,0][0,2280] visible=true
       InsetsSourceProvider
-        mSource=InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2148][1080,2280] visible=false
-        mControl=InsetsSourceControl type=ITYPE_NAVIGATION_BAR mLeash=Surface(name=Surface(name=b985a9e NavigationBar0)/@0xfd84d4c - animation-leash of insets_animation)/@0x37f8b01 mSurfacePosition=Point(0, 2148) mInsetsHint=Insets{left=0, top=0, right=0, bottom=132} mSkipAnimationOnce=false
-        mControlTarget=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+        mSource=InsetsSource type=ITYPE_NAVIGATION_BAR frame=[0,2148][1080,2280] visible=true
+        mControl=InsetsSourceControl type=ITYPE_NAVIGATION_BAR mLeash=Surface(name=Surface(name=1e1642e NavigationBar0)/@0x3bf1bbe - animation-leash of insets_animation)/@0x2ed2fb7 mSurfacePosition=Point(0, 2148) mInsetsHint=Insets{left=0, top=0, right=0, bottom=132} mSkipAnimationOnce=false
+        mControlTarget=Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
       InsetsSourceProvider
-        mSource=InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,83] visible=false
-        mControl=InsetsSourceControl type=ITYPE_STATUS_BAR mLeash=Surface(name=Surface(name=436e617 StatusBar)/@0xe3c0ba5 - animation-leash of insets_animation)/@0xd6eada6 mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=83, right=0, bottom=0} mSkipAnimationOnce=false
-        mWin=Window{436e617 u0 StatusBar}
-        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=436e617 StatusBar)/@0xe3c0ba5 - animation-leash of insets_animation)/@0xd6eada6
-        mControlTarget=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-  ActivityRecord{743d709 u0 io.github.dhriti007.voltlings/.MainActivity t18}
-  Window #0 Window{788a535 u0 Voltlings battery hero}:
+        mSource=InsetsSource type=ITYPE_STATUS_BAR frame=[0,0][1080,83] visible=true
+        mControl=InsetsSourceControl type=ITYPE_STATUS_BAR mLeash=Surface(name=Surface(name=30b8dd4 StatusBar)/@0x5a30279 - animation-leash of insets_animation)/@0x2114324 mSurfacePosition=Point(0, 0) mInsetsHint=Insets{left=0, top=83, right=0, bottom=0} mSkipAnimationOnce=false
+        mWin=Window{30b8dd4 u0 StatusBar}
+        mAdapter=ControlAdapter mCapturedLeash=Surface(name=Surface(name=30b8dd4 StatusBar)/@0x5a30279 - animation-leash of insets_animation)/@0x2114324
+        mControlTarget=Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  ActivityRecord{635cc61 u0 io.github.dhriti007.voltlings/.MainActivity t13}
+  Window #0 Window{dafbf8a u0 Voltlings watcher}:
     mOwnerUid=10145 showForAllUsers=false package=io.github.dhriti007.voltlings appop=NONE
-    WindowStateAnimator{1ba6fd0 Voltlings battery hero}:
-  Window #1 Window{4f14272 u0 Voltlings watcher}:
-    mOwnerUid=10145 showForAllUsers=false package=io.github.dhriti007.voltlings appop=NONE
-    WindowStateAnimator{cf9b393 Voltlings watcher}:
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@7d8d63d
+    WindowStateAnimator{4ac07bf Voltlings watcher}:
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@31b1053
       bhv=SHOW_TRANSIENT_BARS_BY_SWIPE}
-  Window #5 Window{436e617 u0 StatusBar}:
-      mLeash=Surface(name=Surface(name=436e617 StatusBar)/@0xe3c0ba5 - animation-leash of insets_animation)/@0xd6eada6 mAnimationType=insets_animation
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@8c7fe32
-        ControlAdapter mCapturedLeash=Surface(name=Surface(name=436e617 StatusBar)/@0xe3c0ba5 - animation-leash of insets_animation)/@0xd6eada6
-    WindowStateAnimator{cac1ef7 StatusBar}:
-      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@946a783
-  Window #8 Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}:
+  Window #4 Window{30b8dd4 u0 StatusBar}:
+      mLeash=Surface(name=Surface(name=30b8dd4 StatusBar)/@0x5a30279 - animation-leash of insets_animation)/@0x2114324 mAnimationType=insets_animation
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@4b16d90
+        ControlAdapter mCapturedLeash=Surface(name=Surface(name=30b8dd4 StatusBar)/@0x5a30279 - animation-leash of insets_animation)/@0x2114324
+    WindowStateAnimator{b974863 StatusBar}:
+      Animation: com.android.server.wm.InsetsSourceProvider$ControlAdapter@c4db689
+  Window #11 Window{b5ff032 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}:
     mOwnerUid=10145 showForAllUsers=false package=io.github.dhriti007.voltlings appop=NONE
-      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
-    WindowStateAnimator{c4121b8 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}:
-      bhv=SHOW_TRANSIENT_BARS_BY_SWIPE
-  imeLayeringTarget in display# 0 Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-  imeInputTarget in display# 0 Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-  imeControlTarget in display# 0 Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-  mLastWakeLockHoldingWindow=Window{d46c61f u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} mLastWakeLockObscuringWindow=null
-      topApp=ActivityRecord{743d709 u0 io.github.dhriti007.voltlings/.MainActivity t18}
-      snapshot=TaskSnapshot{ mId=1798559218673 mTopActivityComponent=io.github.dhriti007.voltlings/.MainActivity mSnapshot=android.hardware.HardwareBuffer@c716d00 (864x1824) mColorSpace=sRGB IEC61966-2.1 (id=0, model=RGB) mOrientation=1 mRotation=0 mTaskSize=Point(1080, 2280) mContentInsets=[0,83][0,132] mIsLowResolution=false mIsRealSnapshot=true mWindowingMode=1 mAppearance=16 mIsTranslucent=false mHasImeSurface=false
+    WindowStateAnimator{15e1c48 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}:
+  imeControlTarget in display# 0 Window{ea16033 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}

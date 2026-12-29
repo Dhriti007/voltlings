@@ -1,3 +1,7 @@
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
 INFO         |   androidboot.qemu.hwcodec.hevcdec=2
 INFO         |   androidboot.qemu.hwcodec.vpxdec=2
 INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
@@ -9,15 +13,15 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fcda4401000 as it is in the protected range from 0x7fcca4400000 to 0x7fcda4600000
+WARNING: cannnot unmap ptr 0x7fcbbe601000 as it is in the protected range from 0x7fcabe600000 to 0x7fcbbe800000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3377/jwks/46a71ccc-e7cc-4c91-aec1-f92140e7f3fa/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3377/jwks/46a71ccc-e7cc-4c91-aec1-f92140e7f3fa for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3577/jwks/be1dd8ce-4869-4fa0-b11c-894d6669815c/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3577/jwks/be1dd8ce-4869-4fa0-b11c-894d6669815c for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3377.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3577.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2280, dpi: 440x440 
@@ -26,35 +30,31 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 34953 ms
+INFO         | Boot completed in 33483 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 90
+ERROR        | Failed to find ColorBuffer: 232
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 251
+ERROR        | Failed to find ColorBuffer: 264
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 259
+ERROR        | Failed to find ColorBuffer: 268
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 263
+ERROR        | Failed to find ColorBuffer: 272
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 290
+ERROR        | Failed to find ColorBuffer: 276
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 336
+ERROR        | Failed to find ColorBuffer: 280
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 499
+ERROR        | Failed to find ColorBuffer: 284
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Created VkInstance:0x555d6e4dc800 for application:'Chromium' engine:''.
-INFO         | Created VkDevice:0x555d81dae010 for application:'Chromium' instance:0x555d6e4dc800. ASTC emulation:on CPU decoding:off. Protected memory:off
-ERROR        | Failed to find ColorBuffer: 626
+ERROR        | Failed to find ColorBuffer: 288
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Destroyed VkDevice:0x555d81dae010
-INFO         | Destroyed VkInstance:0x555d6e4dc800 for application:'Chromium' engine:''.
-ERROR        | Failed to find ColorBuffer: 774
+ERROR        | Failed to find ColorBuffer: 292
 ERROR        | Failed to bind to texture: invalid color buffer.
-INFO         | Boot completed in 28605 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 905
+ERROR        | Failed to find ColorBuffer: 361
 ERROR        | Failed to bind to texture: invalid color buffer.
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'Broadcasting: Intent { act=com.android.emulator.multidisplay.START flg=0x400000 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }'
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'adb: device 'emulator-5554' not found'
-ERROR        | Failed to find ColorBuffer: 974
+ERROR        | Failed to find ColorBuffer: 425
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 540
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 580
 ERROR        | Failed to bind to texture: invalid color buffer.

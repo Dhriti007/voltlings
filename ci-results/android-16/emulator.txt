@@ -1,5 +1,5 @@
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAB3Nt+vLogQFwBWkHLhnuVOhCQS8/5TIyP1pchOQvYcwdnv8uvxPUOG1NJ6nM5xeUMHOysu6RukdzjmEz2lksGECTPcNFIUjU8bPlPptPepn2ka/sjYgCU/+7GnxtFRpKUE24XrjP23UrZLiAtqi0vpam1fzi/b7PyK+oKakvKNw/wlNBqcYBBvoRtVkpCmfxoRS+t00f8S518RefMtPBtDulnTm1aFhu+BFxdvVJm2hME1ShBoUvQRQgHC0wp/9KaWnn5bNrJBrSgjVKhdZWc+H7QLhspwG3sQImDqCgg0D1emLh8JjOen7J1fPXj7yKLbUhLZja6c+WrnzVWAloSjuDUzGjLG1cMI5XgdKTxPwOzTiAAtHRZEk0ZYZXy02EqDxYDRtlU7GXNjEDZPe1xwjyLS9B0x52OUIl44greU2kChzrpwIs14KquAysi9kc54gklU0hdKWxHy6dpVfdzKiyTgWYeQPNUc9q1UkQRThOic0yY/V8UjjiqeDt9DG7Ms8hyExgvwYe8Xn89T7985A67ufelcu9nKQNdaEf2w4bHGG0WdJZUKtvS6hJiuTLM0DDdQ9Q4rB1067LlHX9RBzj5UGEaOleYr4tAPtGucHMYG8PT/rnW4KPhwusIZqIG/yv28TwIDb/oWOXSC7nywlLUtzA8yDfuBwnwj3p67lvXaxgAEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAPdI4gw5B5nahuMwrjXMzbIXYJZvlrNAxSofHJpzQ+5kjApqMVRKHGO3l0CV/35sm0yMOdXHz/hQ7Hpxnjqt2dDVrCzi3YgSelpw+tesqyYVboa+B7HbeCVhmtny6RiRGyWCYq2414WgxzUmY/d8ztkD548DYT1fwdZfQkuBhuLMWz+Bvi6E0tdqJZbLK9284xjaIi0SCgSahb2EBYa/xT8KDmIFWxdAmhDJrarzh7NF3mBF4NYtMlH2gYilqNNcmUqtSKbZimKZcMICbJ53STZLl73D34FdZewHNycTVhQYHbIh21Kf2LZdj5kqd9SuPIFiEkcHsMFHZIO1iFDhHBUxe76xXOunFh38GR8ELc2ATduFdMphqkTH0b0Z70ZFRejKSY+6aTx4BExlqfuiyhOH+xbURy6qAqLLfOwUnajZas2qj6LHFr73efv7NqmYZgEY6FaOJskH82q6U1BIh/3/j1GZJgjF/cq/Htgvlfy0Tg6gIFSKoti+EMbJN8qO2y58U4Q3jESYFC+32HPSEqXmen92U6jcJ0T9/SdB+GI5tDu3ecosZdRDRTHlDZwJoX46rxRmNOMLZEUDIgQiMvT8tSu8nz6Kho4I+rOVXZdziNron7oSgJkl+Bm5Ly72d/Y60ge6mqpMgZOLdNKJFuFR1JpBcjA/F3UzkNtaeFOdFTM9YQEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -18,17 +18,17 @@ INFO         |   androidboot.vbmeta.digest=7466b5c28e6a3e1427b22ed2c317c6c706629
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6848
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f8870e01000 as it is in the protected range from 0x7f8770e00000 to 0x7f8871000000
+WARNING: cannnot unmap ptr 0x7fcb7f001000 as it is in the protected range from 0x7fca7f000000 to 0x7fcb7f200000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3919/jwks/26b5885d-5c38-4265-bdf9-6ee730cf1c07/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3919/jwks/26b5885d-5c38-4265-bdf9-6ee730cf1c07 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3326/jwks/6f34e9b3-74c8-418d-8aa2-ae639fc57db5/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3326/jwks/6f34e9b3-74c8-418d-8aa2-ae639fc57db5 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3919.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3326.ini
 INFO         | Activated packet streamer for uwb emulation
+INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
@@ -36,13 +36,13 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 43314 ms
+INFO         | Boot completed in 40357 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Created VkInstance:0x5606d0673000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x5606d0673000 for application:'' engine:''.
-INFO         | Created VkInstance:0x5606e87f6000 for application:'' engine:''.
-INFO         | Destroyed VkInstance:0x5606e87f6000 for application:'' engine:''.
-INFO         | Created VkInstance:0x5606e87f6000 for application:'Chromium' engine:''.
+INFO         | Created VkInstance:0x555a1388b800 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x555a1388b800 for application:'' engine:''.
+INFO         | Created VkInstance:0x555a42eb4000 for application:'' engine:''.
+INFO         | Destroyed VkInstance:0x555a42eb4000 for application:'' engine:''.
+INFO         | Created VkInstance:0x555a42eb4000 for application:'Chromium' engine:''.
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
@@ -51,10 +51,10 @@ INFO         | Created VkInstance:0x5606e87f6000 for application:'Chromium' engi
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Destroyed VkInstance:0x5606e87f6000 for application:'Chromium' engine:''.
-INFO         | Boot completed in 27744 ms
+INFO         | Destroyed VkInstance:0x555a42eb4000 for application:'Chromium' engine:''.
+INFO         | Boot completed in 22598 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: ''
 WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'Broadcasting: Intent { act=com.android.emulator.multidisplay.START flg=0x400000 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }'
 WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: ''
 WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'adb: device 'emulator-5554' not found'
