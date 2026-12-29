@@ -1,0 +1,92 @@
+# Android 11 (API 30), sdk_gphone_x86_64, Physical size: 1080x2280, Physical density: 440
+# adb root: , WebView com.google.android.webview, 83.0.4103.106
+
+PASS  it installs
+PASS  it asks for no permission at all
+PASS  the page is there
+PASS  it asks to put the hero on the icon
+PASS  it has the phone's own reading
+PASS  the button opens the Accessibility settings
+
+SERVICE io.github.dhriti007.voltlings/.HeroService 62a2abf pid=4796
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30)
+    state: on, looks: 5, 5 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1, found before
+    panel open: false, bar seen: true, bar shown: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    battery: 64
+
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+PASS  the window is where it should be
+PASS  the window covers the whole icon
+PASS  100%: the hero knows it
+PASS  92%: the hero knows it
+PASS  64%: the hero knows it
+PASS  35%: the hero knows it
+PASS  16%: the hero knows it
+PASS  5%: the hero knows it
+PASS  charging: the hero is back on the icon
+PASS  the page says it is on
+PASS  the switch takes the hero away
+PASS  and brings it back
+PASS  the page follows the choice
+PASS  fine-tuning moves the hero
+PASS  full screen: the hero steps aside
+PASS  back: it returns
+PASS  back closed only the full screen
+
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 62a2abf pid=4796
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30)
+    state: aside, looks: 102, 22 ms each
+    icon: not in view, found before
+    panel open: true, bar seen: true, bar shown: true
+    screen: 2280x1080, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    battery: 64
+
+PASS  on its side: on the icon, or no status bar
+PASS  upright again: on the icon
+PASS  over a light app: on the icon
+PASS  notifications open: the hero steps aside
+PASS  quick settings open: still aside
+PASS  closed again: it returns
+PASS  screen off: the hero is away
+
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 62a2abf pid=4796
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30)
+    state: on, looks: 166, 40 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1, found before
+    panel open: false, bar seen: true, bar shown: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    battery: 64
+
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 62a2abf pid=4796
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30)
+    state: on, looks: 170, 39 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1, found before
+    panel open: false, bar seen: true, bar shown: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    battery: 64
+
+PASS  bigger display size: on the icon
+PASS  at rest it does nothing
+        looks: 180, 58 ms each; memory TOTAL    80804    34316    40512        0    80804    44496    32716     8035
+PASS  ended by the system: it comes back by itself
+PASS  no crashes
+PASS  after a restart of the phone: on the icon, without opening the app
+
+all passed
