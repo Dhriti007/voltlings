@@ -107,9 +107,10 @@ final class Finder {
     /** On show, inside the status bar, and no bigger than an icon with a number beside it. */
     static boolean inBar(Node n, int bar, int screenWidth) {
         int w = n.right() - n.left(), h = n.bottom() - n.top();
+        float middle = (n.top() + n.bottom()) / 2f; // too high or too low: the bar is just sliding in or out
         return w > 0 && h > 0
                 && w < screenWidth * 0.45f && h <= bar * 1.7f
-                && (n.top() + n.bottom()) / 2 <= bar * 1.2f && n.bottom() > bar / 4
+                && middle >= bar * 0.2f && middle <= bar * 1.2f
                 && n.visible();
     }
 

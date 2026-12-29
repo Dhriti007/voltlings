@@ -105,7 +105,7 @@ jobs:
           yes | "$tools/sdkmanager" --licenses > /dev/null || true
           "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
           echo no | "$tools/avdmanager" create avd --force --name phone --package "$IMAGE" --device "$DEVICE"
-          printf 'hw.ramSize=4096\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n%s\n' "$INI" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+          printf 'hw.ramSize=4096\ndisk.dataPartition.size=8G\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n%s\n' "$INI" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim $ARGS > /tmp/emulator.log 2>&1 &
           timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           sleep 25

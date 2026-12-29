@@ -1,4 +1,7 @@
 [
+  { "name": "android-17", "image": "system-images;android-37.0;google_apis;x86_64", "device": "pixel_6", "ini": "hw.gltransport=asg", "args": "-feature GLDirectMem,HasSharedSlotsHostMemoryAllocator" },
   { "name": "android-16-new-icons", "image": "system-images;android-36.1;google_apis;x86_64", "device": "pixel_6", "ini": "hw.gltransport=asg", "args": "-feature GLDirectMem,HasSharedSlotsHostMemoryAllocator" },
-  { "name": "android-17", "image": "system-images;android-37.0;google_apis;x86_64", "device": "pixel_6", "ini": "hw.gltransport=asg", "args": "-feature GLDirectMem,HasSharedSlotsHostMemoryAllocator" }
+  { "name": "android-16", "image": "system-images;android-36;google_apis;x86_64", "device": "pixel_6" },
+  { "name": "android-14", "image": "system-images;android-34;google_apis;x86_64", "device": "pixel_6" },
+  { "name": "android-11", "image": "system-images;android-30;google_apis;x86_64", "device": "pixel_4" }
 ]
