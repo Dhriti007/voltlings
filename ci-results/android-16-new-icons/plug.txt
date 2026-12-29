@@ -1,9 +1,9 @@
 
-===== 3.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 2.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 24, 167 ms each
+    state: aside, looks: 20, 72 ms each
     icon: not in view
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -15,11 +15,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [750,2][977,60] hidden
           mobile_combo [758,2][819,60] hidden "T-Mobile, signal full."
           wifi_signal [827,15][870,47] hidden "Wifi signal full."
@@ -31,31 +31,65 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [913,14][993,48]
        - [913,14][993,48]
         - [913,14][976,48] ""
-    battery: 45, charging
+battery: 45, charging
 
-===== 5.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 3.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 27, 183 ms each
-    icon: by name [925,14][1005,48] gaps 16 -1
+    state: aside, looks: 21, 70 ms each
+    icon: not in view
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for sidekick, size 100, nudged 0.0 0.0
-    window: asked 901,0, is 901,0, 128x71, showing
+    window: asked 911,0, is 911,0, 118x71, away
     in the bar:
     - [0,0][1080,63]
      - [0,0][1080,63]
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
+         system_icons [750,2][977,60] hidden
+          mobile_combo [758,2][819,60] hidden "T-Mobile, signal full."
+          wifi_signal [827,15][870,47] hidden "Wifi signal full."
+          - [886,14][966,48] hidden
+           - [886,14][966,48]
+            battery [886,14][966,48]
+             - [886,14][949,48] "Battery charging, 45 percent."
+     compose_view [913,14][993,48]
+      - [913,14][993,48]
+       - [913,14][993,48]
+        - [913,14][976,48] ""
+battery: 45, charging
+
+===== 4.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 22, 109 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 911,0, 118x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -63,11 +97,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 8.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 6.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 28, 188 ms each
+    state: on, looks: 23, 106 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -79,13 +113,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -93,11 +127,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 7.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 24, 103 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -109,13 +143,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -123,11 +157,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 11.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 8.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 25, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -139,13 +173,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -153,11 +187,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 13.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 10.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 25, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -169,13 +203,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -183,11 +217,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 15.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 11.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 25, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -199,13 +233,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -213,11 +247,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 16.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 12.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 25, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -229,13 +263,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]
@@ -243,11 +277,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 18.3 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
+===== 13.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService b6ce76e pid=4568 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
+    state: on, looks: 25, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -259,43 +293,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
+         status_bar_start_side_content [11,0][205,63]
+          - [147,0][147,0] hidden
+           - [147,0][147,0]
+          clock [11,2][147,60] "12:20 PM"
+          - [147,0][205,63] "Android System notification: "
          system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
-          wifi_signal [866,15][909,47] "Wifi signal full."
-          - [925,14][1005,48]
-           - [925,14][1005,48]
-            battery [925,14][1005,48]
-             - [925,14][988,48] "Battery charging, 45 percent."
-    battery: 45, charging
-
-===== 19.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 584ba2f pid=2994 user=0
-  Client:
-    Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 29, 184 ms each
-    icon: by name [925,14][1005,48] gaps 16 -1
-    panel open: false, bar seen: true
-    screen: 1080x2400, bar 63, corner 0, density 2.625
-    look: sidekick for sidekick, size 100, nudged 0.0 0.0
-    window: asked 901,0, is 901,0, 128x71, showing
-    in the bar:
-    - [0,0][1080,63]
-     - [0,0][1080,63]
-      - [0,0][1080,63]
-       - [0,0][1080,63] hidden
-        status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][167,63]
-          - [109,0][109,0] hidden
-           - [109,0][109,0]
-          clock [11,2][109,60] "12:10 PM"
-          - [109,0][167,63] "Android System notification: "
-         system_icons [789,2][1016,60]
-          mobile_combo [797,2][858,60] "T-Mobile, signal full."
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
           wifi_signal [866,15][909,47] "Wifi signal full."
           - [925,14][1005,48]
            - [925,14][1005,48]

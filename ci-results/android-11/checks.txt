@@ -1,5 +1,5 @@
 # Android 11 (API 30), sdk_gphone_x86_64, Physical size: 1080x2280, Physical density: 440
-# adb root: restarting adbd as root, WebView com.google.android.webview, 83.0.4103.106
+# adb root: , WebView com.google.android.webview, 83.0.4103.106
 
 PASS  it installs
 PASS  it asks for no permission at all
@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 6, 17 ms each
+    state: on, looks: 6, 4 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -20,8 +20,8 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:08 PM"
-      - [193,3][254,83] "Android System notification: Serial console enabled"
+      clock [77,3][193,83] "12:19 PM"
+      - [193,10][254,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery 64 percent."
@@ -49,10 +49,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 84, 31 ms each
+    state: on, looks: 82, 22 ms each
     icon: by name [2050,3][2071,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 2280x1080, bar 83, corner 0, density 2.75
@@ -61,9 +61,9 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     in the bar:
     - [0,0][2280,83]
      status_bar [0,0][2148,83]
-      clock [77,3][193,83] "12:09 PM"
+      clock [77,3][193,83] "12:20 PM"
       - [193,3][254,83] "Android System notification: Configure physical keyboard"
-      - [254,3][315,83] "Android System notification: Serial console enabled"
+      - [254,10][315,76] "Android System notification: Serial console enabled"
       wifi_combo [1944,12][1992,73] "Wifi signal full."
       mobile_combo [1992,12][2033,73] "Phone three bars."
       battery [2050,3][2071,83] "Battery 64 percent."
@@ -78,10 +78,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 165, 43 ms each
+    state: on, looks: 164, 38 ms each
     icon: by name [993,0][1014,110] gaps 17 -1
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -100,10 +100,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 185, 52 ms each
+    state: on, looks: 183, 39 ms each
     icon: by name [898,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -112,7 +112,7 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:10 PM"
+      clock [77,3][193,83] "12:21 PM"
       - [193,3][254,83] "Android System notification: Configure physical keyboard"
       - [254,3][315,83] "Android System notification: Serial console enabled"
       wifi_combo [792,12][840,73] "Wifi signal full."
@@ -124,10 +124,10 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -146,10 +146,10 @@ PASS  but not in full screen
 PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 272, 62 ms each; memory TOTAL    83993    37184    41228        0    83993    45911    31414    11086
+        looks: 267, 51 ms each; memory TOTAL    87027    39416    41948        0    87027    48099    32448    11358
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    19038    14584      104        0    19038    24080    16741     3209
+        memory without the app's page: TOTAL    19337    14864       20        0    19337    24337    16795     3342
 
 all passed

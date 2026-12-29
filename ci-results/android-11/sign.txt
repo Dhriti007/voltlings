@@ -1,9 +1,9 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -13,10 +13,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -26,10 +26,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -39,10 +39,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -52,10 +52,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -65,10 +65,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -78,10 +78,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -91,10 +91,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -104,10 +104,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -117,10 +117,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -130,10 +130,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -143,10 +143,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 7ad4bc5 pid=5174
+SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 201, 50 ms each
+    state: aside, looks: 197, 38 ms each
     icon: not in view
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
