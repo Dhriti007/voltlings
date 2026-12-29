@@ -148,16 +148,22 @@ jobs:
 
       - name: Push the results to this branch
         run: |
-          rm -rf ci-results
-          mkdir ci-results
+          new="$RUNNER_TEMP/ci-results"
+          mkdir "$new"
           # one artifact is unpacked straight into "all", several get a folder each
-          if [ -d all/build/build ]; then cp -r all/build/build ci-results/; else cp -r all/build ci-results/; fi
-          for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* ci-results/; done
-          echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > ci-results/run.txt
+          if [ -d all/build/build ]; then cp -r all/build/build "$new/"; else cp -r all/build "$new/"; fi
+          for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* "$new/"; done
+          echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > "$new/run.txt"
           rm -rf all
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add -f ci-results
-          git commit -q -m "Test results for ${GITHUB_SHA::7}"
-          git pull -q --rebase
-          git push
+          # The branch may have moved on in the meantime: start from where it is now.
+          for try in 1 2 3; do
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard "origin/$GITHUB_REF_NAME"
+            rm -rf ci-results
+            cp -r "$new" ci-results
+            git add -A -f ci-results
+            git commit -q -m "Test results for ${GITHUB_SHA::7}"
+            git push && break
+          done
