@@ -112,10 +112,22 @@ const LAYOUTS = {
   },
 };
 
+// Some browsers do not tell the truth about the battery (see lib/browser.js). The
+// reading then carries `hiddenBy`, and the hero is drawn on its own, calm, with no
+// battery and no number, rather than with a level that would be wrong.
+export const isHidden = (battery) => !!(battery && battery.hiddenBy);
+const UNKNOWN = { level: 0.6, charging: false, mood: 'ok' };
+
+function heroAlone(hero, { keyline = true } = {}) {
+  const shapes = drawHero(hero, UNKNOWN, { bolt: false });
+  return { w: 112, h: 112, shapes: place(keyline ? sticker(shapes) : shapes, 6, 6, 1) };
+}
+
 // The main picture: hero + battery in the chosen style.
 // `keyline` adds the white sticker edge (wanted everywhere except tiny sizes).
 export function buildScene(settings, battery, { keyline = true } = {}) {
   const hero = heroById(settings.hero);
+  if (isHidden(battery)) return heroAlone(hero, { keyline });
   const level = clamp(battery.level);
   const state = { level, charging: !!battery.charging, mood: battery.mood || moodOf({ level, charging: battery.charging }) };
   const layout = LAYOUTS[settings.style] || LAYOUTS.sidekick;
@@ -140,6 +152,9 @@ export function heroScene(heroId, state = { level: 0.6, charging: false, mood: '
 // (used when the number badge is switched off).
 export function iconScene(settings, battery, { bar = false } = {}) {
   const hero = heroById(settings.hero);
+  if (isHidden(battery)) {
+    return { w: 100, h: 100, shapes: place(drawHero(hero, UNKNOWN, { bolt: false }), 50 - 1.62 * 50, 47 - 1.62 * hero.faceY, 1.62) };
+  }
   const level = clamp(battery.level);
   const state = { level, charging: !!battery.charging, mood: moodOf({ level, charging: battery.charging }) };
   const zoom = bar ? 1.38 : 1.62;
@@ -168,6 +183,17 @@ export function duration(seconds) {
 const usable = (t) => typeof t === 'number' && isFinite(t) && t > 0;
 
 export function describe(battery, hero) {
+  if (isHidden(battery)) {
+    return {
+      pct: null,
+      mood: 'ok',
+      hidden: true,
+      headline: `${hero.name} can't see the battery.`,
+      detail: `${battery.hiddenBy} hides the battery level, so Voltlings can't show it here.`,
+      title: `${hero.name}: ${battery.hiddenBy} hides the battery level`,
+      badge: { text: '?', color: INK, textColor: '#FFFFFF' },
+    };
+  }
   const pct = percent(battery);
   const mood = moodOf({ level: clamp(battery.level), charging: battery.charging });
   const full = battery.charging && pct >= 100;

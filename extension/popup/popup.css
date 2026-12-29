@@ -111,6 +111,23 @@ body {
   opacity: 0.92;
 }
 
+.status a {
+  display: block;
+  margin-top: 6px;
+  font-weight: 700;
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.status a[hidden] {
+  display: none;
+}
+
+.status a:focus-visible {
+  outline: 3px solid #ffd43b;
+  outline-offset: 2px;
+}
+
 /* ---------- controls ---------- */
 
 .controls {
