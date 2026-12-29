@@ -1,0 +1,352 @@
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 232, 43 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+     privacy_chip [794,10][1058,76] "Applications are using your camera and microphone."
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 240, 42 ms each
+    icon: not in view
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 242, 42 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 244, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 245, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 246, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 246, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 248, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 248, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 248, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 248, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 24
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 25
+SERVICE io.github.dhriti007.voltlings/.HeroService 237f1e1 pid=6261 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 250, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "2:51 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      mobile_combo [856,12][965,73] "Phone signal full."
+       mobile_type [856,20][924,64] "3G"
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64

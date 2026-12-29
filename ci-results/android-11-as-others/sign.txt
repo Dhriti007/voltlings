@@ -1,0 +1,156 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService f3e900c pid=5751
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 219, 54 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64

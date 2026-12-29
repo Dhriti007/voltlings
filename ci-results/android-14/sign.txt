@@ -1,31 +1,22 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 235, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 227, 53 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 962,0, is 962,0, 81x136, away
     in the bar:
-    - [0,0][1080,128]
-     status_bar [0,0][1080,128]
-      clock [50,1][157,128] hidden "12:22 PM"
-      - [157,1][215,128] hidden "Android System notification: "
-      - [783,35][846,93] hidden "Location requests active"
-      wifi_signal [853,44][892,83] hidden "Wifi signal full."
-      mobile_combo [892,35][931,93] hidden "Phone signal full."
-      battery [947,1][967,128] hidden "Battery 64 percent."
-     privacy_chip [880,32][1027,95] "Applications are using your camera."
     battery: 64
 
 ===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 243, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 234, 53 ms each
     icon: not in view
     panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -34,8 +25,8 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,1][157,128] hidden "12:22 PM"
-      - [157,1][215,128] hidden "Android System notification: "
+      clock [50,1][136,128] hidden "2:51 PM"
+      - [136,1][194,128] hidden "Android System notification: "
       - [783,35][846,93] hidden "Location requests active"
       wifi_signal [853,44][892,83] hidden "Wifi signal full."
       mobile_combo [892,35][931,93] hidden "Phone signal full."
@@ -44,10 +35,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 244, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 240, 53 ms each
     icon: not in view
     panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -56,128 +47,145 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,1][157,128] hidden "12:22 PM"
-      - [157,1][215,128] hidden "Android System notification: "
-      - [840,35][903,93] hidden "Location requests active"
-      wifi_signal [910,44][949,83] hidden "Wifi signal full."
-      mobile_combo [949,35][988,93] hidden "Phone signal full."
-      battery [1004,1][1006,128] hidden "Battery 64 percent."
+      clock [50,1][136,128] hidden "2:51 PM"
+      - [136,1][194,128] hidden "Android System notification: "
+      - [783,35][846,93] hidden "Location requests active"
+      wifi_signal [853,44][892,83] hidden "Wifi signal full."
+      mobile_combo [892,35][931,93] hidden "Phone signal full."
+      battery [947,1][967,128] hidden "Battery 64 percent."
      privacy_chip [880,32][1027,95] "Applications are using your camera."
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 251, 60 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 241, 53 ms each
     icon: not in view
-    panel open: false, bar seen: false, camera in use
+    panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 962,0, is 962,0, 81x136, away
     in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][136,128] hidden "2:51 PM"
+      - [136,1][194,128] hidden "Android System notification: "
+      - [783,35][846,93] hidden "Location requests active"
+      wifi_signal [853,44][892,83] hidden "Wifi signal full."
+      mobile_combo [892,35][931,93] hidden "Phone signal full."
+      battery [947,1][967,128] hidden "Battery 64 percent."
+     privacy_chip [880,32][1027,95] "Applications are using your camera."
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 254, 60 ms each
-    icon: not in view
-    panel open: false, bar seen: false, camera in use
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: on, looks: 246, 55 ms each
+    icon: by name [986,1][1006,128] gaps -1 -1
+    panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 962,0, 81x136, showing
     in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][136,128] hidden "2:51 PM"
+      - [136,1][194,128] hidden "Android System notification: "
+      - [822,35][885,93] hidden "Location requests active"
+      wifi_signal [892,44][931,83] hidden "Wifi signal full."
+      mobile_combo [931,35][970,93] hidden "Phone signal full."
+      battery [986,1][1006,128] "Battery 64 percent."
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 255, 60 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 250, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 255, 60 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 251, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 255, 60 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 251, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 256, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 252, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 256, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 252, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 256, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 252, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 8406ad1 pid=5831 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 2ad5ae2 pid=5783 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 14 (34)
-    state: aside, looks: 256, 59 ms each
+    Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
+    state: aside, looks: 252, 54 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 55x136, away
+    window: asked 971,0, is 971,0, 51x136, away
     in the bar:
     battery: 64

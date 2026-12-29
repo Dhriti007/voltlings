@@ -1,9 +1,9 @@
 
-===== 0.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+===== 0.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 25, 46 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 23, 63 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -12,18 +12,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
 ===== 1.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 26, 44 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 24, 61 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -32,18 +32,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
 ===== 1.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 26, 44 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 24, 61 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -52,18 +52,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 1.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+===== 1.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 27, 43 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 25, 58 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -72,18 +72,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 2.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+===== 2.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 27, 43 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 25, 58 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -92,18 +92,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
 ===== 2.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 28, 41 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 26, 56 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -112,18 +112,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
 ===== 3.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 28, 41 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 26, 56 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -132,18 +132,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 3.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+===== 3.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 29, 40 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 27, 54 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -152,18 +152,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 3.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+===== 4.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 29, 40 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 27, 54 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -172,18 +172,18 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."
     battery: 45, charging
 
 ===== 4.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
+SERVICE io.github.dhriti007.voltlings/.HeroService 26f4d1a pid=6120
   Client:
-    Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 30, 39 ms each
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: on, looks: 28, 52 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -192,8 +192,8 @@ SERVICE io.github.dhriti007.voltlings/.HeroService ce6b47 pid=5787
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][193,83] "12:20 PM"
-      - [193,10][254,76] "Android System notification: Serial console enabled"
+      clock [77,3][171,83] "2:52 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
       mobile_combo [924,12][965,73] "Phone three bars."
       battery [982,3][1003,83] "Battery charging, 45 percent."

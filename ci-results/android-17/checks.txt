@@ -1,5 +1,6 @@
 # Android 17 (API 37), sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
-# adb root: , WebView com.google.android.webview, 145.0.7632.218
+# adb root: Error: Command failed: adb root
+adb: unable to connect for root: closed, WebView com.google.android.webview, 145.0.7632.218
 
 PASS  it installs
 PASS  it asks for no permission at all
@@ -8,10 +9,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService a6443cd pid=4482 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 4, 21 ms each
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.6.0 (601)
+    state: on, looks: 5, 52 ms each
     icon: by name [935,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -23,10 +24,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][147,63]
-          clock [11,2][147,60] "12:20 PM"
-          - [147,0][147,63] hidden
-           - [147,0][147,0] hidden
+         status_bar_start_side_content [11,0][126,63]
+          clock [11,2][126,60] "2:49 PM"
+          - [126,0][126,63] hidden
+           - [126,0][126,0] hidden
          system_icons [799,2][1016,60]
           mobile_combo [807,2][868,60] "T-Mobile, signal full."
           wifi_signal [876,15][919,47] "Wifi signal full."
@@ -36,6 +37,8 @@ SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
              - [935,14][998,48] "Battery 64 percent."
     battery: 64
 
+PASS  the details name the version of the app
+PASS  only the items for screen readers are asked for
 PASS  the hero is on the icon
 PASS  the icon was found by its name
 PASS  the window is where it should be
@@ -57,10 +60,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService a6443cd pid=4482 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 72, 24 ms each
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.6.0 (601)
+    state: on, looks: 78, 30 ms each
     icon: by name [2255,14][2325,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 0, density 2.625
@@ -72,11 +75,11 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537
       - [0,0][2400,63]
        - [0,0][2400,63] hidden
         status_bar [0,0][2400,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] "12:21 PM"
-          - [147,0][205,63] "Android System notification: "
-          - [147,0][147,63] hidden
-           - [147,0][147,0] hidden
+         status_bar_start_side_content [11,0][184,63]
+          clock [11,2][126,60] "2:50 PM"
+          - [126,0][184,63] "Android System notification: "
+          - [126,0][126,63] hidden
+           - [126,0][126,0] hidden
          system_icons [2119,2][2336,60]
           mobile_combo [2127,2][2188,60] "T-Mobile, two bars."
           wifi_signal [2196,15][2239,47] "Wifi signal full."
@@ -95,10 +98,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService a6443cd pid=4482 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 151, 63 ms each
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.6.0 (601)
+    state: on, looks: 158, 69 ms each
     icon: by description [877,14][940,48] gaps 16 -1
     panel open: false, bar seen: false
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -112,7 +115,7 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537
       - [0,0][1080,2400]
      keyguard_carrier_text [42,0][699,63]
      system_icons [741,2][958,60]
-      mobile_combo [749,2][810,60] "T-Mobile, one bar."
+      mobile_combo [749,2][810,60] "T-Mobile, signal full."
       wifi_signal [818,15][861,47] "Wifi signal full."
       - [877,14][947,48]
        - [877,14][947,48]
@@ -125,10 +128,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService a6443cd pid=4482 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 163, 64 ms each
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.6.0 (601)
+    state: on, looks: 170, 70 ms each
     icon: by name [935,14][1005,48] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -140,11 +143,11 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] "12:21 PM"
-          - [147,0][205,63] "Android System notification: "
-          - [147,0][147,63] hidden
-           - [147,0][147,0] hidden
+         status_bar_start_side_content [11,0][184,63]
+          clock [11,2][126,60] "2:51 PM"
+          - [126,0][184,63] "Android System notification: "
+          - [126,0][126,63] hidden
+           - [126,0][126,0] hidden
          system_icons [799,2][1016,60]
           mobile_combo [807,2][868,60] "T-Mobile, signal full."
           wifi_signal [876,15][919,47] "Wifi signal full."
@@ -158,15 +161,15 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService e09c430 pid=4537 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService a6443cd pid=4482 user=0
   Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 239, 49 ms each
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.6.0 (601)
+    state: aside, looks: 249, 53 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 911,0, is 911,0, 110x71, away
+    window: asked 911,0, is 911,0, 118x71, away
     in the bar:
     battery: 64
 
@@ -179,10 +182,10 @@ PASS  bigger display size: on the icon
 PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 339, 51 ms each; memory TOTAL    62216    20596    16592        0   224212    21932    13009     4921
+        looks: 351, 55 ms each; memory TOTAL    67749    20684    20544        0   231016    21410    13143     4600
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL     9948     6068       52        0   132280    16544     9627     2443
+        memory without the app's page: TOTAL     9917     6040       52        0   132032    16550     9697     2405
 
 all passed

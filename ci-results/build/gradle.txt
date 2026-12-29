@@ -16,29 +16,26 @@ Daemon will be stopped at the end of the build
 Calculating task graph as no cached configuration is available for tasks: assembleRelease lintRelease
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
-> Task :app:preReleaseUnitTestBuild UP-TO-DATE
-> Task :app:checkReleaseDuplicateClasses
-> Task :app:extractProguardFiles
-> Task :app:releaseWebFiles
-> Task :app:mergeReleaseJniLibFolders
-> Task :app:checkReleaseAarMetadata
 > Task :app:javaPreCompileRelease
-> Task :app:generateReleaseResValues
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:releaseWebFiles
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:generateReleaseResValues
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:checkReleaseAarMetadata
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:processReleaseNavigationResources
 > Task :app:createReleaseCompatibleScreenManifests
-> Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:generateReleaseResources
-> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:extractDeepLinksRelease
+> Task :app:compileReleaseNavigationResources
 > Task :app:packageReleaseResources
-> Task :app:processReleaseMainManifest
-> Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
+> Task :app:processReleaseMainManifest
 > Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
@@ -47,11 +44,14 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
-> Task :app:processReleaseJavaRes NO-SOURCE
-> Task :app:compileReleaseNavigationResources
-> Task :app:mergeReleaseResources
+> Task :app:extractProguardFiles
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseJavaResource
 > Task :app:parseReleaseLocalResources
 > Task :app:processReleaseResources
@@ -61,8 +61,8 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:generateReleaseLintReportModel
 > Task :app:generateReleaseLintVitalReportModel
+> Task :app:generateReleaseLintReportModel
 > Task :app:bundleReleaseClassesToCompileJar
 > Task :app:generateReleaseUnitTestLintModel
 > Task :app:dexBuilderRelease
@@ -98,6 +98,6 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
 
 [Incubating] Problems report is available at: file:///home/runner/work/voltlings/voltlings/android/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 43s
+BUILD SUCCESSFUL in 49s
 48 actionable tasks: 48 executed
 Configuration cache entry stored.
