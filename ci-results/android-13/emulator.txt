@@ -1,16 +1,9 @@
-INFO         | Sending adb public key [QAAAAHWYMrQjiNvQdLZQwosKNmT6tCjtc/5EJi3as3Cxed1jpTzKx5Hvyz8T1WnhMHprHi/RQ9n93VCnDHDoP9N3fdiOab2C3xZBhjNLsTx7FTWSLFcRR2US/vhHlSDSTl2bvXPde9VsZVyferpZk3OE3355++zvShjnCJi5fdvOixoh7S69+YLW5w17Kd1fADwz6edUdF0T1uCRG0eAxwuOrVECgi9iLNYtQRKcKvV3Y86e9qr74EO6GLR9dxLETj4eA7mWhqe7AyuJiKy39bIrxAK8t67ylBx9pjNAOgujK0bHxcPc8dhqRXOgFc2gCDbMeVym4Xf+pknCNnkrtN38V3tsee+ekHeA2evUw6/0FEcMWV1EKeuFjmTVvBFecptm/dU0DPWNjPHEdqT26CJQQEASbMslurA4vjAMn7ljcw4Tl+B1TprkvTL5zT0twkD5QDr7O9WLP0PyNEKo40O1zZFdSaG78oTcIMN0IL6F4qGD5q7oKO1BdvU/x/T/ClzUozE+c2NLQc9aeXJwE6w0Nu37unuTemqbOKACBV36gIYQHOgD4EUEztxYO1TVL38sR9DvPBMBX58CWHBUhR/VefAtb1Cta3O45JInRmuQvzdTBZj90fX1Wpz5ufjX0LtqpugZDDHO2iYbB0tWeyWInJ/EQD0ACyH5FsnO+GpQbCNTr4x/igEAAQA= runner@unknown]
-INFO         | Userspace boot properties:
-INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
-INFO         |   androidboot.dalvik.vm.heapsize=576m
-INFO         |   androidboot.debug.hwui.renderer=skiagl
-INFO         |   androidboot.debug.sf.nobootanimation=1
-INFO         |   androidboot.hardware=ranchu
 INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAHWYMrQjiNvQdLZQwosKNmT6tCjtc/5EJi3as3Cxed1jpTzKx5Hvyz8T1WnhMHprHi/RQ9n93VCnDHDoP9N3fdiOab2C3xZBhjNLsTx7FTWSLFcRR2US/vhHlSDSTl2bvXPde9VsZVyferpZk3OE3355++zvShjnCJi5fdvOixoh7S69+YLW5w17Kd1fADwz6edUdF0T1uCRG0eAxwuOrVECgi9iLNYtQRKcKvV3Y86e9qr74EO6GLR9dxLETj4eA7mWhqe7AyuJiKy39bIrxAK8t67ylBx9pjNAOgujK0bHxcPc8dhqRXOgFc2gCDbMeVym4Xf+pknCNnkrtN38V3tsee+ekHeA2evUw6/0FEcMWV1EKeuFjmTVvBFecptm/dU0DPWNjPHEdqT26CJQQEASbMslurA4vjAMn7ljcw4Tl+B1TprkvTL5zT0twkD5QDr7O9WLP0PyNEKo40O1zZFdSaG78oTcIMN0IL6F4qGD5q7oKO1BdvU/x/T/ClzUozE+c2NLQc9aeXJwE6w0Nu37unuTemqbOKACBV36gIYQHOgD4EUEztxYO1TVL38sR9DvPBMBX58CWHBUhR/VefAtb1Cta3O45JInRmuQvzdTBZj90fX1Wpz5ufjX0LtqpugZDDHO2iYbB0tWeyWInJ/EQD0ACyH5FsnO+GpQbCNTr4x/igEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAABfRArBZieAPHyMhMkm8v5uMY6LoUb8Givk13am7TSmiqchB8GPzicXSfiTVRALb/00xn6CA1za8KbXbyD+EfeaOjlfr95dIu6WBWCmVZ7y2ImZO8OwOQS4X/nKHWiosawxuZL01r09toNZqRIGjYa1qLqGDNjo5tBRXLxdcs+0p02QZZiKMAxgbzhqOsK50ilg7yXbVKnru8T5XBovbjsP/0wUVlv0GWX05GaGzoH4mfeQRfzbMtTNgEkOI/H+B+ewHmW987eEq+G3JwAAU2asAfaX5LLJEKsVIQVdQoM99Kd8g2uYJfHwqdWqkEeOn8ZWi3FUfLmhxoWuamATCKDn5qWfgyDVthu/kA1X2otpUNyK9GOTtNnl2YLVDWv85EXjqIM18RHXkBZsm9O+rq6lp/yYrhT/tiEjAVyzgCctI5qeiDCVdtVSXR9RaAK3oD/xzrC6GGE7Qu2F9JSciVJpcOc3Y0Yt3EK0DaaPM1b+Cm2bFZ+2Wne02RWz9xgebJLtTrLF/Daea0Zjv0Q2LmUym2AkJQW+r9RViqFMJlnaasFBd6rBAaLA5QVIUvjEBCU8BHnFXrAEPg5o3KWYVKj5hy4TA9KtuIDLfrwRPd3cmchVLJentRt7ng5PBfaoyPbcGdU9/OIrVRT+Iy1C+Il5wo2B6AUnQHmvhSyTbqr1yx2HLzQEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -29,15 +22,15 @@ INFO         |   androidboot.vbmeta.digest=cc2acf6c582b63336b71fe51ed136e1a7a577
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6592
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f4697401000 as it is in the protected range from 0x7f4597400000 to 0x7f4697600000
+WARNING: cannnot unmap ptr 0x7f7138c01000 as it is in the protected range from 0x7f7038c00000 to 0x7f7138e00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3331/jwks/15171185-85a9-4fe2-83e4-7945a184ff61/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3331/jwks/15171185-85a9-4fe2-83e4-7945a184ff61 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3499/jwks/4c20b636-1af2-4e1b-8f1d-da54be1cec49/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3499/jwks/4c20b636-1af2-4e1b-8f1d-da54be1cec49 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3331.ini
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3499.ini
 INFO         | Successfully initialized netsim WiFi
 INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
@@ -46,15 +39,22 @@ INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 81937 ms
+INFO         | Boot completed in 47238 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | bad color buffer handle 394
-ERROR        | bad color buffer handle 432
-INFO         | Created VkInstance:0x55691f012000 for application:'Chromium' engine:''.
-INFO         | Created VkDevice:0x556942e12010 for application:'Chromium' instance:0x55691f012000. ASTC emulation:on CPU decoding:off. Protected memory:off
-INFO         | Destroyed VkDevice:0x556942e12010
-INFO         | Destroyed VkInstance:0x55691f012000 for application:'Chromium' engine:''.
-INFO         | Boot completed in 25861 ms
+ERROR        | Failed to find ColorBuffer: 272
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | bad color buffer handle 384
+INFO         | Created VkInstance:0x5619bc1a1000 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0x561a05432010 for application:'Chromium' instance:0x5619bc1a1000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Destroyed VkDevice:0x561a05432010
+INFO         | Destroyed VkInstance:0x5619bc1a1000 for application:'Chromium' engine:''.
+INFO         | Boot completed in 30864 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'Broadcasting: Intent { act=com.android.emulator.multidisplay.START flg=0x400000 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }'
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: 'adb: device offline'

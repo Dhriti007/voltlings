@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 4, 17 ms each
+    state: on, looks: 5, 8 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -20,10 +20,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:12 PM"
-      - [171,3][232,83] "Android System notification: Serial console enabled"
-      wifi_combo [876,12][924,73] "Wifi signal full."
-      mobile_combo [924,12][965,73] "Phone three bars."
+      clock [77,3][171,83] "4:23 PM"
+      - [171,10][232,76] "Android System notification: Serial console enabled"
+      mobile_combo [870,12][965,73] "Phone three bars."
+       mobile_type [870,22][924,63] "LTE"
       battery [982,3][1003,83] "Battery 64 percent."
     battery: 64
 
@@ -48,10 +48,10 @@ PASS  it says when a battery has no room
 PASS  the page follows the choice
 PASS  fine-tuning moves the hero
 
-in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 71, 24 ms each
+    state: aside, looks: 68, 19 ms each
     icon: not in view
     panel open: false, bar seen: false, Android says the bar is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -64,10 +64,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 82, 29 ms each
+    state: on, looks: 78, 23 ms each
     icon: by name [2050,3][2071,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 2280x1080, bar 83, corner 0, density 2.75
@@ -76,11 +76,11 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
     in the bar:
     - [0,0][2280,83]
      status_bar [0,0][2148,83]
-      clock [77,3][171,83] "4:13 PM"
+      clock [77,3][171,83] "4:24 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
-      - [232,3][293,83] "Android System notification: Serial console enabled"
-      wifi_combo [1944,12][1992,73] "Wifi signal full."
-      mobile_combo [1992,12][2033,73] "Phone three bars."
+      - [232,10][293,76] "Android System notification: Serial console enabled"
+      mobile_combo [1938,12][2033,73] "Phone three bars."
+       mobile_type [1938,22][1992,63] "LTE"
       battery [2050,3][2071,83] "Battery 64 percent."
     battery: 64
 
@@ -93,10 +93,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 157, 54 ms each
+    state: on, looks: 150, 39 ms each
     icon: by name [993,0][1014,110] gaps 17 -1
     panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -105,9 +105,9 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
     in the bar:
     - [0,0][1080,2280]
      notification_panel [0,0][1080,2280]
-      keyguard_carrier_text [99,0][843,110]
-      wifi_combo [887,24][935,85] "Wifi signal full."
-      mobile_combo [935,24][976,85] "Phone three bars."
+      keyguard_carrier_text [99,0][837,110]
+      mobile_combo [881,24][976,85] "Phone three bars."
+       mobile_type [881,34][935,75] "LTE"
       battery [993,0][1014,110] "Battery 64 percent."
      lock_icon [482,121][598,237] "Unlock"
     battery: 64
@@ -115,10 +115,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 177, 55 ms each
+    state: on, looks: 170, 45 ms each
     icon: by name [898,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -127,11 +127,11 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:13 PM"
+      clock [77,3][171,83] "4:25 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
-      wifi_combo [792,12][840,73] "Wifi signal full."
-      mobile_combo [840,12][881,73] "Phone three bars."
+      mobile_combo [786,12][881,73] "Phone three bars."
+       mobile_type [786,22][840,63] "LTE"
       battery [898,3][1003,83] "Battery 64 percent."
     battery: 64
 
@@ -139,10 +139,10 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 15ec79 pid=6079
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 5669d1c pid=5642
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 199, 53 ms each
+    state: aside, looks: 192, 43 ms each
     icon: not in view
     panel open: false, bar seen: false, Android says the bar is hidden
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -162,10 +162,10 @@ PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  it never asked for more than the items for screen readers
 PASS  at rest it does nothing
-        looks: 271, 72 ms each; memory TOTAL    85244    37496    42008        0    85244    46718    31362    11230
+        looks: 260, 54 ms each; memory TOTAL    82635    34996    42032        0    82635    47226    31609    11387
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    19482    14960       20        0    19482    24095    16788     3223
+        memory without the app's page: TOTAL    19360    14768       20        0    19360    24084    16794     3222
 
 all passed

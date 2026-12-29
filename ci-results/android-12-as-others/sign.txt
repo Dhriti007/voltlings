@@ -1,0 +1,177 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 275, 35 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83] hidden
+          clock [77,3][171,83] hidden "4:25 PM"
+          notification_icon_area [171,3][540,83] hidden
+           notification_icon_area_inner [171,3][540,83] hidden
+            notificationIcons [171,3][540,83] hidden
+             - [171,3][232,83] hidden "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] hidden "Android System notification: Serial console enabled"
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+       notification_lights_out [55,0][116,83]
+     container [0,0][1080,83]
+      privacy_chip [794,10][1058,76] "Applications are using your camera."
+       icons_container [849,10][1003,76]
+        - [904,21][948,65]
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 289, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 298, 33 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 306, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 309, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 315, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 315, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 316, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 317, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 317, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 317, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 317, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    battery: 64

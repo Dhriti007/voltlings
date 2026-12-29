@@ -1,150 +1,150 @@
-12-29 16:12:59.193   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:12:59.234   496  1751 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:02.793   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x41b4d18
-12-29 16:13:02.793   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:03.161   496  1863 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:03.279   496  1863 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x41b4d18
-12-29 16:13:03.405   496   532 I WindowManager: Screen frozen for +725ms due to Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:13:06.335   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x41b4d18
-12-29 16:13:06.335   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.349   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.431   496  2166 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.498   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.504   496  1792 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.524   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.588   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.654   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.691   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.721   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.734   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.760   496  1138 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.802   496  2166 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.877   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:06.879   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{3d88f00 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x133f44c
-12-29 16:13:07.354   496   532 I WindowManager: Screen frozen for +1s122ms due to Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:13:07.904  6079  6143 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:13:08.800   496  2176 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:13:12.109   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x41b4d18
-12-29 16:13:12.109   496   531 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.144   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.246   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.327   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.422   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.437   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.469   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.490   496  2176 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.505   496  2176 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.587   496  3790 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.598   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:12.603   496   532 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{f8c1bf3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x1491d17
-12-29 16:13:13.140   496   532 I WindowManager: Screen frozen for +1s107ms due to Window{fb0d465 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:13:13.437  6079  6144 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:13:17.124  6975  6975 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:17.125  6975  6975 I AndroidRuntime: Using default boot image
-12-29 16:13:17.125  6975  6975 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:17.176  6975  6975 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:17.179  6975  6975 D AndroidRuntime: Shutting down VM
-12-29 16:13:18.532  6079  6097 I chatty  : uid=10167(io.github.dhriti007.voltlings) identical 1 line
-12-29 16:13:25.461  7095  7095 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:25.462  7095  7095 I AndroidRuntime: Using default boot image
-12-29 16:13:25.462  7095  7095 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:25.511  7095  7095 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:25.516  7095  7095 D AndroidRuntime: Shutting down VM
-12-29 16:13:28.562  7122  7122 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:28.563  7122  7122 I AndroidRuntime: Using default boot image
-12-29 16:13:28.563  7122  7122 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:28.611  7122  7122 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:28.613  7122  7122 D AndroidRuntime: Shutting down VM
-12-29 16:13:31.657  7148  7148 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:31.659  7148  7148 I AndroidRuntime: Using default boot image
-12-29 16:13:31.659  7148  7148 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:31.710  7148  7148 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:31.711  7148  7148 D AndroidRuntime: Shutting down VM
-12-29 16:13:33.090  7168  7168 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:33.091  7168  7168 I AndroidRuntime: Using default boot image
-12-29 16:13:33.091  7168  7168 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:33.140  7168  7168 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
-12-29 16:13:33.456  7168  7168 D AndroidRuntime: Shutting down VM
-12-29 16:13:33.928  7189  7189 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:33.929  7189  7189 I AndroidRuntime: Using default boot image
-12-29 16:13:33.929  7189  7189 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:33.979  7189  7189 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:33.985  7189  7189 D AndroidRuntime: Shutting down VM
-12-29 16:13:37.005  7208  7208 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:37.007  7208  7208 I AndroidRuntime: Using default boot image
-12-29 16:13:37.007  7208  7208 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:37.055  7208  7208 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:37.066  7208  7208 D AndroidRuntime: Shutting down VM
-12-29 16:13:41.348  7243  7243 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:41.349  7243  7243 I AndroidRuntime: Using default boot image
-12-29 16:13:41.349  7243  7243 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:41.398  7243  7243 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:41.402  7243  7243 D AndroidRuntime: Shutting down VM
-12-29 16:13:44.354  7264  7264 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:44.355  7264  7264 I AndroidRuntime: Using default boot image
-12-29 16:13:44.355  7264  7264 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:44.407  7264  7264 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:44.418  7264  7264 D AndroidRuntime: Shutting down VM
-12-29 16:13:45.076  7282  7282 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:45.078  7282  7282 I AndroidRuntime: Using default boot image
-12-29 16:13:45.078  7282  7282 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:45.146  7282  7282 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:45.150  7282  7282 D AndroidRuntime: Shutting down VM
-12-29 16:13:48.174  7300  7300 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:48.176  7300  7300 I AndroidRuntime: Using default boot image
-12-29 16:13:48.176  7300  7300 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:48.231  7300  7300 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
-12-29 16:13:48.371  7300  7300 D AndroidRuntime: Shutting down VM
-12-29 16:13:48.840  7338  7338 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:13:48.841  7338  7338 I AndroidRuntime: Using default boot image
-12-29 16:13:48.841  7338  7338 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:13:48.890  7338  7338 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:13:48.893  7338  7338 D AndroidRuntime: Shutting down VM
-12-29 16:14:00.320  7537  7537 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:14:00.321  7537  7537 I AndroidRuntime: Using default boot image
-12-29 16:14:00.321  7537  7537 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:14:00.370  7537  7537 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:14:00.373  7537  7537 D AndroidRuntime: Shutting down VM
-12-29 16:14:30.456  7683  7683 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:14:30.458  7683  7683 I AndroidRuntime: Using default boot image
-12-29 16:14:30.458  7683  7683 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:14:30.911  7683  7683 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:14:30.920  7683  7683 D AndroidRuntime: Shutting down VM
-12-29 16:14:48.887  8079  8079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:14:48.889  8079  8079 I AndroidRuntime: Using default boot image
-12-29 16:14:48.889  8079  8079 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:14:48.971  8079  8079 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:14:48.988  8079  8079 D AndroidRuntime: Shutting down VM
-12-29 16:14:56.535   496  1603 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0xd0278af
-12-29 16:15:01.365   496  1870 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{5d36921 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0xd0278af
-12-29 16:15:07.289   496   633 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:15:07.580   496   538 I ActivityManager: Start proc 8183:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
-12-29 16:15:07.683   496   536 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.dhriti007.voltlings/601/io.github.dhriti007.voltlings.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 16:15:07.710   496   536 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +389ms
-12-29 16:15:08.873  6079  6144 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:15:18.927  8346  8346 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:15:18.928  8346  8346 I AndroidRuntime: Using default boot image
-12-29 16:15:18.928  8346  8346 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:15:18.984  8346  8346 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:15:18.989  8346  8346 D AndroidRuntime: Shutting down VM
-12-29 16:15:22.259   496   524 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:15:22.670   496   536 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.dhriti007.voltlings/601/io.github.dhriti007.voltlings.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
-12-29 16:15:26.469  8398  8398 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:15:26.470  8398  8398 I AndroidRuntime: Using default boot image
-12-29 16:15:26.470  8398  8398 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:15:26.518  8398  8398 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:15:26.522  8398  8398 D AndroidRuntime: Shutting down VM
-12-29 16:15:29.013  8416  8416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:15:29.014  8416  8416 I AndroidRuntime: Using default boot image
-12-29 16:15:29.014  8416  8416 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:15:29.063  8416  8416 D AndroidRuntime: Calling main entry com.android.commands.input.Input
-12-29 16:15:29.065  8416  8416 D AndroidRuntime: Shutting down VM
-12-29 16:15:53.626  6079  6097 I chatty  : uid=10167(io.github.dhriti007.voltlings) identical 1 line
-12-29 16:15:53.677   496   587 W InputDispatcher: channel '5d36921 Voltlings battery hero (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
-12-29 16:15:53.677   496   587 E InputDispatcher: channel '5d36921 Voltlings battery hero (server)' ~ Channel is unrecoverably broken and will be disposed!
-12-29 16:15:53.678   496   633 I ActivityManager: Process io.github.dhriti007.voltlings (pid 6079) has died: vis BFGS
-12-29 16:15:53.679   496  1919 I WindowManager: WIN DEATH: Window{20796ac u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:15:53.679   496  1919 W InputDispatcher: Attempted to unregister already unregistered input channel '20796ac io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (server)'
-12-29 16:15:53.680   496  1750 W InputDispatcher: Attempted to unregister already unregistered input channel '5d36921 Voltlings battery hero (server)'
-12-29 16:15:53.682   496   633 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
-12-29 16:15:54.689   496   538 I ActivityManager: Start proc 8463:io.github.dhriti007.voltlings/u0a167 for service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
+12-29 16:24:08.824  6313  6313 D AndroidRuntime: Shutting down VM
+12-29 16:24:09.787   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:09.787   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:10.038   496  3432 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:10.202   496  3749 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:10.359   496   530 I WindowManager: Screen frozen for +720ms due to Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:24:13.093   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:13.093   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:13.278   496   965 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:13.320   496  5061 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:13.455   496   530 I WindowManager: Screen frozen for +441ms due to Window{2318850 u0 Voltlings battery hero}
+12-29 16:24:16.600   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:16.600   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.601   496   965 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.606   496   965 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.681   496   630 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.697   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.707   496   630 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.786   496   630 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.790   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:16.793   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2b7df8 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0xbddfa0f
+12-29 16:24:17.029   496   530 I WindowManager: Screen frozen for +476ms due to Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:24:17.520  5642  5682 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:24:19.096   496   630 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:24:22.226   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0x66e136e
+12-29 16:24:22.226   496   529 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.238   496   630 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.308   496   630 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.318   496   965 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.385   496   965 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.420   496  5061 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.427   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.441   496  5061 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.476   496  5061 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.541   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.549   496   530 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{b26c362 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}, surfaceController Surface(name=io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity)/@0x77c917d
+12-29 16:24:22.919   496   530 I WindowManager: Screen frozen for +747ms due to Window{c7122c4 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:24:23.110  5642  5692 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:24:27.366  6466  6466 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:27.370  6466  6466 I AndroidRuntime: Using default boot image
+12-29 16:24:27.370  6466  6466 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:27.479  6466  6466 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:27.488  6466  6466 D AndroidRuntime: Shutting down VM
+12-29 16:24:33.847  5642  5656 I chatty  : uid=10167(io.github.dhriti007.voltlings) identical 1 line
+12-29 16:24:34.807  6533  6533 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:34.808  6533  6533 I AndroidRuntime: Using default boot image
+12-29 16:24:34.809  6533  6533 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:34.848  6533  6533 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:34.851  6533  6533 D AndroidRuntime: Shutting down VM
+12-29 16:24:37.876  6563  6563 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:37.877  6563  6563 I AndroidRuntime: Using default boot image
+12-29 16:24:37.877  6563  6563 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:37.915  6563  6563 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:37.939  6563  6563 D AndroidRuntime: Shutting down VM
+12-29 16:24:40.989  6589  6589 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:40.990  6589  6589 I AndroidRuntime: Using default boot image
+12-29 16:24:40.990  6589  6589 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:41.028  6589  6589 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:41.029  6589  6589 D AndroidRuntime: Shutting down VM
+12-29 16:24:42.390  6607  6607 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:42.391  6607  6607 I AndroidRuntime: Using default boot image
+12-29 16:24:42.391  6607  6607 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:42.429  6607  6607 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:24:42.769  6607  6607 D AndroidRuntime: Shutting down VM
+12-29 16:24:43.225  6628  6628 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:43.226  6628  6628 I AndroidRuntime: Using default boot image
+12-29 16:24:43.226  6628  6628 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:43.263  6628  6628 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:43.266  6628  6628 D AndroidRuntime: Shutting down VM
+12-29 16:24:46.277  6646  6646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:46.278  6646  6646 I AndroidRuntime: Using default boot image
+12-29 16:24:46.278  6646  6646 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:46.316  6646  6646 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:46.325  6646  6646 D AndroidRuntime: Shutting down VM
+12-29 16:24:50.298  6679  6679 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:50.299  6679  6679 I AndroidRuntime: Using default boot image
+12-29 16:24:50.299  6679  6679 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:50.337  6679  6679 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:50.341  6679  6679 D AndroidRuntime: Shutting down VM
+12-29 16:24:53.211  6700  6700 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:53.212  6700  6700 I AndroidRuntime: Using default boot image
+12-29 16:24:53.212  6700  6700 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:53.251  6700  6700 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:53.257  6700  6700 D AndroidRuntime: Shutting down VM
+12-29 16:24:53.760  6719  6719 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:53.761  6719  6719 I AndroidRuntime: Using default boot image
+12-29 16:24:53.761  6719  6719 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:53.872  6719  6719 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:53.886  6719  6719 D AndroidRuntime: Shutting down VM
+12-29 16:24:56.911  6742  6742 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:56.912  6742  6742 I AndroidRuntime: Using default boot image
+12-29 16:24:56.912  6742  6742 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:56.950  6742  6742 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:24:57.101  6742  6742 D AndroidRuntime: Shutting down VM
+12-29 16:24:57.565  6780  6780 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:24:57.566  6780  6780 I AndroidRuntime: Using default boot image
+12-29 16:24:57.566  6780  6780 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:24:57.603  6780  6780 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:24:57.605  6780  6780 D AndroidRuntime: Shutting down VM
+12-29 16:25:08.699  6979  6979 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:25:08.700  6979  6979 I AndroidRuntime: Using default boot image
+12-29 16:25:08.700  6979  6979 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:25:08.736  6979  6979 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:25:08.739  6979  6979 D AndroidRuntime: Shutting down VM
+12-29 16:25:28.581  7123  7123 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:25:28.583  7123  7123 I AndroidRuntime: Using default boot image
+12-29 16:25:28.583  7123  7123 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:25:28.799  7123  7123 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:25:28.823  7123  7123 D AndroidRuntime: Shutting down VM
+12-29 16:25:44.455  7646  7646 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:25:44.457  7646  7646 I AndroidRuntime: Using default boot image
+12-29 16:25:44.457  7646  7646 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:25:44.688  7646  7646 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:25:44.691  7646  7646 D AndroidRuntime: Shutting down VM
+12-29 16:25:52.174   496  1720 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0xfe3d759
+12-29 16:25:56.769   496  1969 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0xfe3d759
+12-29 16:26:02.334   496   838 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:26:02.428   496   817 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{2318850 u0 Voltlings battery hero}, surfaceController Surface(name=Voltlings battery hero)/@0xc4941cd
+12-29 16:26:02.536   496   536 I ActivityManager: Start proc 7749:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
+12-29 16:26:02.679   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.dhriti007.voltlings/601/io.github.dhriti007.voltlings.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 16:26:02.680   496   534 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +340ms
+12-29 16:26:03.568  5642  5695 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:26:13.737  7924  7924 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:26:13.738  7924  7924 I AndroidRuntime: Using default boot image
+12-29 16:26:13.738  7924  7924 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:26:13.776  7924  7924 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:26:13.778  7924  7924 D AndroidRuntime: Shutting down VM
+12-29 16:26:16.669   496   524 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:26:16.798   496   534 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.dhriti007.voltlings/601/io.github.dhriti007.voltlings.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-29 16:26:20.610  7978  7978 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:26:20.611  7978  7978 I AndroidRuntime: Using default boot image
+12-29 16:26:20.611  7978  7978 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:26:20.646  7978  7978 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:26:20.648  7978  7978 D AndroidRuntime: Shutting down VM
+12-29 16:26:23.108  7996  7996 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:26:23.109  7996  7996 I AndroidRuntime: Using default boot image
+12-29 16:26:23.109  7996  7996 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:26:23.145  7996  7996 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-29 16:26:23.148  7996  7996 D AndroidRuntime: Shutting down VM
+12-29 16:26:47.581  5642  5656 I chatty  : uid=10167(io.github.dhriti007.voltlings) identical 1 line
+12-29 16:26:47.616   496   586 W InputDispatcher: channel '2318850 Voltlings battery hero (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-29 16:26:47.617   496   586 E InputDispatcher: channel '2318850 Voltlings battery hero (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-29 16:26:47.623   496  3297 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1 in 1000ms for connection
+12-29 16:26:47.624   496  1363 I WindowManager: WIN DEATH: Window{2318850 u0 Voltlings battery hero}
+12-29 16:26:47.624   496  1363 W InputDispatcher: Attempted to unregister already unregistered input channel '2318850 Voltlings battery hero (server)'
+12-29 16:26:47.637   496  1727 I WindowManager: WIN DEATH: Window{26f2973 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:26:47.637   496  1727 W InputDispatcher: Attempted to unregister already unregistered input channel '26f2973 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (server)'
+12-29 16:26:47.637   496   838 I ActivityManager: Process io.github.dhriti007.voltlings (pid 5642) has died: vis BFGS
+12-29 16:26:47.638   496   838 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
+12-29 16:26:48.643   496   536 I ActivityManager: Start proc 8044:io.github.dhriti007.voltlings/u0a167 for service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}

@@ -1,10 +1,14 @@
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
 INFO         |   androidboot.hardware=ranchu
 INFO         |   androidboot.hardware.gltransport=pipe
 INFO         |   androidboot.hardware.vulkan=ranchu
 INFO         |   androidboot.logcat=*:V
 INFO         |   androidboot.opengles.version=196608
 INFO         |   androidboot.qemu=1
-INFO         |   androidboot.qemu.adb.pubkey=QAAAAL9paZ/BeXTshpO9dPYjceItoQYGggB6n8gUg+AasACxd2p8MNhDgo9CEGZiPKzJy5faDb5t0UiWP3INR98RqiZM3bZjCwKDzhwQP84iL/VK86LegFTcMSLMkTWT32G8WtnfAoHOKBmlGIZJpJrE7noprQ39iDUn55vmrAdumEEoCxvA1GSdHWd/4cFvNmx3I/KBnleh0i8X7f1z5eqe9DurfCO6AvfGjombVypyv8OQ/XCR3tvp72o9YLaIzF8TzRXAyujKMnuEaYn9P+Ms22a40Zw9b5E1AkZuJMps03HdYO4q0O8wmKlu91SJ0BoxtbRrrJlvo9NXTnHLH/RGycUBEA/MG7FOGtL4ZFWRBjPuDs+a1ngJ7g3PCg9IK9x3OmPebI0APHiWjk+k5kuv0q8Yq1Sw5Qv3E9in3fWJTEUb7MOLPogA0NnSjF4YJRZPeTcuHrlB/uCvRpjJk31aFrqgAH44FJbc6/h95Duuz2hV9pdMa2Gqq4zD+l80vAxmd21zt+wxu3XVcCmixe6o/BsB0ABr6aiGkL0CAD2+Ptvmnbd1KJTrbGzD6NBilELiQjyzvOHigxn3vIQafzkdRqnGBLO98Ap6yFwA5nYOVHqJk+q9p4F0jqryeEBCxA4JjKykHJwDov1fxZZESnaxYpIo7DDCo76aZgBrpQ2z9OPuGwtaFQEAAQA= runner@unknown
+INFO         |   androidboot.qemu.adb.pubkey=QAAAAFOxLYclRb4Ophd85Jg1k77F4/gTqeZQDZCn/bZLZAn4jNo2JDnQA5ss3NRNCy+++KaFUijBVmre59Bhfx6fUs76MA/c9SOoFwEaRUVF/X7nvRHarPrvA9slKtY6jFTIkbPQ3mrrGJUAsNVq3UBVu5ZgYXGFtIgPzqMtAIYeZ3wnFXShWPeVsf4oGubv3quRxsyhs5Wn2g1lRhu53+7xLMDUiM3m1fz0aaiHTAfcZjDhbBU0BVpVmU8UFov2ZhlYZNJjAc1COxKdz+OevSzcnCYfLi9Ihy7dk+PggnGoyAcokZ2kuRCkndGfdY+qT917poyrLMnd2DbTe8PxLqWm8QTn1NOvbM4ZbExB595m63sAiIIVcqwbDM9Kv4WEA1XzzId+dBho5kUxiIsze4sHmDweeb/AHFczF0WK1S+ve+K89O886hACXMDI9NPo3LD15333rZQw33oxvHSeP7yZhtDoHlOQemMVX0x2Gv9sVkxyA5PM8V+CIDKLxKHvXQCvcHAxeu4QRq6vWoBkXGvqOEWTlrvvX0VOBXNKQLgUVIKaPwVfApXk320ABHdUzTyhdmbwCFgM8OlEDWkjkkIGoKOFi2ihWWHmTR7dv0yi44908OPP8T3WfO/Pt4LbMv+SdsTNZ2JRAuvATklCYLZkmHFg2NRk2FqaJPxrwu0hVaYcGtVjBwEAAQA= runner@unknown
 INFO         |   androidboot.qemu.avd_name=phone
 INFO         |   androidboot.qemu.camera_hq_edge_processing=0
 INFO         |   androidboot.qemu.camera_protocol_ver=1
@@ -23,26 +27,26 @@ INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e0
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f74b5001000 as it is in the protected range from 0x7f73b5000000 to 0x7f74b5200000
+WARNING: cannnot unmap ptr 0x7f2762a01000 as it is in the protected range from 0x7f2662a00000 to 0x7f2762c00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3541/jwks/827693b2-8e62-4600-b5cf-dcf704dbdca1/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3541/jwks/827693b2-8e62-4600-b5cf-dcf704dbdca1 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3273/jwks/892e82d5-9c02-493e-80c2-593b9263ce92/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3273/jwks/892e82d5-9c02-493e-80c2-593b9263ce92 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3541.ini
-INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3273.ini
 INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 37601 ms
+INFO         | Boot completed in 32972 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-INFO         | Created VkInstance:0x559669940000 for application:'Chromium' engine:''.
+INFO         | Created VkInstance:0x56052577a000 for application:'Chromium' engine:''.
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
@@ -51,10 +55,6 @@ INFO         | Created VkInstance:0x559669940000 for application:'Chromium' engi
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Destroyed VkInstance:0x559669940000 for application:'Chromium' engine:''.
-INFO         | Boot completed in 39443 ms
+INFO         | Destroyed VkInstance:0x56052577a000 for application:'Chromium' engine:''.
+INFO         | Boot completed in 28542 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: ''
-WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_6 ' failed: ''
-ERROR        | Failed to find ColorBuffer: 834
-ERROR        | Failed to bind to texture: invalid color buffer.

@@ -1,0 +1,79 @@
+12-29 16:22:31.794  4949  4964 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:23:39.044   526   592 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.dhriti007.voltlings token=1 restoreSet=0
+12-29 16:23:39.058  1488  1488 I MediaProvider: Invalidating LocalCallingIdentity cache for package io.github.dhriti007.voltlings. Reason: package android.intent.action.PACKAGE_ADDED
+12-29 16:23:39.067   526   571 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-29 16:23:39.067   526   571 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-29 16:23:39.067   526   571 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-29 16:23:39.067   526   571 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-29 16:23:39.067   526   571 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-29 16:23:39.071  1484  1484 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 (has extras) }
+12-29 16:23:39.079   751   751 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
+12-29 16:23:39.090   949   949 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
+12-29 16:23:39.139   526   560 D CompanionDeviceManagerService: onPackageModified(packageName = io.github.dhriti007.voltlings)
+12-29 16:23:39.142   751   751 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
+12-29 16:23:39.159   949   949 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
+12-29 16:23:39.226  5296  6245 I FontLog : Package io.github.dhriti007.voltlings has no metadata [CONTEXT service_id=132 ]
+12-29 16:23:39.226  5296  6245 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:23:39.227  5296  6245 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:io.github.dhriti007.voltlings flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-29 16:23:39.274  5296  6254 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:io.github.dhriti007.voltlings flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-29 16:23:39.302  5296  6254 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:io.github.dhriti007.voltlings flg=0x5000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-29 16:23:39.535   526  2023 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:23:39.538   763   814 D StartingSurfaceDrawer: addSplashScreen io.github.dhriti007.voltlings theme=7f050000 task=13 suggestType=1
+12-29 16:23:39.568   526   572 I ActivityManager: Start proc 6307:io.github.dhriti007.voltlings/u0a145 for pre-top-activity {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:23:39.793  6307  6307 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'
+12-29 16:23:39.912  6307  6330 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed_new"
+12-29 16:23:39.912  6307  6330 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed"
+12-29 16:23:39.933   526   572 I ActivityManager: Start proc 6333:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 16:23:40.418   526   560 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +879ms
+12-29 16:23:40.889   526   811 W InputManager-JNI: Input channel object 'bad2479 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:23:40.891  6307  6354 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:24:20.005   526  2006 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:24:20.007   763   814 D StartingSurfaceDrawer: addSplashScreen io.github.dhriti007.voltlings theme=7f050000 task=13 suggestType=3
+12-29 16:24:20.731   526  2006 W InputManager-JNI: Input channel object '9ec8149 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:24:39.291   526  1945 I WindowManager: finishDrawing of orientation change: Window{4d6c990 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 294ms
+12-29 16:24:39.291   526  1945 I WindowManager: finishDrawing of orientation change: Window{5d2608 u0 Voltlings watcher} 295ms
+12-29 16:24:39.307   526   564 I WindowManager: Screen frozen for +371ms due to Window{4d6c990 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:24:40.194   526  2006 I WindowManager: finishDrawing of orientation change: Window{b7bb923 u0 Voltlings battery hero} 1198ms
+12-29 16:24:42.671   526  1058 I WindowManager: finishDrawing of orientation change: Window{b7bb923 u0 Voltlings battery hero} 229ms
+12-29 16:24:42.671   526  1058 I WindowManager: finishDrawing of orientation change: Window{4d6c990 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 229ms
+12-29 16:24:42.678   526   564 I WindowManager: Screen frozen for +297ms due to Window{4d6c990 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:24:43.046   526  2006 I WindowManager: finishDrawing of orientation change: Window{5d2608 u0 Voltlings watcher} 603ms
+12-29 16:24:46.376   526  2008 W InputManager-JNI: Input channel object '4d6c990 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:24:46.535   526  1994 I WindowManager: finishDrawing of relaunch: Window{4792d74 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 561ms
+12-29 16:24:46.545   526   564 I WindowManager: Screen frozen for +602ms due to Window{b7bb923 u0 Voltlings battery hero}
+12-29 16:24:47.025  6307  6354 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:24:48.454   526  2008 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:24:52.005   526  2006 W InputManager-JNI: Input channel object '4792d74 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:24:52.292   526  2023 I WindowManager: finishDrawing of relaunch: Window{b99cbd9 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 603ms
+12-29 16:24:52.311   526   564 I WindowManager: Screen frozen for +717ms due to Window{b7bb923 u0 Voltlings battery hero}
+12-29 16:24:52.742  6307  6355 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:25:10.397  7318  7318 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:25:10.398  7318  7318 I AndroidRuntime: Using default boot image
+12-29 16:25:10.398  7318  7318 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:25:10.449  7318  7318 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:25:10.723  7318  7318 D AndroidRuntime: Shutting down VM
+12-29 16:25:22.715  7429  7429 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:25:22.717  7429  7429 I AndroidRuntime: Using default boot image
+12-29 16:25:22.717  7429  7429 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:25:22.769  7429  7429 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:25:22.891  7429  7429 D AndroidRuntime: Shutting down VM
+12-29 16:25:33.428   526   826 W InputManager-JNI: Input channel object 'b99cbd9 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:25:33.433   526   570 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 1813530)
+12-29 16:26:09.540  7952  7952 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:26:27.001   526   826 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:26:27.004   763   814 D StartingSurfaceDrawer: addSplashScreen io.github.dhriti007.voltlings theme=7f050000 task=18 suggestType=1
+12-29 16:26:27.165   526   572 I ActivityManager: Start proc 8416:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
+12-29 16:26:27.439   526   560 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +426ms
+12-29 16:26:27.860   526   811 W InputManager-JNI: Input channel object '751def3 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:26:28.108  6307  6355 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:26:40.573   526   811 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:27:10.734   526   644 I WindowManager: WIN DEATH: Window{5d2608 u0 Voltlings watcher}
+12-29 16:27:10.734   526   644 W InputManager-JNI: Input channel object '5d2608 Voltlings watcher (client)' was disposed without first being removed with the input manager!
+12-29 16:27:10.735   526  2006 I ActivityManager: Process io.github.dhriti007.voltlings (pid 6307) has died: vis BFGS
+12-29 16:27:10.740   526  2024 W InputManager-JNI: Input channel object 'b7bb923 Voltlings battery hero (client)' was disposed without first being removed with the input manager!
+12-29 16:27:10.741   526  1946 I WindowManager: WIN DEATH: Window{7306ae3 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:27:10.741   526  1946 W InputManager-JNI: Input channel object '7306ae3 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:27:10.742   526  2006 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
+12-29 16:27:10.769   526   570 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 117029361)
+12-29 16:27:11.748   526   572 I ActivityManager: Start proc 8703:io.github.dhriti007.voltlings/u0a145 for service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
+12-29 16:27:11.760  8703  8703 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'

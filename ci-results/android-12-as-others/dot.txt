@@ -1,0 +1,808 @@
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 344, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 351, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+      privacy_chip [794,10][1058,76] "Applications are using your camera and microphone."
+       icons_container [849,10][1003,76]
+        - [876,21][920,65]
+        - [931,21][975,65]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 354, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 357, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 359, 32 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 362, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:25 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 362, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 365, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 369, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 370, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 370, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 371, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 24
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64
+
+===== 25
+SERVICE io.github.dhriti007.voltlings/.HeroService 7ff6254 pid=6307 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 372, 31 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:26 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,3][232,83] "Android System notification: Configure physical keyboard"
+             - [232,3][293,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+     container [0,0][1080,83]
+    battery: 64

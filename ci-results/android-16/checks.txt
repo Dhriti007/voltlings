@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 6, 128 ms each
+    state: on, looks: 3, 23 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -20,9 +20,9 @@ SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      status_bar_start_side_content [0,1][162,128]
-       clock [0,43][104,86] "4:12 PM"
-       - [104,1][162,128] "Android System notification: "
+      status_bar_start_side_content [50,1][212,128]
+       clock [50,43][154,86] "4:24 PM"
+       - [154,1][212,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
        mobile_combo [930,35][969,93] "T-Mobile, signal full."
@@ -50,10 +50,10 @@ PASS  it says when a battery has no room
 PASS  the page follows the choice
 PASS  fine-tuning moves the hero
 
-in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 84, 77 ms each
+    state: aside, looks: 78, 66 ms each
     icon: not in view
     panel open: false, bar seen: false, Android says the bar is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -66,10 +66,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 94, 71 ms each
+    state: on, looks: 89, 63 ms each
     icon: by name [2305,15][2325,49] gaps 16 -1
     panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 28, density 2.625
@@ -79,7 +79,7 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405
     - [0,0][2400,63]
      status_bar [0,0][2400,63]
       status_bar_start_side_content [128,1][290,63]
-       clock [128,10][232,53] "4:14 PM"
+       clock [128,10][232,53] "4:25 PM"
        - [232,1][290,63] "Android System notification: "
       system_icons [2196,3][2336,61]
        wifi_signal [2211,12][2250,51] "Wifi signal full."
@@ -96,10 +96,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 160, 82 ms each
+    state: on, looks: 156, 73 ms each
     icon: by name [927,47][947,81] gaps 16 -1
     panel open: false, bar seen: false
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -122,10 +122,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 171, 86 ms each
+    state: on, looks: 167, 77 ms each
     icon: by name [905,42][1005,85] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -135,7 +135,7 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
       status_bar_start_side_content [50,1][212,128]
-       clock [50,43][154,86] "4:14 PM"
+       clock [50,43][154,86] "4:26 PM"
        - [154,1][212,128] "Android System notification: "
       system_icons [796,35][1016,93]
        wifi_signal [811,44][850,83] "Wifi signal full."
@@ -147,10 +147,10 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService eff2af6 pid=4405 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 91cdf3c pid=4477 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 250, 68 ms each
+    state: aside, looks: 250, 62 ms each
     icon: not in view
     panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -172,10 +172,10 @@ PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  it never asked for more than the items for screen readers
 PASS  at rest it does nothing
-        looks: 383, 70 ms each; memory TOTAL    60806    31944     5564        0   239860    38829    29068     4663
+        looks: 386, 65 ms each; memory TOTAL    72431    31804    17436        0   238464    38322    29091     4618
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    14612    10448       52        0   136160    24258    17146     2345
+        memory without the app's page: TOTAL    14200    10276       40        0   136344    23996    17096     2291
 
 all passed

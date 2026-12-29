@@ -1,18 +1,58 @@
 
-===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: aside, looks: 258, 40 ms each
+    state: aside, looks: 295, 42 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
-    panel open: false, bar seen: true, camera in use
+    panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 957,0, is 957,0, 85x92, away
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone signal full."
+      battery [982,3][1003,83] "Battery 64 percent."
+     privacy_chip [794,10][1058,76] hidden "Applications are using your microphone."
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: aside, looks: 302, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "4:33 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 308, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -21,29 +61,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: aside, looks: 266, 39 ms each
-    icon: by name [982,3][1003,83] gaps 17 -1
-    panel open: false, bar seen: true, camera in use, microphone in use
-    screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 957,0, is 957,0, 85x92, away
-    in the bar:
-    - [0,0][1080,83]
-     status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
-      - [171,3][232,83] "Android System notification: Configure physical keyboard"
-      - [232,3][293,83] "Android System notification: Serial console enabled"
-     privacy_chip [794,10][1058,76] "Applications are using your camera and microphone."
-    battery: 64
-
-===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
-  Client:
-    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 271, 39 ms each
+    state: on, looks: 310, 41 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -52,7 +73,28 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
+      - [171,3][232,83] "Android System notification: Configure physical keyboard"
+      - [232,3][293,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone signal full."
+      battery [982,3][1003,83] "Battery 64 percent."
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
+    state: on, looks: 310, 41 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 52x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -61,10 +103,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 12
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 272, 38 ms each
+    state: on, looks: 313, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -73,7 +115,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -82,10 +124,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 13
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 275, 38 ms each
+    state: on, looks: 313, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -94,7 +136,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -103,10 +145,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 14
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 277, 38 ms each
+    state: on, looks: 315, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -115,7 +157,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -124,10 +166,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 15
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 277, 38 ms each
+    state: on, looks: 315, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -136,7 +178,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -145,10 +187,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 16
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 277, 38 ms each
+    state: on, looks: 315, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -157,7 +199,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -166,10 +208,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 17
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 279, 38 ms each
+    state: on, looks: 315, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -178,7 +220,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -187,10 +229,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 18
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 279, 38 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -199,7 +241,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -208,10 +250,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 19
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 279, 38 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -220,7 +262,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -229,10 +271,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 20
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 280, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -241,7 +283,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -250,10 +292,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 21
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 281, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -262,7 +304,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -271,10 +313,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 22
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 281, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -283,7 +325,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -292,10 +334,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 23
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 281, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -304,7 +346,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -313,10 +355,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 24
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 281, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -325,7 +367,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
@@ -334,10 +376,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     battery: 64
 
 ===== 25
-SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ccbd69c pid=6209 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.6.0 (601)
-    state: on, looks: 281, 37 ms each
+    state: on, looks: 317, 40 ms each
     icon: by name [982,3][1003,83] gaps 17 -1
     panel open: false, bar seen: true, camera in use, microphone in use
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -346,7 +388,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 960bfec pid=6238 user=0
     in the bar:
     - [0,0][1080,83]
      status_bar [0,0][1080,83]
-      clock [77,3][171,83] "4:14 PM"
+      clock [77,3][171,83] "4:33 PM"
       - [171,3][232,83] "Android System notification: Configure physical keyboard"
       - [232,3][293,83] "Android System notification: Serial console enabled"
       wifi_combo [876,12][924,73] "Wifi signal full."
