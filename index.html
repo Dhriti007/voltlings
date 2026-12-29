@@ -14,6 +14,7 @@
       <a class="wordmark" href="./">Voltlings</a>
       <nav>
         <a href="#windows">Windows</a>
+        <a href="#android">Android</a>
         <a href="#install">Browsers</a>
         <a href="#phones">Phones</a>
         <a href="privacy.html">Privacy</a>
@@ -114,6 +115,29 @@
       </div>
     </section>
 
+    <section id="android">
+      <h2>On Android's own battery icon</h2>
+      <div class="android">
+        <figure class="statusbars">
+          <img src="site/img/android-status-bar.png" width="580" height="644" alt="The top right corner of an Android screen, four times. First with Android's own battery icon. Then with the hero Citro on it: calm at 64%, nervous at 16%, and with a lightning bolt while charging.">
+          <figcaption class="fine">Screenshots from a virtual phone with Android 17. Top: Android's own icon.</figcaption>
+        </figure>
+        <div>
+          <p>New: the Voltlings app for Android puts your hero on the phone's own battery icon, at the top of the screen, in every app. It follows the real charge, and steps aside for notifications, full-screen videos and Android's green camera sign.</p>
+          <p>It is made for Samsung, Xiaomi, Redmi, POCO, realme and Motorola phones with Android 8 or newer, and should run on most others.</p>
+          <ol class="steps">
+            <li><a id="downloadAndroid" href="#android">Download the zip</a> on a Windows PC and unzip it.</li>
+            <li>Open <strong>README.txt</strong> and get your phone ready. It has the steps for each maker.</li>
+            <li>Connect the phone with a USB cable and double-click <strong>Install on my phone.bat</strong>.</li>
+            <li>On the phone, switch Voltlings on in the Accessibility settings. The app shows where.</li>
+          </ol>
+          <p class="fine">Why a cable? Voltlings is not in the Play Store, and in some countries, India among them, Google Play Protect blocks apps like this one when they are installed straight on the phone. Over the cable it is allowed.</p>
+          <p class="fine">Android does not let any app replace its battery icon, so the hero is drawn on top of it and covers it. For that it needs the Accessibility permission, the one screen readers use. Voltlings only asks where the battery icon is. It does not read your apps, your messages or what you type, and it cannot go online. Some banking apps do not open while any app has this permission, so the app has a switch to give it back for a while.</p>
+          <p class="fine">This is the first version. It is tested on virtual phones with Android 11 to 17, not yet on real ones. <a data-issues hidden>Tell us how it runs on yours.</a></p>
+        </div>
+      </div>
+    </section>
+
     <section id="phones">
       <h2>On your phone</h2>
       <div class="phones">
@@ -136,6 +160,7 @@
           </div>
           <h3>Android</h3>
           <p>Open it in Chrome or Samsung Internet and choose <strong>Add to Home screen</strong>. It reads your real battery and follows it as it changes. Most other Android browsers work too.</p>
+          <p>Want your hero on the phone's own battery icon? That is what the <a href="#android">Android app</a> is for.</p>
           <h3>iPhone and iPad</h3>
           <p>Apple does not let web pages read the battery. Voltlings works there with a small Shortcut that hands it the number each time you open it. The app shows the four steps.</p>
           <p class="fine">Brave and DuckDuckGo hide the battery level from web pages, on phones too, and Firefox does not share it. Voltlings tells you when that happens, instead of showing a wrong number.</p>
@@ -174,7 +199,7 @@
 
     <section class="private">
       <h2>Nothing leaves your device</h2>
-      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere: in the browser, on Windows and on your phone. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
+      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere: in the browser, on Windows and on your phone. The floating battery reads nothing from the pages it sits on, and the Android app asks its one question, where the battery icon is, and nothing else. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
     </section>
   </main>
 

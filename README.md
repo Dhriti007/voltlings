@@ -12,6 +12,7 @@ Voltlings shows your battery with a small hero: in the browser toolbar, on the W
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
 - **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, with a level bar and the percentage, plus a floating battery on the desktop.
+- **Android app (new):** the hero sits on the phone's own battery icon, at the top of the screen, in every app.
 - **Phone web app:** the same heroes on Android phones and iPhones. Add it to the home screen and it works without a connection. It has a full-screen view for a phone on its charger.
 - **Private:** it collects nothing and sends nothing anywhere. See [privacy.html](privacy.html).
 
@@ -27,6 +28,7 @@ The heroes come in two packs:
 | Chrome, Edge, Opera, Vivaldi on a computer | The extension | Yes |
 | Brave on a computer | The extension, hero only | No. Brave hides the battery (see below) |
 | Windows 11 | The taskbar app | Yes, whichever browser you use |
+| Android 8 and newer: Samsung, Xiaomi, Redmi, POCO, realme, Motorola and most others | The Android app | Yes, on the phone's own battery icon |
 | Android: Chrome, Samsung Internet and most other browsers | The phone app | Yes, and it follows the battery as it changes |
 | iPhone and iPad | The phone app with a Shortcut | Yes, each time you open it |
 | Firefox and Safari on a computer | Nothing yet | No. They do not let web code read the battery |
@@ -81,6 +83,32 @@ Windows does not let any app replace its own battery icon, and Windows 11 has no
 - **If the icon can't be found:** after half a minute the hero waits in the taskbar next to the clock. Drag it onto the battery icon, then right-click it and choose **Lock the taskbar battery in place**. The same is available any time under **Taskbar battery > Place it by hand**.
 
 What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when the hero lands in the wrong place.
+
+## Install the Android app
+
+The Android app puts your hero on the phone's own battery icon: at the top of the screen, in every app. It is the first version. It is tested on virtual phones with Android 11 to 17, not yet on real ones, so please [tell us](../../issues) how it runs on yours.
+
+You need a Windows PC and a USB cable once, for the install:
+
+1. Download `Voltlings-Android.zip` from the [latest release](../../releases/latest) and unzip it.
+2. Open `README.txt` and get your phone ready. It has the steps for Samsung, Xiaomi, Redmi, POCO, realme and Motorola. All of them switch on **USB debugging**; Xiaomi phones want two more switches.
+3. Connect the phone and double-click `Install on my phone.bat`. It sees which phone you have, installs the app and says what to do if the phone refuses.
+4. On the phone, the app opens and shows three steps that switch it on in the Accessibility settings.
+
+Why the cable? Voltlings is not in the Play Store, and in some countries, India among them, Google Play Protect blocks apps that ask for the Accessibility permission when they are installed straight on the phone. Elsewhere you can also copy `voltlings-android.apk` to the phone and open it there.
+
+Xiaomi, Redmi, POCO and realme phones close apps to save battery. The app has a tip, **Does it switch off by itself?**, with the two settings that stop that.
+
+#### How the Android battery icon works
+
+Android does not let any app replace its battery icon. An accessibility service may draw above the status bar, though, so that is what the app is:
+
+- **Finding the icon:** it asks the status bar for its items, the way a screen reader does. Google, Samsung, Xiaomi, realme and Motorola all name the battery icon `com.android.systemui:id/battery`. Xiaomi keeps that name away from screen readers, so there the app asks for all items.
+- **Covering the icon:** the hero is drawn in a small see-through window exactly on top of it. Touches go through. Which look fits (a face with a battery beside it, or a ring around the face) depends on how much room the phone leaves.
+- **Staying out of the way:** the hero steps aside for the notification panel, full-screen apps, the phone's own charging animation, and the green sign for camera and microphone.
+- **If the icon can't be found:** the hero waits where this maker's phones usually have it, and the app asks you to move it into place with **Fine-tune the spot**.
+
+The app has no permission to use the internet. Some banking apps refuse to open while any app has the Accessibility permission; the app has a switch that gives it back for a while. More about the code is in [android/README.md](android/README.md).
 
 ## Use it on your phone
 
@@ -157,6 +185,11 @@ app/                  the phone web app (it also works in any browser tab)
   sw.js                 keeps a copy of the files, so the app opens offline
   icons/                home-screen icons
   tools/make-icons.mjs  remakes those icons from the drawing code
+android/              the Android app (Java, no libraries)
+  app/                  the app: finds the battery icon and draws the hero on it
+  installer/            puts the app on a phone from Windows, over USB; README.txt for people
+  release/              the signed app of the current release
+  tests/                tries the app on virtual phones, and the installer on Windows
 windows/              the Windows taskbar app (C#, one small exe)
   Program.cs            the whole app
   assets/               hero pictures, made from the extension's drawing code
@@ -165,7 +198,7 @@ index.html, site/     the project website, with a live demo that uses the extens
 site/img/phone-qr.svg QR code that opens the phone app
 privacy.html          the privacy policy
 store/                text and images for the Chrome Web Store listing
-.github/workflows/    builds the zip files for each release
+.github/workflows/    builds the zip files for each release; builds and tests the Windows and Android apps
 ```
 
 All drawings are plain lists of vector paths, so the same hero can be drawn as SVG in the popup, on a canvas for the toolbar icon, and with DOM calls on web pages. There are no image files to manage.
@@ -207,12 +240,18 @@ After changing or adding heroes, run `node windows/tools/make-assets.mjs` so the
 
 On Windows with the .NET SDK: `dotnet build windows/Voltlings.Tray.csproj -c Release -o build`. Every push that touches `windows/` is also built on GitHub by the "Windows app" workflow, which puts test pictures, a screenshot and the exe on the `ci-renders` branch.
 
+### Build the Android app
+
+With JDK 17 and the Android SDK: `cd android && ./gradlew assembleRelease`. Every push that touches `android/`, `app/` or `extension/lib/` is also built on GitHub by the "Android app" workflow. It tries the app on virtual phones with Android 11 to 17 and the installer on Windows, and puts the pictures, the results and the unsigned app on the `ci-android` branch. See [android/README.md](android/README.md) for signing.
+
 ### Release a new version
 
 1. Change `"version"` in `extension/manifest.json`.
-2. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
+2. If the Android app changed: give it the same version in `android/app/build.gradle` (and a higher `versionCode`), take the tested unsigned app from the `ci-android` branch, sign it with the release key and put it at `android/release/voltlings-android.apk`.
+3. Say what is new in `.github/release-notes.md`.
+4. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
-The release workflow builds `voltlings-extension.zip` (for installing by hand), `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons) and `Voltlings-Windows.zip` (the Windows app), and attaches them to a new GitHub release. You can also start it with **Run workflow** on the Actions tab.
+The release workflow builds `voltlings-extension.zip` (for installing by hand), `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons), `Voltlings-Windows.zip` (the Windows app) and `Voltlings-Android.zip` (the signed Android app with its installer), and attaches them to a new GitHub release. It refuses an Android app with another version or another signature. You can also start it with **Run workflow** on the Actions tab.
 
 The website and the phone app are not part of a release. They are live a minute or two after a push to `main`.
 
@@ -225,6 +264,8 @@ The website and the phone app are not part of a release. They are live a minute 
 | `alarms` | Checks once a minute that the icon is still current. |
 | `scripting` | Adds the floating battery to pages, only after you switch it on. |
 | Access to web pages (optional) | Asked for only when you switch on the floating battery, and given back when you switch it off. |
+
+The Android app asks for no permission in its manifest. It works through an accessibility service, which you switch on yourself in the phone's settings. It uses it to find the battery icon in the status bar and to draw on top of it.
 
 ## Credits
 

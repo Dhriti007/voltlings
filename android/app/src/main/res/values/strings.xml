@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voltlings</string>
+    <string name="service_summary">Puts your hero on the battery icon</string>
+    <string name="service_description">Draws your hero over the battery icon in the status bar.\n\nVoltlings uses this permission for two things: to ask Android where the battery icon is, and to draw on top of it. It does not read your apps, your messages or what you type, and it has no internet access.\n\nSome banking apps do not open while an accessibility service is on. Switch Voltlings off here if yours complains.</string>
+</resources>

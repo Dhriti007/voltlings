@@ -1,0 +1,169 @@
+# Builds the Android app and tries it on virtual phones.
+#
+# The pictures, the test results and the unsigned app are pushed to the "ci-android" branch,
+# so they can be looked at after each run.
+
+name: Android app
+
+on:
+  push:
+    branches: [main, android-test]
+    paths:
+      - 'android/**'
+      - 'app/**'
+      - 'extension/lib/**'
+      - '.github/workflows/android-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      phones: ${{ steps.phones.outputs.list }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Which virtual phones to try
+        id: phones
+        run: echo "list=$(jq -c . android/tests/phones.json)" >> "$GITHUB_OUTPUT"
+
+      - name: The artwork is up to date
+        run: |
+          node android/tools/make-assets.mjs
+          git diff --exit-code -- android/app/src/main
+
+      - name: Build
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          mkdir -p ../out/build
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain assembleRelease lintRelease 2>&1 | tee ../out/build/gradle.txt
+
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p out/build
+          cp android/app/build/outputs/apk/release/*.apk out/build/voltlings-unsigned.apk || true
+          cp android/app/build/reports/lint-results-release.txt out/build/lint.txt || true
+          curl -sL https://services.gradle.org/distributions/gradle-8.14.3-bin.zip.sha256 > out/build/gradle-sha256.txt || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -o 'system-images;android-3[0-9.]*;[a-z_]*;x86_64' | sort -Vu > out/build/system-images.txt || true
+
+      # Only for the tests. The real key never comes to GitHub.
+      - name: Sign with a throwaway key
+        run: |
+          keytool -genkeypair -keystore /tmp/test.jks -storepass throwaway -alias test -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
+          "$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)/apksigner" sign --ks /tmp/test.jks --ks-pass pass:throwaway --out out/voltlings-test.apk out/build/voltlings-unsigned.apk
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build
+          path: out
+
+  phones:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.build.outputs.phones) }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: out
+
+      - name: Start the virtual phone
+        env:
+          IMAGE: ${{ matrix.image }}
+          DEVICE: ${{ matrix.device }}
+          # Android 16 QPR and newer only run with the newer connection to the graphics.
+          INI: ${{ matrix.ini }}
+          ARGS: ${{ matrix.args }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get update -q > /dev/null
+          sudo apt-get install -y -q imagemagick > /dev/null
+          export JAVA_HOME="$JAVA_HOME_17_X64" ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$tools/sdkmanager" --licenses > /dev/null || true
+          "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | "$tools/avdmanager" create avd --force --name phone --package "$IMAGE" --device "$DEVICE"
+          printf 'hw.ramSize=4096\ndisk.dataPartition.size=8G\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n%s\n' "$INI" >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim $ARGS > /tmp/emulator.log 2>&1 &
+          timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 25
+
+      # "words" makes the app behave as on another maker's phone, see android/tests/phone.mjs.
+      - name: Try the app
+        env:
+          WORDS: ${{ matrix.words }}
+        run: node android/tests/phone.mjs out/voltlings-test.apk "results/${{ matrix.name }}" "$WORDS"
+
+      - name: Keep the emulator's own log
+        if: always()
+        run: |
+          mkdir -p "results/${{ matrix.name }}"
+          tail -60 /tmp/emulator.log > "results/${{ matrix.name }}/emulator.txt" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.name }}
+          path: results
+
+  # "Install on my phone.bat" on a real Windows, with a stand-in for the phone.
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Try the installer
+        shell: powershell
+        run: ./android/tests/installer.ps1
+
+  results:
+    needs: [build, phones, installer]
+    if: always() && needs.build.result != 'cancelled' && needs.phones.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: all
+
+      - name: Publish the results to the ci-android branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          new="$RUNNER_TEMP/ci-results"
+          mkdir "$new"
+          # one artifact is unpacked straight into "all", several get a folder each
+          if [ -d all/build/build ]; then cp -r all/build/build "$new/"; else cp -r all/build "$new/"; fi
+          for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* "$new/"; done
+          # The single strips are all in the sheets that were made of them.
+          find "$new" \( -name 'mood-*-bar.png' -o -name 'plug-*-bar.png' -o -name 'look-*-bar.png' -o -name 'sign-*-bar.png' -o -name 'dot-*-bar.png' \) -delete
+          echo "commit ${{ github.sha }} on ${{ github.ref_name }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > "$new/run.txt"
+          # One commit that replaces the last one: the pictures of old runs are not kept.
+          cd "$new"
+          git init -q -b ci-android
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Android app tests for ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-android

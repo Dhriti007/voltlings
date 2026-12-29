@@ -9,6 +9,8 @@
 //              link, after the # (iPhone and iPad, where no browser can read it)
 //   unknown    the browser hides it or does not have it; the page says so
 //
+// The Android app shows this same page (see "inside the Android app" below).
+//
 // Nothing is sent anywhere. Choices are kept in this browser's own storage.
 
 import { HEROES, PACKS, heroById } from '../extension/lib/cast.js';
@@ -58,7 +60,10 @@ function keep(store, key, value) {
 
 // ---------- what we know ----------
 
-let settings = { ...DEFAULTS, ...clean(recall('localStorage', SAVED)) };
+// Inside the Android app, the phone's helper. Everywhere else there is none.
+const phone = window.VoltlingsAndroid;
+
+let settings = { ...DEFAULTS, ...clean(phone ? JSON.parse(phone.state()) : recall('localStorage', SAVED)) };
 let pack; // which hero pack the roster shows
 let live = null; // the browser's own reading, kept current by events
 let handed = null; // { level, charging, at } from a Shortcut
@@ -166,7 +171,7 @@ function wording(hero) {
   if (live) {
     const words = describe(live, hero);
     // A phone that is full and plugged in looks exactly like a browser that hides the battery.
-    const looksStuck = isAndroid() && live.charging && percent(live) === 100;
+    const looksStuck = !phone && isAndroid() && live.charging && percent(live) === 100;
     return looksStuck ? { ...words, link: { text: 'Always at 100%?', act: 'stuck' } } : words;
   }
 
@@ -238,6 +243,7 @@ function renderStage(pop = false) {
 // In a browser tab: the charge in the tab's title and the hero's face as its icon.
 let lastIcon = '';
 function renderTab(battery, words) {
+  if (phone) return; // no tab to draw on
   document.title = battery && tryLevel == null ? `${words.pct}% - Voltlings` : 'Voltlings';
   const key = JSON.stringify([settings.hero, settings.palette, battery && tryLevel == null ? [percent(battery), !!battery.charging] : null]);
   if (key === lastIcon) return;
@@ -348,8 +354,10 @@ function renderAll(pop) {
 
 function update(patch, { pop = false } = {}) {
   settings = { ...settings, ...patch };
-  keep('localStorage', SAVED, settings);
+  if (phone) phone.save(JSON.stringify(settings));
+  else keep('localStorage', SAVED, settings);
   renderAll(pop);
+  renderSpot();
 }
 
 function listen() {
@@ -443,6 +451,7 @@ async function copyLink() {
 // ---------- battery ----------
 
 function watchBattery() {
+  if (phone) return settle(); // the phone has told us already
   if (!navigator.getBattery) {
     missing = { why: isApplePhoneOrTablet() ? 'apple' : 'browser' };
     return settle();
@@ -503,7 +512,7 @@ function renderInstall() {
   const box = $('install');
   const button = $('installBtn');
   // iPhones get the Shortcut steps instead; an installed app has nothing left to install.
-  if (isInstalled() || isApplePhoneOrTablet()) return void (box.hidden = true);
+  if (phone || isInstalled() || isApplePhoneOrTablet()) return void (box.hidden = true);
 
   if (installPrompt) {
     box.hidden = false;
@@ -555,6 +564,7 @@ let wakeLock = null;
 let asking = null; // a request for the lock that has not been answered yet
 
 async function stayAwake(on) {
+  if (phone) return;
   try {
     if (!on) {
       if (wakeLock) await wakeLock.release();
@@ -579,6 +589,7 @@ async function stand(on) {
   $('stand').textContent = on ? 'Close' : 'Full screen';
   $('stand').setAttribute('aria-pressed', String(on));
   window.scrollTo(0, 0);
+  if (phone) return phone.full(on); // hides the bars and keeps the screen on
   stayAwake(on);
   try {
     if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
@@ -593,8 +604,171 @@ document.addEventListener('fullscreenchange', () => {
   if (!document.fullscreenElement && standing) stand(false);
 });
 
+// ---------- inside the Android app ----------
+//
+// The app (android/ in this repository) puts the hero on the phone's own battery icon. This
+// page is its screen. Its helper, window.VoltlingsAndroid, tells what the phone knows, saves
+// the choices for the icon and opens the right settings; it calls voltlingsChanged() whenever
+// there is news. See MainActivity.java.
+
+let spot = null; // the last answer of phone.state()
+let waiting = false; // the hero has been away from the icon for more than a moment
+let waitTimer;
+
+function askPhone() {
+  spot = JSON.parse(phone.state());
+  for (const side of ['top', 'right', 'bottom', 'left']) document.documentElement.style.setProperty(`--safe-${side}`, `${spot[side]}px`);
+  live = { level: spot.percent / 100, charging: spot.charging, chargingTime: spot.fullIn > 0 ? spot.fullIn : null, dischargingTime: null };
+}
+
+function renderSpot() {
+  if (!phone) return;
+  const { name } = heroById(settings.hero);
+  const running = spot.allowed && spot.state !== 'off';
+  let title, text;
+  if (!spot.allowed) {
+    title = `Put ${name} on your battery icon`;
+    text = 'Android wants you to allow this yourself. You do it once.';
+  } else if (!running) {
+    title = 'Almost there';
+    text = `If ${name} isn't on your battery icon in a few seconds, open settings and switch Voltlings off and on again.`;
+  } else if (!spot.shown) {
+    title = `${name} is off your battery icon`;
+    text = "You see your phone's own icon again.";
+  } else if (waiting) {
+    title = `${name} is waiting a moment`;
+    text = `Something else is using that corner of the screen. ${name} comes back by itself.`;
+  } else if (spot.state === 'lost') {
+    title = `Move ${name} onto your battery icon`;
+    text = "Your phone doesn't say where its icon is. The arrows below move your hero.";
+  } else {
+    title = `${name} is on your battery icon`;
+    text = 'Look at the top of your screen. Pick another hero, battery or colour and the icon follows.';
+    // Some phones have a very small icon. Say so, or the battery styles seem to do nothing.
+    const called = (id) => STYLES.find((s) => s.id === id)?.name;
+    if (spot.look && spot.look !== settings.style && spot.style === settings.style) {
+      text = `Look at the top of your screen. There is no room for ${called(settings.style)} up there, so your icon shows ${called(spot.look)}.`;
+    }
+  }
+  document.body.classList.toggle('asking', !running);
+  $('spot').hidden = false;
+  $('spotTitle').textContent = title;
+  $('spotText').textContent = text;
+  $('spotSteps').hidden = running;
+  $('spotMore').hidden = !running;
+  $('spotSwitch').hidden = !running;
+  $('spotShown').checked = spot.shown;
+  const words = MAKERS[spot.maker] || MAKERS.other;
+  $('spotWhere').innerHTML = words.where;
+  $('spotAllow').innerHTML = `${words.allow} Then come back here.`;
+  $('spotStayText').innerHTML = `${words.closes} ${words.stay} If your hero is gone, switch Voltlings on again in the Accessibility settings.`;
+  $('tuneSize').textContent = `${spot.size}%`;
+  $('tuneReset').hidden = spot.size === 100 && !spot.dx && !spot.dy;
+}
+
+// Each phone maker has its own names for the same settings. `spot.maker` says whose phone this is.
+const ALLOW = 'Switch it on and tap <b>Allow</b>. Android shows the same long warning for every app that asks for this.';
+const CLOSES = 'Some phones close apps to save battery, and that takes your hero away too.';
+const MAKERS = {
+  samsung: {
+    where: 'Tap <b>Installed apps</b>, then <b>Voltlings</b>.',
+    allow: ALLOW,
+    closes: CLOSES,
+    stay: 'Open App info, tap <b>Battery</b> and choose <b>Unrestricted</b>.',
+  },
+  // Xiaomi, Redmi and POCO
+  xiaomi: {
+    where: 'Tap <b>Downloaded apps</b>, then <b>Voltlings</b>.',
+    allow: 'Switch it on. Your phone shows a warning with a 10-second wait first. Accept it, then tap <b>Allow</b>.',
+    closes: 'Xiaomi, Redmi and POCO phones close apps to save battery, and that takes your hero away too.',
+    stay: 'Open App info. Switch on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b>.',
+  },
+  // realme, and OPPO and OnePlus, which share its system
+  realme: {
+    where: 'Tap <b>Voltlings</b>. It is under <b>Downloaded apps</b>.',
+    allow: ALLOW,
+    closes: 'Your phone closes apps to save battery, and that takes your hero away too.',
+    stay: 'Open App info, tap <b>Battery usage</b> and switch on <b>Allow background activity</b>. Switch on <b>Allow auto launch</b> too, if it is there.',
+  },
+  other: {
+    where: 'Tap <b>Voltlings</b>. It is under <b>Downloaded apps</b>.',
+    allow: ALLOW,
+    closes: CLOSES,
+    stay: 'Open App info, tap <b>App battery usage</b> and choose <b>Unrestricted</b>.',
+  },
+};
+
+const TUNE = { size: [80, 160], dx: [-40, 40], dy: [-20, 20] };
+
+function tune(patch) {
+  for (const key of Object.keys(patch)) patch[key] = Math.max(TUNE[key][0], Math.min(TUNE[key][1], patch[key]));
+  phone.save(JSON.stringify(patch));
+  askPhone();
+  renderSpot();
+}
+
+function listenToPhone() {
+  window.voltlingsChanged = () => {
+    const before = JSON.stringify(spot);
+    const wasLost = spot.state === 'lost';
+    askPhone();
+    if (JSON.stringify(spot) === before) return;
+    clearTimeout(waitTimer);
+    waiting = false;
+    if (spot.shown && ['aside', 'starting'].includes(spot.state)) {
+      waitTimer = setTimeout(() => {
+        waiting = true;
+        renderSpot();
+      }, 1800);
+    }
+    renderSpot();
+    if (spot.state === 'lost' && !wasLost) $('tune').open = true;
+    if (tryLevel == null) {
+      restSlider();
+      renderStage();
+      renderStyles();
+    }
+  };
+  window.voltlingsBack = () => stand(false);
+
+  $('spotShown').addEventListener('change', (e) => {
+    phone.save(JSON.stringify({ shown: e.target.checked }));
+    window.voltlingsChanged();
+  });
+
+  $('spot').addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const { ask, tune: key, by } = button.dataset;
+    if (ask) phone[ask]();
+    if (key) tune({ [key]: spot[key] + Number(by) });
+  });
+  $('tuneReset').addEventListener('click', () => tune({ size: 100, dx: 0, dy: 0 }));
+
+  // Holding a key down repeats it.
+  let repeat;
+  const stop = () => clearTimeout(repeat);
+  $('spot').addEventListener('pointerdown', (e) => {
+    const { tune: key, by } = e.target.closest('button')?.dataset || {};
+    if (!key) return;
+    const again = () => {
+      tune({ [key]: spot[key] + Number(by) });
+      repeat = setTimeout(again, 90);
+    };
+    stop();
+    repeat = setTimeout(again, 450);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) $('spot').addEventListener(ev, stop);
+}
+
 // ---------- start ----------
 
+if (phone) {
+  document.body.classList.add('droid');
+  askPhone();
+  listenToPhone();
+  renderSpot();
+}
 handed = recall('sessionStorage', HANDED);
 if (!handed || typeof handed.level !== 'number' || typeof handed.at !== 'number') handed = null;
 readLink();
@@ -607,7 +781,7 @@ renderAll();
 listen();
 watchBattery();
 
-// Offline support. Needs https (or localhost while working on it).
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+// Offline support. Needs https (or localhost while working on it). The Android app has every file inside.
+if (!phone && 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }

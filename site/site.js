@@ -45,7 +45,9 @@ function wireLinks() {
     $('download2').href = zip;
     $('downloadWin').href = windowsZip;
     $('downloadWin2').href = windowsZip;
+    $('downloadAndroid').href = `${REPO_URL}/releases/latest/download/Voltlings-Android.zip`;
     for (const a of document.querySelectorAll('[data-repo]')) Object.assign(a, { href: REPO_URL, hidden: false });
+    for (const a of document.querySelectorAll('[data-issues]')) Object.assign(a, { href: `${REPO_URL}/issues`, hidden: false });
     for (const a of document.querySelectorAll('[data-releases]')) Object.assign(a, { href: `${REPO_URL}/releases`, hidden: false });
   }
   if (STORE_URL) {

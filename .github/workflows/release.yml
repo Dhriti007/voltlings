@@ -1,8 +1,12 @@
-# Builds the extension zips and the Windows app and attaches them to a GitHub release.
+# Builds the extension zips and the Windows app, packs the Android app, and attaches them to a
+# GitHub release.
 #
 # To publish a new version:
 #   1. Change "version" in extension/manifest.json (for example to 0.3.0).
-#   2. Commit, then tag the commit with the same number and push the tag:
+#   2. If the Android app changed: give it the same version in android/app/build.gradle, build it,
+#      sign it with the release key and put it in android/release/ (see android/README.md).
+#   3. Say what is new in .github/release-notes.md.
+#   4. Commit, then tag the commit with the same number and push the tag:
 #        git tag v0.3.0 && git push origin v0.3.0
 #
 # You can also start it by hand from the Actions tab; it then releases the
@@ -47,11 +51,36 @@ jobs:
           cp -r extension voltlings
           zip -r -q dist/voltlings-extension.zip voltlings -x '*.DS_Store'
 
+      # The Android app is built and tested by the "Android app" workflow and then signed with a key
+      # that is kept away from GitHub. The signed app is in the repository; here it is checked and
+      # packed together with its installer for Windows.
+      - name: Pack the Android app
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          # The public fingerprint of the release key. Phones only accept updates signed with it.
+          KEY: 6a117a14357309a912e87fc8b42dd288ae50c994c6aec03db42c582ce9a596a5
+        run: |
+          apk=android/release/voltlings-android.apk
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)"
+          is="$("$tools/aapt2" dump badging "$apk" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -1)"
+          if [ "$is" != "$VERSION" ]; then
+            echo "::error::The Android app in android/release is version $is, but this release is $VERSION."
+            exit 1
+          fi
+          signed="$("$tools/apksigner" verify --print-certs --min-sdk-version 26 "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          if [ "$signed" != "$KEY" ]; then
+            echo "::error::The Android app in android/release is not signed with the release key."
+            exit 1
+          fi
+          mkdir Voltlings-Android
+          cp "$apk" android/installer/* Voltlings-Android/
+          zip -r -q dist/Voltlings-Android.zip Voltlings-Android
+
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
-        run: gh release create "$TAG" dist/*.zip --title "Voltlings $TAG" --generate-notes
+        run: gh release create "$TAG" dist/*.zip --title "Voltlings $TAG" --notes-file .github/release-notes.md --generate-notes
 
   # The Windows taskbar app is built on a Windows machine and added to the same release.
   windows:
