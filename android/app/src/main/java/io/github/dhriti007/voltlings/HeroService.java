@@ -297,6 +297,8 @@ public final class HeroService extends AccessibilityService {
             state = "aside";
             hide();
         } else {
+            // Asked afresh: the message about a change can be late when the phone is busy.
+            battery = Battery.now(this);
             Screen s = new Screen(display);
             found = find(s);
             // Not in view although nothing is in front of it. On a phone where it was found before, that

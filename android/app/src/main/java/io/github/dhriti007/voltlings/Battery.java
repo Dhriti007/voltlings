@@ -1,6 +1,8 @@
 package io.github.dhriti007.voltlings;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.BatteryManager;
 
 /** One reading of the phone's battery. */
@@ -9,6 +11,11 @@ final class Battery {
     /** Connected to power, whether or not the charge is going up. */
     boolean plugged;
     boolean charging;
+
+    /** The state right now. */
+    static Battery now(Context c) {
+        return read(c.registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+    }
 
     /** Reads Android's "battery changed" message. */
     static Battery read(Intent i) {

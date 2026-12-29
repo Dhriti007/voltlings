@@ -76,7 +76,7 @@ let barHeight = 80;
 function shot(name, { bar = true, full = true } = {}) {
   capture('/tmp/screen.png');
   if (full) magick('/tmp/screen.png', '-resize', '50%', '-quality', '82', join(out, `${name}.jpg`));
-  if (bar) magick('/tmp/screen.png', '-gravity', 'NorthEast', '-crop', `46%x${Math.round(barHeight * 1.25)}+0+0`, '+repage', join(out, `${name}-bar.png`));
+  if (bar) magick('/tmp/screen.png', '-gravity', 'NorthEast', '-crop', `480x${Math.round(barHeight * 1.25)}+0+0`, '+repage', join(out, `${name}-bar.png`));
 }
 
 /** Several status bars under each other, with their names. */
@@ -152,9 +152,9 @@ check('it asks for no permission at all', !/requested permissions:/.test(sh(`dum
 
 // ---- 1. the first start ----
 await openApp();
-await sleep(2500);
-shot('01-first-start');
 let page = await openPage();
+await sleep(1000);
+shot('01-first-start');
 check('the page is there', !!page);
 if (page) {
   check('it asks to put the hero on the icon', (await page.text('#spotTitle')) === 'Put Citro on your battery icon', await page.text('#spotTitle'));
@@ -173,6 +173,8 @@ await home();
 sh(`appops set ${APP} ACCESS_RESTRICTED_SETTINGS allow`);
 sh(`settings put secure enabled_accessibility_services ${SERVICE}; settings put secure accessibility_enabled 1`);
 let d = await until('on', 15000);
+await sleep(1500);
+d = details();
 log('\n' + d.text + '\n');
 barHeight = Number(d.text.match(/, bar (\d+)/)?.[1] || barHeight);
 check('the hero is on the icon', d.state === 'on' && d.showing, d.text);
@@ -185,7 +187,10 @@ shot('04-home');
 const moods = [];
 for (const [level, charging] of [[100, false], [92, false], [64, false], [35, false], [16, false], [5, false]]) {
   battery(level, charging);
-  await sleep(1300);
+  const start = Date.now();
+  while (!details().text.includes(`battery: ${level}`) && Date.now() - start < 20_000) await sleep(200);
+  check(`${level}%: the hero knows it`, details().text.includes(`battery: ${level}`), details().text);
+  await sleep(700);
   shot(`mood-${level}`, { full: false });
   moods.push([`${level}%`, join(out, `mood-${level}-bar.png`)]);
 }
@@ -199,10 +204,10 @@ const plug = [];
 const t0 = Date.now();
 for (let i = 0; i < 8; i++) {
   shot(`plug-${i}`, { full: false });
-  plug.push([`+${((Date.now() - t0) / 1000).toFixed(1)} s ${details().state}`, join(out, `plug-${i}-bar.png`)]);
-  await sleep(350);
+  plug.push([`${((Date.now() - t0) / 1000).toFixed(1)} s, ${details().state}`, join(out, `plug-${i}-bar.png`)]);
+  await sleep(100);
 }
-await sleep(5000);
+await sleep(6000);
 shot('plug-9', { full: false });
 plug.push(['later', join(out, 'plug-9-bar.png')]);
 sheet('06-plugging-in', plug);

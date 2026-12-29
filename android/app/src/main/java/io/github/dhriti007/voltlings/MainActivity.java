@@ -69,6 +69,7 @@ public final class MainActivity extends Activity {
         web = new WebView(this);
         web.setBackgroundColor(0xFF5B3FD9);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setVisibility(View.INVISIBLE); // until the page has drawn its hero
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
@@ -233,6 +234,11 @@ public final class MainActivity extends Activity {
             }
         }
 
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            view.setVisibility(View.VISIBLE);
+        }
+
         /** Links leave the app and open in the phone's browser. */
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -283,7 +289,7 @@ public final class MainActivity extends Activity {
                 int[] in = covered;
                 o.put("top", in[0] / d).put("right", in[1] / d).put("bottom", in[2] / d).put("left", in[3] / d);
                 o.put("samsung", "samsung".equalsIgnoreCase(Build.MANUFACTURER));
-                Battery b = Battery.read(registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+                Battery b = Battery.now(MainActivity.this);
                 o.put("percent", b.percent).put("charging", b.charging).put("fullIn", b.charging ? secondsToFull() : -1);
             } catch (JSONException e) {
                 throw new IllegalStateException(e);
