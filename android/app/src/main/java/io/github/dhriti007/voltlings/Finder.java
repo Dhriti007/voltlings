@@ -46,6 +46,22 @@ final class Finder {
         int gapLeft = -1, gapRight = -1;
         /** How it was recognised, for the details people can send when something is off. */
         String how;
+        /** The battery's own item, to ask it again later. */
+        Node node;
+
+        /** The same icon, where it is now. */
+        Found movedTo(Node now) {
+            Found f = new Found();
+            f.node = now;
+            f.how = how;
+            f.gapLeft = gapLeft;
+            f.gapRight = gapRight;
+            f.left = now.left();
+            f.top = now.top();
+            f.right = now.right();
+            f.bottom = now.bottom();
+            return f;
+        }
 
         @Override
         public String toString() {
@@ -75,7 +91,9 @@ final class Finder {
 
     private void walk(Node n, int depth) {
         if (n == null || depth > DEEPEST || seen.size() > MOST) return;
-        if (inBar(n)) {
+        // Below the bar there is nothing to find. On the lock screen this leaves out the notifications.
+        if (n.bottom() > n.top() && n.top() > bar * 1.7f) return;
+        if (inBar(n, bar, screenWidth)) {
             seen.add(n);
             int score = score(n);
             if (score > bestScore) {
@@ -87,7 +105,7 @@ final class Finder {
     }
 
     /** On show, inside the status bar, and no bigger than an icon with a number beside it. */
-    private boolean inBar(Node n) {
+    static boolean inBar(Node n, int bar, int screenWidth) {
         int w = n.right() - n.left(), h = n.bottom() - n.top();
         return w > 0 && h > 0
                 && w < screenWidth * 0.45f && h <= bar * 1.7f
@@ -125,11 +143,7 @@ final class Finder {
     }
 
     private Found result() {
-        Found f = new Found();
-        f.left = best.left();
-        f.top = best.top();
-        f.right = best.right();
-        f.bottom = best.bottom();
+        Found f = new Found().movedTo(best);
         f.how = bestScore == 100 ? "by name" : bestScore == 90 ? "by a similar name" : bestScore == 80 ? "by description" : "by the number";
         for (Node n : seen) {
             if (n == best || n.count() > 0 && contains(n)) continue;

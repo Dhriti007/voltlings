@@ -68,8 +68,17 @@ async function until(state, ms = 6000) {
   return d;
 }
 
-const capture = (file) => writeFileSync(file, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }));
-const magick = (...args) => execFileSync('convert', args);
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+function capture(file) {
+  for (let i = 0; i < 5; i++) {
+    const all = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
+    const start = all.indexOf(PNG); // newer phones say a few words first
+    if (start >= 0) return writeFileSync(file, all.subarray(start));
+    execFileSync('sleep', ['2']);
+  }
+  throw new Error('no picture of the screen');
+}
+const magick = (...args) => execFileSync('convert', args, { stdio: ['ignore', 'pipe', 'pipe'] });
 
 let barHeight = 80;
 /** The whole screen at half size, and the right end of the status bar at full size. */
@@ -320,35 +329,78 @@ await sleep(2500);
 check('screen off: the hero is away', details().state === 'aside', details().text);
 sh('input keyevent KEYCODE_WAKEUP');
 await sleep(2500);
+sh('wm dismiss-keyguard');
+await home();
+d = await until('on');
+check('screen on again: it is on the icon', d.state === 'on' && d.showing, d.text);
+
+// a lock screen with a PIN
+sh('locksettings set-pin 1379');
+sh('input keyevent KEYCODE_SLEEP');
+await sleep(2500);
+sh('input keyevent KEYCODE_WAKEUP');
+await sleep(3000);
 shot('15-lock-screen');
 log(`\nlock screen: ${details().text}\n`);
-sh('wm dismiss-keyguard');
-await sleep(1500);
+check('lock screen: on the icon', details().state === 'on' && details().showing, details().text);
+sh('input keyevent KEYCODE_MENU');
+await sleep(2000);
+shot('15-pin');
+sh('input text 1379');
+sh('input keyevent KEYCODE_ENTER');
+await sleep(2500);
+sh('locksettings clear --old 1379');
 await home();
 d = await until('on');
 check('unlocked: it is on the icon', d.state === 'on' && d.showing, d.text);
 
+// the phone's own percentage beside the icon
+const narrow = details();
 sh('settings put system status_bar_show_battery_percent 1');
 await sleep(2500);
+const wide = details();
 shot('16-with-percent', { full: false });
-log(`\nwith a percentage beside the icon: ${details().text}\n`);
+log(`\nwith a percentage beside the icon: ${wide.text}\n`);
+check('percentage on: the hero covers icon and number', wide.window[0] <= wide.icon[0] && wide.window[0] + wide.window[2] >= wide.icon[2] && (wide.icon[2] - wide.icon[0] > narrow.icon[2] - narrow.icon[0] || narrow.icon[2] - narrow.icon[0] > 50), [narrow.icon, wide.icon, wide.window]);
 sh('settings put system status_bar_show_battery_percent 0');
-await sleep(1000);
+await sleep(2500);
+check('percentage off: it follows back', details().icon[0] === narrow.icon[0] && details().icon[2] === narrow.icon[2], [narrow.icon, details().icon]);
 
 // ---- the camera: Android's green dot must stay in view ----
 for (const p of ['CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'READ_MEDIA_IMAGES', 'READ_MEDIA_VIDEO', 'POST_NOTIFICATIONS']) sh(`pm grant com.android.camera2 android.permission.${p}`);
+const [wide1, tall1] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
+await sleep(4000);
+sh(`input tap ${wide1 / 2} ${Math.round(tall1 * 0.955)}`); // its first question
 await sleep(4000);
 shot('16-camera');
 log(`\nin the camera: ${details().text}\n`);
-sh('am start -a android.settings.SETTINGS');
+if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('it knows that the camera is in use', /camera in use/.test(details().text), details().text);
+await home();
+await sleep(1000);
+
+// the sign on its own, over the home screen, for a pretended use of the camera
 const dot = [];
-for (let i = 0; i < 5; i++) {
+sh('cmd appops start com.android.camera2 CAMERA');
+for (let i = 0; i < 9; i++) {
   shot(`dot-${i}`, { full: false });
-  dot.push([`camera, ${i + 1}`, join(out, `dot-${i}-bar.png`)]);
+  dot.push([`sign, ${details().state}`, join(out, `dot-${i}-bar.png`)]);
   await sleep(500);
 }
-sheet('16-camera-dot', dot);
+sh('cmd appops stop com.android.camera2 CAMERA');
+await sleep(1500);
+
+// a real use of the microphone: speech search
+sh('pm grant com.google.android.googlequicksearchbox android.permission.RECORD_AUDIO');
+sh('am start -a android.speech.action.RECOGNIZE_SPEECH --es android.speech.extra.LANGUAGE_MODEL free_form');
+for (let i = 0; i < 9; i++) {
+  shot(`mic-${i}`, { full: i === 3 });
+  const now = details();
+  dot.push([`speech, ${now.state}${/microphone in use/.test(now.text) ? ', mic' : ''}`, join(out, `mic-${i}-bar.png`)]);
+  await sleep(500);
+}
+sheet('16-green-dot', dot);
+sh('input keyevent KEYCODE_BACK');
 await home();
 
 // another display size
@@ -367,6 +419,7 @@ await sleep(3000);
 const first = details().looks;
 await sleep(20_000);
 const second = details();
+check('nothing went wrong on the way', !/trouble/.test(second.text), second.text);
 check('at rest it does nothing', second.looks - first <= 3, `${second.looks - first} looks in 20 seconds`);
 log(`        ${second.text.match(/looks.*/)?.[0]}; memory ${sh(`dumpsys meminfo ${APP} | grep -m1 TOTAL`)}`);
 
@@ -391,6 +444,8 @@ await home();
 d = await until('on', 40_000);
 shot('18-after-restart');
 check('after a restart of the phone: on the icon, without opening the app', d.state === 'on' && d.showing, d.text);
+await sleep(10_000);
+log(`        memory without the app's page: ${sh(`dumpsys meminfo ${APP} | grep -m1 TOTAL`)}`);
 
 log(`\n${failures ? failures + ' failed' : 'all passed'}`);
 process.exit(failures ? 1 : 0);

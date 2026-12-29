@@ -10,6 +10,7 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.database.ContentObserver;
 import android.graphics.PixelFormat;
 import android.graphics.Point;
 import android.graphics.Rect;
@@ -21,6 +22,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
@@ -60,7 +62,7 @@ public final class HeroService extends AccessibilityService {
     private static Runnable watcher;
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable look = this::look, lateLook = this::look;
+    private final Runnable quickLook = () -> look(false), thoroughLook = () -> look(true), lateLook = () -> look(true);
     private WindowManager windows;
     private DisplayManager displays;
     private KeyguardManager keyguard;
@@ -135,6 +137,12 @@ public final class HeroService extends AccessibilityService {
         screen.addAction(Intent.ACTION_USER_PRESENT);
         registerReceiver(onScreen, screen);
         displays.registerDisplayListener(onDisplay, main);
+        // "Show battery percentage" makes the icon wider: its name in Android, and in older Samsung phones.
+        for (String name : new String[] {"status_bar_show_battery_percent", "display_battery_percentage"})
+            getContentResolver().registerContentObserver(Settings.System.getUriFor(name), false, onSetting);
+        // Android can keep a copy of the screen's items here, and then sends word of every change in
+        // every app to keep it up to date. This app has no use for that: it looks for itself.
+        if (Build.VERSION.SDK_INT >= 33) setCacheEnabled(false);
         if (Build.VERSION.SDK_INT >= 31) {
             getSystemService(CameraManager.class).registerAvailabilityCallback(onCamera, main);
             getSystemService(AudioManager.class).registerAudioRecordingCallback(onMicrophone, main);
@@ -163,6 +171,7 @@ public final class HeroService extends AccessibilityService {
         unregisterReceiver(onBattery);
         unregisterReceiver(onScreen);
         displays.unregisterDisplayListener(onDisplay);
+        getContentResolver().unregisterContentObserver(onSetting);
         if (Build.VERSION.SDK_INT >= 31) {
             getSystemService(CameraManager.class).unregisterAvailabilityCallback(onCamera);
             getSystemService(AudioManager.class).unregisterAudioRecordingCallback(onMicrophone);
@@ -194,10 +203,13 @@ public final class HeroService extends AccessibilityService {
     private final BroadcastReceiver onBattery = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
-            boolean was = battery.plugged;
+            Battery was = battery;
             battery = Battery.read(i);
-            if (was == battery.plugged) {
-                lookSoon();
+            if (was.plugged == battery.plugged) {
+                // This message also comes when only the temperature has changed. One look is enough, and it
+                // puts the hero right if the icon has moved for a reason that was missed.
+                main.removeCallbacks(thoroughLook);
+                main.post(thoroughLook);
                 return;
             }
             // Newer Samsung phones play a wide green animation in this spot, for about four seconds.
@@ -210,6 +222,13 @@ public final class HeroService extends AccessibilityService {
     private final BroadcastReceiver onScreen = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
+            lookSoon();
+        }
+    };
+
+    private final ContentObserver onSetting = new ContentObserver(main) {
+        @Override
+        public void onChange(boolean self) {
             lookSoon();
         }
     };
@@ -267,8 +286,8 @@ public final class HeroService extends AccessibilityService {
     private final SharedPreferences.OnSharedPreferenceChangeListener onChoice = (store, key) -> {
         if ("foundEver".equals(key)) return;
         choices = Choices.load(this);
-        main.removeCallbacks(look);
-        main.post(look);
+        main.removeCallbacks(quickLook);
+        main.post(quickLook);
     };
 
     // ---------- looking for the icon ----------
@@ -277,9 +296,12 @@ public final class HeroService extends AccessibilityService {
     private void lookSoon() {
         if (live == null) return;
         long since = SystemClock.uptimeMillis() - lookedAt;
-        main.removeCallbacks(look);
-        main.postDelayed(look, since > 60 ? 0 : 60 - since);
-        for (int ms : new int[] {180, 450, 1000}) main.postDelayed(look, ms);
+        main.removeCallbacks(quickLook);
+        main.removeCallbacks(thoroughLook);
+        main.postDelayed(quickLook, since > 60 ? 0 : 60 - since);
+        main.postDelayed(quickLook, 180);
+        main.postDelayed(quickLook, 450);
+        main.postDelayed(thoroughLook, 1000);
     }
 
     /** For changes that Android plays an animation for in the status bar: follows it to its end. */
@@ -289,12 +311,13 @@ public final class HeroService extends AccessibilityService {
         for (int ms : new int[] {700, 1600, 2500, 3400, 4300, 6000, 8000}) main.postDelayed(lateLook, ms);
     }
 
-    private void look() {
+    /** A quick look only asks the battery itself where it is; a thorough one goes through the whole bar. */
+    private void look(boolean thorough) {
         if (live == null) return;
         String was = state;
         lookedAt = SystemClock.uptimeMillis();
         try {
-            lookNow();
+            lookNow(thorough);
         } catch (RuntimeException e) {
             // The status bar can go away or restart while it is being looked at. After a crash, Android
             // would keep the service switched off, so this look is skipped; the next one comes soon.
@@ -306,7 +329,7 @@ public final class HeroService extends AccessibilityService {
         if (!was.equals(state)) tell();
     }
 
-    private void lookNow() {
+    private void lookNow(boolean thorough) {
 
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (!choices.shown) {
@@ -320,7 +343,7 @@ public final class HeroService extends AccessibilityService {
             // Asked afresh: the message about a change can be late when the phone is busy.
             battery = Battery.now(this);
             Screen s = new Screen(display);
-            found = find(s);
+            found = find(s, thorough);
             // Not in view although nothing is in front of it. On a phone where it was found before, that
             // is usually over in a moment.
             boolean gone = found == null && !panelOpen && barShown && (barSeen || !foundEver);
@@ -347,7 +370,7 @@ public final class HeroService extends AccessibilityService {
         }
     }
 
-    private Finder.Found find(Screen s) {
+    private Finder.Found find(Screen s, boolean thorough) {
         List<Item> roots = new ArrayList<>();
         panelOpen = barSeen = false;
         boolean locked = keyguard != null && keyguard.isKeyguardLocked();
@@ -357,13 +380,21 @@ public final class HeroService extends AccessibilityService {
             w.getBoundsInScreen(r);
             // Not the navigation bar (which stands upright when the phone lies on its side) or the volume slider.
             if (r.top > s.bar || r.width() < s.width / 2) continue;
-            AccessibilityNodeInfo root = w.getRoot();
+            AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot(); // 0: only this one item
             if (root == null || !SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) continue;
             if (!locked && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
             if (r.height() <= s.bar * 1.7f) barSeen = true;
             roots.add(new Item(root));
         }
-        return panelOpen ? null : Finder.find(roots, battery.percent, s.bar, s.width);
+        if (panelOpen || roots.isEmpty()) return null;
+        if (!thorough && lastFound != null && lastFound.node != null) {
+            AccessibilityNodeInfo known = ((Item) lastFound.node).node;
+            if (known.refresh()) {
+                Item now = new Item(known);
+                if (Finder.inBar(now, s.bar, s.width)) return lastFound.movedTo(now);
+            }
+        }
+        return Finder.find(roots, battery.percent, s.bar, s.width);
     }
 
     /** An item of the status bar, as the finder wants to see it. */
@@ -419,7 +450,7 @@ public final class HeroService extends AccessibilityService {
 
         @Override
         public Finder.Node child(int i) {
-            AccessibilityNodeInfo c = node.getChild(i);
+            AccessibilityNodeInfo c = Build.VERSION.SDK_INT >= 33 ? node.getChild(i, 0) : node.getChild(i);
             return c == null ? null : new Item(c);
         }
     }

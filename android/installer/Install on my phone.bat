@@ -106,11 +106,13 @@ rem ---------- the app ----------
 
 :install
 set "MODEL=your phone"
-for /f "usebackq delims=" %%A in (`""%ADB%" -s "%PHONE%" shell getprop ro.product.model ^<nul"`) do set "MODEL=%%A"
+"%ADB%" -s "%PHONE%" shell getprop ro.product.model <nul > "%TEMP%\voltlings-model.txt" 2>nul
+for /f "usebackq delims=" %%A in ("%TEMP%\voltlings-model.txt") do set "MODEL=%%A"
+del "%TEMP%\voltlings-model.txt" 2>nul
 echo.
 echo   Found it: %MODEL%
 echo   Installing Voltlings... If the phone asks to scan the app, that is fine.
-"%ADB%" -s "%PHONE%" install -r "%APK%" > "%TEMP%\voltlings-install.txt" 2>&1
+"%ADB%" -s "%PHONE%" install -r "%APK%" <nul > "%TEMP%\voltlings-install.txt" 2>&1
 findstr /b /c:"Success" "%TEMP%\voltlings-install.txt" >nul
 if errorlevel 1 (
   echo.

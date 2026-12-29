@@ -65,7 +65,6 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        useWholeScreen();
         web = new WebView(this);
         web.setBackgroundColor(0xFF5B3FD9);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -89,6 +88,7 @@ public final class MainActivity extends Activity {
             return insets;
         });
         setContentView(web);
+        useWholeScreen();
         web.loadUrl(HOME);
         if (getIntent().getBooleanExtra("full", false)) setFull(true); // used by the tests
     }
@@ -115,8 +115,24 @@ public final class MainActivity extends Activity {
         super.onPause();
     }
 
+    /** Left alone for a while: close the page. The hero needs very little memory, the page a lot. */
+    private final Runnable close = this::finish;
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        web.postDelayed(close, 3 * 60_000);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        web.removeCallbacks(close);
+    }
+
     @Override
     protected void onDestroy() {
+        web.removeCallbacks(close);
         ((ViewGroup) web.getParent()).removeView(web);
         web.destroy();
         super.onDestroy();
