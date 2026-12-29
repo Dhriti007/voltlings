@@ -88,6 +88,8 @@ public final class HeroService extends AccessibilityService {
     private static final boolean OLD_NEWS = Build.VERSION.SDK_INT == 31 || Build.VERSION.SDK_INT == 32;
     private View barWatcher;
     private boolean barHidden, barWordGood;
+    /** How often the watcher may still blink because the hero is away for no reason that shows. */
+    private int blinksLeft;
     private final Runnable blink = this::blinkWatcher, barsQuestion = this::askTheBars, unblink = () -> {
         if (barWatcher != null) barWatcher.setVisibility(View.VISIBLE);
     };
@@ -369,6 +371,7 @@ public final class HeroService extends AccessibilityService {
             Log.w(TAG, "No watcher for the status bar", e); // the service works without, as before
         }
         barHidden = statusBarHidden();
+        blinksLeft = 6;
     }
 
     /** Android's own word on whether an app has put the status bar away. Android 11 and newer. */
@@ -386,15 +389,29 @@ public final class HeroService extends AccessibilityService {
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         // With the screen off or the hero switched off there is nothing to ask. The next look starts it again.
         if (live != this || state.equals("hidden") || display == null || display.getState() != Display.STATE_ON) return;
-        boolean hidden = statusBarHidden();
-        if (hidden != barHidden) {
-            barHidden = hidden;
-            lookSoon();
-            // The bar slides in or out for a moment, so more than once: until that is surely over.
-            main.removeCallbacks(blink);
-            for (int ms : new int[] {0, 600, 1500}) main.postDelayed(blink, ms);
+        // Away, although the bar is in view, no panel is open and nothing is playing? Then the list of
+        // windows is an old one. Not for ever, in case this phone has another reason.
+        if (!noteBars() && !barHidden && state.equals("aside") && !panelOpen && SystemClock.uptimeMillis() >= asideUntil && blinksLeft > 0) {
+            blinksLeft--;
+            blinkWatcher();
         }
         main.postDelayed(barsQuestion, 1500);
+    }
+
+    /**
+     * Has an app hidden the status bar, or given it back, since this was last asked? Asked by every
+     * look as well, so that a look which gets the news first does not keep it to itself.
+     */
+    private boolean noteBars() {
+        boolean hidden = statusBarHidden();
+        if (hidden == barHidden) return false;
+        barHidden = hidden;
+        blinksLeft = 6;
+        lookSoon();
+        // The bar slides in or out for a moment, so more than once: until that is surely over.
+        main.removeCallbacks(blink);
+        for (int ms : new int[] {0, 600, 1500, 3000}) main.postDelayed(blink, ms);
+        return true;
     }
 
     /** Takes the watcher away for a moment, which makes Android list the windows afresh. */
@@ -506,10 +523,11 @@ public final class HeroService extends AccessibilityService {
         // Asked afresh: the message about a change can be late when the phone is busy.
         battery = Battery.now(this);
         notePlug();
+        if (OLD_NEWS) noteBars();
         if (!choices.shown) {
             state = "hidden";
             hide();
-        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || OLD_NEWS && barWordGood && (barHidden = statusBarHidden())) {
+        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || OLD_NEWS && barWordGood && barHidden) {
             // Screen off, or the always-on display (nothing may burn in), or an animation is playing,
             // or an app has the whole screen (Android 12, where the list of windows can be old).
             state = "aside";
@@ -586,7 +604,8 @@ public final class HeroService extends AccessibilityService {
                 lastFound = found;
                 if (!tellsIcon) remember("phone.icon", tellsIcon = true);
                 // The icon is there, and Android says that the bar is in view: its word is good on this phone.
-                if (OLD_NEWS && !barWordGood && !statusBarHidden()) barWordGood = true;
+                if (OLD_NEWS && !barHidden) barWordGood = true;
+                blinksLeft = 6;
                 state = "on";
                 show(s, found);
             } else if (gone && lookedAt - missingSince >= patience) {
