@@ -307,7 +307,9 @@ if (page) {
   check('on its side: on the icon, or no status bar', d.state === 'on' ? d.showing : d.state === 'aside', d.text);
   sh('settings put system user_rotation 0');
   await sleep(2500);
-  d = await until('on');
+  await until('on');
+  await sleep(1000);
+  d = details();
   check('upright again: on the icon', d.state === 'on' && d.asked[0] === d.window[0], d.text);
 
   // big letters
@@ -449,6 +451,34 @@ shot('17-bigger-display');
 check('bigger display size: on the icon', d.state === 'on' && d.icon && d.window[0] <= d.icon[0] && d.window[0] + d.window[2] >= d.icon[2], d.text);
 sh('wm density reset');
 await sleep(3000);
+
+// ---- a phone that does not show its battery icon (a hidden setting of Android) ----
+const own = details().icon;
+sh('settings put secure icon_blacklist battery');
+await sleep(2500);
+await openApp();
+page = await openPage();
+d = await until('lost', 16_000);
+if (!/battery/.test(d.text.split('in the bar:')[1]?.replace(/battery: .*/s, '') || '')) {
+  await sleep(800);
+  shot('19-no-icon');
+  check('no icon to be found: the hero takes its old place', d.state === 'lost' && d.showing && d.window[0] <= own[0] && d.window[0] + d.window[2] >= own[2], d.text);
+  check('and the page asks to check the place', /^Move .* onto your battery icon$/.test(await page.text('#spotTitle')), await page.text('#spotTitle'));
+  await home();
+  await sleep(1500);
+  check('it stays there on the home screen', details().state === 'lost' && details().showing, details().text);
+  await openApp();
+  await page.click('#stand');
+  await sleep(2500);
+  check('but not in full screen', details().state === 'aside' && !details().showing, details().text);
+  sh('input keyevent KEYCODE_BACK');
+} else log('        (this phone keeps its icon, so there was nothing to try)');
+sh('settings delete secure icon_blacklist');
+await sleep(2000);
+await home();
+d = await until('on', 8000);
+check('the icon is back: the hero is on it again', d.state === 'on' && d.how === 'by name', d.text);
+page?.close();
 
 // ---- 7. at rest ----
 await until('on');
