@@ -1,5 +1,5 @@
 # Android 16 (API 36), sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
-# adb root: , WebView com.google.android.webview, 133.0.6943.137
+# adb root: restarting adbd as root, WebView com.google.android.webview, 133.0.6943.137
 
 PASS  it installs
 PASS  it asks for no permission at all
@@ -8,109 +8,98 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
   Client:
-    Failure while dumping the service: java.io.IOException: Timeout
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 9, 75 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    battery: 64
 
-FAIL  the hero is on the icon
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  the icon was found by its name
-        got: null
-FAIL  the window is where it should be
-        got: [null,null]
-FAIL  the window covers the whole icon
-        got: [null,null]
-FAIL  100%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  92%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  64%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  35%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  16%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  5%: the hero knows it
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  charging: the hero is back on the icon
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService cc09b97 pid=3486 user=0
-          Client:
-            Failure while dumping the service: java.io.IOException: Timeout
-FAIL  over a light app: on the icon
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
-FAIL  notifications open: the hero steps aside
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
-FAIL  quick settings open: still aside
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
-FAIL  closed again: it returns
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
-FAIL  screen off: the hero is away
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+PASS  the window is where it should be
+PASS  the window covers the whole icon
+PASS  100%: the hero knows it
+PASS  92%: the hero knows it
+PASS  64%: the hero knows it
+PASS  35%: the hero knows it
+PASS  16%: the hero knows it
+PASS  5%: the hero knows it
+PASS  charging: the hero is back on the icon
+PASS  the page says it is on
+PASS  the switch takes the hero away
+PASS  and brings it back
+PASS  it says when a battery has no room
+PASS  the page follows the choice
+PASS  fine-tuning moves the hero
+PASS  full screen: the hero steps aside
+PASS  back: it returns
+PASS  back closed only the full screen
 
-lock screen: No services match: io.github.dhriti007.voltlings/.HeroService
-Use -h for help.
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 110, 93 ms each
+    icon: by name [2305,15][2325,49] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 2400x1080, bar 63, corner 28, density 2.625
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 2281,0, is 2281,0, 81x71, showing
+    battery: 64
 
-FAIL  unlocked: it is on the icon
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
+PASS  on its side: on the icon, or no status bar
+PASS  upright again: on the icon
+PASS  over a light app: on the icon
+PASS  notifications open: the hero steps aside
+PASS  quick settings open: still aside
+PASS  closed again: it returns
+PASS  screen off: the hero is away
 
-with a percentage beside the icon: No services match: io.github.dhriti007.voltlings/.HeroService
-Use -h for help.
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 166, 104 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    battery: 64
 
-FAIL  bigger display size: on the icon
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 166, 104 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    battery: 64
+
+
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: aside, looks: 190, 93 ms each
+    icon: not in view, found before
+    panel open: false, bar seen: false, bar shown: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    battery: 64
+
+PASS  bigger display size: on the icon
 PASS  at rest it does nothing
-        undefined; memory (failed: dumpsys meminfo io.github.dhriti007.voltlings | grep -m1 TOTAL)
-FAIL  ended by the system: it comes back by itself
-        got: No services match: io.github.dhriti007.voltlings/.HeroService
-        Use -h for help.
-FAIL  no crashes
-        got: --------- beginning of crash
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: FATAL EXCEPTION: main
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: Process: io.github.dhriti007.voltlings, PID: 2739
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.Display android.hardware.display.DisplayManager.getDisplay(int)' on a null object reference
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at io.github.dhriti007.voltlings.HeroService.details(HeroService.java:530)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at io.github.dhriti007.voltlings.HeroService.dump(HeroService.java:550)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.app.ActivityThread.handleDumpService(ActivityThread.java:5382)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleDumpService(Unknown Source:0)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2700)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
-        12-29 09:43:09.708  2739  2739 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: FATAL EXCEPTION: main
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: Process: io.github.dhriti007.voltlings, PID: 3486
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'android.view.Display android.hardware.display.DisplayManager.getDisplay(int)' on a null object reference
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at io.github.dhriti007.voltlings.HeroService.details(HeroService.java:530)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at io.github.dhriti007.voltlings.HeroService.dump(HeroService.java:550)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at android.app.ActivityThread.handleDumpService(ActivityThread.java:5382)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at android.app.ActivityThread.-$$Nest$mhandleDumpService(Unknown Source:0)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2700)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
-        12-29 09:43:13.432  3486  3486 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:2
+        looks: 221, 89 ms each; memory TOTAL    74325    34052    17080        0   239272    38087    29251     4495
+PASS  ended by the system: it comes back by itself
+PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
 
-20 failed
+all passed
