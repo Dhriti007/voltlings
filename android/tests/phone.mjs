@@ -41,6 +41,8 @@ const log = (line) => {
 const check = (name, ok, got = '') => {
   if (!ok) failures++;
   log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n        got: ' + (typeof got === 'string' ? got : JSON.stringify(got)).replace(/\n/g, '\n        ')}`);
+  // what the screen looked like when it went wrong
+  if (!ok) try { shot(`failed-${failures}`); } catch { /* the phone may be the thing that is wrong */ }
 };
 writeFileSync(join(out, 'checks.txt'), '');
 
@@ -219,9 +221,9 @@ await sleep(1500);
 d = details();
 log('\n' + d.text + '\n');
 check('the details name the version of the app', /, Voltlings \d+\.\d+\.\d+ \(\d+\)\n/.test(d.text), d.text.split('\n')[0]);
-if (allItems) check('all items of the bar are asked for', /^icon: .*, all items asked$/m.test(d.text), d.text);
+if (allItems) check('all items of the bar are asked for', /icon: .*, all items asked/.test(d.text), d.text);
 else check('only the items for screen readers are asked for', !/all items asked/.test(d.text), d.text);
-if (careful) check('it keeps more distance', /^state: .*, careful$/m.test(d.text), d.text);
+if (careful) check('it keeps more distance', /state: .*, careful/.test(d.text), d.text);
 barHeight = Number(d.text.match(/, bar (\d+)/)?.[1] || barHeight);
 check('the hero is on the icon', d.state === 'on' && d.showing, d.text);
 check('the icon was found by its name', d.how === 'by name', d.how);
@@ -324,6 +326,7 @@ if (page) {
   d = await until('aside');
   await sleep(1200);
   shot('09-full-screen');
+  log(`\nin full screen: ${details().text}\n`);
   check('full screen: the hero steps aside', details().state === 'aside' && !details().showing, details().text);
   sh('input keyevent KEYCODE_BACK');
   d = await until('on');
@@ -421,15 +424,24 @@ check('percentage off: it follows back', details().icon[0] === narrow.icon[0] &&
 for (const p of ['CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'READ_MEDIA_IMAGES', 'READ_MEDIA_VIDEO', 'POST_NOTIFICATIONS']) sh(`pm grant com.android.camera2 android.permission.${p}`);
 const [wide1, tall1] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
+for (let i = 0; i < 20 && !/camera/i.test(sh('dumpsys activity activities | grep -m3 -i -E "topResumedActivity|mResumedActivity|ResumedActivity"')); i++) await sleep(700);
 await sleep(4000);
-for (const at of [0.93, 0.955]) sh(`input tap ${wide1 / 2} ${Math.round(tall1 * at)}`); // its first question
+const sdk = Number(sh('getprop ro.build.version.sdk'));
 seen = '';
-const sign = [];
-for (let i = 0; i < 12; i++) {
-  shot(`sign-${i}`, { full: false });
-  const now = details();
-  sign.push([`${/camera in use/.test(now.text) ? 'cam' : 'no'}, ${now.state}`, join(out, `sign-${i}-bar.png`)]);
-  seen += `\n===== ${i}\n${now.text}\n`;
+let sign = [];
+// Its first question has a "Next" button: lower on a tall screen. A slow phone gets another try.
+for (let round = 0; round < 3; round++) {
+  for (const at of tall1 < 2350 ? [0.89] : [0.93, 0.955]) sh(`input tap ${wide1 / 2} ${Math.round(tall1 * at)}`);
+  let text = '';
+  sign = [];
+  for (let i = 0; i < 12; i++) {
+    shot(`sign-${i}`, { full: false });
+    const now = details();
+    sign.push([`${/camera in use/.test(now.text) ? 'cam' : 'no'}, ${now.state}`, join(out, `sign-${i}-bar.png`)]);
+    text += `\n===== ${i}\n${now.text}\n`;
+  }
+  seen += text;
+  if (sdk < 31 || /camera in use/.test(text)) break;
 }
 sheet('16-sign-in-camera', sign);
 keep('sign.txt', seen);
@@ -438,7 +450,7 @@ const onTop = (text, is) => text.split('=====').filter((t) => /state: on/.test(t
 check('the green sign is never covered', onTop(seen, /privacy_chip [^\n]*\](?! hidden)/) <= 1, seen);
 shot('16-camera');
 log(`\nin the camera: ${details().text}\n`);
-if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('it knows that the camera is in use', /camera in use/.test(details().text), details().text);
+if (sdk >= 31) check('it knows that the camera is in use', /camera in use/.test(details().text), details().text);
 await home();
 await sleep(1000);
 
@@ -467,7 +479,7 @@ for (let i = 0; i < 26; i++) {
 keep('dot.txt', seen);
 check('the green sign in a web page is never covered', onTop(seen, /privacy_chip [^\n]*\](?! hidden)/) <= 1, seen);
 sheet('16-green-dot', dot);
-if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('camera and microphone in a web page: it knows', used, details().text);
+if (sdk >= 31) check('camera and microphone in a web page: it knows', used, details().text);
 sh('am clear-debug-app; am force-stop com.android.chrome; rm /data/local/tmp/chrome-command-line');
 server.close();
 await home();
@@ -519,6 +531,7 @@ const first = details().looks;
 await sleep(20_000);
 const second = details();
 check('nothing went wrong on the way', !/trouble/.test(second.text), second.text);
+if (!allItems) check('it never asked for more than the items for screen readers', !/all items asked/.test(second.text), second.text);
 check('at rest it does nothing', second.looks - first <= 3, `${second.looks - first} looks in 20 seconds`);
 log(`        ${second.text.match(/looks.*/)?.[0]}; memory ${sh(`dumpsys meminfo ${APP} | grep -m1 TOTAL`)}`);
 

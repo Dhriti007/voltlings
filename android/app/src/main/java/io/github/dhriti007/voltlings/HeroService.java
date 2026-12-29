@@ -65,6 +65,10 @@ public final class HeroService extends AccessibilityService {
 
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable quickLook = () -> look(false), thoroughLook = () -> look(true), lateLook = () -> look(true), lastLook = () -> look(true);
+    /** One more look for when the hero is away and nothing says why: the bar may have been late. */
+    private final Runnable oneMoreLook = () -> {
+        if (this.state.equals("aside")) look(true);
+    };
     private WindowManager windows;
     private DisplayManager displays;
     private KeyguardManager keyguard;
@@ -74,6 +78,13 @@ public final class HeroService extends AccessibilityService {
     private Fit fit;
 
     private Battery battery = new Battery();
+    /** Whether a charger was connected the last time that was acted on, see notePlug(). */
+    private boolean plugged;
+    /** A window of one see-through pixel. Android tells it when the status bar hides or comes back. */
+    private View barWatcher;
+    /** What it was told last. */
+    private boolean barShown = true;
+    private final Runnable nudge = this::nudgeWatcher;
 
     // The last things that were seen, also for the details in dump().
     private Finder.Found found, lastFound;
@@ -91,12 +102,15 @@ public final class HeroService extends AccessibilityService {
     private boolean placed;
     /** It keeps a tall window of its own over everything, so a tall window is not an open panel. */
     private boolean tallAlways;
+    /** Asked the plain way, it has an item with the battery's exact name. */
+    private boolean named;
     /**
      * It names its battery icon only among the items that are not meant for screen readers, so all
-     * items of the bar are asked for (Xiaomi does this). Tried once where the plain way finds no
-     * item with the exact name.
+     * items of the bar are asked for (Xiaomi does this). Tried once, on a phone that has never shown
+     * the exact name the plain way, and only after a calm second without it.
      */
     private boolean deep, deepTried;
+    private long unnamedSince;
     /**
      * The status bar of this maker was watched through every animation it plays around the battery
      * (see Maker). Where that is not so, the hero waits until an animation is surely over.
@@ -175,10 +189,12 @@ public final class HeroService extends AccessibilityService {
         tellsBar = store.getBoolean("phone.bar", false);
         placed = store.getBoolean("phone.placed", false);
         tallAlways = store.getBoolean("phone.tall", false);
+        named = store.getBoolean("phone.named", false);
         if (store.getBoolean("phone.deep", false)) askForAll(true);
         store.registerOnSharedPreferenceChangeListener(onChoice);
 
         battery = Battery.read(registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+        plugged = battery.plugged;
         IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_ON);
         screen.addAction(Intent.ACTION_SCREEN_OFF);
         screen.addAction(Intent.ACTION_USER_PRESENT);
@@ -206,6 +222,7 @@ public final class HeroService extends AccessibilityService {
         }
 
         live = this;
+        watchTheBar();
         lookSoon();
     }
 
@@ -238,6 +255,8 @@ public final class HeroService extends AccessibilityService {
         Choices.store(this).unregisterOnSharedPreferenceChangeListener(onChoice);
         if (view != null) windows.removeViewImmediate(view);
         view = null;
+        if (barWatcher != null) windows.removeViewImmediate(barWatcher);
+        barWatcher = null;
         tell();
     }
 
@@ -262,21 +281,29 @@ public final class HeroService extends AccessibilityService {
     private final BroadcastReceiver onBattery = new BroadcastReceiver() {
         @Override
         public void onReceive(Context c, Intent i) {
-            Battery was = battery;
             battery = Battery.read(i);
-            if (was.plugged == battery.plugged) {
-                // This message also comes when only the temperature has changed. One look is enough, and it
-                // puts the hero right if the icon has moved for a reason that was missed.
-                main.removeCallbacks(thoroughLook);
-                main.post(thoroughLook);
-                return;
-            }
-            // Newer phones play an animation in this spot when a charger is connected. Let it play; the
-            // hero comes back powered up.
-            if (battery.plugged && (Build.VERSION.SDK_INT >= 31 || !watched)) stepAside(4200);
-            keepLooking();
+            if (notePlug()) return;
+            // This message also comes when only the temperature has changed. One look is enough, and it
+            // puts the hero right if the icon has moved for a reason that was missed.
+            main.removeCallbacks(thoroughLook);
+            main.post(thoroughLook);
         }
     };
+
+    /**
+     * Has a charger been connected or taken off? Asked after every reading of the battery, not only
+     * when Android's message comes: on a busy phone a look can get the news before the message does,
+     * and then the message has nothing new in it.
+     */
+    private boolean notePlug() {
+        if (battery.plugged == plugged) return false;
+        plugged = battery.plugged;
+        // Newer phones play an animation in this spot when a charger is connected. Let it play; the
+        // hero comes back powered up.
+        if (plugged && (Build.VERSION.SDK_INT >= 31 || !watched)) stepAside(4200);
+        keepLooking();
+        return true;
+    }
 
     private final BroadcastReceiver onScreen = new BroadcastReceiver() {
         @Override
@@ -313,6 +340,56 @@ public final class HeroService extends AccessibilityService {
             lookSoon();
         }
     };
+
+    // Android 12 does not always tell an accessibility service that the status bar has hidden or come
+    // back, when no window opened or closed for it: the hero would stay away after a full-screen
+    // video, or stay on top of one. Every window is told about the bars, though, so the service keeps
+    // a window of its own for that: one pixel, see-through, in the corner.
+
+    @SuppressWarnings("deprecation") // the old way to be told is the only one before Android 11
+    private void watchTheBar() {
+        View v = new View(this);
+        v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        if (Build.VERSION.SDK_INT >= 30) {
+            v.setOnApplyWindowInsetsListener((view, insets) -> {
+                barChanged(insets.isVisible(WindowInsets.Type.statusBars()));
+                return insets;
+            });
+        } else {
+            v.setOnSystemUiVisibilityChangeListener(flags -> barChanged((flags & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0));
+        }
+        WindowManager.LayoutParams p = place(0, 0, 1, 1);
+        p.setTitle("Voltlings watcher");
+        try {
+            windows.addView(v, p);
+            barWatcher = v;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "No watcher for the status bar", e); // the service works without, as before
+        }
+    }
+
+    private void barChanged(boolean shown) {
+        if (shown == barShown || live != this) return;
+        barShown = shown;
+        // The bar slides in or out for a moment, so once now and once when that is over.
+        nudgeWatcher();
+        main.removeCallbacks(nudge);
+        main.postDelayed(nudge, 500);
+        lookSoon();
+    }
+
+    /** Moves the watcher by a pixel. A window that moves makes Android list the windows afresh. */
+    private void nudgeWatcher() {
+        if (barWatcher == null) return;
+        WindowManager.LayoutParams p = (WindowManager.LayoutParams) barWatcher.getLayoutParams();
+        p.x = p.x == 0 ? 1 : 0;
+        try {
+            windows.updateViewLayout(barWatcher, p);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "The watcher could not be moved", e);
+        }
+        main.postDelayed(lateLook, 250);
+    }
 
     // Android shows a green sign in this corner when an app starts to use the camera or the
     // microphone, and keeps a small green dot there. The hero must never hide those. Android tells
@@ -379,6 +456,8 @@ public final class HeroService extends AccessibilityService {
         main.postDelayed(quickLook, 180);
         main.postDelayed(quickLook, 450);
         main.postDelayed(thoroughLook, 1000);
+        main.removeCallbacks(oneMoreLook);
+        main.postDelayed(oneMoreLook, 2600);
     }
 
     /** For changes that Android plays an animation for in the status bar: follows it to its end. */
@@ -408,6 +487,9 @@ public final class HeroService extends AccessibilityService {
 
     private void lookNow(boolean thorough) {
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+        // Asked afresh: the message about a change can be late when the phone is busy.
+        battery = Battery.now(this);
+        notePlug();
         if (!choices.shown) {
             state = "hidden";
             hide();
@@ -416,26 +498,34 @@ public final class HeroService extends AccessibilityService {
             state = "aside";
             hide();
         } else {
-            // Asked afresh: the message about a change can be late when the phone is busy.
-            battery = Battery.now(this);
             Screen s = new Screen(display);
             boolean settling = lookedAt < unsettledUntil;
             boolean all = thorough || !sure || settling;
             found = find(s, all);
-            // No item with the battery's exact name? Some phones only have it among the items that are not
-            // meant for screen readers. Asked for once, on the unlocked screen with the bar in view.
-            if (all && !deep && !deepTried && !panelOpen && barSeen && (found == null || !found.exact) && (keyguard == null || !keyguard.isKeyguardLocked())) {
-                deepTried = true;
-                askForAll(true);
-                Finder.Found better = find(s, true);
-                if (better != null && better.exact) {
-                    found = better;
-                    remember("phone.deep", true);
-                } else {
-                    askForAll(false);
+            boolean unlocked = keyguard == null || !keyguard.isKeyguardLocked();
+            if (found != null && found.exact) {
+                unnamedSince = 0;
+                if (!deep && !named && unlocked) remember("phone.named", named = true);
+            } else if (named || deep || deepTried || settling || panelOpen || !barSeen || !unlocked) {
+                unnamedSince = 0;
+            } else if (all) {
+                // No item with the battery's exact name, on a phone that has never had one, with its bar in
+                // view and nothing playing in it? Some phones only have it among the items that are not
+                // meant for screen readers. After a second of this, those are asked for too, once.
+                if (unnamedSince == 0) unnamedSince = lookedAt;
+                if (lookedAt - unnamedSince >= 900) {
+                    deepTried = true;
+                    askForAll(true);
+                    Finder.Found better = find(s, true);
+                    if (better != null && better.exact) {
+                        found = better;
+                        remember("phone.deep", true);
+                    } else {
+                        askForAll(false);
+                    }
                 }
             }
-            String here = s.width + (keyguard != null && keyguard.isKeyguardLocked() ? " locked" : "");
+            String here = s.width + (unlocked ? "" : " locked");
             // A charging bubble can have a battery of its own (Android 14). Only the one in the old place counts.
             if (settling && found != null && settled != null && here.equals(settledOn) && !found.near(settled, s.density, follows ? 16 : 8)) {
                 // Other makers move the icon itself over when a sign appears beside it (realme), or put a
@@ -737,7 +827,7 @@ public final class HeroService extends AccessibilityService {
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append(deep ? ", all items asked" : "").append('\n');
-        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
+        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(barShown ? "" : ", told that it is hidden").append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);

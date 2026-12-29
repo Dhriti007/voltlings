@@ -62,6 +62,7 @@ Check 'it has installed nothing' ($text -notmatch 'Installing') $text
 #   locked.txt   the phone does not unlock the switch
 #   pruned.txt   the phone answers the way Android 13 and 14 do when the switch was never locked
 #   two.txt      a second phone is connected
+#   serial.txt   the phone's own name for itself, in place of R5CX1234567
 Get-Process adb -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep 1
 Remove-Item -Recurse -Force (Join-Path $here 'platform-tools')
@@ -80,7 +81,8 @@ class Adb {
         string[] phone = File.Exists(at("phone.txt")) ? File.ReadAllLines(at("phone.txt")) : new[] { "samsung", "samsung", "SM-S931B", "35" };
         if (all == "devices") {
             Console.WriteLine("List of devices attached");
-            if (asked >= 1) Console.WriteLine("R5CX1234567\t" + (asked < 3 ? "unauthorized" : "device"));
+            string serial = File.Exists(at("serial.txt")) ? File.ReadAllText(at("serial.txt")).Trim() : "R5CX1234567";
+            if (asked >= 1) Console.WriteLine(serial + "\t" + (asked < 3 ? "unauthorized" : "device"));
             if (File.Exists(at("two.txt"))) Console.WriteLine("emulator-5554\tdevice");
             Console.WriteLine();
         }
@@ -107,7 +109,7 @@ class Adb {
 
 function Phone($maker, $brand, $model, $sdk) { Set-Content (Join-Path $here 'phone.txt') @($maker, $brand, $model, $sdk) }
 function Fresh {
-    foreach ($f in 'calls.txt', 'refuse.txt', 'locked.txt', 'pruned.txt', 'two.txt', 'phone.txt') { Remove-Item (Join-Path $here $f) -ErrorAction SilentlyContinue }
+    foreach ($f in 'calls.txt', 'refuse.txt', 'locked.txt', 'pruned.txt', 'two.txt', 'phone.txt', 'serial.txt') { Remove-Item (Join-Path $here $f) -ErrorAction SilentlyContinue }
     # the phone is already allowed: three earlier questions
     Add-Content $calls "devices`r`ndevices`r`ndevices"
 }
@@ -168,7 +170,7 @@ Check 'POCO: it says how to keep the app alive' ($text -match 'Autostart on' -an
 Check 'POCO: it says what to switch off again' ($text -match 'Install via USB, and USB debugging \(Security settings\)') $text
 Fresh; Phone 'Xiaomi' 'POCO' '2311DRK48I' '35'; Set-Content (Join-Path $here 'locked.txt') 'x'
 $text = Run 'Y' 60
-Check 'POCO: a switch that stays locked is noticed and explained' ($text -match 'did not tell me' -and $text -match 'Is the switch grey' -and $text -match 'Or switch on "USB debugging \(Security settings\)"' -and $text -notmatch 'Unlocked\.') $text
+Check 'POCO: a switch that stays locked is noticed and explained' ($text -match 'did not tell me' -and $text -match 'Is the switch grey' -and $text -match 'Or switch on "USB debugging \(Security settings\)"' -and $text -cnotmatch 'Unlocked\.') $text
 
 # ---- 9. a realme ----
 Fresh; Phone 'realme' 'realme' 'RMX3301' '35'
@@ -199,6 +201,18 @@ $text = Run 'Y' 60
 Write-Host $text
 Check 'a name is only ever shown, never obeyed' ($text -match 'Found it: X1 & echo gotcha> gotcha\.txt & rem' -and -not (Test-Path (Join-Path $here 'gotcha.txt')) -and -not (Test-Path (Join-Path $env:SystemRoot 'gotcha.txt')) -and $text -match 'Installed\.') $text
 Check 'an unknown maker gets the plain steps' ($text -match 'Tap Voltlings\. It is under Downloaded apps' -and $text -match 'switch USB debugging off again\.') $text
+
+Fresh; Phone 'samsung' 'samsung' 'SM-S931B' '35,APK=7'
+$text = Run 'Y' 60
+Check 'an answer that is no number is not used as one' ((Get-Content $calls) -contains '-s R5CX1234567 install -r voltlings-android.apk' -and $text -match 'Installed\.') $text
+Fresh; Set-Content (Join-Path $here 'serial.txt') 'x"&cd.>gotcha.txt&"'
+$text = Run 'Y' 60
+Write-Host $text
+$did = Get-Content $calls
+Check 'a phone with an odd name for itself is left alone' ($text -match 'no phone should have' -and -not (Test-Path (Join-Path $here 'gotcha.txt')) -and -not ($did -match 'install|shell')) ($did -join ' | ')
+Fresh; Set-Content (Join-Path $here 'serial.txt') '192.168.1.20:5555'
+$text = Run 'Y' 60
+Check 'a phone on the network is fine' ((Get-Content $calls) -contains '-s 192.168.1.20:5555 install -r voltlings-android.apk') $text
 
 # ---- 13. another Voltlings is on the phone already ----
 $other = "once:Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package $app signatures do not match newer version; ignoring!]"

@@ -31,7 +31,7 @@ if not defined ADB if exist "%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe" 
 if defined ADB goto find
 
 echo   Windows needs a small free tool from Google to talk to your phone:
-echo   Android platform-tools, about 8 MB. It goes into this folder and nowhere else.
+echo   Android platform-tools, about 8 MB. It goes into this folder, nowhere else.
 echo.
 choice /c YN /n /m "  Download it from Google now? (Y or N) "
 if errorlevel 2 goto stop
@@ -39,7 +39,7 @@ echo.
 curl.exe -L --fail --progress-bar -o platform-tools.zip https://dl.google.com/android/repository/platform-tools-latest-windows.zip
 if errorlevel 1 (
   echo.
-  echo   The download did not work. Check your internet connection and start this again.
+  echo   The download did not work. Check your internet connection and start again.
   if exist platform-tools.zip del platform-tools.zip
   goto stop
 )
@@ -63,10 +63,21 @@ set "SAID="
 :look
 set "PHONE="
 set "WAITING="
+set "ODD="
 set /a COUNT=0
 "%ADB%" devices > "%SAYS%" 2>nul
-for /f "usebackq skip=1 tokens=1,2" %%A in ("%SAYS%") do call :seen "%%A" "%%B"
+rem A phone's own name for itself is used in the commands below, so it may only be made of
+rem plain letters and digits. The inner line runs when it has any other character in it.
+for /f "usebackq skip=1 tokens=1,2" %%A in ("%SAYS%") do (
+  if "%%B"=="device" (
+    set /a COUNT+=1
+    set "PHONE=%%A"
+    for /f "delims=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._:-" %%C in ("%%A") do set "ODD=yes"
+  )
+  if "%%B"=="unauthorized" set "WAITING=yes"
+)
 if %COUNT% GTR 1 goto many
+if defined ODD goto odd
 if defined PHONE goto found
 if defined WAITING if not "%SAID%"=="waiting" (
   echo.
@@ -85,25 +96,23 @@ if %TRY% EQU 10 if not defined WAITING (
 )
 if %TRY% GEQ 150 (
   echo.
-  echo   Still no phone. If USB debugging is on and the cable is fine, Windows may need
-  echo   the USB driver of your phone's maker. Google keeps a list of them:
+  echo   Still no phone. If USB debugging is on and the cable is fine, Windows may
+  echo   need the USB driver of your phone's maker. Google keeps a list of them:
   echo   https://developer.android.com/studio/run/oem-usb
   goto stop
 )
 ping -n 3 127.0.0.1 >nul
 goto look
 
-:seen
-if "%~2"=="device" (
-  set "PHONE=%~1"
-  set /a COUNT+=1
-)
-if "%~2"=="unauthorized" set "WAITING=yes"
-exit /b
-
 :many
 echo.
-echo   More than one phone is connected. Leave only one connected and start this again.
+echo   More than one phone is connected. Leave only one connected and start again.
+goto stop
+
+:odd
+echo.
+echo   The phone gives itself a name with signs in it that no phone should have.
+echo   I have not touched it. Is this really your phone?
 goto stop
 
 rem ---------- whose phone it is ----------
@@ -129,7 +138,11 @@ findstr /i "samsung" "%SAYS%" >nul && set "MAKER=samsung"
 rem The version of Android, as a number: 33 is Android 13.
 set /a SDK=0
 "%ADB%" -s "%PHONE%" shell getprop ro.build.version.sdk <nul > "%SAYS%" 2>nul
-for /f "usebackq tokens=1" %%A in ("%SAYS%") do set /a "SDK=%%A" 2>nul
+for /f "usebackq tokens=1" %%A in ("%SAYS%") do (
+  set "ODD="
+  for /f "delims=0123456789" %%C in ("%%A") do set "ODD=yes"
+  if not defined ODD set /a "SDK=%%A" 2>nul
+)
 if %SDK% GTR 0 if %SDK% LSS 26 goto why_old
 
 if "%MAKER%"=="xiaomi" (
@@ -143,7 +156,8 @@ rem ---------- the app ----------
 set "AGAIN="
 :install
 echo.
-echo   Installing Voltlings... If the phone asks to scan or to install the app, say yes.
+echo   Installing Voltlings...
+echo   If the phone asks to scan or to install the app, say yes.
 "%ADB%" -s "%PHONE%" install -r "%APK%" <nul > "%SAYS%" 2>&1
 findstr /b /c:"Success" "%SAYS%" >nul
 if not errorlevel 1 goto installed
@@ -165,9 +179,11 @@ goto why_%WHY%
 
 :why_restricted
 if "%MAKER%"=="xiaomi" goto why_restricted_xiaomi
-echo   The phone, or a tap on the phone, said no. Start this again and watch the phone:
-echo   when it asks whether to install the app, tap Install.
-if "%MAKER%"=="realme" echo   If it never asks: switch on "Disable permission monitoring" in Developer options.
+echo   The phone, or a tap on the phone, said no. Start this again and watch the
+echo   phone: when it asks whether to install the app, tap Install.
+if not "%MAKER%"=="realme" goto stop
+echo   If it never asks: switch on "Disable permission monitoring" in Developer
+echo   options first.
 goto stop
 
 :why_restricted_xiaomi
@@ -179,16 +195,16 @@ echo   Then start this again, and tap Install when the phone asks.
 goto stop
 
 :why_stopped
-echo   The phone's safety check stopped it, or a question on the phone got no answer.
-echo   Start this again and watch the phone. If Google Play Protect asks, choose
-echo   "More details", then "Install anyway".
+echo   The phone's safety check stopped it, or a question on the phone was not
+echo   answered. Start this again and watch the phone. If Google Play Protect
+echo   asks, choose "More details", then "Install anyway".
 if "%MAKER%"=="samsung" echo   On a Samsung, check that Auto Blocker is off first.
 goto stop
 
 :why_otherkey
 if defined AGAIN goto stop
-echo   A Voltlings from somewhere else is on the phone, and Android does not let this
-echo   one replace it. I can take the old one off and put this one on.
+echo   A Voltlings from somewhere else is on the phone, and Android does not let
+echo   this one replace it. I can take the old one off and put this one on.
 echo   Your choices in the app start fresh. Nothing else on the phone changes.
 echo.
 choice /c YN /n /m "  Take the old Voltlings off the phone? (Y or N) "
@@ -217,7 +233,7 @@ goto stop
 
 :why_unknown
 if "%MAKER%"=="samsung" echo   On a Samsung, check that Auto Blocker is off, then start this again.
-if "%MAKER%"=="xiaomi" echo   On Xiaomi, Redmi and POCO, check that "Install via USB" is on, then start this again.
+if "%MAKER%"=="xiaomi" echo   Xiaomi, Redmi, POCO: check that "Install via USB" is on, then start again.
 goto stop
 
 :installed
@@ -273,8 +289,10 @@ if not defined LOCKED goto stay
 echo.
 echo   The phone did not tell me that the switch is unlocked. If it is grey:
 echo   tap it once, then use the tip "Is the switch grey?" in the app.
-if "%MAKER%"=="xiaomi" echo   Or switch on "USB debugging (Security settings)" in Developer options and start this again.
-if "%MAKER%"=="realme" echo   Or switch on "Disable permission monitoring" in Developer options and start this again.
+if "%MAKER%"=="xiaomi" echo   Or switch on "USB debugging (Security settings)" in Developer options
+if "%MAKER%"=="realme" echo   Or switch on "Disable permission monitoring" in Developer options
+if not "%MAKER%"=="xiaomi" if not "%MAKER%"=="realme" goto stay
+echo   and start this again.
 
 :stay
 echo.

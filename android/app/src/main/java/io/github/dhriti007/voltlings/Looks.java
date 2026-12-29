@@ -132,6 +132,9 @@ final class Looks {
         float reach = ro > tall ? (float) Math.sqrt(ro * ro - tall * tall) - 0.5f : 0;
         if (reach * 2 >= f.w) px = Fit.clamp(px, f.x + f.w - reach, f.x + reach);
         else if (d > f.w + 0.8f) px = Fit.clamp(px, f.x + f.w - ro + 0.4f, f.x + ro - 0.4f);
+        // Never onto the icons beside it, though: no further to either side than there is room.
+        float leftmost = f.x - f.left + ro;
+        px = Fit.clamp(px, leftmost, Math.max(leftmost, f.x + f.w + f.right - ro));
         float ring = 2.5f * small, line = 0.9f * small, rr = ro - EDGE - 0.1f - line - ring / 2, r = rr - ring / 2 - line * 0.9f;
 
         p.circle(px, cy, ro, WHITE, 0, 0);
