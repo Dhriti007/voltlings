@@ -132,8 +132,9 @@ jobs:
         run: |
           rm -rf ci-results
           mkdir ci-results
-          cp -r all/build/build ci-results/ || true
-          for r in all/results-*; do cp -r "$r"/* ci-results/ || true; done
+          # one artifact is unpacked straight into "all", several get a folder each
+          if [ -d all/build/build ]; then cp -r all/build/build ci-results/; else cp -r all/build ci-results/; fi
+          for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* ci-results/; done
           echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}" > ci-results/run.txt
           rm -rf all
           git config user.name github-actions

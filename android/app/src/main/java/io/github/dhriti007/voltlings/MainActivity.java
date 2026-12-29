@@ -1,6 +1,7 @@
 package io.github.dhriti007.voltlings;
 
 import android.accessibilityservice.AccessibilityServiceInfo;
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -119,7 +120,8 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** Back closes the full-screen hero first. Android 13 and newer: see setFull(). */
+    /** Back closes the full-screen hero first. Android 12 and older come here, newer ones see setFull(). */
+    @SuppressLint("GestureBackNavigation")
     @Override
     public void onBackPressed() {
         if (full) leaveFull();
