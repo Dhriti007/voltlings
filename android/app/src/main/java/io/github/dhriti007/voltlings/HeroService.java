@@ -75,7 +75,7 @@ public final class HeroService extends AccessibilityService {
 
     // The last things that were seen, also for the details in dump().
     private Finder.Found found, lastFound;
-    private boolean foundEver, panelOpen, barShown = true;
+    private boolean foundEver, lostBefore, panelOpen;
     /** The status bar's window is there and in view, whether or not a battery was found in it. */
     private boolean barSeen;
     private int lastDisplayState = -1, lastRotation = -1;
@@ -129,6 +129,7 @@ public final class HeroService extends AccessibilityService {
         }
         choices = Choices.load(this);
         foundEver = Choices.store(this).getBoolean("foundEver", false);
+        lostBefore = Choices.store(this).getBoolean("lostBefore", false);
         Choices.store(this).registerOnSharedPreferenceChangeListener(onChoice);
 
         battery = Battery.read(registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
@@ -284,7 +285,7 @@ public final class HeroService extends AccessibilityService {
     };
 
     private final SharedPreferences.OnSharedPreferenceChangeListener onChoice = (store, key) -> {
-        if ("foundEver".equals(key)) return;
+        if ("foundEver".equals(key) || "lostBefore".equals(key)) return;
         choices = Choices.load(this);
         main.removeCallbacks(quickLook);
         main.post(quickLook);
@@ -345,8 +346,9 @@ public final class HeroService extends AccessibilityService {
             Screen s = new Screen(display);
             found = find(s, thorough);
             // Not in view although nothing is in front of it. On a phone where it was found before, that
-            // is usually over in a moment.
-            boolean gone = found == null && !panelOpen && barShown && (barSeen || !foundEver);
+            // is usually over in a moment. Some phones may not even show that they have a status bar;
+            // there it is only certain while this app's own page is open.
+            boolean gone = found == null && !panelOpen && (barSeen || !foundEver && (lostBefore || MainActivity.underTheBar));
             if (!gone) missingSince = 0;
             else if (missingSince == 0) missingSince = lookedAt;
             if (found != null) {
@@ -361,6 +363,10 @@ public final class HeroService extends AccessibilityService {
                 // The status bar is there, but this phone does not say where its icon is.
                 // Wait where it was last, or where most phones have it.
                 state = "lost";
+                if (!lostBefore && !foundEver) {
+                    lostBefore = true;
+                    Choices.store(this).edit().putBoolean("lostBefore", true).apply();
+                }
                 show(s, lastFound != null && lastFound.right <= s.width ? lastFound : s.usualSpot());
             } else {
                 // Full screen, or a panel in front: the icon is not on show, so neither is the hero.
@@ -371,6 +377,20 @@ public final class HeroService extends AccessibilityService {
     }
 
     private Finder.Found find(Screen s, boolean thorough) {
+        List<Item> roots = roots(s);
+        if (panelOpen || roots.isEmpty()) return null;
+        if (!thorough && lastFound != null && lastFound.node != null) {
+            AccessibilityNodeInfo known = ((Item) lastFound.node).node;
+            if (known.refresh()) {
+                Item now = new Item(known);
+                if (Finder.inBar(now, s.bar, s.width)) return lastFound.movedTo(now);
+            }
+        }
+        return Finder.find(roots, battery.percent, s.bar, s.width);
+    }
+
+    /** The windows of the system at the top of the screen. */
+    private List<Item> roots(Screen s) {
         List<Item> roots = new ArrayList<>();
         panelOpen = barSeen = false;
         boolean locked = keyguard != null && keyguard.isKeyguardLocked();
@@ -386,15 +406,7 @@ public final class HeroService extends AccessibilityService {
             if (r.height() <= s.bar * 1.7f) barSeen = true;
             roots.add(new Item(root));
         }
-        if (panelOpen || roots.isEmpty()) return null;
-        if (!thorough && lastFound != null && lastFound.node != null) {
-            AccessibilityNodeInfo known = ((Item) lastFound.node).node;
-            if (known.refresh()) {
-                Item now = new Item(known);
-                if (Finder.inBar(now, s.bar, s.width)) return lastFound.movedTo(now);
-            }
-        }
-        return Finder.find(roots, battery.percent, s.bar, s.width);
+        return roots;
     }
 
     /** An item of the status bar, as the finder wants to see it. */
@@ -524,17 +536,6 @@ public final class HeroService extends AccessibilityService {
 
         if (view == null) {
             view = new HeroView(this, cast);
-            view.setOnApplyWindowInsetsListener((v, insets) -> {
-                // Another way to notice full screen: Android tells every window whether the bar is showing.
-                if (Build.VERSION.SDK_INT >= 30) {
-                    boolean now = insets.isVisible(WindowInsets.Type.statusBars());
-                    if (now != barShown) {
-                        barShown = now;
-                        lookSoon();
-                    }
-                }
-                return insets;
-            });
             windows.addView(view, place(x, y, w, h));
         } else {
             WindowManager.LayoutParams p = (WindowManager.LayoutParams) view.getLayoutParams();
@@ -575,14 +576,14 @@ public final class HeroService extends AccessibilityService {
     // ---------- details, for when something is off ----------
 
     /** What the service knows, in words. No personal data in it: only the phone's model and the status bar. */
-    String details() {
+    String details(boolean words) {
         StringBuilder b = new StringBuilder();
         b.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append(" (").append(Build.VERSION.SDK_INT).append(")\n");
         b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append('\n');
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(foundEver ? ", found before" : ", never found").append('\n');
-        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(", bar shown: ").append(barShown).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append('\n');
+        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);
@@ -597,12 +598,20 @@ public final class HeroService extends AccessibilityService {
                 b.append("window: asked ").append(p.x).append(',').append(p.y).append(", is ").append(at[0]).append(',').append(at[1]).append(", ").append(view.getWidth()).append('x').append(view.getHeight()).append(view.getVisibility() == View.VISIBLE ? ", showing" : ", away").append('\n');
             }
         }
+        if (display != null) {
+            Screen s = new Screen(display);
+            try {
+                b.append("in the bar:\n").append(Finder.list(roots(s), s.bar, words));
+            } catch (RuntimeException e) {
+                b.append(e).append('\n');
+            }
+        }
         b.append("battery: ").append(battery.percent).append(battery.charging ? ", charging" : battery.plugged ? ", plugged in" : "").append('\n');
         return b.toString();
     }
 
     @Override
     protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
-        writer.print(details());
+        writer.print(details(true));
     }
 }

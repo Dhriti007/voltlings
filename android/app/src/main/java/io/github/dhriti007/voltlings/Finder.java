@@ -89,6 +89,28 @@ final class Finder {
         return f.best == null ? null : f.result();
     }
 
+    /**
+     * Lists the items of the bar, for when something is off: name, place, and whether it is on show.
+     * What an item says is left out unless asked for; it can be the text of a notification.
+     */
+    static String list(List<? extends Node> roots, int bar, boolean words) {
+        StringBuilder b = new StringBuilder();
+        int[] left = {80};
+        for (Node root : roots) list(root, bar, words, 0, left, b);
+        return b.toString();
+    }
+
+    private static void list(Node n, int bar, boolean words, int depth, int[] left, StringBuilder b) {
+        if (n == null || depth > DEEPEST || n.bottom() > n.top() && n.top() > bar * 1.7f || left[0]-- <= 0) return;
+        String name = n.name() == null ? "-" : n.name().substring(n.name().indexOf('/') + 1);
+        for (int i = 0; i < depth; i++) b.append(' ');
+        b.append(name).append(" [").append(n.left()).append(',').append(n.top()).append("][").append(n.right()).append(',').append(n.bottom()).append(']');
+        if (!n.visible()) b.append(" hidden");
+        if (words && n.description() != null) b.append(" \"").append(n.description()).append('"');
+        b.append('\n');
+        for (int i = 0, c = n.count(); i < c; i++) list(n.child(i), bar, words, depth + 1, left, b);
+    }
+
     private void walk(Node n, int depth) {
         if (n == null || depth > DEEPEST || seen.size() > MOST) return;
         // Below the bar there is nothing to find. On the lock screen this leaves out the notifications.

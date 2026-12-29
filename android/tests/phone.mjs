@@ -27,6 +27,7 @@ const sh = (command) => {
 };
 
 let failures = 0;
+const keep = (name, text) => writeFileSync(join(out, name), text);
 const log = (line) => {
   console.log(line);
   appendFileSync(join(out, 'checks.txt'), line + '\n');
@@ -222,11 +223,15 @@ await sleep(1500);
 battery(45, true);
 const plug = [];
 const t0 = Date.now();
-for (let i = 0; i < 8; i++) {
+let seen = '';
+for (let i = 0; i < 10; i++) {
   shot(`plug-${i}`, { full: false });
-  plug.push([`${((Date.now() - t0) / 1000).toFixed(1)} s, ${details().state}`, join(out, `plug-${i}-bar.png`)]);
-  await sleep(100);
+  const now = details();
+  const at = ((Date.now() - t0) / 1000).toFixed(1);
+  plug.push([`${at} s, ${now.state}`, join(out, `plug-${i}-bar.png`)]);
+  seen += `\n===== ${at} s\n${now.text}\n`;
 }
+keep('plug.txt', seen);
 await sleep(6000);
 shot('plug-9', { full: false });
 plug.push(['later', join(out, 'plug-9-bar.png')]);
@@ -383,7 +388,16 @@ const [wide1, tall1] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
 await sleep(4000);
 for (const at of [0.93, 0.955]) sh(`input tap ${wide1 / 2} ${Math.round(tall1 * at)}`); // its first question
-await sleep(4000);
+seen = '';
+const sign = [];
+for (let i = 0; i < 12; i++) {
+  shot(`sign-${i}`, { full: false });
+  const now = details();
+  sign.push([`${/camera in use/.test(now.text) ? 'cam' : 'no'}, ${now.state}`, join(out, `sign-${i}-bar.png`)]);
+  seen += `\n===== ${i}\n${now.text}\n`;
+}
+sheet('16-sign-in-camera', sign);
+keep('sign.txt', seen);
 shot('16-camera');
 log(`\nin the camera: ${details().text}\n`);
 if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('it knows that the camera is in use', /camera in use/.test(details().text), details().text);
@@ -401,6 +415,7 @@ sh(`echo "_ --disable-fre --no-first-run --no-default-browser-check --use-fake-u
 sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d http://localhost:8099/');
 const dot = [];
 let used = false;
+seen = '';
 for (let i = 0; i < 26; i++) {
   await sleep(250);
   const now = details();
@@ -409,9 +424,11 @@ for (let i = 0; i < 26; i++) {
   if (!used && i < 16) continue; // Chrome is still starting
   shot(`dot-${i}`, { full: dot.length === 2 || i === 25 });
   dot.push([`${inUse || 'not in use'}, ${now.state}`, join(out, `dot-${i}-bar.png`)]);
+  seen += `\n===== ${i}\n${now.text}\n`;
 }
+keep('dot.txt', seen);
 sheet('16-green-dot', dot);
-check('camera and microphone in a web page: it knows', used, details().text);
+if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('camera and microphone in a web page: it knows', used, details().text);
 sh('am clear-debug-app; am force-stop com.android.chrome; rm /data/local/tmp/chrome-command-line');
 server.close();
 await home();

@@ -38,6 +38,15 @@ final class Fit {
         return y + h / 2;
     }
 
+    /** The battery the hero looks over: its height and its top edge. */
+    float peekHeight() {
+        return Math.max(h + 0.6f, 14.4f);
+    }
+
+    float peekTop() {
+        return Math.min(bar - 1.2f, midY() + peekHeight() / 2 + 2.4f) - peekHeight();
+    }
+
     static Fit plan(float x, float y, float w, float h, Surroundings s, String style, int size, float dx, float dy) {
         Fit f = new Fit();
         f.bar = Math.max(20, s.bar);
@@ -71,7 +80,7 @@ final class Fit {
         boolean ringFits = w <= Math.min(f.bar - 3.5f, 30) - 1.6f;
         f.look = style;
         if (PEEK.equals(style)) {
-            if (width < 24 || f.midY() < 11) f.look = HALO;
+            if (width < 24 || f.peekTop() < 8.6f) f.look = HALO; // no room for the head
         } else if (HEALTH.equals(style)) {
             if (width < 20) f.look = HALO;
         } else if (!HALO.equals(style)) {

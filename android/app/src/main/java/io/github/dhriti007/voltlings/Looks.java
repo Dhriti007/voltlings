@@ -87,8 +87,8 @@ final class Looks {
     private void peek() {
         String t = String.valueOf(percent);
         float x0 = f.x - Math.min(f.left, 2.4f), x1 = f.x + f.w + f.right, cw = x1 - x0 - CAP;
-        float ch = Math.max(f.h + 0.6f, 14.4f), y1 = Math.min(f.bar - 1.2f, f.midY() + ch / 2 + 2.4f), y0 = y1 - ch;
-        float cx = x0 + cw / 2, cy = (y0 + y1) / 2;
+        float ch = f.peekHeight(), y0 = f.peekTop();
+        float cx = x0 + cw / 2, cy = y0 + ch / 2;
         // as big as the space above allows, but not much wider than the battery
         float zoom = Fit.clamp(Math.min((y0 + 2) / 40, (cw + 5) / 80), 0.27f, 0.4f);
         float hx = cx - 50 * zoom, hy = y0 - (hero.faceY + 10) * zoom;

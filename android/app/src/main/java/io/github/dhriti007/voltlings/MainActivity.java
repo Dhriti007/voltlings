@@ -56,6 +56,9 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/app/index.html";
     private static final String SITE = "https://dhriti007.github.io/voltlings/";
 
+    /** This page is in front and the status bar is over it. */
+    static volatile boolean underTheBar;
+
     private WebView web;
     private boolean full;
     private Object back; // the back-gesture handler while the hero is full screen (Android 13+)
@@ -96,6 +99,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        underTheBar = !full;
         HeroService.watch(this::changed);
         registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         changed();
@@ -110,6 +114,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
+        underTheBar = false;
         HeroService.watch(null);
         unregisterReceiver(onBattery);
         super.onPause();
@@ -189,6 +194,7 @@ public final class MainActivity extends Activity {
     /** Only the hero, no bars, and the screen stays on. */
     private void setFull(boolean on) {
         full = on;
+        underTheBar = !on;
         Window w = getWindow();
         if (on) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -368,7 +374,7 @@ public final class MainActivity extends Activity {
         public void copyDetails() {
             runOnUiThread(() -> {
                 HeroService service = HeroService.live();
-                String text = service == null ? Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + ", switched off" : service.details();
+                String text = service == null ? Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + ", switched off" : service.details(false);
                 ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("Voltlings", text));
                 if (Build.VERSION.SDK_INT < 33) Toast.makeText(MainActivity.this, "Details copied", Toast.LENGTH_SHORT).show(); // newer phones say it themselves
             });
