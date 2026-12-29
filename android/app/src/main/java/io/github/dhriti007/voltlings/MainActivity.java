@@ -56,7 +56,7 @@ public final class MainActivity extends Activity {
     private static final String HOME = "https://" + HOST + "/app/index.html";
     private static final String SITE = "https://dhriti007.github.io/voltlings/";
 
-    /** This page is in front and the status bar is over it. */
+    /** This page is in front, the status bar is over it, and no panel is open. */
     static volatile boolean underTheBar;
 
     private WebView web;
@@ -98,10 +98,15 @@ public final class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        underTheBar = !full;
         HeroService.watch(this::changed);
         registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
         changed();
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean focus) {
+        super.onWindowFocusChanged(focus);
+        underTheBar = focus && !full;
     }
 
     private final BroadcastReceiver onBattery = new BroadcastReceiver() {
@@ -193,7 +198,7 @@ public final class MainActivity extends Activity {
     /** Only the hero, no bars, and the screen stays on. */
     private void setFull(boolean on) {
         full = on;
-        underTheBar = !on;
+        underTheBar = !on && hasWindowFocus();
         Window w = getWindow();
         if (on) w.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         else w.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);

@@ -30,6 +30,7 @@ import android.view.RoundedCorner;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowManager;
+import android.view.WindowMetrics;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
@@ -63,7 +64,7 @@ public final class HeroService extends AccessibilityService {
     private static Runnable watcher;
 
     private final Handler main = new Handler(Looper.getMainLooper());
-    private final Runnable quickLook = () -> look(false), thoroughLook = () -> look(true), lateLook = () -> look(true);
+    private final Runnable quickLook = () -> look(false), thoroughLook = () -> look(true), lateLook = () -> look(true), lastLook = () -> look(true);
     private WindowManager windows;
     private DisplayManager displays;
     private KeyguardManager keyguard;
@@ -76,9 +77,21 @@ public final class HeroService extends AccessibilityService {
 
     // The last things that were seen, also for the details in dump().
     private Finder.Found found, lastFound;
-    private boolean foundEver, lostBefore, panelOpen;
     /** The status bar's window is there and in view, whether or not a battery was found in it. */
     private boolean barSeen;
+    private boolean panelOpen;
+    private long tallSince;
+
+    // What was learned about this phone; kept, see remember().
+    /** It says where its battery icon is. */
+    private boolean tellsIcon;
+    /** It says when its status bar is there. */
+    private boolean tellsBar;
+    /** It said neither, and the hero was placed by hand. */
+    private boolean placed;
+    /** It keeps a tall window of its own over everything, so a tall window is not an open panel. */
+    private boolean tallAlways;
+
     private int lastDisplayState = -1, lastRotation = -1;
     private volatile String state = "starting", shownLook;
     private long lookedAt;
@@ -137,9 +150,12 @@ public final class HeroService extends AccessibilityService {
             return;
         }
         choices = Choices.load(this);
-        foundEver = Choices.store(this).getBoolean("foundEver", false);
-        lostBefore = Choices.store(this).getBoolean("lostBefore", false);
-        Choices.store(this).registerOnSharedPreferenceChangeListener(onChoice);
+        SharedPreferences store = Choices.store(this);
+        tellsIcon = store.getBoolean("phone.icon", false);
+        tellsBar = store.getBoolean("phone.bar", false);
+        placed = store.getBoolean("phone.placed", false);
+        tallAlways = store.getBoolean("phone.tall", false);
+        store.registerOnSharedPreferenceChangeListener(onChoice);
 
         battery = Battery.read(registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
         IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_ON);
@@ -323,7 +339,7 @@ public final class HeroService extends AccessibilityService {
     };
 
     private final SharedPreferences.OnSharedPreferenceChangeListener onChoice = (store, key) -> {
-        if ("foundEver".equals(key) || "lostBefore".equals(key)) return;
+        if (key != null && key.startsWith("phone.")) return; // what was learned about this phone, see remember()
         choices = Choices.load(this);
         main.removeCallbacks(quickLook);
         main.post(quickLook);
@@ -369,7 +385,6 @@ public final class HeroService extends AccessibilityService {
     }
 
     private void lookNow(boolean thorough) {
-
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (!choices.shown) {
             state = "hidden";
@@ -388,37 +403,44 @@ public final class HeroService extends AccessibilityService {
             // A charging bubble can have a battery of its own (Android 14). Only the one in the old place counts.
             if (settling && found != null && settled != null && here.equals(settledOn) && !found.near(settled, s.density)) found = null;
             sure = found != null;
+            // An open panel takes the focus away from the page below it. One that leaves it with this app's
+            // own page is no panel.
+            if (!panelOpen || !MainActivity.underTheBar) tallSince = 0;
+            else if (tallSince == 0) tallSince = lookedAt;
+            else if (lookedAt - tallSince > 900) {
+                remember("phone.tall", tallAlways = true);
+                lookSoon();
+            }
+            if (barSeen && !tellsBar) remember("phone.bar", tellsBar = true);
             if (found != null && !settling) {
                 settled = found;
                 settledOn = here;
             }
-            // Not in view although nothing is in front of it. On a phone where it was found before, that
-            // is usually over in a moment. Some phones may not even show that they have a status bar;
-            // there it is only certain while this app's own page is open.
-            boolean gone = found == null && !panelOpen && (barSeen || !foundEver && (lostBefore || MainActivity.underTheBar));
+            // Not found, although the icon must be on show? On a phone that told before, that is only
+            // certain while this app's own page is open, and an animation can take a few seconds.
+            boolean gone = found == null && !panelOpen
+                    && (tellsIcon ? barSeen && MainActivity.underTheBar : tellsBar ? barSeen : placed || MainActivity.underTheBar);
+            int patience = tellsIcon ? 9000 : 900;
             if (!gone) missingSince = 0;
             else if (missingSince == 0) missingSince = lookedAt;
+            main.removeCallbacks(lastLook);
             if (found != null) {
                 lastFound = found;
-                if (!foundEver) {
-                    foundEver = true;
-                    Choices.store(this).edit().putBoolean("foundEver", true).apply();
-                }
+                if (!tellsIcon) remember("phone.icon", tellsIcon = true);
                 state = "on";
                 show(s, found);
-            } else if (gone && lookedAt - missingSince > (foundEver ? 20_000 : 900)) {
-                // The status bar is there, but this phone does not say where its icon is.
-                // Wait where it was last, or where most phones have it.
+            } else if (gone && lookedAt - missingSince >= patience) {
+                // This phone does not say where its icon is (or no longer, after an update).
+                // Wait where it was last, or where most phones have it; the page asks to move the hero.
                 state = "lost";
-                if (!lostBefore && !foundEver) {
-                    lostBefore = true;
-                    Choices.store(this).edit().putBoolean("lostBefore", true).apply();
-                }
+                if (tellsIcon) remember("phone.icon", tellsIcon = false);
+                if (!placed) remember("phone.placed", placed = true);
                 show(s, lastFound != null && lastFound.right <= s.width ? lastFound : s.usualSpot());
             } else {
                 // Full screen, or a panel in front: the icon is not on show, so neither is the hero.
                 state = "aside";
                 hide();
+                if (gone) main.postDelayed(lastLook, patience - (lookedAt - missingSince) + 20);
             }
         }
     }
@@ -449,7 +471,7 @@ public final class HeroService extends AccessibilityService {
             if (r.top > s.bar || r.width() < s.width / 2) continue;
             AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot(); // 0: only this one item
             if (root == null || !SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) continue;
-            if (!locked && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
+            if (!locked && !tallAlways && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
             if (r.height() <= s.bar * 1.7f) barSeen = true;
             roots.add(new Item(root));
         }
@@ -523,10 +545,10 @@ public final class HeroService extends AccessibilityService {
         Screen(Display display) {
             int b = 0, c = 0;
             if (Build.VERSION.SDK_INT >= 30) {
-                Rect all = windows.getMaximumWindowMetrics().getBounds();
-                width = all.width();
-                height = all.height();
-                b = windows.getMaximumWindowMetrics().getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+                WindowMetrics all = windows.getMaximumWindowMetrics();
+                width = all.getBounds().width();
+                height = all.getBounds().height();
+                b = all.getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
             } else {
                 Point p = new Point();
                 display.getRealSize(p);
@@ -616,6 +638,10 @@ public final class HeroService extends AccessibilityService {
         if (view != null) view.setVisibility(View.GONE);
     }
 
+    private void remember(String what, boolean is) {
+        Choices.store(this).edit().putBoolean(what, is).apply();
+    }
+
     private static void tell() {
         if (watcher != null) watcher.run();
     }
@@ -629,8 +655,8 @@ public final class HeroService extends AccessibilityService {
         b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append('\n');
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
-        b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(foundEver ? ", found before" : ", never found").append('\n');
-        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
+        b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append('\n');
+        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);

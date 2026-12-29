@@ -612,6 +612,8 @@ document.addEventListener('fullscreenchange', () => {
 // there is news. See MainActivity.java.
 
 let spot = null; // the last answer of phone.state()
+let waiting = false; // the hero has been away from the icon for more than a moment
+let waitTimer;
 
 function askPhone() {
   spot = JSON.parse(phone.state());
@@ -633,6 +635,9 @@ function renderSpot() {
   } else if (!spot.shown) {
     title = `${name} is off your battery icon`;
     text = "You see your phone's own icon again.";
+  } else if (waiting) {
+    title = `${name} is waiting a moment`;
+    text = `Something else is using that corner of the screen. ${name} comes back by itself.`;
   } else if (spot.state === 'lost') {
     title = `Move ${name} onto your battery icon`;
     text = "Your phone doesn't say where its icon is. The arrows below move your hero.";
@@ -673,6 +678,14 @@ function listenToPhone() {
     const wasLost = spot.state === 'lost';
     askPhone();
     if (JSON.stringify(spot) === before) return;
+    clearTimeout(waitTimer);
+    waiting = false;
+    if (spot.shown && ['aside', 'starting'].includes(spot.state)) {
+      waitTimer = setTimeout(() => {
+        waiting = true;
+        renderSpot();
+      }, 1800);
+    }
     renderSpot();
     if (spot.state === 'lost' && !wasLost) $('tune').open = true;
     if (tryLevel == null) {
