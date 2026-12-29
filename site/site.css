@@ -567,6 +567,37 @@ figcaption p {
   background: rgb(255 255 255 / 0.6);
 }
 
+/* ---------- the Android app ---------- */
+
+.android {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 36px 52px;
+  align-items: start;
+}
+
+.android p {
+  max-width: 38em;
+  margin-top: 0;
+}
+
+/* real screenshots of the top of a phone's screen, one under the other */
+.statusbars img {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.statusbars figcaption {
+  max-width: 360px;
+  margin: 18px auto 0;
+}
+
 /* ---------- phones ---------- */
 
 .phones {
@@ -813,6 +844,7 @@ footer a {
 
   .where,
   .windows,
+  .android,
   .phones {
     grid-template-columns: 1fr;
   }

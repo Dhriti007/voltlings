@@ -13,7 +13,7 @@
     <h1>Privacy policy</h1>
     <p>Last updated: 29 December 2026</p>
 
-    <p>Voltlings shows your battery level with a small hero. It comes as a browser extension, as a Windows app and as a web app for phones. This page says what they do with your data. The short version: they collect nothing.</p>
+    <p>Voltlings shows your battery level with a small hero. It comes as a browser extension, as a Windows app, as a web app for phones and as an Android app. This page says what they do with your data. The short version: they collect nothing.</p>
 
     <h2>What Voltlings reads</h2>
     <p>Voltlings reads your device's battery level, whether it is charging, and the time estimate your browser provides. It uses these only to draw the toolbar icon, the popup and, if you switch it on, the floating battery on web pages.</p>
@@ -23,7 +23,7 @@
     <p>Your choices (hero, battery shape, fill colour and switches) are saved in your browser's extension storage. If you use browser sync, your browser may sync these choices between your own devices. The latest battery reading and the position of the floating battery are kept on your device only.</p>
 
     <h2>What Voltlings sends</h2>
-    <p>Nothing. The extension and the Windows app make no network requests. The phone web app only fetches its own files from this website. There are no analytics, no advertising, no accounts and no remote code. Nothing is sold or shared, because nothing is collected.</p>
+    <p>Nothing. The extension, the Windows app and the Android app make no network requests. The phone web app only fetches its own files from this website. There are no analytics, no advertising, no accounts and no remote code. Nothing is sold or shared, because nothing is collected.</p>
 
     <h2>The floating battery on web pages</h2>
     <p>This feature is off by default. When you switch it on, your browser asks for permission to show the battery on the pages you visit. Voltlings uses that permission only to draw the battery on top of the page. It does not read, change or record anything on the pages themselves. Switching the feature off gives the permission back.</p>
@@ -37,6 +37,12 @@
     <p>The Windows app asks Windows for the battery level and whether the computer is plugged in. It saves your choices in a small text file in your own <code>%AppData%\Voltlings</code> folder. If you switch on "Start with Windows", it adds one entry to your account's startup list, and removes it when you switch that off. It never goes online.</p>
     <p>To put the hero on the Windows battery icon, the app asks Windows what is in the taskbar and where, the same way a screen reader does, and reads the colour of the taskbar from the screen just above the icon. It uses this only to place and colour the hero. It keeps a short note of where it found the icon in <code>%AppData%\Voltlings\taskbar.txt</code>: the names of Windows' own tray buttons, never the names of your open windows or of other apps' icons. Nothing of this leaves your computer.</p>
 
+    <h2>The Android app</h2>
+    <p>The Android app asks Android for the battery level and whether the phone is plugged in. It has no permission to use the internet, so it cannot send anything anywhere. Your choices, and what it has learned about where your phone keeps its battery icon, are saved in the app's own storage on the phone.</p>
+    <p>Android does not let an app replace the battery icon. To draw the hero on top of it, Voltlings uses Android's Accessibility permission, the one screen readers use, and you switch it on yourself in the phone's settings. With it, Voltlings asks which windows are on the screen and where, and it asks the phone's own status bar for its items: their names in the system, their places and their short descriptions, such as "Battery 62 percent". That is how it finds the battery icon. The icon of a notification can carry that notification's title in its description; Voltlings only checks each description for the battery, keeps none of them, and has no way to send them. It does not look into your apps: not at what they show, your messages or what you type.</p>
+    <p>Android also tells every app when a camera or the microphone is in use, not by which app. Voltlings listens for that, only to keep clear of the green sign that Android shows in the same corner.</p>
+    <p>The button <strong>Copy the details</strong> puts a short text on your clipboard: the phone's model, its Android version, and the names and places of the items in the status bar. It is there for when the hero does not sit right, and nothing happens with it unless you paste it somewhere yourself.</p>
+
     <h2>Browser permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why it is needed</th></tr>
@@ -45,6 +51,13 @@
       <tr><td>alarms</td><td>Checks once a minute that the toolbar icon is still current.</td></tr>
       <tr><td>scripting</td><td>Adds the floating battery to pages, only after you switch it on.</td></tr>
       <tr><td>Access to web pages (optional)</td><td>Asked for only when you switch on the floating battery.</td></tr>
+    </table>
+
+    <h2>Android permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Why it is needed</th></tr>
+      <tr><td>Accessibility service (you switch it on in the phone's settings)</td><td>Finds the battery icon in the status bar and draws the hero on top of it. Switching it off there takes the hero away.</td></tr>
+      <tr><td>Nothing else</td><td>The app asks for no other permission: not for the internet, your files, your location or your contacts.</td></tr>
     </table>
 
     <h2>Changes and questions</h2>
