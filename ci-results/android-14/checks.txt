@@ -1,0 +1,27 @@
+# Android 14 (API 34), sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
+# adb root: restarting adbd as root, WebView com.google.android.webview, 113.0.5672.136
+
+PASS  it installs
+PASS  it asks for no permission at all
+PASS  the page is there
+PASS  it asks to put the hero on the icon
+PASS  it has the phone's own reading
+PASS  the button opens the Accessibility settings
+
+SERVICE io.github.dhriti007.voltlings/.HeroService 7c17c9d pid=4257 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 2, 236 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 0,0, 0x0, showing
+    battery: 64
+
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+FAIL  the window is where it should be
+        got: [[962,0],[0,0,0,0]]
+FAIL  the window covers the whole icon
+        got: [[986,1,1006,128],[0,0,0,0]]
