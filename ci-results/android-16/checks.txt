@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 351e274 pid=3163 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 4, 114 ms each
+    state: on, looks: 4, 450 ms each
     icon: by name [985,47][1005,81] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -20,9 +20,9 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      status_bar_start_side_content [50,1][233,128]
-       clock [50,43][175,86] "11:57 AM"
-       - [175,1][233,128] "Android System notification: "
+      status_bar_start_side_content [0,1][183,128]
+       clock [0,43][125,86] "12:09 PM"
+       - [125,1][183,128] "Android System notification: "
       system_icons [876,35][1016,93]
        wifi_signal [891,44][930,83] "Wifi signal full."
        mobile_combo [930,35][969,93] "T-Mobile, one bar."
@@ -51,10 +51,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 351e274 pid=3163 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 86, 28 ms each
+    state: on, looks: 87, 148 ms each
     icon: by name [2305,15][2325,49] gaps 16 -1
     panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 28, density 2.625
@@ -64,12 +64,12 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829
     - [0,0][2400,63]
      status_bar [0,0][2400,63]
       status_bar_start_side_content [128,1][369,63]
-       clock [128,10][253,53] "11:58 AM"
+       clock [128,10][253,53] "12:11 PM"
        - [253,1][311,63] "Android System notification: "
        - [311,1][369,63] "Android System notification: "
       system_icons [2196,3][2336,61]
        wifi_signal [2211,12][2250,51] "Wifi signal full."
-       mobile_combo [2250,3][2289,61] "T-Mobile, signal full."
+       mobile_combo [2250,3][2289,61] "T-Mobile, three bars."
        battery [2305,15][2325,49] "Battery 64 percent."
     battery: 64
 
@@ -82,10 +82,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 351e274 pid=3163 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 156, 42 ms each
+    state: on, looks: 153, 124 ms each
     icon: by name [927,47][947,81] gaps 16 -1
     panel open: false, bar seen: false
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -98,10 +98,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829
      keyguard_carrier_text [50,0][481,128]
      system_icons [818,35][958,93]
       wifi_signal [833,44][872,83] "Wifi signal full."
-      mobile_combo [872,35][911,93] "T-Mobile, three bars."
+      mobile_combo [872,35][911,93] "T-Mobile, one bar."
       battery [927,47][947,81] "Battery 64 percent."
      keyguard_root_view [0,0][1080,2400]
-      lockscreen_clock_view [74,128][583,427] "11:58"
+      lockscreen_clock_view [74,128][550,427] "12:11"
       - [322,451][322,451] hidden
       weather_smartspace_view [322,451][322,451] hidden
     battery: 64
@@ -109,10 +109,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 351e274 pid=3163 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 166, 47 ms each
+    state: on, looks: 163, 126 ms each
     icon: by name [905,42][1005,85] gaps 16 -1
     panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -122,12 +122,12 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
       status_bar_start_side_content [50,1][291,128]
-       clock [50,43][175,86] "11:58 AM"
+       clock [50,43][175,86] "12:12 PM"
        - [175,1][233,128] "Android System notification: "
        - [233,1][291,128] "Android System notification: "
       system_icons [796,35][1016,93]
        wifi_signal [811,44][850,83] "Wifi signal full."
-       mobile_combo [850,35][889,93] "T-Mobile, two bars."
+       mobile_combo [850,35][889,93] "T-Mobile, one bar."
        battery [905,42][1005,85] "Battery 64 percent."
     battery: 64
 
@@ -135,10 +135,10 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 47b4e5a pid=3829 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 351e274 pid=3163 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 242, 36 ms each
+    state: aside, looks: 241, 93 ms each
     icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -159,10 +159,6 @@ PASS  but not in full screen
 PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 361, 38 ms each; memory TOTAL    72315    32000    16480        0   239296    38578    29087     4482
+        looks: 366, 83 ms each; memory TOTAL    72432    32140    16732        0   238272    38316    29106     4441
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
-PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    14226    10172       32        0   134704    24247    17045     2328
-
-all passed
