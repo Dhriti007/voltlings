@@ -33,6 +33,7 @@ Voltlings collects nothing and makes no network requests. The floating battery r
 GOOD TO KNOW
 - Voltlings lives in the browser toolbar. An extension cannot replace the battery icon in the Windows taskbar or the macOS menu bar.
 - It needs a device with a battery. On a desktop computer it shows 100% and plugged in.
+- Brave hides the battery level from extensions. In Brave, Voltlings shows your hero without a battery and tells you why.
 ```
 
 **Category:** pick the closest to fun or personalisation in the dashboard's list.
@@ -80,6 +81,26 @@ Tick all three certifications (no selling of data, no unrelated use, no use for 
 **Visibility:** Public (or Unlisted to test with a link first)
 
 **Regions:** All regions
+
+## Microsoft Edge Add-ons
+
+Edge has its own store, Microsoft Edge Add-ons. Registering as a developer there is free, at Partner Center (partner.microsoft.com). Upload the same `voltlings-store-upload.zip`.
+
+What differs from the Chrome Web Store:
+
+| Field | What to enter |
+| --- | --- |
+| Description | The text above. Change "Chrome asks for your permission first" to "Edge asks for your permission first". |
+| Extension Store logo (required, square) | `edge-logo-300x300.png` |
+| Small promotional tile, 440 x 280 | `promo-small-440x280.png` |
+| Large promotional tile, 1400 x 560 | `promo-marquee-1400x560.png` |
+| Screenshots (six at most) | The same five, 1280 x 800 |
+| Search terms (optional, seven at most) | battery, battery level, battery indicator, laptop battery, toolbar battery, cute battery |
+| Website URL | `https://dhriti007.github.io/voltlings/` |
+| Privacy policy URL | `https://dhriti007.github.io/voltlings/privacy.html` |
+| Notes for certification | The same as the test instructions below. |
+
+Once the listing is live, Edge installs Voltlings in one click.
 
 ## Test instructions tab
 

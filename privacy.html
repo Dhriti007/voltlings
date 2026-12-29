@@ -11,21 +11,27 @@
   <main class="doc">
     <p><a class="back" href="./">Back to Voltlings</a></p>
     <h1>Privacy policy</h1>
-    <p>Last updated: 28 December 2026</p>
+    <p>Last updated: 29 December 2026</p>
 
-    <p>Voltlings shows your laptop's battery level with a small hero. It comes as a browser extension and as a Windows app. This page says what they do with your data. The short version: they collect nothing.</p>
+    <p>Voltlings shows your battery level with a small hero. It comes as a browser extension, as a Windows app and as a web app for phones. This page says what they do with your data. The short version: they collect nothing.</p>
 
     <h2>What Voltlings reads</h2>
     <p>Voltlings reads your device's battery level, whether it is charging, and the time estimate your browser provides. It uses these only to draw the toolbar icon, the popup and, if you switch it on, the floating battery on web pages.</p>
+    <p>It also looks at which browser it is running in. It needs that to use the right words, and to notice browsers that hide the battery level (Brave and DuckDuckGo answer "100%, plugged in" whatever the real charge is). In those browsers Voltlings shows no level at all, rather than a wrong one. This check happens on your device and goes nowhere.</p>
 
     <h2>What Voltlings stores</h2>
     <p>Your choices (hero, battery shape, fill colour and switches) are saved in your browser's extension storage. If you use browser sync, your browser may sync these choices between your own devices. The latest battery reading and the position of the floating battery are kept on your device only.</p>
 
     <h2>What Voltlings sends</h2>
-    <p>Nothing. Voltlings makes no network requests. It has no analytics, no advertising, no accounts and no remote code. Nothing is sold or shared, because nothing is collected.</p>
+    <p>Nothing. The extension and the Windows app make no network requests. The phone web app only fetches its own files from this website. There are no analytics, no advertising, no accounts and no remote code. Nothing is sold or shared, because nothing is collected.</p>
 
     <h2>The floating battery on web pages</h2>
     <p>This feature is off by default. When you switch it on, your browser asks for permission to show the battery on the pages you visit. Voltlings uses that permission only to draw the battery on top of the page. It does not read, change or record anything on the pages themselves. Switching the feature off gives the permission back.</p>
+
+    <h2>The phone web app</h2>
+    <p>The web app reads the battery level in your browser, the same way the extension does, and only to draw it. Your choices (hero, battery shape and fill colour) are saved in your browser's own storage on your device. The app's files are also kept on your device, so that it opens without a connection.</p>
+    <p>On an iPhone or iPad no web page can read the battery. If you set up the Shortcut that the app describes, the Shortcuts app reads the level and opens Voltlings with the number at the end of the link, after the <code>#</code> sign. Browsers keep that part of a link to themselves and never send it to a server. Voltlings remembers the number until you close the tab.</p>
+    <p>The web app is delivered by GitHub Pages, like the rest of this website. As with any website, the company that hosts it can see that a page was requested and from which internet address. Voltlings adds nothing to that.</p>
 
     <h2>The Windows app</h2>
     <p>The Windows app asks Windows for the battery level and whether the computer is plugged in. It saves your choices in a small text file in your own <code>%AppData%\Voltlings</code> folder. If you switch on "Start with Windows", it adds one entry to your account's startup list, and removes it when you switch that off. It never goes online.</p>
