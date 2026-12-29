@@ -167,6 +167,14 @@ sh('logcat -c; logcat -b crash -c');
 await home();
 shot('00-before', { full: false });
 
+// A new virtual phone restarts Google Play services once, a minute or two after its first start, and
+// Android then closes every app that shows a web page. Wait until that is over.
+for (let since = Date.now(), last = '', end = Date.now() + 240_000; Date.now() < end && Date.now() - since < 60_000; await sleep(3000)) {
+  const now = sh('pidof com.google.android.gms.persistent');
+  if (now !== last) since = Date.now();
+  last = now;
+}
+
 adb('install', '-r', apk);
 check('it installs', sh(`pm list packages ${APP}`).includes(APP), sh(`pm list packages ${APP}`));
 check('it asks for no permission at all', !/requested permissions:/.test(sh(`dumpsys package ${APP}`)), sh(`dumpsys package ${APP} | grep -A6 'requested permissions'`));
