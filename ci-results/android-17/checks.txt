@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService b30a4ec pid=4092 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 4, 80 ms each
+    state: on, looks: 4, 110 ms each
     icon: by name [935,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -24,7 +24,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
          status_bar_start_side_content [11,0][147,63]
-          clock [11,2][147,60] "10:59 AM"
+          clock [11,2][147,60] "11:11 AM"
           - [147,0][147,63] hidden
            - [147,0][147,0] hidden
          system_icons [799,2][1016,60]
@@ -46,6 +46,7 @@ PASS  64%: the hero knows it
 PASS  35%: the hero knows it
 PASS  16%: the hero knows it
 PASS  5%: the hero knows it
+PASS  the phone's own charging animation is left alone
 PASS  charging: the hero is back on the icon
 PASS  the page says it is on
 PASS  the switch takes the hero away
@@ -56,10 +57,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService b30a4ec pid=4092 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 70, 46 ms each
+    state: on, looks: 72, 57 ms each
     icon: by name [2255,14][2325,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 0, density 2.625
@@ -71,9 +72,10 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873
       - [0,0][2400,63]
        - [0,0][2400,63] hidden
         status_bar [0,0][2400,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] "11:00 AM"
+         status_bar_start_side_content [11,0][263,63]
+          clock [11,2][147,60] "11:12 AM"
           - [147,0][205,63] "Android System notification: "
+          - [205,0][263,63] "Android System notification: "
           - [147,0][147,63] hidden
            - [147,0][147,0] hidden
          system_icons [2119,2][2336,60]
@@ -94,10 +96,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService b30a4ec pid=4092 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 150, 69 ms each
+    state: on, looks: 147, 78 ms each
     icon: by description [877,14][940,48] gaps 16 -1, found before
     panel open: false, bar seen: false
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -124,10 +126,10 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService b30a4ec pid=4092 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: on, looks: 160, 71 ms each
+    state: on, looks: 160, 75 ms each
     icon: by name [935,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -139,9 +141,10 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
       - [0,0][1080,63]
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] "11:01 AM"
+         status_bar_start_side_content [11,0][263,63]
+          clock [11,2][147,60] "11:13 AM"
           - [147,0][205,63] "Android System notification: "
+          - [205,0][263,63] "Android System notification: "
           - [147,0][147,63] hidden
            - [147,0][147,0] hidden
          system_icons [799,2][1016,60]
@@ -155,29 +158,31 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
 
 PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
+PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 2409940 pid=3873 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService b30a4ec pid=4092 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 207, 63 ms each
+    state: aside, looks: 234, 57 ms each
     icon: not in view, found before
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 872,0, is 872,0, 110x71, away
+    window: asked 911,0, is 911,0, 110x71, away
     in the bar:
     battery: 64
 
 PASS  it knows that the camera is in use
+PASS  the green sign in a web page is never covered
 PASS  camera and microphone in a web page: it knows
 PASS  no longer in use: the hero has all its room again
 PASS  bigger display size: on the icon
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 284, 60 ms each; memory TOTAL    61701    20168    16128        0   223548    21910    12981     4891
+        looks: 318, 61 ms each; memory TOTAL    62448    20796    16116        0   224764    21670    13183     4708
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    11217     7468       84        0   132604    16560     9794     2370
+        memory without the app's page: TOTAL    11973     8028       92        0   133468    16576     9760     2375
 
 all passed

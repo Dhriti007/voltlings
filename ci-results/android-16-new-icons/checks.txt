@@ -1,5 +1,5 @@
 # Android 16 (API 36), sdk_gphone64_x86_64, Physical size: 1080x2400, Physical density: 420
-# adb root: restarting adbd as root, WebView com.google.android.webview, 134.0.6998.135
+# adb root: , WebView com.google.android.webview, 134.0.6998.135
 
 PASS  it installs
 PASS  it asks for no permission at all
@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 5, 162 ms each
+    state: on, looks: 4, 113 ms each
     icon: by name [935,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -21,12 +21,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
     - [0,0][1080,63]
      - [0,0][1080,63]
       - [0,0][1080,63]
-       - [0,0][1080,63] hidden
+       - [0,0][1080,63]
         status_bar [0,0][1080,63]
          status_bar_start_side_content [11,0][147,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "10:59 AM"
+          clock [11,2][147,60] "11:11 AM"
          system_icons [799,2][1016,60]
           mobile_combo [807,2][868,60] "T-Mobile, one bar."
           wifi_signal [876,15][919,47] "Wifi signal full."
@@ -46,6 +46,7 @@ PASS  64%: the hero knows it
 PASS  35%: the hero knows it
 PASS  16%: the hero knows it
 PASS  5%: the hero knows it
+PASS  the phone's own charging animation is left alone
 PASS  charging: the hero is back on the icon
 PASS  the page says it is on
 PASS  the switch takes the hero away
@@ -56,10 +57,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 76, 110 ms each
+    state: on, looks: 74, 76 ms each
     icon: by name [2255,14][2325,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 0, density 2.625
@@ -69,12 +70,12 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345
     - [0,0][2400,63]
      - [0,0][2400,63]
       - [0,0][2400,63]
-       - [0,0][2400,63] hidden
+       - [0,0][2400,63]
         status_bar [0,0][2400,63]
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:00 AM"
+          clock [11,2][147,60] "11:13 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [2119,2][2336,60]
@@ -95,10 +96,10 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 155, 105 ms each
+    state: on, looks: 157, 88 ms each
     icon: by description [877,14][940,48] gaps 24 -1, found before
     panel open: false, bar seen: false
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -110,22 +111,6 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345
      keyguard_long_press [0,0][1080,2400] "Lock screen"
      quick_settings_container [0,0][1080,2400]
       - [0,0][1080,2400]
-       - [0,0][1080,2400]
-        quick_qs_panel [0,0][1080,2400]
-         - [0,63][1080,462]
-          qqs_tile_layout [42,63][1038,462]
-           - [42,63][530,252]
-            - [42,63][530,252]
-             qs_tile_large [42,63][530,252]
-              - [74,95][200,221]
-              - [226,63][509,252]
-              - [42,63][530,252]
-           - [551,63][1038,252]
-            - [551,63][1038,252]
-             qs_tile_large [551,63][1038,252]
-              qs_tile_toggle_target [572,84][719,231] "Bluetooth."
-              - [735,63][1017,252]
-              - [551,63][1038,252]
      keyguard_carrier_text [42,0][691,63]
      system_icons [733,2][958,60]
       mobile_combo [741,2][802,60] "T-Mobile, two bars."
@@ -135,16 +120,16 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345
         - [877,14][947,48]
          - [877,14][940,48] "Battery 64 percent."
      keyguard_root_view [0,0][1080,2400]
-      - [573,284][573,284] hidden
+      - [584,284][584,284] hidden
     battery: 64
 
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 167, 105 ms each
+    state: on, looks: 168, 88 ms each
     icon: by name [935,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -154,12 +139,12 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
     - [0,0][1080,63]
      - [0,0][1080,63]
       - [0,0][1080,63]
-       - [0,0][1080,63] hidden
+       - [0,0][1080,63]
         status_bar [0,0][1080,63]
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:01 AM"
+          clock [11,2][147,60] "11:13 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [799,2][1016,60]
@@ -173,29 +158,31 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
 
 PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
+PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 6f118a6 pid=3345 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 216, 88 ms each
+    state: aside, looks: 238, 78 ms each
     icon: not in view, found before
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 872,0, is 872,0, 110x71, away
+    window: asked 911,0, is 911,0, 110x71, away
     in the bar:
     battery: 64
 
 PASS  it knows that the camera is in use
+PASS  the green sign in a web page is never covered
 PASS  camera and microphone in a web page: it knows
 PASS  no longer in use: the hero has all its room again
 PASS  bigger display size: on the icon
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 293, 82 ms each; memory TOTAL    61540    19948    16448       20   238072    21170    12726     4591
+        looks: 330, 80 ms each; memory TOTAL    61614    19968    16504        0   238600    21165    12745     4534
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    10217     6396       48        0   142444    16439     9516     2466
+        memory without the app's page: TOTAL    10567     6732       48        0   143604    16445     9471     2526
 
 all passed
