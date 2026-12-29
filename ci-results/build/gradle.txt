@@ -17,22 +17,22 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:javaPreCompileRelease
-> Task :app:mergeReleaseJniLibFolders
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:releaseWebFiles
+> Task :app:mergeReleaseJniLibFolders
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
-> Task :app:generateReleaseResValues
-> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:checkReleaseAarMetadata
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:processReleaseNavigationResources
+> Task :app:extractReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
 > Task :app:createReleaseCompatibleScreenManifests
 > Task :app:generateReleaseResources
+> Task :app:releaseWebFiles
 > Task :app:mapReleaseSourceSetPaths
 > Task :app:extractDeepLinksRelease
-> Task :app:compileReleaseNavigationResources
 > Task :app:packageReleaseResources
+> Task :app:compileReleaseNavigationResources
 > Task :app:desugarReleaseFileDependencies
 > Task :app:mergeReleaseStartupProfile
 > Task :app:processReleaseMainManifest
@@ -43,10 +43,10 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
-> Task :app:extractReleaseVersionControlInfo
-> Task :app:extractProguardFiles
 > Task :app:processReleaseManifest
+> Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseManifestForPackage
+> Task :app:extractProguardFiles
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:preReleaseUnitTestBuild UP-TO-DATE
@@ -93,11 +93,29 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-0 errors, 1 warning
+/home/runner/work/voltlings/voltlings/android/app/src/main/java/io/github/dhriti007/voltlings/HeroService.java:63: Warning: Do not place Android context classes in static fields (static reference to HeroService which has field barWatcher pointing to View); this is a memory leak [StaticFieldLeak]
+    private static volatile HeroService live;
+            ~~~~~~
+
+   Explanation for issues of type "StaticFieldLeak":
+   A static field will leak contexts.
+
+   Non-static inner classes have an implicit reference to their outer class.
+   If that outer class is for example a Fragment or Activity, then this
+   reference means that the long-running handler/loader/task will hold a
+   reference to the activity which prevents it from getting garbage
+   collected.
+
+   Similarly, direct field references to activities and fragments from these
+   longer running instances can cause leaks.
+
+   ViewModel classes should never point to Views or non-application Contexts.
+
+0 errors, 2 warnings
 
 
 [Incubating] Problems report is available at: file:///home/runner/work/voltlings/voltlings/android/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 49s
+BUILD SUCCESSFUL in 59s
 48 actionable tasks: 48 executed
 Configuration cache entry stored.
