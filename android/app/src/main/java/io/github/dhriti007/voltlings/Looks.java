@@ -36,7 +36,7 @@ final class Looks {
         // grow or shrink around the middle of the icon, then nudge
         paper.move(f.midX() + f.dx - f.midX() * f.scale, f.midY() + f.dy - f.midY() * f.scale, f.scale, f.scale);
         // Whatever of the phone's icon could still show becomes part of the white sticker edge.
-        paper.box(f.x - 0.5f, f.y - 0.5f, f.w + 1, f.h + 1, Math.min(f.w, f.h) / 2 + 0.5f, WHITE, 0, 0);
+        paper.box(f.x - 0.5f, f.y - 0.5f, f.w + 1, f.h + 1, f.boxy ? 2.2f : Math.min(f.w, f.h) / 2 + 0.5f, WHITE, 0, 0);
         switch (f.look) {
             case Fit.PEEK:
                 l.peek();
@@ -125,8 +125,13 @@ final class Looks {
         boolean tag = d >= 19;
         float ro = d / 2, small = Math.min(1, d / 26);
         float px = f.x - f.left + width / 2;
-        if (d > f.w + 0.8f) px = Fit.clamp(px, f.x + f.w - ro + 0.4f, f.x + ro - 0.4f);
         float cy = Fit.clamp(f.midY(), ro + 0.2f, f.bar - ro - (tag ? 2.5f : 0));
+        // The ring goes where there is room, but stays over the icon: over its corners too when it is big
+        // enough for that, and at least over its sides.
+        float tall = f.h / 2 + 0.5f + Math.abs(cy - f.midY());
+        float reach = ro > tall ? (float) Math.sqrt(ro * ro - tall * tall) - 0.5f : 0;
+        if (reach * 2 >= f.w) px = Fit.clamp(px, f.x + f.w - reach, f.x + reach);
+        else if (d > f.w + 0.8f) px = Fit.clamp(px, f.x + f.w - ro + 0.4f, f.x + ro - 0.4f);
         float ring = 2.5f * small, line = 0.9f * small, rr = ro - EDGE - 0.1f - line - ring / 2, r = rr - ring / 2 - line * 0.9f;
 
         p.circle(px, cy, ro, WHITE, 0, 0);

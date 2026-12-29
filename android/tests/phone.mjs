@@ -2,6 +2,11 @@
 // would, checks what it does and takes pictures along the way.
 //
 //   node android/tests/phone.mjs voltlings.apk results
+//   node android/tests/phone.mjs voltlings.apk results "all-items careful"
+//
+// The words make the app behave as it does on other makers' phones (see HeroService.dump):
+// "all-items" asks the status bar for every item, as on Xiaomi, and "careful" waits longer
+// around animations, as on every phone that is not Google's own.
 //
 // Needs adb, ImageMagick, and a phone that allows "adb root": Google's virtual phones
 // without the Play Store do, and they also let us talk to the app's web page.
@@ -11,7 +16,8 @@ import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
-const [apk, out] = process.argv.slice(2);
+const [apk, out, words = ''] = process.argv.slice(2);
+const allItems = /\ball-items\b/.test(words), careful = /\bcareful\b/.test(words);
 const APP = 'io.github.dhriti007.voltlings';
 const SERVICE = `${APP}/${APP}.HeroService`;
 mkdirSync(out, { recursive: true });
@@ -202,9 +208,20 @@ await home();
 sh(`appops set ${APP} ACCESS_RESTRICTED_SETTINGS allow`);
 sh(`settings put secure enabled_accessibility_services ${SERVICE}; settings put secure accessibility_enabled 1`);
 let d = await until('on', 15000);
+if (words.trim()) {
+  // from here on, as on another maker's phone
+  log(`\nas on another maker's phone: ${words}\n`);
+  sh(`dumpsys activity service ${APP}/.HeroService ${words}`);
+  await sleep(1500);
+  d = await until('on', 8000);
+}
 await sleep(1500);
 d = details();
 log('\n' + d.text + '\n');
+check('the details name the version of the app', /, Voltlings \d+\.\d+\.\d+ \(\d+\)\n/.test(d.text), d.text.split('\n')[0]);
+if (allItems) check('all items of the bar are asked for', /^icon: .*, all items asked$/m.test(d.text), d.text);
+else check('only the items for screen readers are asked for', !/all items asked/.test(d.text), d.text);
+if (careful) check('it keeps more distance', /^state: .*, careful$/m.test(d.text), d.text);
 barHeight = Number(d.text.match(/, bar (\d+)/)?.[1] || barHeight);
 check('the hero is on the icon', d.state === 'on' && d.showing, d.text);
 check('the icon was found by its name', d.how === 'by name', d.how);
@@ -232,13 +249,20 @@ battery(45, true);
 const plug = [];
 const t0 = Date.now();
 let seen = '';
+const early = [];
+if (careful) {
+  await sleep(900);
+  early.push(`${((Date.now() - t0) / 1000).toFixed(1)} s ${details().state}`);
+}
 for (let i = 0; i < 10; i++) {
   shot(`plug-${i}`, { full: false });
   const now = details();
-  const at = ((Date.now() - t0) / 1000).toFixed(1);
+  const seconds = (Date.now() - t0) / 1000, at = seconds.toFixed(1);
   plug.push([`${at} s, ${now.state}`, join(out, `plug-${i}-bar.png`)]);
   seen += `\n===== ${at} s\n${now.text}\n`;
+  if (seconds > 0.8 && seconds < 3.6) early.push(`${at} s ${now.state}`);
 }
+if (careful) check('plugging in: it stays away until an animation is surely over', early.length > 0 && early.every((e) => e.endsWith('aside')), early);
 keep('plug.txt', seen);
 check("the phone's own charging animation is left alone", seen.split('=====').filter((t) => /state: on/.test(t) && /(system_icons|battery) [^\n]* hidden/.test(t)).length <= 1, seen);
 await sleep(6000);
@@ -519,6 +543,7 @@ await home();
 d = await until('on', 40_000);
 shot('18-after-restart');
 check('after a restart of the phone: on the icon, without opening the app', d.state === 'on' && d.showing, d.text);
+if (allItems) check('and it still asks for all items', /all items asked/.test(d.text) && d.how === 'by name', d.text);
 await sleep(10_000);
 log(`        memory without the app's page: ${sh(`dumpsys meminfo ${APP} | grep -m1 TOTAL`)}`);
 

@@ -658,10 +658,45 @@ function renderSpot() {
   $('spotMore').hidden = !running;
   $('spotSwitch').hidden = !running;
   $('spotShown').checked = spot.shown;
-  $('spotWhere').innerHTML = spot.samsung ? 'Tap <b>Installed apps</b>, then <b>Voltlings</b>.' : 'Tap <b>Voltlings</b>. It is under <b>Downloaded apps</b>.';
+  const words = MAKERS[spot.maker] || MAKERS.other;
+  $('spotWhere').innerHTML = words.where;
+  $('spotAllow').innerHTML = `${words.allow} Then come back here.`;
+  $('spotStayText').innerHTML = `${words.closes} ${words.stay} If your hero is gone, switch Voltlings on again in the Accessibility settings.`;
   $('tuneSize').textContent = `${spot.size}%`;
   $('tuneReset').hidden = spot.size === 100 && !spot.dx && !spot.dy;
 }
+
+// Each phone maker has its own names for the same settings. `spot.maker` says whose phone this is.
+const ALLOW = 'Switch it on and tap <b>Allow</b>. Android shows the same long warning for every app that asks for this.';
+const CLOSES = 'Some phones close apps to save battery, and that takes your hero away too.';
+const MAKERS = {
+  samsung: {
+    where: 'Tap <b>Installed apps</b>, then <b>Voltlings</b>.',
+    allow: ALLOW,
+    closes: CLOSES,
+    stay: 'Open App info, tap <b>Battery</b> and choose <b>Unrestricted</b>.',
+  },
+  // Xiaomi, Redmi and POCO
+  xiaomi: {
+    where: 'Tap <b>Downloaded apps</b>, then <b>Voltlings</b>.',
+    allow: 'Switch it on. Your phone shows a warning with a 10-second wait first. Accept it, then tap <b>Allow</b>.',
+    closes: 'Xiaomi, Redmi and POCO phones close apps to save battery, and that takes your hero away too.',
+    stay: 'Open App info. Switch on <b>Autostart</b> and set <b>Battery saver</b> to <b>No restrictions</b>.',
+  },
+  // realme, and OPPO and OnePlus, which share its system
+  realme: {
+    where: 'Tap <b>Voltlings</b>. It is under <b>Downloaded apps</b>.',
+    allow: ALLOW,
+    closes: 'Your phone closes apps to save battery, and that takes your hero away too.',
+    stay: 'Open App info, tap <b>Battery usage</b> and switch on <b>Allow background activity</b>. Switch on <b>Allow auto launch</b> too, if it is there.',
+  },
+  other: {
+    where: 'Tap <b>Voltlings</b>. It is under <b>Downloaded apps</b>.',
+    allow: ALLOW,
+    closes: CLOSES,
+    stay: 'Open App info, tap <b>App battery usage</b> and choose <b>Unrestricted</b>.',
+  },
+};
 
 const TUNE = { size: [80, 160], dx: [-40, 40], dy: [-20, 20] };
 

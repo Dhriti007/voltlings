@@ -316,7 +316,7 @@ public final class MainActivity extends Activity {
                 o.put("size", c.size).put("dx", c.dx).put("dy", c.dy);
                 int[] in = covered;
                 o.put("top", in[0] / d).put("right", in[1] / d).put("bottom", in[2] / d).put("left", in[3] / d);
-                o.put("samsung", "samsung".equalsIgnoreCase(Build.MANUFACTURER));
+                o.put("maker", Maker.NAME);
                 Battery b = Battery.now(MainActivity.this);
                 o.put("percent", b.percent).put("charging", b.charging).put("fullIn", b.charging ? secondsToFull() : -1);
             } catch (JSONException e) {

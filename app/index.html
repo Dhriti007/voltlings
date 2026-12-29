@@ -56,11 +56,11 @@
               <button type="button" class="btn" data-ask="allow">Open settings</button>
             </li>
             <li id="spotWhere"></li>
-            <li>Switch it on and tap <b>Allow</b>. Android shows the same long warning for every app that asks for this. Then come back here.</li>
+            <li id="spotAllow"></li>
           </ol>
           <details class="tip">
             <summary>Is the switch grey?</summary>
-            <p>Android holds it back for apps that don't come from the Play Store. Tap the grey switch once. Then open App info, tap <b>&#8942;</b> at the top and choose <b>Allow restricted settings</b>. Now the switch works.</p>
+            <p>Android holds it back for apps that don't come from the Play Store. Tap the grey switch once. Then open App info and choose <b>Allow restricted settings</b>. It is behind <b>&#8942;</b> at the top, or at the bottom of that page. Now the switch works.</p>
             <button type="button" class="btn" data-ask="appInfo">Open App info</button>
           </details>
           <p class="fine">Voltlings uses this permission to find the battery icon and to draw on it. It doesn't read your apps, your messages or what you type, and it has no internet access.</p>
@@ -94,6 +94,13 @@
             <button type="button" class="btn" data-ask="off">Switch Voltlings off</button>
           </details>
         </div>
+
+        <!-- Before and after: some phones close apps that run all day. -->
+        <details class="tip" id="spotStay">
+          <summary>Does it switch off by itself?</summary>
+          <p id="spotStayText"></p>
+          <button type="button" class="btn" data-ask="appInfo">Open App info</button>
+        </details>
       </div>
 
       <div class="group">

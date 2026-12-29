@@ -19,6 +19,11 @@ final class Fit {
 
     // The icon, tidied up: some phones report a box as tall as the whole bar.
     float x, y, w, h;
+    /**
+     * A lying pill leaves the corners of its box empty. An upright battery, or one with the number
+     * written beside it, fills them.
+     */
+    boolean boxy;
     float bar;
     String look;
     /** How far the drawing may reach past the icon. */
@@ -60,6 +65,8 @@ final class Fit {
             f.y = y;
             f.h = h;
         }
+
+        f.boxy = w > 31 || w < 12;
 
         // ---- room to the sides ----
         f.left = s.gapLeft < 0 ? 3 : clamp(s.gapLeft - 0.8f, 1.4f, 5);
@@ -107,7 +114,7 @@ final class Fit {
 
     /** Would it draw exactly the same picture in the same place? */
     boolean same(Fit o) {
-        return o != null && look.equals(o.look) && x == o.x && y == o.y && w == o.w && h == o.h && bar == o.bar
+        return o != null && look.equals(o.look) && x == o.x && y == o.y && w == o.w && h == o.h && bar == o.bar && boxy == o.boxy
                 && left == o.left && right == o.right && scale == o.scale && dx == o.dx && dy == o.dy
                 && winX == o.winX && winY == o.winY && winW == o.winW && winH == o.winH;
     }

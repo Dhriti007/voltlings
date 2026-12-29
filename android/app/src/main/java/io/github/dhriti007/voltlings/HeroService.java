@@ -1,6 +1,7 @@
 package io.github.dhriti007.voltlings;
 
 import android.accessibilityservice.AccessibilityService;
+import android.accessibilityservice.AccessibilityServiceInfo;
 import android.annotation.SuppressLint;
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
@@ -57,7 +58,6 @@ import java.util.Set;
 public final class HeroService extends AccessibilityService {
     private static final String TAG = "Voltlings";
     private static final String SYSTEM_UI = "com.android.systemui";
-    private static final boolean SAMSUNG = "samsung".equalsIgnoreCase(Build.MANUFACTURER);
 
     /** The running service, for the settings screen (which runs in the same process). */
     private static volatile HeroService live;
@@ -91,6 +91,23 @@ public final class HeroService extends AccessibilityService {
     private boolean placed;
     /** It keeps a tall window of its own over everything, so a tall window is not an open panel. */
     private boolean tallAlways;
+    /**
+     * It names its battery icon only among the items that are not meant for screen readers, so all
+     * items of the bar are asked for (Xiaomi does this). Tried once where the plain way finds no
+     * item with the exact name.
+     */
+    private boolean deep, deepTried;
+    /**
+     * The status bar of this maker was watched through every animation it plays around the battery
+     * (see Maker). Where that is not so, the hero waits until an animation is surely over.
+     */
+    private boolean watched = Maker.WATCHED;
+    /**
+     * On this maker's phones the icon may move over or grow for good when something appears beside
+     * it, so the hero follows it to a new place. Not on a Samsung: its charging animation is a wide
+     * battery that stands still for a while.
+     */
+    private boolean follows = !Maker.WATCHED && !Maker.NAME.equals(Maker.SAMSUNG);
 
     private int lastDisplayState = -1, lastRotation = -1;
     private volatile String state = "starting", shownLook;
@@ -104,6 +121,9 @@ public final class HeroService extends AccessibilityService {
     /** Where the icon was when nothing was playing, and on which screen that was. */
     private Finder.Found settled;
     private String settledOn = "";
+    /** Where it turned up instead while something may be playing, and since when it has been there. */
+    private Finder.Found moved;
+    private long movedSince;
     /** The last thorough look found the icon. */
     private boolean sure;
     /** Cameras that are in use by some app, and whether the microphone is, or a call is going on. */
@@ -155,6 +175,7 @@ public final class HeroService extends AccessibilityService {
         tellsBar = store.getBoolean("phone.bar", false);
         placed = store.getBoolean("phone.placed", false);
         tallAlways = store.getBoolean("phone.tall", false);
+        if (store.getBoolean("phone.deep", false)) askForAll(true);
         store.registerOnSharedPreferenceChangeListener(onChoice);
 
         battery = Battery.read(registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
@@ -163,8 +184,9 @@ public final class HeroService extends AccessibilityService {
         screen.addAction(Intent.ACTION_USER_PRESENT);
         registerReceiver(onScreen, screen);
         displays.registerDisplayListener(onDisplay, main);
-        // "Show battery percentage" makes the icon wider: its name in Android, and in older Samsung phones.
-        for (String name : new String[] {"status_bar_show_battery_percent", "display_battery_percentage"})
+        // "Show battery percentage" makes the icon wider: its name in Android, in older Samsung phones,
+        // on Xiaomi and on realme. A phone that does not know a name never tells of it, which is fine.
+        for (String name : new String[] {"status_bar_show_battery_percent", "display_battery_percentage", "battery_indicator_style", "display_power_percent"})
             getContentResolver().registerContentObserver(Settings.System.getUriFor(name), false, onSetting);
         // Android can keep a copy of the screen's items here, and then sends word of every change in
         // every app to keep it up to date. This app has no use for that: it looks for itself.
@@ -251,7 +273,7 @@ public final class HeroService extends AccessibilityService {
             }
             // Newer phones play an animation in this spot when a charger is connected. Let it play; the
             // hero comes back powered up.
-            if (battery.plugged && Build.VERSION.SDK_INT >= 31) stepAside(4200);
+            if (battery.plugged && (Build.VERSION.SDK_INT >= 31 || !watched)) stepAside(4200);
             keepLooking();
         }
     };
@@ -304,12 +326,12 @@ public final class HeroService extends AccessibilityService {
     }
 
     /**
-     * Makes room for something the phone is about to show in this spot. How it looks is known from
-     * Android 12 to 17 (see Finder), so there the hero only has to be out of the way when it starts.
-     * On a Samsung, which has not been looked at from the inside, it waits until all is surely over.
+     * Makes room for something the phone is about to show in this spot. How that looks is known for
+     * Google's own Android 12 to 17 (see Finder), so there the hero only has to be out of the way when
+     * it starts. On other makers' phones it waits until all is surely over.
      */
-    private void stepAside(int samsung) {
-        int ms = SAMSUNG ? samsung : 1500;
+    private void stepAside(int untilSurelyOver) {
+        int ms = watched ? 1500 : untilSurelyOver;
         asideUntil = Math.max(asideUntil, SystemClock.uptimeMillis() + ms);
         main.postDelayed(lateLook, ms + 50);
     }
@@ -398,10 +420,39 @@ public final class HeroService extends AccessibilityService {
             battery = Battery.now(this);
             Screen s = new Screen(display);
             boolean settling = lookedAt < unsettledUntil;
-            found = find(s, thorough || !sure || settling);
+            boolean all = thorough || !sure || settling;
+            found = find(s, all);
+            // No item with the battery's exact name? Some phones only have it among the items that are not
+            // meant for screen readers. Asked for once, on the unlocked screen with the bar in view.
+            if (all && !deep && !deepTried && !panelOpen && barSeen && (found == null || !found.exact) && (keyguard == null || !keyguard.isKeyguardLocked())) {
+                deepTried = true;
+                askForAll(true);
+                Finder.Found better = find(s, true);
+                if (better != null && better.exact) {
+                    found = better;
+                    remember("phone.deep", true);
+                } else {
+                    askForAll(false);
+                }
+            }
             String here = s.width + (keyguard != null && keyguard.isKeyguardLocked() ? " locked" : "");
             // A charging bubble can have a battery of its own (Android 14). Only the one in the old place counts.
-            if (settling && found != null && settled != null && here.equals(settledOn) && !found.near(settled, s.density)) found = null;
+            if (settling && found != null && settled != null && here.equals(settledOn) && !found.near(settled, s.density, follows ? 16 : 8)) {
+                // Other makers move the icon itself over when a sign appears beside it (realme), or put a
+                // bolt next to it. Their animations are over by now (see stepAside), so there the new place
+                // counts as soon as the icon has stayed in it for a moment.
+                boolean stays = follows && moved != null && found.at(moved) && lookedAt - movedSince >= 700;
+                if (!stays) {
+                    if (moved == null || !found.at(moved)) {
+                        moved = found;
+                        movedSince = lookedAt;
+                        if (follows) main.postDelayed(lateLook, 750);
+                    }
+                    found = null;
+                }
+            } else {
+                moved = null;
+            }
             sure = found != null;
             // An open panel takes the focus away from the page below it. One that leaves it with this app's
             // own page is no panel.
@@ -458,20 +509,34 @@ public final class HeroService extends AccessibilityService {
         return Finder.find(roots, battery.percent, s.bar, s.width);
     }
 
+    /** Asks Android for every item of a window, or only for those meant for screen readers. */
+    private void askForAll(boolean all) {
+        AccessibilityServiceInfo info = getServiceInfo();
+        if (info == null) return;
+        if (all) info.flags |= AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;
+        else info.flags &= ~AccessibilityServiceInfo.FLAG_INCLUDE_NOT_IMPORTANT_VIEWS;
+        setServiceInfo(info);
+        deep = all;
+    }
+
     /** The windows of the system at the top of the screen. */
     private List<Item> roots(Screen s) {
         List<Item> roots = new ArrayList<>();
         panelOpen = barSeen = false;
         boolean locked = keyguard != null && keyguard.isKeyguardLocked();
         Rect r = new Rect();
+        // Android lists the windows from the one in front to the one at the back.
         for (AccessibilityWindowInfo w : getWindows()) {
             if (w.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) continue; // apps, keyboards: none of our business
             w.getBoundsInScreen(r);
             // Not the navigation bar (which stands upright when the phone lies on its side) or the volume slider.
             if (r.top > s.bar || r.width() < s.width / 2) continue;
             AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot(); // 0: only this one item
-            if (root == null || !SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) continue;
-            if (!locked && !tallAlways && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
+            boolean ours = root != null && SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
+            // A panel over everything: notifications, quick settings, the power menu. On some phones a panel
+            // belongs to another part of the system; then it counts while it lies in front of the bar.
+            if (!locked && !tallAlways && r.height() > s.height * 0.6f && (ours || !barSeen)) panelOpen = true;
+            if (!ours) continue;
             if (r.height() <= s.bar * 1.7f) barSeen = true;
             roots.add(new Item(root));
         }
@@ -568,12 +633,26 @@ public final class HeroService extends AccessibilityService {
             corner = c;
         }
 
+        /** Where this maker's phones have the icon, as far as that is known: a start for placing by hand. */
         Finder.Found usualSpot() {
+            // from the right edge, wide, and how far down the bar its middle is
+            float fromRight = 12, wide = 25, down = 0.5f;
+            if (Maker.NAME.equals(Maker.XIAOMI)) {
+                fromRight = 22;
+                wide = 28;
+            } else if (Maker.NAME.equals(Maker.REALME)) {
+                fromRight = 30;
+                wide = 30;
+                down = 0.62f;
+            } else if (Maker.NAME.equals(Maker.MOTOROLA) || Maker.NAME.equals(Maker.GOOGLE)) {
+                fromRight = 16;
+                wide = 9;
+            }
             Finder.Found f = new Finder.Found();
             f.how = "at the usual spot";
-            f.right = width - Math.round(12 * density);
-            f.left = f.right - Math.round(25 * density);
-            f.top = bar / 2 - Math.round(7 * density);
+            f.right = width - Math.round(fromRight * density);
+            f.left = f.right - Math.round(wide * density);
+            f.top = Math.round(bar * down - 7 * density);
             f.bottom = f.top + Math.round(14 * density);
             return f;
         }
@@ -589,7 +668,9 @@ public final class HeroService extends AccessibilityService {
         around.corner = s.corner / d;
         around.gapLeft = f.gapLeft < 0 ? -1 : f.gapLeft / d;
         around.gapRight = f.gapRight < 0 ? -1 : f.gapRight / d;
-        if (!cameras.isEmpty() || microphone || call) around.gapRight = 0; // keep clear of the green dot
+        // While the camera or the microphone is in use, a green or orange sign is somewhere near.
+        // The hero then keeps to the icon's own place.
+        if (!cameras.isEmpty() || microphone || call) around.gapLeft = around.gapRight = 0;
         fit = Fit.plan(f.left / d, f.top / d, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
 
         if (!fit.look.equals(shownLook)) {
@@ -651,11 +732,11 @@ public final class HeroService extends AccessibilityService {
     /** What the service knows, in words. No personal data in it: only the phone's model and the status bar. */
     String details(boolean words) {
         StringBuilder b = new StringBuilder();
-        b.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append(" (").append(Build.VERSION.SDK_INT).append(")\n");
-        b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append('\n');
+        b.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append(" (").append(Build.VERSION.SDK_INT).append("), Voltlings ").append(version()).append('\n');
+        b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append(watched ? "" : ", careful").append('\n');
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
-        b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append('\n');
+        b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append(deep ? ", all items asked" : "").append('\n');
         b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
@@ -683,8 +764,39 @@ public final class HeroService extends AccessibilityService {
         return b.toString();
     }
 
+    /** Like "0.6.0 (601)": the number in brackets tells two builds of one version apart. */
+    @SuppressWarnings("deprecation") // the newer way to ask needs Android 9
+    private String version() {
+        try {
+            android.content.pm.PackageInfo app = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return app.versionName + " (" + (Build.VERSION.SDK_INT >= 28 ? app.getLongVersionCode() : app.versionCode) + ")";
+        } catch (Exception e) {
+            return "?";
+        }
+    }
+
+    /**
+     * "adb shell dumpsys activity service" with this service's name prints the details. Only a
+     * computer that the owner has connected and allowed can ask for that.
+     *
+     * The tests run on Google's virtual phones. With these two words they make the service behave
+     * as it does on other makers' phones, so that those ways are tried too.
+     */
     @Override
     protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
+        if (args != null && live == this) {
+            for (String word : args) {
+                if (word.equals("careful")) {
+                    watched = false;
+                    follows = true;
+                }
+                if (word.equals("all-items") && !deep) {
+                    askForAll(true);
+                    remember("phone.deep", true);
+                    lookSoon();
+                }
+            }
+        }
         writer.print(details(true));
     }
 }

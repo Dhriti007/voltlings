@@ -15,11 +15,12 @@ is packed into the app when it is built.
 |---|---|
 | `app/src/main/java/.../HeroService.java` | when to show the hero, and where |
 | `Finder.java` | recognises the battery icon among the items of the status bar |
+| `Maker.java` | whose Android it is: Samsung, Xiaomi (Redmi, POCO), realme, Motorola, Google |
 | `Fit.java`, `Looks.java` | which look has room, and how it is drawn |
 | `MainActivity.java` | the screen, and what its page can ask the phone |
 | `tools/make-assets.mjs` | turns the heroes into `heroes.txt`; run it when a hero changes |
 | `tests/phone.mjs` | uses the app on a (virtual) phone and takes pictures |
-| `installer/` | puts the app on a phone from Windows, over USB |
+| `installer/` | puts the app on a phone from Windows, over USB, with the steps for each maker |
 
 ## Build
 
@@ -34,10 +35,30 @@ update must be signed with the same key, or phones refuse it. The key is not in 
     zipalign -p 4 app-release-unsigned.apk aligned.apk
     apksigner sign --ks voltlings-release.jks --out voltlings-android.apk aligned.apk
 
+## Phone makers
+
+All of them name the battery icon `com.android.systemui:id/battery`, so the hero finds it the same
+way everywhere. What differs:
+
+| | |
+|---|---|
+| Xiaomi, Redmi, POCO | The icon is only among the items that are not meant for screen readers. Where the plain way finds no item with the exact name, the service asks for all items once and remembers that it helped. |
+| realme (OPPO, OnePlus) | While charging, the icon grows by a bolt beside it. The hero covers both. |
+| Motorola | Close to Google's own Android. |
+| every maker but Google | Their animations around the battery were not watched from the inside, so the hero waits longer: 4 seconds after a charger is connected, 5 after the camera or the microphone starts. |
+
+The page in the app and the installer use each maker's own names for the settings, and say how to
+stop the phone from closing the app (Xiaomi and realme do that a lot).
+
 ## Test
 
 Every push to the test branch builds the app and tries it on virtual phones with Android 11 to 17
-(`.github/workflows/android-app.yml`, phones in `tests/phones.json`). On your own phone:
+(`.github/workflows/android-app.yml`, phones in `tests/phones.json`). Those are Google's phones, so
+some runs make the service behave as on another maker's phone: it asks for all items and keeps
+more distance. `Install on my phone.bat` is tried on a real Windows with a stand-in for the phone
+(`tests/installer.ps1`). No run uses a real Samsung, Xiaomi, realme or Motorola phone.
+
+On your own phone:
 
     node android/tests/phone.mjs voltlings-android.apk results
 

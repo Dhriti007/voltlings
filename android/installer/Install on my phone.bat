@@ -5,6 +5,9 @@ cd /d "%~dp0"
 
 set "APP=io.github.dhriti007.voltlings"
 set "APK=voltlings-android.apk"
+rem What the phone answers goes into this file and is read from there. It is never put on a
+rem command line: a phone's name can hold characters that mean something to Windows.
+set "SAYS=%TEMP%\voltlings-phone-says.txt"
 
 echo.
 echo   VOLTLINGS FOR ANDROID
@@ -61,11 +64,10 @@ set "SAID="
 set "PHONE="
 set "WAITING="
 set /a COUNT=0
-"%ADB%" devices > "%TEMP%\voltlings-phones.txt" 2>nul
-for /f "usebackq skip=1 tokens=1,2" %%A in ("%TEMP%\voltlings-phones.txt") do call :seen "%%A" "%%B"
-del "%TEMP%\voltlings-phones.txt" 2>nul
+"%ADB%" devices > "%SAYS%" 2>nul
+for /f "usebackq skip=1 tokens=1,2" %%A in ("%SAYS%") do call :seen "%%A" "%%B"
 if %COUNT% GTR 1 goto many
-if defined PHONE goto install
+if defined PHONE goto found
 if defined WAITING if not "%SAID%"=="waiting" (
   echo.
   echo   Your phone is asking "Allow USB debugging?". Tap Allow on the phone.
@@ -75,7 +77,8 @@ set /a TRY+=1
 if %TRY% EQU 10 if not defined WAITING (
   echo.
   echo   No phone yet. Things to check:
-  echo     - USB debugging is on. README.txt shows where.
+  echo     - USB debugging is on. README.txt shows where for your phone.
+  echo     - The phone is unlocked. If it asks what USB is for, choose File transfer.
   echo     - Samsung: Auto Blocker is off while you do this.
   echo     - The cable can carry data. Some cables only charge.
   echo   I keep looking. Close this window to stop.
@@ -83,7 +86,8 @@ if %TRY% EQU 10 if not defined WAITING (
 if %TRY% GEQ 150 (
   echo.
   echo   Still no phone. If USB debugging is on and the cable is fine, Windows may need
-  echo   Samsung's USB driver: https://developer.samsung.com/android-usb-driver
+  echo   the USB driver of your phone's maker. Google keeps a list of them:
+  echo   https://developer.android.com/studio/run/oem-usb
   goto stop
 )
 ping -n 3 127.0.0.1 >nul
@@ -102,28 +106,129 @@ echo.
 echo   More than one phone is connected. Leave only one connected and start this again.
 goto stop
 
+rem ---------- whose phone it is ----------
+
+:found
+echo.
+set "NAMED="
+"%ADB%" -s "%PHONE%" shell getprop ro.product.model <nul > "%SAYS%" 2>nul
+for /f "usebackq delims=" %%A in ("%SAYS%") do if not defined NAMED (
+  set "NAMED=yes"
+  echo   Found it: %%A
+)
+if not defined NAMED echo   Found your phone.
+
+rem Each maker has its own names for the settings, and its own extra switches.
+set "MAKER=other"
+"%ADB%" -s "%PHONE%" shell "getprop ro.product.manufacturer; getprop ro.product.brand" <nul > "%SAYS%" 2>nul
+findstr /i "motorola" "%SAYS%" >nul && set "MAKER=motorola"
+findstr /i "realme oppo oneplus" "%SAYS%" >nul && set "MAKER=realme"
+findstr /i "xiaomi redmi poco" "%SAYS%" >nul && set "MAKER=xiaomi"
+findstr /i "samsung" "%SAYS%" >nul && set "MAKER=samsung"
+
+rem The version of Android, as a number: 33 is Android 13.
+set /a SDK=0
+"%ADB%" -s "%PHONE%" shell getprop ro.build.version.sdk <nul > "%SAYS%" 2>nul
+for /f "usebackq tokens=1" %%A in ("%SAYS%") do set /a "SDK=%%A" 2>nul
+if %SDK% GTR 0 if %SDK% LSS 26 goto why_old
+
+if "%MAKER%"=="xiaomi" (
+  echo.
+  echo   Xiaomi, Redmi and POCO: when the phone asks "Install via USB?", tap Install.
+  echo   It only waits 10 seconds for you.
+)
+
 rem ---------- the app ----------
 
+set "AGAIN="
 :install
-set "MODEL=your phone"
-"%ADB%" -s "%PHONE%" shell getprop ro.product.model <nul > "%TEMP%\voltlings-model.txt" 2>nul
-for /f "usebackq delims=" %%A in ("%TEMP%\voltlings-model.txt") do set "MODEL=%%A"
-del "%TEMP%\voltlings-model.txt" 2>nul
 echo.
-echo   Found it: %MODEL%
-echo   Installing Voltlings... If the phone asks to scan the app, that is fine.
-"%ADB%" -s "%PHONE%" install -r "%APK%" <nul > "%TEMP%\voltlings-install.txt" 2>&1
-findstr /b /c:"Success" "%TEMP%\voltlings-install.txt" >nul
-if errorlevel 1 (
-  echo.
-  echo   The phone did not accept the app. It said:
-  echo.
-  type "%TEMP%\voltlings-install.txt"
-  echo.
-  echo   On a Samsung, check that Auto Blocker is off, then start this again.
-  goto stop
-)
+echo   Installing Voltlings... If the phone asks to scan or to install the app, say yes.
+"%ADB%" -s "%PHONE%" install -r "%APK%" <nul > "%SAYS%" 2>&1
+findstr /b /c:"Success" "%SAYS%" >nul
+if not errorlevel 1 goto installed
+
+echo.
+echo   The phone did not accept the app. It said:
+echo.
+type "%SAYS%"
+echo.
+set "WHY=unknown"
+findstr /c:"INSTALL_FAILED_VERIFICATION_FAILURE" /c:"INSTALL_FAILED_ABORTED" "%SAYS%" >nul && set "WHY=stopped"
+findstr /c:"INSTALL_FAILED_USER_RESTRICTED" "%SAYS%" >nul && set "WHY=restricted"
+findstr /c:"INSTALL_FAILED_UPDATE_INCOMPATIBLE" "%SAYS%" >nul && set "WHY=otherkey"
+findstr /c:"INSTALL_FAILED_VERSION_DOWNGRADE" "%SAYS%" >nul && set "WHY=newer"
+findstr /c:"INSTALL_FAILED_INSUFFICIENT_STORAGE" "%SAYS%" >nul && set "WHY=full"
+findstr /c:"INSTALL_FAILED_OLDER_SDK" "%SAYS%" >nul && set "WHY=old"
+findstr /c:"device offline" /c:"no devices" /c:"unauthorized" /c:"not found" "%SAYS%" >nul && set "WHY=gone"
+goto why_%WHY%
+
+:why_restricted
+if "%MAKER%"=="xiaomi" goto why_restricted_xiaomi
+echo   The phone, or a tap on the phone, said no. Start this again and watch the phone:
+echo   when it asks whether to install the app, tap Install.
+if "%MAKER%"=="realme" echo   If it never asks: switch on "Disable permission monitoring" in Developer options.
+goto stop
+
+:why_restricted_xiaomi
+echo   Xiaomi, Redmi and POCO phones want one more switch for this:
+echo     Settings, Additional settings, Developer options, Install via USB
+echo   The phone only lets you switch it on with a SIM card inside, mobile data on
+echo   and a Xiaomi account signed in. README.txt has the steps.
+echo   Then start this again, and tap Install when the phone asks.
+goto stop
+
+:why_stopped
+echo   The phone's safety check stopped it, or a question on the phone got no answer.
+echo   Start this again and watch the phone. If Google Play Protect asks, choose
+echo   "More details", then "Install anyway".
+if "%MAKER%"=="samsung" echo   On a Samsung, check that Auto Blocker is off first.
+goto stop
+
+:why_otherkey
+if defined AGAIN goto stop
+echo   A Voltlings from somewhere else is on the phone, and Android does not let this
+echo   one replace it. I can take the old one off and put this one on.
+echo   Your choices in the app start fresh. Nothing else on the phone changes.
+echo.
+choice /c YN /n /m "  Take the old Voltlings off the phone? (Y or N) "
+if errorlevel 2 goto stop
+"%ADB%" -s "%PHONE%" uninstall %APP% <nul >nul 2>nul
+set "AGAIN=yes"
+goto install
+
+:why_newer
+echo   A newer Voltlings is already on the phone. It stays as it is.
+goto unlock
+
+:why_full
+echo   The phone is full. Make some room on it and start this again.
+goto stop
+
+:why_old
+echo.
+echo   This phone's Android is too old. Voltlings needs Android 8 or newer.
+goto stop
+
+:why_gone
+echo   The connection to the phone was lost. Check the cable, unlock the phone
+echo   and start this again.
+goto stop
+
+:why_unknown
+if "%MAKER%"=="samsung" echo   On a Samsung, check that Auto Blocker is off, then start this again.
+if "%MAKER%"=="xiaomi" echo   On Xiaomi, Redmi and POCO, check that "Install via USB" is on, then start this again.
+goto stop
+
+:installed
 echo   Installed.
+
+rem ---------- the grey switch ----------
+
+:unlock
+set "LOCKED="
+rem Android 12 and older do not hold the switch back.
+if %SDK% GTR 0 if %SDK% LSS 33 goto open
 echo.
 echo   One more question. Android keeps the Accessibility switch grey for apps that
 echo   do not come from the Play Store. I can unlock it for Voltlings only.
@@ -132,17 +237,80 @@ echo.
 choice /c YN /n /m "  Unlock the switch for Voltlings? (Y or N) "
 if errorlevel 2 goto open
 "%ADB%" -s "%PHONE%" shell appops set %APP% ACCESS_RESTRICTED_SETTINGS allow <nul >nul 2>nul
+rem Has it worked? The phone names the setting, or says that "allow" is what it has anyway.
+"%ADB%" -s "%PHONE%" shell appops get %APP% ACCESS_RESTRICTED_SETTINGS <nul > "%SAYS%" 2>nul
+findstr /c:"ACCESS_RESTRICTED_SETTINGS: allow" /c:"Default mode: allow" "%SAYS%" >nul
+if errorlevel 1 (set "LOCKED=yes") else echo   Unlocked.
+
+rem ---------- what to do on the phone ----------
 
 :open
 "%ADB%" -s "%PHONE%" shell am start -n %APP%/.MainActivity <nul >nul 2>nul
 echo.
-echo   Done. Now look at your phone:
+echo   Done. Now look at your phone. The app is open and shows these steps:
 echo     1. Tap Open settings.
+goto steps_%MAKER%
+
+:steps_samsung
 echo     2. Tap Installed apps, then Voltlings.
 echo     3. Switch it on and tap Allow. Your hero is on the battery icon.
+goto grey
+
+:steps_xiaomi
+echo     2. Tap Downloaded apps, then Voltlings.
+echo     3. Switch it on. The phone shows a warning and makes you wait 10 seconds.
+echo        Accept it, then tap Allow. Your hero is on the battery icon.
+goto grey
+
+:steps_realme
+:steps_motorola
+:steps_other
+echo     2. Tap Voltlings. It is under Downloaded apps.
+echo     3. Switch it on and tap Allow. Your hero is on the battery icon.
+
+:grey
+if not defined LOCKED goto stay
 echo.
+echo   The phone did not tell me that the switch is unlocked. If it is grey:
+echo   tap it once, then use the tip "Is the switch grey?" in the app.
+if "%MAKER%"=="xiaomi" echo   Or switch on "USB debugging (Security settings)" in Developer options and start this again.
+if "%MAKER%"=="realme" echo   Or switch on "Disable permission monitoring" in Developer options and start this again.
+
+:stay
+echo.
+if "%MAKER%"=="xiaomi" (
+  echo   Important on Xiaomi, Redmi and POCO: the phone closes apps to save battery.
+  echo   Open the tip "Does it switch off by itself?" in the app and do what it says:
+  echo   Autostart on, and Battery saver set to No restrictions.
+  echo.
+)
+if "%MAKER%"=="realme" (
+  echo   Important on realme: the phone closes apps to save battery.
+  echo   Open the tip "Does it switch off by itself?" in the app and do what it says:
+  echo   Allow background activity, on.
+  echo.
+)
+goto tidy_%MAKER%
+
+:tidy_samsung
 echo   When it works, switch USB debugging off and Auto Blocker on again.
+goto stop
+
+:tidy_xiaomi
+echo   When it works, switch off again what you switched on in Developer options:
+echo   USB debugging, Install via USB, and USB debugging (Security settings).
+goto stop
+
+:tidy_realme
+echo   When it works, switch USB debugging off again, and "Disable permission
+echo   monitoring" too if you switched it on.
+goto stop
+
+:tidy_motorola
+:tidy_other
+echo   When it works, switch USB debugging off again.
 
 :stop
+if exist "%SAYS%" del "%SAYS%" 2>nul
 echo.
 pause

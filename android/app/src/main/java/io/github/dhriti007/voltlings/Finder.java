@@ -11,8 +11,9 @@ import java.util.Locale;
  * name, a description ("Battery 62 percent.") and a place on the screen. Phone makers differ in
  * what they fill in, so there are several ways to recognise the battery, best one first:
  *
- *   1. its name in the system, "com.android.systemui:id/battery" (Samsung, Pixel and most others)
- *   2. another name with "battery" in it
+ *   1. its name in the system, "com.android.systemui:id/battery" (Samsung, Pixel, Xiaomi, realme,
+ *      Motorola and most others)
+ *   2. another name with "battery" in it (Xiaomi names only the picture inside for screen readers)
  *   3. a description that mentions the battery and a number (Samsung's lock screen has only this)
  *   4. in other languages: a description with the current charge and a percent sign
  *
@@ -46,6 +47,8 @@ final class Finder {
         int gapLeft = -1, gapRight = -1;
         /** How it was recognised, for the details people can send when something is off. */
         String how;
+        /** Recognised by its exact name, which leaves no doubt. */
+        boolean exact;
         /** The battery's own item, to ask it again later. */
         Node node;
 
@@ -54,6 +57,7 @@ final class Finder {
             Found f = new Found();
             f.node = now;
             f.how = how;
+            f.exact = exact;
             f.gapLeft = gapLeft;
             f.gapRight = gapRight;
             f.left = now.left();
@@ -65,7 +69,17 @@ final class Finder {
 
         /** Still the same icon in the same place? It may have grown a little to the left, for a bolt. */
         boolean near(Found o, float density) {
-            return Math.abs(right - o.right) <= 1.5f * density && Math.abs(left - o.left) <= 8 * density;
+            return near(o, density, 8);
+        }
+
+        /** `bolt`: how many dp wider or narrower it may have become on its left side. */
+        boolean near(Found o, float density, float bolt) {
+            return Math.abs(right - o.right) <= 1.5f * density && Math.abs(left - o.left) <= bolt * density;
+        }
+
+        /** In the very same place, give or take a pixel? */
+        boolean at(Found o) {
+            return Math.abs(left - o.left) <= 1 && Math.abs(top - o.top) <= 1 && Math.abs(right - o.right) <= 1 && Math.abs(bottom - o.bottom) <= 1;
         }
 
         @Override
@@ -104,7 +118,7 @@ final class Finder {
      */
     static String list(List<? extends Node> roots, int bar, boolean words) {
         StringBuilder b = new StringBuilder();
-        int[] left = {80};
+        int[] left = {240}; // a bar that is asked for all its items has many
         for (Node root : roots) list(root, bar, words, 0, left, b);
         return b.toString();
     }
@@ -186,6 +200,7 @@ final class Finder {
 
     private Found result() {
         Found f = new Found().movedTo(best);
+        f.exact = bestScore == 100;
         f.how = bestScore == 100 ? "by name" : bestScore == 90 ? "by a similar name" : bestScore == 80 ? "by description" : "by the number";
         for (Node n : seen) {
             if (n == best || n.count() > 0 && contains(n)) continue;

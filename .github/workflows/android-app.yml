@@ -110,8 +110,11 @@ jobs:
           timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
           sleep 25
 
+      # "words" makes the app behave as on another maker's phone, see android/tests/phone.mjs.
       - name: Try the app
-        run: node android/tests/phone.mjs out/voltlings-test.apk "results/${{ matrix.name }}"
+        env:
+          WORDS: ${{ matrix.words }}
+        run: node android/tests/phone.mjs out/voltlings-test.apk "results/${{ matrix.name }}" "$WORDS"
 
       - name: Keep the emulator's own log
         if: always()
@@ -153,6 +156,8 @@ jobs:
           # one artifact is unpacked straight into "all", several get a folder each
           if [ -d all/build/build ]; then cp -r all/build/build "$new/"; else cp -r all/build "$new/"; fi
           for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* "$new/"; done
+          # The single strips are all in the sheets that were made of them.
+          find "$new" \( -name 'mood-*-bar.png' -o -name 'plug-*-bar.png' -o -name 'look-*-bar.png' -o -name 'sign-*-bar.png' -o -name 'dot-*-bar.png' \) -delete
           echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > "$new/run.txt"
           rm -rf all
           git config user.name github-actions

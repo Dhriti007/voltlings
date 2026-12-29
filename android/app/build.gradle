@@ -11,7 +11,7 @@ android {
         applicationId = 'io.github.dhriti007.voltlings'
         minSdk = 26
         targetSdk = 36
-        versionCode = 600
+        versionCode = 601
         versionName = '0.6.0'
     }
 
