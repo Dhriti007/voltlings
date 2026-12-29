@@ -80,16 +80,16 @@ public final class HeroService extends AccessibilityService {
     private Battery battery = new Battery();
     /** Whether a charger was connected the last time that was acted on, see notePlug(). */
     private boolean plugged;
-    /** A window of one see-through pixel. Android tells it when the status bar hides or comes back. */
+    /**
+     * Android 12 only, see watchTheBars(): a window of one see-through pixel that can be made to blink,
+     * whether Android says that an app has hidden the status bar, and whether that word can be trusted
+     * on this phone (it has said "in view" while the icon was found).
+     */
+    private static final boolean OLD_NEWS = Build.VERSION.SDK_INT == 31 || Build.VERSION.SDK_INT == 32;
     private View barWatcher;
-    /** What it was told last. */
-    private boolean barShown = true;
-    private final Runnable blink = this::blinkWatcher, unblink = () -> {
+    private boolean barHidden, barWordGood;
+    private final Runnable blink = this::blinkWatcher, barsQuestion = this::askTheBars, unblink = () -> {
         if (barWatcher != null) barWatcher.setVisibility(View.VISIBLE);
-    };
-    /** Android 11 and 12 only: while the hero is away for no reason that shows, ask again now and then. */
-    private final Runnable askAgain = () -> {
-        if (this.state.equals("aside")) blinkWatcher();
     };
 
     // The last things that were seen, also for the details in dump().
@@ -228,7 +228,7 @@ public final class HeroService extends AccessibilityService {
         }
 
         live = this;
-        watchTheBar();
+        if (OLD_NEWS) watchTheBars();
         lookSoon();
     }
 
@@ -347,24 +347,19 @@ public final class HeroService extends AccessibilityService {
         }
     };
 
-    // Android 12 does not always tell an accessibility service that the status bar has hidden or come
-    // back, when no window opened or closed for it: the hero would stay away after a full-screen
-    // video, or stay on top of one. Every window is told about the bars, though, so the service keeps
-    // a window of its own for that: one pixel, see-through, in the corner. And when a window comes
-    // or goes, Android lists the windows afresh, so this one is made to blink.
+    // Android 12 does not tell an accessibility service that the status bar has hidden or come back
+    // when no window opened or closed for it (an app goes full screen, and back). Its list of windows
+    // then stays as it was: the hero would not return after a full-screen video, or would stay on top
+    // of one. Two things help there, and are only done there:
+    //
+    //  - Android can be asked whether an app has hidden the status bar. That is asked every second
+    //    and a half while the screen is on, which costs next to nothing.
+    //  - When a window comes or goes, Android lists the windows afresh. So the service keeps a window
+    //    of one see-through pixel in the corner, and makes it blink when the answer has changed.
 
-    @SuppressWarnings("deprecation") // the old way to be told is the only one before Android 11
-    private void watchTheBar() {
+    private void watchTheBars() {
         View v = new View(this);
         v.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
-        if (Build.VERSION.SDK_INT >= 30) {
-            v.setOnApplyWindowInsetsListener((view, insets) -> {
-                barChanged(insets.isVisible(WindowInsets.Type.statusBars()));
-                return insets;
-            });
-        } else {
-            v.setOnSystemUiVisibilityChangeListener(flags -> barChanged((flags & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0));
-        }
         WindowManager.LayoutParams p = place(0, 0, 1, 1);
         p.setTitle("Voltlings watcher");
         try {
@@ -373,30 +368,36 @@ public final class HeroService extends AccessibilityService {
         } catch (RuntimeException e) {
             Log.w(TAG, "No watcher for the status bar", e); // the service works without, as before
         }
+        barHidden = statusBarHidden();
     }
 
-    /**
-     * On Android 11 and 12 the watcher is the one to believe when it says that the bar is hidden: the
-     * list of windows can be old there, and still have a bar in it that an app has put away. Should the
-     * watcher's own news be old, askAgain puts that right within seconds.
-     */
-    private boolean barHidden() {
-        return !barShown && Build.VERSION.SDK_INT >= 30 && Build.VERSION.SDK_INT <= 32;
+    /** Android's own word on whether an app has put the status bar away. Android 11 and newer. */
+    private boolean statusBarHidden() {
+        if (Build.VERSION.SDK_INT < 30) return false;
+        try {
+            return !windows.getMaximumWindowMetrics().getWindowInsets().isVisible(WindowInsets.Type.statusBars());
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
-    private void barChanged(boolean shown) {
-        if (shown == barShown || live != this) return;
-        barShown = shown;
-        lookSoon();
-        // The bar slides in or out for a moment, so more than once: until that is surely over.
-        main.removeCallbacks(blink);
-        for (int ms : new int[] {0, 600, 1500, 3000}) main.postDelayed(blink, ms);
+    private void askTheBars() {
+        main.removeCallbacks(barsQuestion);
+        Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+        // With the screen off or the hero switched off there is nothing to ask. The next look starts it again.
+        if (live != this || state.equals("hidden") || display == null || display.getState() != Display.STATE_ON) return;
+        boolean hidden = statusBarHidden();
+        if (hidden != barHidden) {
+            barHidden = hidden;
+            lookSoon();
+            // The bar slides in or out for a moment, so more than once: until that is surely over.
+            main.removeCallbacks(blink);
+            for (int ms : new int[] {0, 600, 1500}) main.postDelayed(blink, ms);
+        }
+        main.postDelayed(barsQuestion, 1500);
     }
 
-    /**
-     * Takes the watcher away for a moment. That makes Android list the windows afresh, and the
-     * watcher is told anew what the bars are doing when it returns.
-     */
+    /** Takes the watcher away for a moment, which makes Android list the windows afresh. */
     private void blinkWatcher() {
         if (barWatcher == null || live != this) return;
         barWatcher.setVisibility(View.INVISIBLE);
@@ -497,13 +498,7 @@ public final class HeroService extends AccessibilityService {
         looks++;
         lookTime += SystemClock.uptimeMillis() - lookedAt;
         if (!was.equals(state)) tell();
-        // Away, with the screen on, nothing playing and no panel open? On Android 11 and 12 that can be
-        // old news (see watchTheBar), and no message will come to say so.
-        main.removeCallbacks(askAgain);
-        if (Build.VERSION.SDK_INT >= 30 && Build.VERSION.SDK_INT <= 32 && state.equals("aside") && !panelOpen && lookedAt >= asideUntil) {
-            Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
-            if (display != null && display.getState() == Display.STATE_ON) main.postDelayed(askAgain, 3000);
-        }
+        if (Build.VERSION.SDK_INT >= 31 && Build.VERSION.SDK_INT <= 32 && !main.hasCallbacks(barsQuestion)) main.postDelayed(barsQuestion, 1500);
     }
 
     private void lookNow(boolean thorough) {
@@ -514,9 +509,9 @@ public final class HeroService extends AccessibilityService {
         if (!choices.shown) {
             state = "hidden";
             hide();
-        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || barHidden()) {
+        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || OLD_NEWS && barWordGood && (barHidden = statusBarHidden())) {
             // Screen off, or the always-on display (nothing may burn in), or an animation is playing,
-            // or an app has the whole screen.
+            // or an app has the whole screen (Android 12, where the list of windows can be old).
             state = "aside";
             hide();
         } else {
@@ -590,6 +585,8 @@ public final class HeroService extends AccessibilityService {
             if (found != null) {
                 lastFound = found;
                 if (!tellsIcon) remember("phone.icon", tellsIcon = true);
+                // The icon is there, and Android says that the bar is in view: its word is good on this phone.
+                if (OLD_NEWS && !barWordGood && !statusBarHidden()) barWordGood = true;
                 state = "on";
                 show(s, found);
             } else if (gone && lookedAt - missingSince >= patience) {
@@ -849,7 +846,7 @@ public final class HeroService extends AccessibilityService {
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append(deep ? ", all items asked" : "").append('\n');
-        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(barShown ? "" : ", told that it is hidden").append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
+        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(statusBarHidden() ? ", Android says the bar is hidden" : "").append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);
