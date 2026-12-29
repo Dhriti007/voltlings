@@ -88,6 +88,9 @@ public final class HeroService extends AccessibilityService {
     private long asideUntil;
     /** Until then an animation may be playing in the bar, so every look is a thorough one. */
     private long unsettledUntil;
+    /** Where the icon was when nothing was playing, and on which screen that was. */
+    private Finder.Found settled;
+    private String settledOn = "";
     /** The last thorough look found the icon. */
     private boolean sure;
     /** Cameras that are in use by some app, and whether the microphone is, or a call is going on. */
@@ -339,7 +342,7 @@ public final class HeroService extends AccessibilityService {
     private void keepLooking() {
         unsettledUntil = SystemClock.uptimeMillis() + 8100;
         lookSoon();
-        for (int ms : new int[] {700, 1600, 2500, 3400, 4300, 6000, 8000}) main.postDelayed(lateLook, ms);
+        for (int ms : new int[] {700, 1600, 2500, 3400, 4300, 6000, 8300}) main.postDelayed(lateLook, ms);
     }
 
     /** A quick look only asks the battery itself where it is; a thorough one goes through the whole bar. */
@@ -374,8 +377,16 @@ public final class HeroService extends AccessibilityService {
             // Asked afresh: the message about a change can be late when the phone is busy.
             battery = Battery.now(this);
             Screen s = new Screen(display);
-            found = find(s, thorough || !sure || lookedAt < unsettledUntil);
+            boolean settling = lookedAt < unsettledUntil;
+            found = find(s, thorough || !sure || settling);
+            String here = s.width + (keyguard != null && keyguard.isKeyguardLocked() ? " locked" : "");
+            // A charging bubble can have a battery of its own (Android 14). Only the one in the old place counts.
+            if (settling && found != null && settled != null && here.equals(settledOn) && !found.near(settled, s.density)) found = null;
             sure = found != null;
+            if (found != null && !settling) {
+                settled = found;
+                settledOn = here;
+            }
             // Not in view although nothing is in front of it. On a phone where it was found before, that
             // is usually over in a moment. Some phones may not even show that they have a status bar;
             // there it is only certain while this app's own page is open.

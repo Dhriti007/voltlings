@@ -63,6 +63,11 @@ final class Finder {
             return f;
         }
 
+        /** Still the same icon in the same place? It may have grown a little to the left, for a bolt. */
+        boolean near(Found o, float density) {
+            return Math.abs(right - o.right) <= 1.5f * density && Math.abs(left - o.left) <= 8 * density;
+        }
+
         @Override
         public String toString() {
             return how + " [" + left + "," + top + "][" + right + "," + bottom + "] gaps " + gapLeft + " " + gapRight;
