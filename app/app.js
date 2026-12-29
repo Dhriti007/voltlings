@@ -1,0 +1,613 @@
+// Voltlings for phones, and for any browser tab.
+//
+// The same heroes as the extension, drawn by the extension's own code, on a page
+// that can be added to the home screen. Where the battery comes from:
+//
+//   live       the browser reports it and keeps it up to date (Android phones,
+//              laptops; Chrome, Edge, Samsung Internet, Opera and their relatives)
+//   handed in  a Shortcut read it and opened this page with the number in the
+//              link, after the # (iPhone and iPad, where no browser can read it)
+//   unknown    the browser hides it or does not have it; the page says so
+//
+// Nothing is sent anywhere. Choices are kept in this browser's own storage.
+
+import { HEROES, PACKS, heroById } from '../extension/lib/cast.js';
+import { buildScene, heroScene, iconScene, describe, percent, STYLES, PALETTES, LEVEL_COLORS } from '../extension/lib/scenes.js';
+import { toSVG, paint, place, fill, rrect } from '../extension/lib/shapes.js';
+import { browserName, batteryHiddenBy, isApplePhoneOrTablet, isAndroid } from '../extension/lib/browser.js';
+
+const $ = (id) => document.getElementById(id);
+
+// ---------- saved choices ----------
+
+const DEFAULTS = { hero: 'citro', style: 'sidekick', palette: 'auto' };
+const SAVED = 'voltlings.choices';
+const HANDED = 'voltlings.handedIn';
+
+const valid = {
+  hero: (v) => HEROES.some((h) => h.id === v),
+  style: (v) => STYLES.some((s) => s.id === v),
+  palette: (v) => PALETTES.some((p) => p.id === v),
+};
+
+function clean(choices) {
+  const out = {};
+  for (const key of Object.keys(DEFAULTS)) if (choices && valid[key](choices[key])) out[key] = choices[key];
+  return out;
+}
+
+// Storage can be switched off (private windows, strict settings); some browsers
+// then refuse even to hand over `localStorage`. So the store is named, and looked
+// up inside the try. Without storage the page still works, it just starts from
+// the defaults each time.
+function recall(store, key) {
+  try {
+    return JSON.parse(window[store].getItem(key));
+  } catch {
+    return null;
+  }
+}
+
+function keep(store, key, value) {
+  try {
+    window[store].setItem(key, JSON.stringify(value));
+  } catch {
+    // nowhere to save, carry on
+  }
+}
+
+// ---------- what we know ----------
+
+let settings = { ...DEFAULTS, ...clean(recall('localStorage', SAVED)) };
+let pack; // which hero pack the roster shows
+let live = null; // the browser's own reading, kept current by events
+let handed = null; // { level, charging, at } from a Shortcut
+let missing = { why: 'checking' }; // why there is no live reading: checking | hidden | apple | browser
+let linkTrouble = false; // the link had "level=" with nothing after it
+let tryLevel = null; // 0..1 while the "Try a charge level" slider is in use
+let standing = false; // full-screen mode
+
+const MINUTE = 60 * 1000;
+const STALE = 10 * MINUTE;
+
+// The battery to draw, or null when there is nothing honest to show.
+function shown() {
+  if (tryLevel != null) return { level: tryLevel, charging: false };
+  if (live) return live;
+  if (handed) return { level: handed.level, charging: handed.charging };
+  return null;
+}
+
+// Stands in for a battery when only the hero should be drawn (see scenes.js).
+const NO_BATTERY = { hiddenBy: 'unknown' };
+const SAMPLE = { level: 0.6, charging: false };
+
+// ---------- the link a Shortcut opens ----------
+//
+// .../app/#hero=mocha&style=peek&color=grape&level=62
+//
+// Everything sits after the #, which browsers never send to a server.
+//   level     0 to 100, what the Shortcut read
+//   charging  1 or 0 (optional)
+//   hero, style, color   the look, so the link works in a browser that has
+//                        never seen the choices made on this page
+
+// A phone set to another number system writes other digits (٦٢, ६२). Each kind of
+// digit sits in a row of ten, zero first, so its place in the row is its value.
+const isDigit = (codePoint) => /\p{Nd}/u.test(String.fromCodePoint(codePoint));
+function plainDigits(text) {
+  return text.replace(/\p{Nd}/gu, (digit) => {
+    const at = digit.codePointAt(0);
+    let zero = at;
+    while (zero > 0 && isDigit(zero - 1)) zero--;
+    return String((at - zero) % 10);
+  });
+}
+
+function readLink() {
+  const text = location.hash.replace(/^#/, '');
+  if (!text) return;
+  const q = new URLSearchParams(text);
+
+  const look = clean({ hero: q.get('hero'), style: q.get('style'), palette: q.get('color') });
+  if (Object.keys(look).length) {
+    settings = { ...settings, ...look };
+    keep('localStorage', SAVED, settings);
+  }
+
+  if (q.has('level')) {
+    const number = plainDigits(String(q.get('level'))).replace(/[,٫]/, '.').match(/\d+(\.\d+)?/);
+    if (number) {
+      handed = {
+        level: Math.max(0, Math.min(100, parseFloat(number[0]))) / 100,
+        charging: /^(1|true|yes|on)$/i.test((q.get('charging') || '').trim()),
+        at: Date.now(),
+      };
+      keep('sessionStorage', HANDED, handed);
+      linkTrouble = false;
+    } else {
+      linkTrouble = true;
+    }
+  }
+
+  // Tidy the address bar, so a reload or a bookmark does not replay an old reading.
+  try {
+    history.replaceState(null, '', location.pathname + location.search);
+  } catch {
+    // leave it
+  }
+}
+
+function shortcutLink() {
+  return `${location.origin}${location.pathname}#hero=${settings.hero}&style=${settings.style}&color=${settings.palette}&level=`;
+}
+
+// ---------- words ----------
+
+const DEVICE = /\biPad\b|\bMacintosh\b/.test(navigator.userAgent) ? 'iPad' : 'iPhone';
+
+function ageOf(reading) {
+  const mins = Math.floor((Date.now() - reading.at) / MINUTE);
+  if (mins < 1) return 'Read just now.';
+  if (mins < 60) return `Read ${mins} min ago.`;
+  return `Read at ${new Date(reading.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}.`;
+}
+
+// What the stage says. `link` is an optional button under the text.
+function wording(hero) {
+  const battery = shown();
+
+  if (tryLevel != null) {
+    const words = describe(battery, hero);
+    const real = live || handed;
+    return { ...words, detail: real ? `Preview at ${words.pct}%. Your battery is at ${percent(real)}%.` : `Preview at ${words.pct}%.` };
+  }
+
+  if (live) {
+    const words = describe(live, hero);
+    // A phone that is full and plugged in looks exactly like a browser that hides the battery.
+    const looksStuck = isAndroid() && live.charging && percent(live) === 100;
+    return looksStuck ? { ...words, link: { text: 'Always at 100%?', act: 'stuck' } } : words;
+  }
+
+  if (handed) {
+    const words = describe(handed, hero);
+    const old = Date.now() - handed.at >= STALE;
+    const low = !handed.charging && words.pct <= 20 ? ' Plug in soon.' : '';
+    return { ...words, detail: ageOf(handed) + (old ? ' Run your shortcut again for a fresh one.' : low) };
+  }
+
+  const cant = { headline: `${hero.name} can't see the battery.`, title: `${hero.name}, ${hero.power}`, pct: null };
+  if (missing.why === 'hidden') {
+    const where = isAndroid() ? 'Chrome or Samsung Internet' : 'Chrome or Edge';
+    return { ...cant, detail: `${missing.by} hides the battery level from web pages. Open Voltlings in ${where} to see your real charge.` };
+  }
+  if (missing.why === 'apple') {
+    if (linkTrouble) {
+      return {
+        ...cant,
+        detail: 'Your link arrived without a number. In your shortcut, put Battery Level at the very end of the link.',
+        link: { text: 'Show the steps', act: 'guide' },
+      };
+    }
+    return {
+      ...cant,
+      headline: `${hero.name} can't see the battery yet.`,
+      detail: `${DEVICE}s keep the battery level from web pages. A small Shortcut can hand it over.`,
+      link: { text: 'Show me how', act: 'guide' },
+    };
+  }
+  if (missing.why === 'browser') {
+    return { ...cant, detail: `${browserName() || 'This browser'} doesn't share the battery level. Open Voltlings in Chrome or Edge instead.` };
+  }
+  return { ...cant, headline: '', detail: '' }; // still checking
+}
+
+// ---------- drawing ----------
+
+function renderStage(pop = false) {
+  const hero = heroById(settings.hero);
+  const battery = shown();
+  const words = wording(hero);
+
+  document.documentElement.style.setProperty('--stage', hero.stage);
+  document.querySelector('meta[name="theme-color"]').content = hero.stage;
+  $('heroName').textContent = hero.name;
+  $('heroPower').textContent = hero.power;
+  $('art').innerHTML = toSVG(buildScene(settings, battery || NO_BATTERY), { label: words.title });
+  $('headline').textContent = words.headline;
+  $('detail').textContent = words.detail;
+
+  const link = $('statusLink');
+  link.hidden = !words.link;
+  if (words.link) {
+    link.textContent = words.link.text;
+    link.dataset.act = words.link.act;
+  }
+
+  renderTab(battery, words);
+
+  if (pop) {
+    const art = $('art');
+    art.classList.remove('pop');
+    void art.offsetWidth; // restart the animation
+    art.classList.add('pop');
+  }
+}
+
+// In a browser tab: the charge in the tab's title and the hero's face as its icon.
+let lastIcon = '';
+function renderTab(battery, words) {
+  document.title = battery && tryLevel == null ? `${words.pct}% - Voltlings` : 'Voltlings';
+  const key = JSON.stringify([settings.hero, settings.palette, battery && tryLevel == null ? [percent(battery), !!battery.charging] : null]);
+  if (key === lastIcon) return;
+  lastIcon = key;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 64;
+    const scene = iconScene(settings, battery && tryLevel == null ? battery : NO_BATTERY, { bar: true });
+    paint(canvas.getContext('2d'), scene, 64 / scene.w);
+    document.querySelector('link[rel="icon"]').href = canvas.toDataURL('image/png');
+  } catch {
+    // the icon file stays
+  }
+}
+
+function renderPacks() {
+  $('packs').innerHTML = PACKS.map(
+    (p) => `<label><input type="radio" name="pack" value="${p.id}"><span>${p.name}</span></label>`
+  ).join('');
+  check('pack', pack);
+}
+
+function renderRoster() {
+  $('roster').innerHTML = HEROES.filter((h) => h.pack === pack)
+    .map(
+      (h) => `
+    <label class="tile" style="--tile:${h.stage}">
+      <input type="radio" name="hero" value="${h.id}" aria-label="${h.name}, ${h.power}">
+      <span class="tile-art">${toSVG(heroScene(h.id, undefined, { pad: 4 }))}</span>
+    </label>`
+    )
+    .join('');
+  check('hero', settings.hero);
+}
+
+function renderStyles() {
+  const hero = heroById(settings.hero);
+  const battery = shown() || SAMPLE;
+  $('styles').innerHTML = STYLES.map(
+    (st) => `
+    <label class="tile" style="--tile:${hero.stage}">
+      <input type="radio" name="style" value="${st.id}">
+      <span class="tile-art">${toSVG(buildScene({ ...settings, style: st.id }, battery))}</span>
+      <span class="tile-name">${st.name}</span>
+    </label>`
+  ).join('');
+  check('style', settings.style);
+}
+
+function renderSwatches() {
+  const hero = heroById(settings.hero);
+  const { good, warn, low } = LEVEL_COLORS;
+  $('swatches').innerHTML = PALETTES.map((p) => {
+    const colour =
+      p.id === 'auto' ? `conic-gradient(${good} 0 33.4%, ${warn} 0 66.7%, ${low} 0)` : p.id === 'hero' ? hero.color : p.color;
+    return `
+    <label class="swatch" style="--c:${colour}" title="${p.name}">
+      <input type="radio" name="palette" value="${p.id}" aria-label="${p.name}">
+      <span></span>
+    </label>`;
+  }).join('');
+  check('palette', settings.palette);
+}
+
+function check(name, value) {
+  const input = document.querySelector(`input[name="${name}"][value="${value}"]`);
+  if (input) input.checked = true;
+}
+
+// A picture of the chosen hero for the Home Screen icon of an iPhone shortcut:
+// the same tile as the app's own icon, in the hero's colours.
+function renderHeroIcon() {
+  if ($('ios').hidden) return;
+  const hero = heroById(settings.hero);
+  const peek = buildScene({ ...settings, style: 'peek' }, { level: 0.8, charging: false });
+  const k = 112 / peek.w;
+  const tile = {
+    w: 128,
+    h: 128,
+    shapes: [fill(rrect(0, 0, 128, 128), hero.stage), ...place(peek.shapes, (128 - peek.w * k) / 2, (128 - peek.h * k) / 2 + 1, k)],
+  };
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 512;
+    paint(canvas.getContext('2d'), tile, 4);
+    $('heroIcon').src = canvas.toDataURL('image/png');
+    $('heroIcon').alt = `Home Screen icon with ${hero.name}`;
+  } catch {
+    $('heroIcon').hidden = true;
+  }
+}
+
+// The slider rests on the real level when there is one.
+function restSlider() {
+  const real = live || handed;
+  $('try').value = percent(real || SAMPLE);
+}
+
+function renderAll(pop) {
+  renderStage(pop);
+  renderStyles();
+  renderSwatches();
+  $('link').textContent = shortcutLink();
+  renderHeroIcon();
+}
+
+// ---------- changes ----------
+
+function update(patch, { pop = false } = {}) {
+  settings = { ...settings, ...patch };
+  keep('localStorage', SAVED, settings);
+  renderAll(pop);
+}
+
+function listen() {
+  $('packs').addEventListener('change', (e) => {
+    pack = e.target.value;
+    renderRoster();
+  });
+  $('roster').addEventListener('change', (e) => update({ hero: e.target.value }, { pop: true }));
+  $('styles').addEventListener('change', (e) => update({ style: e.target.value }, { pop: true }));
+  $('swatches').addEventListener('change', (e) => update({ palette: e.target.value }));
+
+  $('try').addEventListener('input', (e) => {
+    tryLevel = Number(e.target.value) / 100;
+    $('live').hidden = false;
+    renderStage();
+    renderStyles();
+  });
+
+  $('live').addEventListener('click', () => {
+    tryLevel = null;
+    $('live').hidden = true;
+    restSlider();
+    renderStage(true);
+    renderStyles();
+  });
+
+  $('statusLink').addEventListener('click', (e) => {
+    if (e.currentTarget.dataset.act === 'stuck') return $('stuck').showModal();
+    if (standing) stand(false);
+    $('ios').open = true;
+    $('ios').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('copy').addEventListener('click', copyLink);
+  $('stand').addEventListener('click', () => stand(!standing));
+  $('installBtn').addEventListener('click', install);
+
+  // A Shortcut may open a fresh link in a tab that is already showing Voltlings.
+  window.addEventListener('hashchange', () => {
+    const before = handed;
+    readLink();
+    pack = heroById(settings.hero).pack;
+    check('pack', pack);
+    renderRoster();
+    restSlider();
+    renderAll(true);
+    if (handed && handed !== before) {
+      // A reading just came in: the steps did their job, show the hero.
+      $('ios').open = false;
+      window.scrollTo(0, 0);
+    }
+  });
+
+  // Coming back to the page: the reading has aged, and the screen lock was let go.
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (tryLevel == null) renderStage();
+    if (standing) stayAwake(true);
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && tryLevel == null) renderStage();
+  });
+
+  // Keeps "Read 3 min ago" honest while the page stays open.
+  setInterval(() => {
+    if (handed && !live && tryLevel == null && document.visibilityState === 'visible') renderStage();
+  }, MINUTE / 2);
+}
+
+async function copyLink() {
+  const box = $('link');
+  const button = $('copy');
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(box.textContent);
+    copied = true;
+  } catch {
+    // Older browsers: select the text and ask the browser to copy the selection.
+    try {
+      getSelection().selectAllChildren(box);
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    }
+  }
+  button.textContent = copied ? 'Link copied' : 'Press and hold the link to copy it';
+  clearTimeout(copyLink.timer);
+  copyLink.timer = setTimeout(() => (button.textContent = 'Copy my link'), 2600);
+}
+
+// ---------- battery ----------
+
+function watchBattery() {
+  if (!navigator.getBattery) {
+    missing = { why: isApplePhoneOrTablet() ? 'apple' : 'browser' };
+    return settle();
+  }
+  Promise.all([navigator.getBattery(), batteryHiddenBy()])
+    .then(([b, hiddenBy]) => {
+      if (hiddenBy) {
+        missing = { why: 'hidden', by: hiddenBy };
+        return settle();
+      }
+      const read = () => {
+        live = {
+          level: b.level,
+          charging: b.charging,
+          chargingTime: Number.isFinite(b.chargingTime) ? b.chargingTime : null,
+          dischargingTime: Number.isFinite(b.dischargingTime) ? b.dischargingTime : null,
+        };
+        if (tryLevel == null) {
+          restSlider();
+          renderStage();
+          renderStyles();
+        }
+      };
+      for (const ev of ['levelchange', 'chargingchange', 'chargingtimechange', 'dischargingtimechange']) b.addEventListener(ev, read);
+      read();
+      settle();
+    })
+    .catch(() => {
+      missing = { why: 'browser' };
+      settle();
+    });
+}
+
+// Once it is known where the battery comes from, show the help that fits.
+function settle() {
+  const apple = isApplePhoneOrTablet();
+  $('ios').hidden = !apple;
+  if (apple) {
+    for (const el of document.querySelectorAll('.device')) el.textContent = DEVICE;
+    if (!handed) $('ios').open = true;
+    renderHeroIcon();
+  }
+  if (tryLevel == null) {
+    restSlider();
+    renderStage();
+    renderStyles();
+  }
+  renderInstall();
+}
+
+// ---------- home screen ----------
+
+let installPrompt = null;
+
+const isInstalled = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+
+function renderInstall() {
+  const box = $('install');
+  const button = $('installBtn');
+  // iPhones get the Shortcut steps instead; an installed app has nothing left to install.
+  if (isInstalled() || isApplePhoneOrTablet()) return void (box.hidden = true);
+
+  if (installPrompt) {
+    box.hidden = false;
+    button.hidden = false;
+    button.textContent = isAndroid() ? 'Add to home screen' : 'Install Voltlings';
+    $('installText').textContent = isAndroid()
+      ? 'Put Voltlings on your home screen. It opens like an app and works without a connection.'
+      : 'Install Voltlings as an app. It gets its own window and works without a connection.';
+  } else if (isAndroid()) {
+    box.hidden = false;
+    button.hidden = true;
+    $('installText').textContent = "Open your browser's menu and choose Add to Home screen. Voltlings then opens like an app and works without a connection.";
+  } else {
+    box.hidden = true;
+  }
+}
+
+async function install() {
+  if (!installPrompt) return;
+  const prompt = installPrompt;
+  installPrompt = null;
+  prompt.prompt();
+  try {
+    await prompt.userChoice;
+  } catch {
+    // dismissed
+  }
+  renderInstall();
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); // keep the browser's own banner away; the button below offers it
+  installPrompt = e;
+  renderInstall();
+});
+
+window.addEventListener('appinstalled', () => {
+  installPrompt = null;
+  renderInstall();
+});
+
+// ---------- full screen ----------
+//
+// For a phone on its charger: only the hero, as big as the screen allows, and the
+// screen stays on. Not every browser can do both (iPhones cannot hide their
+// bars), so each part is tried on its own.
+
+let wakeLock = null;
+let asking = null; // a request for the lock that has not been answered yet
+
+async function stayAwake(on) {
+  try {
+    if (!on) {
+      if (wakeLock) await wakeLock.release();
+      wakeLock = null;
+      return;
+    }
+    // The phone lets go of the lock by itself whenever the page is hidden, so it is
+    // asked for again on the way back. Never more than one request at a time.
+    if (!('wakeLock' in navigator) || asking || (wakeLock && !wakeLock.released)) return;
+    asking = navigator.wakeLock.request('screen');
+    wakeLock = await asking;
+    asking = null;
+    if (!standing) stayAwake(false); // full screen was closed while the phone was still answering
+  } catch {
+    asking = null; // the phone said no (battery saver, for example)
+  }
+}
+
+async function stand(on) {
+  standing = on;
+  document.body.classList.toggle('stand', on);
+  $('stand').textContent = on ? 'Close' : 'Full screen';
+  $('stand').setAttribute('aria-pressed', String(on));
+  window.scrollTo(0, 0);
+  stayAwake(on);
+  try {
+    if (on && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    if (!on && document.fullscreenElement) await document.exitFullscreen();
+  } catch {
+    // stays in the page, which is fine
+  }
+}
+
+// The back button or Esc leaves the browser's full screen; follow it.
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && standing) stand(false);
+});
+
+// ---------- start ----------
+
+handed = recall('sessionStorage', HANDED);
+if (!handed || typeof handed.level !== 'number' || typeof handed.at !== 'number') handed = null;
+readLink();
+pack = heroById(settings.hero).pack;
+
+renderPacks();
+renderRoster();
+restSlider();
+renderAll();
+listen();
+watchBattery();
+
+// Offline support. Needs https (or localhost while working on it).
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

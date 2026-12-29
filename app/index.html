@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Voltlings</title>
+  <meta name="description" content="Your phone battery, with a face. Pick a hero and watch its mood change as the charge drops.">
+  <meta name="theme-color" content="#5b3fd9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Voltlings">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main class="app">
+    <section class="stage">
+      <div class="stage-top">
+        <a class="wordmark" href="../">Voltlings</a>
+        <button type="button" class="chip" id="stand" aria-pressed="false">Full screen</button>
+      </div>
+
+      <header class="who">
+        <h1 class="hero-name" id="heroName"></h1>
+        <p class="hero-power" id="heroPower"></p>
+      </header>
+
+      <div class="stage-art" id="art"></div>
+
+      <div class="status" aria-live="polite">
+        <strong id="headline"></strong>
+        <span id="detail"></span>
+        <button type="button" class="status-link" id="statusLink" hidden></button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Choices">
+      <div class="group">
+        <div class="group-head">
+          <h2 id="heroLabel">Hero</h2>
+          <div class="pills" id="packs" role="radiogroup" aria-label="Hero pack"></div>
+        </div>
+        <div class="roster" id="roster" role="radiogroup" aria-labelledby="heroLabel"></div>
+      </div>
+
+      <div class="group">
+        <h2 id="styleLabel">Battery</h2>
+        <div class="styles" id="styles" role="radiogroup" aria-labelledby="styleLabel"></div>
+      </div>
+
+      <div class="group">
+        <h2 id="colourLabel">Fill colour</h2>
+        <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="colourLabel"></div>
+      </div>
+
+      <div class="group try">
+        <label for="try">Try a charge level</label>
+        <div class="try-row">
+          <input type="range" id="try" min="0" max="100" step="1" value="60">
+          <button type="button" class="chip dark" id="live" hidden>Back to live</button>
+        </div>
+      </div>
+
+      <!-- Android and computers: offer to put Voltlings on the home screen. -->
+      <div class="group more" id="install" hidden>
+        <h2 class="big">Keep your hero close</h2>
+        <p id="installText"></p>
+        <button type="button" class="btn" id="installBtn" hidden>Add to home screen</button>
+      </div>
+
+      <!-- iPhone and iPad: web pages cannot read the battery there, the Shortcuts app can. -->
+      <details class="group more" id="ios" hidden>
+        <summary><h2 class="big">Show your real battery on <span class="device">iPhone</span></h2></summary>
+        <p>Apple doesn't let web pages read the battery. The Shortcuts app can, and it can hand the number to Voltlings.</p>
+        <ol class="steps">
+          <li>Pick your hero, battery and colour above. Then copy your link.
+            <button type="button" class="btn" id="copy">Copy my link</button>
+            <span class="link-box" id="link" aria-label="Your Voltlings link"></span>
+          </li>
+          <li>Open the <b>Shortcuts</b> app and tap <b>+</b> to start a new shortcut. Add the action <b>Get Battery Level</b>.</li>
+          <li>Add the action <b>Open URLs</b> and paste your link into it. Then tap <b>Battery Level</b> in the row above the keyboard, so it sits at the very end of the link.</li>
+          <li>Name the shortcut <b>Voltlings</b> and tap <b>Done</b>. Tap it whenever you want to see your hero.</li>
+        </ol>
+        <div class="icon-tip">
+          <img id="heroIcon" width="76" height="76" alt="">
+          <p class="fine">To keep it on your Home Screen, tap <b>&#8943;</b> on the shortcut, then <b>&#9432;</b>, then <b>Add to Home Screen</b>. For its icon you can use this picture of your hero: press and hold it now and save it to Photos.</p>
+        </div>
+        <p class="fine">Each tap on the shortcut takes a fresh reading and opens it in Safari.</p>
+      </details>
+
+      <footer class="foot">
+        <a href="../privacy.html">Privacy</a>
+        <a href="../">Voltlings for computers</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Explains a reading that looks stuck at 100%. -->
+  <dialog id="stuck" aria-labelledby="stuckTitle">
+    <h2 class="big" id="stuckTitle">Always at 100%?</h2>
+    <p>If your phone is full and plugged in, this is right.</p>
+    <p>If it isn't, your browser is hiding the battery. Brave, DuckDuckGo and some privacy tools always answer 100%. Open Voltlings in Chrome or Samsung Internet to see your real charge.</p>
+    <form method="dialog"><button class="btn">Got it</button></form>
+  </dialog>
+
+  <noscript><p class="noscript">Voltlings needs JavaScript to draw your hero.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
