@@ -1,0 +1,547 @@
+package io.github.dhriti007.voltlings;
+
+import android.accessibilityservice.AccessibilityService;
+import android.app.KeyguardManager;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
+import android.graphics.PixelFormat;
+import android.graphics.Point;
+import android.graphics.Rect;
+import android.hardware.camera2.CameraManager;
+import android.hardware.display.DisplayManager;
+import android.media.AudioManager;
+import android.media.AudioRecordingConfiguration;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+import android.view.Display;
+import android.view.Gravity;
+import android.view.RoundedCorner;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
+import java.io.FileDescriptor;
+import java.io.InputStreamReader;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Keeps the hero on the battery icon.
+ *
+ * Android does not let an app replace the battery icon. It does let an accessibility service
+ * draw above the status bar, so the hero is drawn in a small see-through window that sits
+ * exactly on top of the icon and covers it. Touches go through to the phone.
+ *
+ * What this service looks at: only windows that belong to the system's own status bar, to find
+ * out where the battery icon is, the way a screen reader would. It never opens the content of an
+ * app, and the app has no permission to use the internet.
+ */
+public final class HeroService extends AccessibilityService {
+    private static final String TAG = "Voltlings";
+    private static final String SYSTEM_UI = "com.android.systemui";
+
+    /** The running service, for the settings screen (which runs in the same process). */
+    private static volatile HeroService live;
+    private static Runnable watcher;
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable look = this::look, lateLook = this::look;
+    private WindowManager windows;
+    private DisplayManager displays;
+    private KeyguardManager keyguard;
+    private Cast cast;
+    private HeroView view;
+    private Choices choices;
+    private Fit fit;
+
+    private Battery battery = new Battery();
+
+    // The last things that were seen, also for the details in dump().
+    private Finder.Found found, lastFound;
+    private boolean foundEver, panelOpen, barShown = true;
+    /** The status bar's window is there and in view, whether or not a battery was found in it. */
+    private boolean barSeen;
+    private int lastDisplayState = -1, lastRotation = -1;
+    private volatile String state = "starting";
+    private long lookedAt;
+    /** Since when the battery icon has been missing for no reason that shows; 0 when that is not so. */
+    private long missingSince;
+    /** The hero steps aside until then. */
+    private long asideUntil;
+    /** Cameras that are in use by some app, and whether the microphone is. */
+    private final Set<String> cameras = new HashSet<>();
+    private boolean microphone;
+    private int looks;
+    private long lookTime;
+
+    // ---------- for the settings screen ----------
+
+    static HeroService live() {
+        return live;
+    }
+
+    /** Called on the main thread whenever something the settings screen shows has changed. */
+    static void watch(Runnable r) {
+        watcher = r;
+    }
+
+    /** "on" the icon, "hidden" by choice, "aside" for a moment, or "lost" when the icon can't be found. */
+    String state() {
+        return state;
+    }
+
+    // ---------- life ----------
+
+    @Override
+    protected void onServiceConnected() {
+        super.onServiceConnected();
+        windows = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+        displays = (DisplayManager) getSystemService(Context.DISPLAY_SERVICE);
+        keyguard = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+        try {
+            cast = Cast.read(new InputStreamReader(getAssets().open("heroes.txt"), StandardCharsets.UTF_8));
+        } catch (Exception e) {
+            Log.e(TAG, "The heroes could not be read", e);
+            return;
+        }
+        choices = Choices.load(this);
+        foundEver = Choices.store(this).getBoolean("foundEver", false);
+        Choices.store(this).registerOnSharedPreferenceChangeListener(onChoice);
+
+        battery = Battery.read(registerReceiver(onBattery, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+        IntentFilter screen = new IntentFilter(Intent.ACTION_SCREEN_ON);
+        screen.addAction(Intent.ACTION_SCREEN_OFF);
+        screen.addAction(Intent.ACTION_USER_PRESENT);
+        registerReceiver(onScreen, screen);
+        displays.registerDisplayListener(onDisplay, main);
+        if (Build.VERSION.SDK_INT >= 31) {
+            getSystemService(CameraManager.class).registerAvailabilityCallback(onCamera, main);
+            getSystemService(AudioManager.class).registerAudioRecordingCallback(onMicrophone, main);
+        }
+
+        live = this;
+        lookSoon();
+    }
+
+    @Override
+    public boolean onUnbind(Intent intent) {
+        stop();
+        return super.onUnbind(intent);
+    }
+
+    @Override
+    public void onDestroy() {
+        stop();
+        super.onDestroy();
+    }
+
+    private void stop() {
+        if (live != this) return;
+        live = null;
+        main.removeCallbacksAndMessages(null);
+        unregisterReceiver(onBattery);
+        unregisterReceiver(onScreen);
+        displays.unregisterDisplayListener(onDisplay);
+        if (Build.VERSION.SDK_INT >= 31) {
+            getSystemService(CameraManager.class).unregisterAvailabilityCallback(onCamera);
+            getSystemService(AudioManager.class).unregisterAudioRecordingCallback(onMicrophone);
+        }
+        Choices.store(this).unregisterOnSharedPreferenceChangeListener(onChoice);
+        if (view != null) windows.removeViewImmediate(view);
+        view = null;
+        tell();
+    }
+
+    // ---------- things that happen ----------
+
+    /** A window opened, closed or changed: the status bar may have moved, gone or come back. */
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+        lookSoon();
+    }
+
+    @Override
+    public void onInterrupt() {
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        lookSoon();
+    }
+
+    private final BroadcastReceiver onBattery = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            boolean was = battery.plugged;
+            battery = Battery.read(i);
+            if (was == battery.plugged) {
+                lookSoon();
+                return;
+            }
+            // Newer Samsung phones play a wide green animation in this spot, for about four seconds.
+            // Let it play; the hero comes back powered up.
+            if (battery.plugged && Build.VERSION.SDK_INT >= 35 && "samsung".equalsIgnoreCase(Build.MANUFACTURER)) asideUntil = SystemClock.uptimeMillis() + 4200;
+            keepLooking();
+        }
+    };
+
+    private final BroadcastReceiver onScreen = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context c, Intent i) {
+            lookSoon();
+        }
+    };
+
+    private final DisplayManager.DisplayListener onDisplay = new DisplayManager.DisplayListener() {
+        @Override
+        public void onDisplayAdded(int id) {
+        }
+
+        @Override
+        public void onDisplayRemoved(int id) {
+        }
+
+        @Override
+        public void onDisplayChanged(int id) {
+            Display d = id == Display.DEFAULT_DISPLAY ? displays.getDisplay(id) : null;
+            if (d == null) return;
+            // This also fires each time the screen changes its refresh rate, which does not matter here.
+            int now = d.getState(), turned = d.getRotation();
+            if (now == lastDisplayState && turned == lastRotation) return;
+            lastDisplayState = now;
+            lastRotation = turned;
+            lookSoon();
+        }
+    };
+
+    // Android shows a green sign in this corner when an app starts to use the camera or the
+    // microphone, and keeps a small green dot there. The hero must never hide those. Android tells
+    // every app that a camera or the microphone is in use (not which app uses it).
+
+    private final CameraManager.AvailabilityCallback onCamera = new CameraManager.AvailabilityCallback() {
+        @Override
+        public void onCameraUnavailable(String id) {
+            if (cameras.add(id)) keepLooking();
+        }
+
+        @Override
+        public void onCameraAvailable(String id) {
+            if (cameras.remove(id)) keepLooking();
+        }
+    };
+
+    private final AudioManager.AudioRecordingCallback onMicrophone = new AudioManager.AudioRecordingCallback() {
+        @Override
+        public void onRecordingConfigChanged(List<AudioRecordingConfiguration> uses) {
+            boolean now = false;
+            // Sources above 1990 belong to the system itself ("Hey Google" and the like) and have no dot.
+            for (AudioRecordingConfiguration use : uses) if (use.getClientAudioSource() < 1990) now = true;
+            if (now == microphone) return;
+            microphone = now;
+            keepLooking();
+        }
+    };
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener onChoice = (store, key) -> {
+        if ("foundEver".equals(key)) return;
+        choices = Choices.load(this);
+        main.removeCallbacks(look);
+        main.post(look);
+    };
+
+    // ---------- looking for the icon ----------
+
+    /** Looks at once, and again while panels and bars finish sliding. */
+    private void lookSoon() {
+        if (live == null) return;
+        long since = SystemClock.uptimeMillis() - lookedAt;
+        main.removeCallbacks(look);
+        main.postDelayed(look, since > 60 ? 0 : 60 - since);
+        for (int ms : new int[] {180, 450, 1000}) main.postDelayed(look, ms);
+    }
+
+    /** For changes that Android plays an animation for in the status bar: follows it to its end. */
+    private void keepLooking() {
+        lookSoon();
+        main.removeCallbacks(lateLook);
+        for (int ms : new int[] {700, 1600, 2500, 3400, 4300, 6000, 8000}) main.postDelayed(lateLook, ms);
+    }
+
+    private void look() {
+        if (live == null) return;
+        lookedAt = SystemClock.uptimeMillis();
+        String was = state;
+
+        Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+        if (!choices.shown) {
+            state = "hidden";
+            hide();
+        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil) {
+            // Screen off, or the always-on display (nothing may burn in), or an animation is playing.
+            state = "aside";
+            hide();
+        } else {
+            Screen s = new Screen(display);
+            found = find(s);
+            // Not in view although nothing is in front of it. On a phone where it was found before, that
+            // is usually over in a moment.
+            boolean gone = found == null && !panelOpen && barShown && (barSeen || !foundEver);
+            if (!gone) missingSince = 0;
+            else if (missingSince == 0) missingSince = lookedAt;
+            if (found != null) {
+                lastFound = found;
+                if (!foundEver) {
+                    foundEver = true;
+                    Choices.store(this).edit().putBoolean("foundEver", true).apply();
+                }
+                state = "on";
+                show(s, found);
+            } else if (gone && lookedAt - missingSince > (foundEver ? 20_000 : 900)) {
+                // The status bar is there, but this phone does not say where its icon is.
+                // Wait where it was last, or where most phones have it.
+                state = "lost";
+                show(s, lastFound != null && lastFound.right <= s.width ? lastFound : s.usualSpot());
+            } else {
+                // Full screen, or a panel in front: the icon is not on show, so neither is the hero.
+                state = "aside";
+                hide();
+            }
+        }
+        looks++;
+        lookTime += SystemClock.uptimeMillis() - lookedAt;
+        if (!was.equals(state)) tell();
+    }
+
+    private Finder.Found find(Screen s) {
+        List<Item> roots = new ArrayList<>();
+        panelOpen = barSeen = false;
+        boolean locked = keyguard != null && keyguard.isKeyguardLocked();
+        Rect r = new Rect();
+        for (AccessibilityWindowInfo w : getWindows()) {
+            if (w.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) continue; // apps, keyboards: none of our business
+            w.getBoundsInScreen(r);
+            if (r.top > s.bar) continue; // the navigation bar, the volume slider
+            AccessibilityNodeInfo root = w.getRoot();
+            if (root == null || !SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) continue;
+            if (!locked && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
+            if (r.height() <= s.bar * 1.7f && r.width() > s.width / 2) barSeen = true;
+            roots.add(new Item(root));
+        }
+        return panelOpen ? null : Finder.find(roots, battery.percent, s.bar, s.width);
+    }
+
+    /** An item of the status bar, as the finder wants to see it. */
+    private static final class Item implements Finder.Node {
+        private final AccessibilityNodeInfo node;
+        private final Rect at = new Rect();
+
+        Item(AccessibilityNodeInfo node) {
+            this.node = node;
+            node.getBoundsInScreen(at);
+        }
+
+        @Override
+        public String name() {
+            return node.getViewIdResourceName();
+        }
+
+        @Override
+        public String description() {
+            CharSequence d = node.getContentDescription();
+            return d == null ? null : d.toString();
+        }
+
+        @Override
+        public boolean visible() {
+            return node.isVisibleToUser();
+        }
+
+        @Override
+        public int left() {
+            return at.left;
+        }
+
+        @Override
+        public int top() {
+            return at.top;
+        }
+
+        @Override
+        public int right() {
+            return at.right;
+        }
+
+        @Override
+        public int bottom() {
+            return at.bottom;
+        }
+
+        @Override
+        public int count() {
+            return node.getChildCount();
+        }
+
+        @Override
+        public Finder.Node child(int i) {
+            AccessibilityNodeInfo c = node.getChild(i);
+            return c == null ? null : new Item(c);
+        }
+    }
+
+    /** The size of the screen and its status bar, in pixels. */
+    private final class Screen {
+        final int width, height, bar, corner;
+        final float density = getResources().getDisplayMetrics().density;
+
+        Screen(Display display) {
+            int b = 0, c = 0;
+            if (Build.VERSION.SDK_INT >= 30) {
+                Rect all = windows.getMaximumWindowMetrics().getBounds();
+                width = all.width();
+                height = all.height();
+                b = windows.getMaximumWindowMetrics().getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+            } else {
+                Point p = new Point();
+                display.getRealSize(p);
+                width = p.x;
+                height = p.y;
+            }
+            if (b <= 0) {
+                Resources res = getResources();
+                int id = res.getIdentifier("status_bar_height", "dimen", "android");
+                b = id == 0 ? Math.round(24 * density) : res.getDimensionPixelSize(id);
+            }
+            bar = b;
+            if (Build.VERSION.SDK_INT >= 31) {
+                RoundedCorner round = display.getRoundedCorner(RoundedCorner.POSITION_TOP_RIGHT);
+                c = round == null ? 0 : round.getRadius();
+            }
+            corner = c;
+        }
+
+        Finder.Found usualSpot() {
+            Finder.Found f = new Finder.Found();
+            f.how = "at the usual spot";
+            f.right = width - Math.round(12 * density);
+            f.left = f.right - Math.round(25 * density);
+            f.top = bar / 2 - Math.round(7 * density);
+            f.bottom = f.top + Math.round(14 * density);
+            return f;
+        }
+    }
+
+    // ---------- showing the hero ----------
+
+    private void show(Screen s, Finder.Found f) {
+        Fit.Surroundings around = new Fit.Surroundings();
+        float d = s.density;
+        around.screenWidth = s.width / d;
+        around.bar = s.bar / d;
+        around.corner = s.corner / d;
+        around.gapLeft = f.gapLeft < 0 ? -1 : f.gapLeft / d;
+        around.gapRight = f.gapRight < 0 ? -1 : f.gapRight / d;
+        if (!cameras.isEmpty() || microphone) around.gapRight = 0; // keep clear of the green dot
+        fit = Fit.plan(f.left / d, f.top / d, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
+
+        // Whole pixels for the window; the drawing is told where the window really starts.
+        int x = (int) Math.floor(fit.winX * d), y = (int) Math.floor(fit.winY * d);
+        int w = (int) Math.ceil((fit.winX + fit.winW) * d) - x, h = (int) Math.ceil((fit.winY + fit.winH) * d) - y;
+        fit.winX = x / d;
+        fit.winY = y / d;
+
+        if (view == null) {
+            view = new HeroView(this, cast);
+            view.setOnApplyWindowInsetsListener((v, insets) -> {
+                // Another way to notice full screen: Android tells every window whether the bar is showing.
+                if (Build.VERSION.SDK_INT >= 30) {
+                    boolean now = insets.isVisible(WindowInsets.Type.statusBars());
+                    if (now != barShown) {
+                        barShown = now;
+                        lookSoon();
+                    }
+                }
+                return insets;
+            });
+            windows.addView(view, place(x, y, w, h));
+        } else {
+            WindowManager.LayoutParams p = (WindowManager.LayoutParams) view.getLayoutParams();
+            if (p.x != x || p.y != y || p.width != w || p.height != h) windows.updateViewLayout(view, place(x, y, w, h));
+        }
+        view.show(d, fit, cast.hero(choices.hero), choices.palette, battery.percent, battery.charging);
+        view.setVisibility(View.VISIBLE);
+    }
+
+    private WindowManager.LayoutParams place(int x, int y, int w, int h) {
+        WindowManager.LayoutParams p = new WindowManager.LayoutParams(
+                w, h, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
+                        | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                PixelFormat.TRANSLUCENT);
+        p.gravity = Gravity.TOP | Gravity.LEFT;
+        p.x = x;
+        p.y = y;
+        p.setTitle("Voltlings battery hero");
+        if (Build.VERSION.SDK_INT >= 30) {
+            p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            p.setFitInsetsTypes(0);
+        } else if (Build.VERSION.SDK_INT >= 28) {
+            p.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        }
+        return p;
+    }
+
+    private void hide() {
+        if (view != null) view.setVisibility(View.GONE);
+    }
+
+    private static void tell() {
+        if (watcher != null) watcher.run();
+    }
+
+    // ---------- details, for when something is off ----------
+
+    /** What the service knows, in words. No personal data in it: only the phone's model and the status bar. */
+    String details() {
+        StringBuilder b = new StringBuilder();
+        b.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append(" (").append(Build.VERSION.SDK_INT).append(")\n");
+        b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append('\n');
+        b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(foundEver ? ", found before" : ", never found").append('\n');
+        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(", bar shown: ").append(barShown).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append('\n');
+        Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+        if (display != null) {
+            Screen s = new Screen(display);
+            b.append("screen: ").append(s.width).append('x').append(s.height).append(", bar ").append(s.bar).append(", corner ").append(s.corner).append(", density ").append(s.density).append('\n');
+        }
+        if (fit != null) {
+            b.append("look: ").append(fit.look).append(" for ").append(choices.style).append(", size ").append(choices.size).append(", nudged ").append(choices.dx).append(' ').append(choices.dy).append('\n');
+            if (view != null) {
+                int[] at = new int[2];
+                view.getLocationOnScreen(at);
+                WindowManager.LayoutParams p = (WindowManager.LayoutParams) view.getLayoutParams();
+                b.append("window: asked ").append(p.x).append(',').append(p.y).append(", is ").append(at[0]).append(',').append(at[1]).append(", ").append(view.getWidth()).append('x').append(view.getHeight()).append(view.getVisibility() == View.VISIBLE ? ", showing" : ", away").append('\n');
+            }
+        }
+        b.append("battery: ").append(battery.percent).append(battery.charging ? ", charging" : battery.plugged ? ", plugged in" : "").append('\n');
+        return b.toString();
+    }
+
+    @Override
+    protected void dump(FileDescriptor fd, PrintWriter writer, String[] args) {
+        writer.print(details());
+    }
+}

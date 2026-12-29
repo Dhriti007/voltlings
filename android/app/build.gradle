@@ -1,0 +1,64 @@
+// The Android app. It uses no libraries: everything it needs is part of Android.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace = 'io.github.dhriti007.voltlings'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'io.github.dhriti007.voltlings'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 600
+        versionName = '0.6.0'
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        textReport = true
+        abortOnError = true
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+}
+
+// The app's screen is the phone web app from this same repository, drawn by the extension's own code.
+abstract class WebFiles extends DefaultTask {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getPages()
+
+    @OutputDirectory
+    abstract DirectoryProperty getAssets()
+
+    @Inject
+    abstract FileSystemOperations getFiles()
+
+    @TaskAction
+    void copy() {
+        files.sync {
+            from(pages)
+            into(assets.dir('web'))
+        }
+    }
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def web = tasks.register("${variant.name}WebFiles", WebFiles) {
+            pages.from(fileTree(rootDir.parentFile) {
+                include 'app/index.html', 'app/app.css', 'app/app.js', 'extension/lib/*.js', 'extension/fonts/*'
+            })
+        }
+        variant.sources.assets.addGeneratedSourceDirectory(web) { it.assets }
+    }
+}

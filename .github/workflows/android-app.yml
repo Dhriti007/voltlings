@@ -1,0 +1,143 @@
+# Builds the Android app and tries it on virtual phones.
+#
+# The pictures, the test results and the unsigned app are pushed to the "ci-results" folder of
+# the branch that was tested, so they can be looked at after each run.
+
+name: Android app
+
+on:
+  push:
+    branches: [android-test]
+    paths:
+      - 'android/**'
+      - 'app/**'
+      - 'extension/lib/**'
+      - '.github/workflows/android-app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The artwork is up to date
+        run: |
+          node android/tools/make-assets.mjs
+          git diff --exit-code -- android/app/src/main
+
+      - name: Build
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          mkdir -p ../out/build
+          set -o pipefail
+          ./gradlew --no-daemon --console=plain assembleRelease lintRelease 2>&1 | tee ../out/build/gradle.txt
+
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p out/build
+          cp android/app/build/outputs/apk/release/*.apk out/build/voltlings-unsigned.apk || true
+          cp android/app/build/reports/lint-results-release.txt out/build/lint.txt || true
+          curl -sL https://services.gradle.org/distributions/gradle-8.14.3-bin.zip.sha256 > out/build/gradle-sha256.txt || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --list 2>/dev/null | grep -o 'system-images;android-3[0-9.]*;[a-z_]*;x86_64' | sort -Vu > out/build/system-images.txt || true
+
+      # Only for the tests. The real key never comes to GitHub.
+      - name: Sign with a throwaway key
+        run: |
+          keytool -genkeypair -keystore /tmp/test.jks -storepass throwaway -alias test -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
+          "$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)/apksigner" sign --ks /tmp/test.jks --ks-pass pass:throwaway --out out/voltlings-test.apk out/build/voltlings-unsigned.apk
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: build
+          path: out
+
+  phones:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: android-16, image: 'system-images;android-36;google_apis;x86_64', device: pixel_6 }
+          - { name: android-14, image: 'system-images;android-34;google_apis;x86_64', device: pixel_6 }
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: out
+
+      - name: Start the virtual phone
+        env:
+          IMAGE: ${{ matrix.image }}
+          DEVICE: ${{ matrix.device }}
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo apt-get install -y -q imagemagick > /dev/null
+          export JAVA_HOME="$JAVA_HOME_17_X64" ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$tools/sdkmanager" --licenses > /dev/null || true
+          "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
+          echo no | "$tools/avdmanager" create avd --force --name phone --package "$IMAGE" --device "$DEVICE"
+          printf 'hw.ramSize=3072\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim > /tmp/emulator.log 2>&1 &
+          timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 15
+
+      - name: Try the app
+        run: node android/tests/phone.mjs out/voltlings-test.apk "results/${{ matrix.name }}"
+
+      - name: Keep the emulator's own log
+        if: always()
+        run: |
+          mkdir -p "results/${{ matrix.name }}"
+          tail -60 /tmp/emulator.log > "results/${{ matrix.name }}/emulator.txt" || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results-${{ matrix.name }}
+          path: results
+
+  results:
+    needs: [build, phones]
+    if: always() && needs.build.result != 'cancelled' && needs.phones.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          path: all
+
+      - name: Push the results to this branch
+        run: |
+          rm -rf ci-results
+          mkdir ci-results
+          cp -r all/build/build ci-results/ || true
+          for r in all/results-*; do cp -r "$r"/* ci-results/ || true; done
+          echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}" > ci-results/run.txt
+          rm -rf all
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -f ci-results
+          git commit -q -m "Test results for ${GITHUB_SHA::7}"
+          git push

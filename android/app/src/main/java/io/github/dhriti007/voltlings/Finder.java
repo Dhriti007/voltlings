@@ -1,0 +1,152 @@
+package io.github.dhriti007.voltlings;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Finds the battery icon among the things in the phone's status bar.
+ *
+ * Android describes the status bar the way it does for a screen reader: a tree of items with a
+ * name, a description ("Battery 62 percent.") and a place on the screen. Phone makers differ in
+ * what they fill in, so there are several ways to recognise the battery, best one first:
+ *
+ *   1. its name in the system, "com.android.systemui:id/battery" (Samsung, Pixel and most others)
+ *   2. another name with "battery" in it
+ *   3. a description that mentions the battery and a number (Samsung's lock screen has only this)
+ *   4. in other languages: a description with the current charge and a percent sign
+ *
+ * Plain Java, so it can be tested without a phone.
+ */
+final class Finder {
+    /** One item in the status bar. */
+    interface Node {
+        String name();
+
+        String description();
+
+        boolean visible();
+
+        int left();
+
+        int top();
+
+        int right();
+
+        int bottom();
+
+        int count();
+
+        Node child(int i);
+    }
+
+    static final class Found {
+        int left, top, right, bottom;
+        /** Free pixels to the next icon on each side, -1 when nothing is there. */
+        int gapLeft = -1, gapRight = -1;
+        /** How it was recognised, for the details people can send when something is off. */
+        String how;
+
+        @Override
+        public String toString() {
+            return how + " [" + left + "," + top + "][" + right + "," + bottom + "] gaps " + gapLeft + " " + gapRight;
+        }
+    }
+
+    private static final int DEEPEST = 24, MOST = 600;
+
+    private final int percent, bar, screenWidth;
+    private final List<Node> seen = new ArrayList<>();
+    private Node best;
+    private int bestScore;
+
+    private Finder(int percent, int bar, int screenWidth) {
+        this.percent = percent;
+        this.bar = bar;
+        this.screenWidth = screenWidth;
+    }
+
+    /** `bar` is the height of the status bar. Returns null when no battery icon is showing in it. */
+    static Found find(List<? extends Node> roots, int percent, int bar, int screenWidth) {
+        Finder f = new Finder(percent, bar, screenWidth);
+        for (Node root : roots) f.walk(root, 0);
+        return f.best == null ? null : f.result();
+    }
+
+    private void walk(Node n, int depth) {
+        if (n == null || depth > DEEPEST || seen.size() > MOST) return;
+        if (inBar(n)) {
+            seen.add(n);
+            int score = score(n);
+            if (score > bestScore) {
+                bestScore = score;
+                best = n;
+            }
+        }
+        for (int i = 0, c = n.count(); i < c; i++) walk(n.child(i), depth + 1);
+    }
+
+    /** On show, inside the status bar, and no bigger than an icon with a number beside it. */
+    private boolean inBar(Node n) {
+        int w = n.right() - n.left(), h = n.bottom() - n.top();
+        return w > 0 && h > 0
+                && w < screenWidth * 0.45f && h <= bar * 1.7f
+                && (n.top() + n.bottom()) / 2 <= bar * 1.2f && n.bottom() > bar / 4
+                && n.visible();
+    }
+
+    private int score(Node n) {
+        String name = n.name() == null ? "" : n.name().toLowerCase(Locale.ROOT);
+        name = name.substring(name.lastIndexOf('/') + 1);
+        if (name.equals("battery")) return 100;
+        if (name.contains("battery") && !name.contains("saver")) return 90;
+        String text = n.description() == null ? "" : n.description().toLowerCase(Locale.ROOT);
+        if (text.isEmpty()) return 0;
+        boolean number = mentionsCharge(text);
+        // A notification can mention the battery too ("Battery saver is on"), so the number has to be there as well.
+        if (number && text.contains("battery")) return 80;
+        if (number && (text.contains("%") || text.contains("\u066A") || text.contains("percent") || text.contains("per cent"))) return 60;
+        return 0;
+    }
+
+    /** Is one of the numbers in the text the current charge, give or take one? */
+    private boolean mentionsCharge(String text) {
+        int value = -1;
+        for (int i = 0; i <= text.length(); i++) {
+            int digit = i < text.length() ? Character.digit(text.charAt(i), 10) : -1;
+            if (digit >= 0) {
+                value = Math.min(9999, (value < 0 ? 0 : value) * 10 + digit);
+            } else {
+                if (value >= 0 && value <= 100 && Math.abs(value - percent) <= 1) return true;
+                value = -1;
+            }
+        }
+        return false;
+    }
+
+    private Found result() {
+        Found f = new Found();
+        f.left = best.left();
+        f.top = best.top();
+        f.right = best.right();
+        f.bottom = best.bottom();
+        f.how = bestScore == 100 ? "by name" : bestScore == 90 ? "by a similar name" : bestScore == 80 ? "by description" : "by the number";
+        for (Node n : seen) {
+            if (n == best || n.count() > 0 && contains(n)) continue;
+            int slack = Math.max(2, (f.right - f.left) / 6);
+            if (n.right() <= f.left + slack && n.left() < f.left) {
+                int gap = Math.max(0, f.left - n.right());
+                if (f.gapLeft < 0 || gap < f.gapLeft) f.gapLeft = gap;
+            } else if (n.left() >= f.right - slack && n.right() > f.right) {
+                int gap = Math.max(0, n.left() - f.right);
+                if (f.gapRight < 0 || gap < f.gapRight) f.gapRight = gap;
+            }
+        }
+        return f;
+    }
+
+    /** The row or group that holds the battery is not its neighbour. */
+    private boolean contains(Node n) {
+        return n.left() <= best.left() && n.right() >= best.right();
+    }
+}

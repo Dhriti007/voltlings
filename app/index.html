@@ -38,6 +38,64 @@
     </section>
 
     <section class="controls" aria-label="Choices">
+      <!-- Only inside the Android app: the hero on the phone's own battery icon. -->
+      <div class="group spot" id="spot" hidden>
+        <div class="spot-head">
+          <h2 class="big" id="spotTitle"></h2>
+          <label class="switch" id="spotSwitch" hidden>
+            <input type="checkbox" role="switch" id="spotShown" aria-labelledby="spotTitle">
+            <span></span>
+          </label>
+        </div>
+        <p id="spotText"></p>
+
+        <!-- Until the person has allowed it. -->
+        <div id="spotSteps" hidden>
+          <ol class="steps">
+            <li>Open the Accessibility settings.
+              <button type="button" class="btn" data-ask="allow">Open settings</button>
+            </li>
+            <li id="spotWhere"></li>
+            <li>Switch it on and tap <b>Allow</b>. Android shows the same long warning for every app that asks for this. Then come back here.</li>
+          </ol>
+          <details class="tip">
+            <summary>Is the switch grey?</summary>
+            <p>Android holds it back for apps that don't come from the Play Store. Tap the grey switch once. Then open App info, tap <b>&#8942;</b> at the top and choose <b>Allow restricted settings</b>. Now the switch works.</p>
+            <button type="button" class="btn" data-ask="appInfo">Open App info</button>
+          </details>
+          <p class="fine">Voltlings uses this permission to find the battery icon and to draw on it. It doesn't read your apps, your messages or what you type, and it has no internet access.</p>
+        </div>
+
+        <!-- Once it runs. -->
+        <div id="spotMore" hidden>
+          <details class="tip" id="tune">
+            <summary>Fine-tune the spot</summary>
+            <div class="tune">
+              <span>Size</span>
+              <span class="keys">
+                <button type="button" class="key" data-tune="size" data-by="-5" aria-label="Smaller">&minus;</button>
+                <output id="tuneSize"></output>
+                <button type="button" class="key" data-tune="size" data-by="5" aria-label="Bigger">+</button>
+              </span>
+              <span>Move</span>
+              <span class="keys">
+                <button type="button" class="key" data-tune="dx" data-by="-0.5" aria-label="Left"><i class="arrow left"></i></button>
+                <button type="button" class="key" data-tune="dx" data-by="0.5" aria-label="Right"><i class="arrow right"></i></button>
+                <button type="button" class="key" data-tune="dy" data-by="-0.5" aria-label="Up"><i class="arrow up"></i></button>
+                <button type="button" class="key" data-tune="dy" data-by="0.5" aria-label="Down"><i class="arrow down"></i></button>
+              </span>
+            </div>
+            <button type="button" class="chip dark" id="tuneReset">Back to normal</button>
+            <p class="fine">Still not right? <button type="button" class="words" data-ask="copyDetails">Copy the details</button> and send them to us with a screenshot.</p>
+          </details>
+          <details class="tip">
+            <summary>A banking app won't open?</summary>
+            <p>Some banking apps refuse to open while another app has this permission. Switch Voltlings off, use your bank's app, then come back here to switch it on again.</p>
+            <button type="button" class="btn" data-ask="off">Switch Voltlings off</button>
+          </details>
+        </div>
+      </div>
+
       <div class="group">
         <div class="group-head">
           <h2 id="heroLabel">Hero</h2>

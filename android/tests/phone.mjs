@@ -1,0 +1,369 @@
+// Installs the app on the connected phone (in CI a virtual one), uses it the way a person
+// would, checks what it does and takes pictures along the way.
+//
+//   node android/tests/phone.mjs voltlings.apk results
+//
+// Needs adb, ImageMagick, and a phone that allows "adb root": Google's virtual phones
+// without the Play Store do, and they also let us talk to the app's web page.
+
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const [apk, out] = process.argv.slice(2);
+const APP = 'io.github.dhriti007.voltlings';
+const SERVICE = `${APP}/${APP}.HeroService`;
+mkdirSync(out, { recursive: true });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1 << 28, timeout: 120_000 });
+const sh = (command) => {
+  try {
+    return adb('shell', command).trim();
+  } catch (e) {
+    return `(failed: ${command}) ${e.stdout || ''}${e.stderr || ''}`.trim();
+  }
+};
+
+let failures = 0;
+const log = (line) => {
+  console.log(line);
+  appendFileSync(join(out, 'checks.txt'), line + '\n');
+};
+const check = (name, ok, got = '') => {
+  if (!ok) failures++;
+  log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n        got: ' + (typeof got === 'string' ? got : JSON.stringify(got)).replace(/\n/g, '\n        ')}`);
+};
+writeFileSync(join(out, 'checks.txt'), '');
+
+// ---------- the phone ----------
+
+const battery = (level, charging = false) =>
+  sh(`dumpsys battery set level ${level}; ` + (charging ? 'dumpsys battery set ac 1; dumpsys battery set status 2' : 'dumpsys battery set ac 0; dumpsys battery set usb 0; dumpsys battery set wireless 0; dumpsys battery set status 3'));
+
+/** What the service says about itself (HeroService.details). */
+function details() {
+  const text = sh(`dumpsys activity service ${APP}/.HeroService`);
+  const box = (m) => m && m.slice(1, 5).map(Number);
+  return {
+    text,
+    state: text.match(/state: (\w+)/)?.[1] || 'none',
+    looks: Number(text.match(/looks: (\d+)/)?.[1] || 0),
+    how: text.match(/icon: (.*?) \[/)?.[1] || null,
+    icon: box(text.match(/icon: .*?\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/)),
+    window: box(text.match(/ is (-?\d+),(-?\d+), (\d+)x(\d+)/)),
+    showing: / showing$/m.test(text),
+    asked: text.match(/asked (-?\d+),(-?\d+)/)?.slice(1).map(Number),
+  };
+}
+
+async function until(state, ms = 6000) {
+  const end = Date.now() + ms;
+  let d;
+  do {
+    d = details();
+    if (d.state === state) return d;
+    await sleep(250);
+  } while (Date.now() < end);
+  return d;
+}
+
+const capture = (file) => writeFileSync(file, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28 }));
+const magick = (...args) => execFileSync('convert', args);
+
+let barHeight = 80;
+/** The whole screen at half size, and the right end of the status bar at full size. */
+function shot(name, { bar = true, full = true } = {}) {
+  capture('/tmp/screen.png');
+  if (full) magick('/tmp/screen.png', '-resize', '50%', '-quality', '82', join(out, `${name}.jpg`));
+  if (bar) magick('/tmp/screen.png', '-gravity', 'NorthEast', '-crop', `46%x${Math.round(barHeight * 1.25)}+0+0`, '+repage', join(out, `${name}-bar.png`));
+}
+
+/** Several status bars under each other, with their names. */
+function sheet(name, parts) {
+  magick(...parts.flatMap(([label, file]) => ['(', file, '-scale', '200%', '-gravity', 'West', '-background', '#777', '-splice', '260x0', '-pointsize', '26', '-fill', 'white', '-annotate', '+10+0', label, ')']), '-background', '#777', '-append', join(out, `${name}.png`));
+}
+
+// ---------- the page inside the app ----------
+
+async function openPage() {
+  for (let i = 0; i < 20; i++) {
+    try {
+      const pid = sh(`pidof ${APP}`).split(' ')[0];
+      adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`);
+      const tabs = await (await fetch('http://127.0.0.1:9333/json')).json();
+      const socket = new WebSocket(tabs.find((t) => t.type === 'page').webSocketDebuggerUrl);
+      await new Promise((ok, no) => ((socket.onopen = ok), (socket.onerror = no)));
+      let id = 0;
+      const waiting = new Map();
+      socket.onmessage = (m) => {
+        const answer = JSON.parse(m.data);
+        waiting.get(answer.id)?.(answer.result);
+        waiting.delete(answer.id);
+      };
+      const run = (expression) =>
+        new Promise((ok) => {
+          waiting.set(++id, (r) => ok(r?.exceptionDetails ? `(error) ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}` : r?.result?.value));
+          socket.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true, userGesture: true } }));
+          setTimeout(() => ok('(no answer)'), 8000);
+        });
+      const page = {
+        run,
+        text: (sel) => run(`document.querySelector(${JSON.stringify(sel)}).innerText`),
+        click: (sel) => run(`document.querySelector(${JSON.stringify(sel)}).click()`),
+        close: () => socket.close(),
+      };
+      if (await page.run('!!window.VoltlingsAndroid && !!document.querySelector("#heroName").textContent')) return page;
+      socket.close();
+    } catch {
+      // not up yet
+    }
+    await sleep(700);
+  }
+  return null;
+}
+
+const openApp = async () => {
+  sh(`am start -W -n ${APP}/.MainActivity`);
+  await sleep(1200);
+};
+const home = async () => {
+  sh('input keyevent KEYCODE_HOME');
+  await sleep(900);
+};
+
+// ---------- the test ----------
+
+const root = sh('true') === '' && (() => { try { return adb('root'); } catch (e) { return String(e.stdout || e); } })();
+adb('wait-for-device');
+const model = `Android ${sh('getprop ro.build.version.release')} (API ${sh('getprop ro.build.version.sdk')}), ${sh('getprop ro.product.model')}, ${sh('wm size')}, ${sh('wm density')}`;
+log(`# ${model}\n# adb root: ${String(root).trim()}, WebView ${sh('dumpsys webviewupdate').match(/Current WebView package.*: \((.*)\)/)?.[1] || 'unknown'}\n`);
+
+sh('settings put global stay_on_while_plugged_in 0; settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; svc power stayon true');
+sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard');
+battery(64);
+sh('logcat -c; logcat -b crash -c');
+await home();
+shot('00-before', { full: false });
+
+adb('install', '-r', apk);
+check('it installs', sh(`pm list packages ${APP}`).includes(APP), sh(`pm list packages ${APP}`));
+check('it asks for no permission at all', !/requested permissions:/.test(sh(`dumpsys package ${APP}`)), sh(`dumpsys package ${APP} | grep -A6 'requested permissions'`));
+
+// ---- 1. the first start ----
+await openApp();
+await sleep(2500);
+shot('01-first-start');
+let page = await openPage();
+check('the page is there', !!page);
+if (page) {
+  check('it asks to put the hero on the icon', (await page.text('#spotTitle')) === 'Put Citro on your battery icon', await page.text('#spotTitle'));
+  check("it has the phone's own reading", (await page.text('#headline')) === 'Citro is cruising.', await page.text('#headline'));
+  await page.click('[data-ask=allow]');
+  await sleep(2500);
+  check('the button opens the Accessibility settings', /accessibility/i.test(sh('dumpsys activity activities | grep -m3 -i -E "topResumedActivity|mResumedActivity|ResumedActivity"')), sh('dumpsys activity activities | grep -i ResumedActivity'));
+  shot('02-settings');
+}
+sh(`am start -a android.settings.ACCESSIBILITY_DETAILS_SETTINGS --es android.intent.extra.COMPONENT_NAME ${SERVICE}`);
+await sleep(2500);
+shot('03-service-page');
+await home();
+
+// ---- 2. switched on ----
+sh(`appops set ${APP} ACCESS_RESTRICTED_SETTINGS allow`);
+sh(`settings put secure enabled_accessibility_services ${SERVICE}; settings put secure accessibility_enabled 1`);
+let d = await until('on', 15000);
+log('\n' + d.text + '\n');
+barHeight = Number(d.text.match(/, bar (\d+)/)?.[1] || barHeight);
+check('the hero is on the icon', d.state === 'on' && d.showing, d.text);
+check('the icon was found by its name', d.how === 'by name', d.how);
+check('the window is where it should be', d.asked && d.window && d.asked[0] === d.window[0] && d.asked[1] === d.window[1], [d.asked, d.window]);
+check('the window covers the whole icon', d.icon && d.window && d.window[0] <= d.icon[0] && d.window[0] + d.window[2] >= d.icon[2] && d.window[1] <= Math.max(d.icon[1], 0) && d.window[1] + d.window[3] >= Math.min(d.icon[3], barHeight), [d.icon, d.window]);
+shot('04-home');
+
+// ---- 3. every mood, on the home screen ----
+const moods = [];
+for (const [level, charging] of [[100, false], [92, false], [64, false], [35, false], [16, false], [5, false]]) {
+  battery(level, charging);
+  await sleep(1300);
+  shot(`mood-${level}`, { full: false });
+  moods.push([`${level}%`, join(out, `mood-${level}-bar.png`)]);
+}
+sheet('05-moods', moods);
+
+// ---- 4. plugging in ----
+battery(45, false);
+await sleep(1500);
+battery(45, true);
+const plug = [];
+const t0 = Date.now();
+for (let i = 0; i < 8; i++) {
+  shot(`plug-${i}`, { full: false });
+  plug.push([`+${((Date.now() - t0) / 1000).toFixed(1)} s ${details().state}`, join(out, `plug-${i}-bar.png`)]);
+  await sleep(350);
+}
+await sleep(5000);
+shot('plug-9', { full: false });
+plug.push(['later', join(out, 'plug-9-bar.png')]);
+sheet('06-plugging-in', plug);
+d = details();
+check('charging: the hero is back on the icon', d.state === 'on' && /, charging/.test(d.text), d.text);
+battery(64);
+await sleep(1500);
+
+// ---- 5. the choices in the app ----
+await openApp();
+page?.close();
+page = await openPage();
+if (page) {
+  await sleep(800);
+  check('the page says it is on', (await page.text('#spotTitle')) === 'Citro is on your battery icon', await page.text('#spotTitle'));
+  shot('07-app-on');
+
+  await page.click('#spotShown');
+  d = await until('hidden');
+  check('the switch takes the hero away', d.state === 'hidden' && !d.showing, d.text);
+  shot('own-icon', { full: false });
+  await page.click('#spotShown');
+  d = await until('on');
+  check('and brings it back', d.state === 'on' && d.showing, d.text);
+
+  const looks = [["the phone's own", join(out, 'own-icon-bar.png')]];
+  for (const [hero, style, palette] of [['citro', 'sidekick', 'auto'], ['citro', 'peek', 'auto'], ['citro', 'halo', 'auto'], ['citro', 'health', 'auto'], ['mocha', 'sidekick', 'grape'], ['mocha', 'peek', 'hero'], ['mocha', 'halo', 'auto']]) {
+    const pack = await page.run(`import('../extension/lib/cast.js').then((m) => m.heroById('${hero}').pack)`);
+    await page.click(`input[name=pack][value="${pack}"]`);
+    await page.click(`input[name=hero][value="${hero}"]`);
+    await page.click(`input[name=style][value="${style}"]`);
+    await page.click(`input[name=palette][value="${palette}"]`);
+    await sleep(900);
+    shot(`look-${hero}-${style}`, { full: false });
+    looks.push([`${hero} ${style}`, join(out, `look-${hero}-${style}-bar.png`)]);
+  }
+  sheet('08-looks', looks);
+  check('the page follows the choice', (await page.text('#spotTitle')) === 'Mocha is on your battery icon', await page.text('#spotTitle'));
+
+  // fine-tuning
+  const before = details();
+  await page.run("for (let i = 0; i < 4; i++) document.querySelector('[aria-label=Left]').click(); document.querySelector('[aria-label=Bigger]').click()");
+  await sleep(900);
+  const after = details();
+  check('fine-tuning moves the hero', / size 105, nudged -2/.test(after.text) && after.window[0] < before.window[0], after.text);
+  await page.click('#tuneReset');
+
+  // full screen
+  await page.click('#stand');
+  d = await until('aside');
+  await sleep(1200);
+  shot('09-full-screen');
+  check('full screen: the hero steps aside', details().state === 'aside' && !details().showing, details().text);
+  sh('input keyevent KEYCODE_BACK');
+  d = await until('on');
+  check('back: it returns', d.state === 'on' && d.showing, d.text);
+  check('back closed only the full screen', (await page.run('document.body.classList.contains("stand")')) === false, await page.run('document.body.className'));
+
+  // lying on its side
+  sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1');
+  await sleep(3000);
+  shot('10-on-its-side');
+  d = details();
+  log(`\non its side: ${d.text}\n`);
+  check('on its side: on the icon, or no status bar', d.state === 'on' ? d.showing : d.state === 'aside', d.text);
+  sh('settings put system user_rotation 0');
+  await sleep(2500);
+  d = await until('on');
+  check('upright again: on the icon', d.state === 'on' && d.asked[0] === d.window[0], d.text);
+
+  // big letters
+  sh('settings put system font_scale 1.3');
+  await sleep(2500);
+  await openApp();
+  await sleep(1500);
+  shot('11-big-letters');
+  sh('settings put system font_scale 1.0');
+  await sleep(2000);
+  page.close();
+}
+
+// ---- 6. other places ----
+sh('am start -a android.settings.SETTINGS');
+await sleep(2500);
+shot('12-light-background');
+check('over a light app: on the icon', details().state === 'on', details().text);
+await home();
+
+sh('cmd statusbar expand-notifications');
+d = await until('aside', 4000);
+await sleep(1500);
+shot('13-notifications');
+check('notifications open: the hero steps aside', details().state === 'aside', details().text);
+sh('cmd statusbar expand-settings');
+await sleep(2000);
+shot('14-quick-settings');
+check('quick settings open: still aside', details().state === 'aside', details().text);
+sh('cmd statusbar collapse');
+d = await until('on', 5000);
+check('closed again: it returns', d.state === 'on' && d.showing, d.text);
+
+sh('input keyevent KEYCODE_SLEEP');
+await sleep(2500);
+check('screen off: the hero is away', details().state === 'aside', details().text);
+sh('input keyevent KEYCODE_WAKEUP');
+await sleep(2500);
+shot('15-lock-screen');
+log(`\nlock screen: ${details().text}\n`);
+sh('wm dismiss-keyguard');
+await sleep(1500);
+await home();
+d = await until('on');
+check('unlocked: it is on the icon', d.state === 'on' && d.showing, d.text);
+
+sh('settings put system status_bar_show_battery_percent 1');
+await sleep(2500);
+shot('16-with-percent', { full: false });
+log(`\nwith a percentage beside the icon: ${details().text}\n`);
+sh('settings put system status_bar_show_battery_percent 0');
+await sleep(1000);
+
+// another display size
+const density = Number(sh('wm density').match(/(\d+)\s*$/)[1]);
+sh(`wm density ${Math.round(density * 1.15)}`);
+await sleep(4000);
+d = await until('on');
+shot('17-bigger-display');
+check('bigger display size: on the icon', d.state === 'on' && d.icon && d.window[0] <= d.icon[0] && d.window[0] + d.window[2] >= d.icon[2], d.text);
+sh('wm density reset');
+await sleep(3000);
+
+// ---- 7. at rest ----
+await until('on');
+await sleep(3000);
+const first = details().looks;
+await sleep(20_000);
+const second = details();
+check('at rest it does nothing', second.looks - first <= 3, `${second.looks - first} looks in 20 seconds`);
+log(`        ${second.text.match(/looks.*/)?.[0]}; memory ${sh(`dumpsys meminfo ${APP} | grep -m1 TOTAL`)}`);
+
+// ---- 8. after the system ends the app, and after a restart ----
+sh(`kill -9 $(pidof ${APP})`);
+await sleep(1500);
+d = await until('on', 20_000);
+check('ended by the system: it comes back by itself', d.state === 'on' && d.showing, d.text);
+
+const crashes = sh(`logcat -d -b crash`);
+check('no crashes', !crashes.includes(APP), crashes.slice(0, 3000));
+writeFileSync(join(out, 'log.txt'), sh(`logcat -d | grep -i -E "voltlings|AndroidRuntime" | tail -150`));
+
+adb('reboot');
+adb('wait-for-device');
+for (let i = 0; i < 120 && sh('getprop sys.boot_completed') !== '1'; i++) await sleep(1500);
+await sleep(8000);
+try { adb('root'); adb('wait-for-device'); } catch { /* still works without */ }
+battery(64);
+sh('input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard');
+await home();
+d = await until('on', 40_000);
+shot('18-after-restart');
+check('after a restart of the phone: on the icon, without opening the app', d.state === 'on' && d.showing, d.text);
+
+log(`\n${failures ? failures + ' failed' : 'all passed'}`);
+process.exit(failures ? 1 : 0);
