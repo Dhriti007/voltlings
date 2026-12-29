@@ -2,9 +2,13 @@
 // straight away. The background script picks the changes up from storage.
 
 import { HEROES, PACKS, heroById } from '../lib/cast.js';
-import { buildScene, heroScene, describe, percent, STYLES, PALETTES, LEVEL_COLORS } from '../lib/scenes.js';
+import { buildScene, heroScene, describe, percent, isHidden, STYLES, PALETTES, LEVEL_COLORS } from '../lib/scenes.js';
 import { toSVG } from '../lib/shapes.js';
 import { loadSettings, saveSettings, WIDGET_ORIGINS } from '../lib/settings.js';
+import { browserName, batteryHiddenBy } from '../lib/browser.js';
+
+// Where the popup sends people when their browser hides the battery level.
+const HIDDEN_HELP = 'https://dhriti007.github.io/voltlings/#brave';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -15,6 +19,11 @@ let tryLevel = null; // 0..1 while the "Try a charge level" slider is in use
 let pack; // which hero pack the roster shows
 
 const shown = () => (tryLevel == null ? live : { level: tryLevel, charging: false, chargingTime: null, dischargingTime: null });
+
+// The battery shapes need a level to be worth looking at. When the browser hides
+// the real one, the small pictures use this instead.
+const SAMPLE = { level: 0.6, charging: false };
+const forTiles = () => (isHidden(shown()) ? SAMPLE : shown());
 
 // ---------- drawing ----------
 
@@ -29,7 +38,12 @@ function renderStage(pop = false) {
   $('art').innerHTML = toSVG(buildScene(settings, battery), { label: words.title });
   $('headline').textContent = words.headline;
   $('detail').textContent =
-    tryLevel == null ? words.detail : `Preview at ${words.pct}%. Your battery is at ${percent(live)}%.`;
+    tryLevel == null
+      ? words.detail
+      : isHidden(live)
+        ? `Preview at ${words.pct}%.`
+        : `Preview at ${words.pct}%. Your battery is at ${percent(live)}%.`;
+  $('why').hidden = !(tryLevel == null && isHidden(live));
 
   if (pop) {
     const art = $('art');
@@ -63,7 +77,7 @@ function renderStyles() {
     (st) => `
     <label class="tile" style="--tile:${hero.stage}">
       <input type="radio" name="style" value="${st.id}">
-      <span class="tile-art">${toSVG(buildScene({ ...settings, style: st.id }, shown()))}</span>
+      <span class="tile-art">${toSVG(buildScene({ ...settings, style: st.id }, forTiles()))}</span>
       <span class="tile-name">${st.name}</span>
     </label>`
   ).join('');
@@ -142,7 +156,7 @@ function listen() {
       update({ widget: true });
     } else {
       e.target.checked = false;
-      note.textContent = 'Chrome needs your OK to show the battery on web pages. Switch it on again to allow it.';
+      note.textContent = `${browserName() || 'Your browser'} needs your OK to show the battery on web pages. Switch it on again to allow it.`;
       note.hidden = false;
     }
   });
@@ -157,7 +171,7 @@ function listen() {
   $('live').addEventListener('click', () => {
     tryLevel = null;
     $('live').hidden = true;
-    $('try').value = percent(live);
+    $('try').value = sliderHome();
     renderStage(true);
     renderStyles();
   });
@@ -173,28 +187,35 @@ function listen() {
 
 // ---------- battery ----------
 
+// Where the "Try a charge level" slider rests when it is not in use.
+const sliderHome = () => percent(isHidden(live) ? SAMPLE : live);
+
 function watchBattery() {
   // popup.html?level=42&charging=1 shows a fixed state, handy while designing heroes.
+  // Add &hidden=Brave to see what the popup says in a browser that hides the battery.
   if (params.has('level')) {
     live = {
       level: Number(params.get('level')) / 100,
       charging: params.get('charging') === '1',
       chargingTime: params.has('full') ? Number(params.get('full')) * 60 : null,
       dischargingTime: params.has('left') ? Number(params.get('left')) * 60 : null,
+      hiddenBy: params.get('hidden') || null,
     };
     return;
   }
   if (!navigator.getBattery) return;
-  navigator.getBattery().then((b) => {
+  // Brave answers with made-up numbers; `hiddenBy` says so (see lib/browser.js).
+  Promise.all([navigator.getBattery(), batteryHiddenBy()]).then(([b, hiddenBy]) => {
     const read = () => {
       live = {
         level: b.level,
         charging: b.charging,
         chargingTime: Number.isFinite(b.chargingTime) ? b.chargingTime : null,
         dischargingTime: Number.isFinite(b.dischargingTime) ? b.dischargingTime : null,
+        hiddenBy,
       };
       if (tryLevel == null) {
-        $('try').value = percent(live);
+        $('try').value = sliderHome();
         renderStage();
         renderStyles();
       }
@@ -211,6 +232,7 @@ pack = heroById(settings.hero).pack;
 watchBattery();
 renderPacks();
 renderRoster();
-$('try').value = percent(live);
+$('why').href = HIDDEN_HELP;
+$('try').value = sliderHome();
 renderAll();
 listen();
