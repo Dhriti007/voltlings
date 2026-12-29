@@ -8,10 +8,10 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService b6a0a5a pid=3042 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 9, 75 ms each
+    state: on, looks: 8, 260 ms each
     icon: by name [985,47][1005,81] gaps 16 -1, found before
     panel open: false, bar seen: true, bar shown: false
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -40,10 +40,10 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService b6a0a5a pid=3042 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 110, 93 ms each
+    state: on, looks: 91, 176 ms each
     icon: by name [2305,15][2325,49] gaps 16 -1, found before
     panel open: false, bar seen: true, bar shown: false
     screen: 2400x1080, bar 63, corner 28, density 2.625
@@ -58,48 +58,55 @@ PASS  notifications open: the hero steps aside
 PASS  quick settings open: still aside
 PASS  closed again: it returns
 PASS  screen off: the hero is away
+PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService b6a0a5a pid=3042 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 166, 104 ms each
-    icon: by name [985,47][1005,81] gaps 16 -1, found before
-    panel open: false, bar seen: true, bar shown: false
-    screen: 1080x2400, bar 128, corner 28, density 2.625
-    look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 961,0, is 961,0, 81x136, showing
-    battery: 64
-
-PASS  unlocked: it is on the icon
-
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
-  Client:
-    Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 166, 104 ms each
-    icon: by name [985,47][1005,81] gaps 16 -1, found before
-    panel open: false, bar seen: true, bar shown: false
-    screen: 1080x2400, bar 128, corner 28, density 2.625
-    look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 961,0, is 961,0, 81x136, showing
-    battery: 64
-
-
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 5a3efc8 pid=3524 user=0
-  Client:
-    Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 190, 93 ms each
-    icon: not in view, found before
+    state: on, looks: 162, 154 ms each
+    icon: by name [927,47][947,81] gaps 16 -1, found before
     panel open: false, bar seen: false, bar shown: false
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 961,0, is 961,0, 81x136, away
+    window: asked 903,0, is 903,0, 81x136, showing
     battery: 64
 
+PASS  lock screen: on the icon
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService b6a0a5a pid=3042 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: on, looks: 174, 148 ms each
+    icon: by name [905,42][1005,85] gaps 16 -1, found before
+    panel open: false, bar seen: true, bar shown: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 881,0, is 881,0, 148x136, showing
+    battery: 64
+
+PASS  percentage on: the hero covers icon and number
+PASS  percentage off: it follows back
+
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService b6a0a5a pid=3042 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36)
+    state: aside, looks: 219, 130 ms each
+    icon: not in view, found before
+    panel open: false, bar seen: false, bar shown: false, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 60x136, away
+    battery: 64
+
+PASS  it knows that the camera is in use
 PASS  bigger display size: on the icon
+PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 221, 89 ms each; memory TOTAL    74325    34052    17080        0   239272    38087    29251     4495
+        looks: 260, 121 ms each; memory TOTAL    71788    32964    15464        0   237000    38573    29154     4479
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
+        memory without the app's page: TOTAL    14269    10224       68        0   135200    24236    17083     2382
 
 all passed
