@@ -61,6 +61,7 @@ public final class MainActivity extends Activity {
     private Object back; // the back-gesture handler while the hero is full screen (Android 13+)
     private volatile int[] covered = new int[4]; // by the phone's bars and camera hole: top, right, bottom, left, in pixels
 
+    @SuppressLint("SetJavaScriptEnabled") // the only pages it can load are the ones inside the app
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);

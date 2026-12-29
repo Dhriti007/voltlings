@@ -1,10 +1,12 @@
 package io.github.dhriti007.voltlings;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
 /** The small see-through window over the battery icon. It only draws; every touch goes through it. */
+@SuppressLint("ViewConstructor") // never used from a layout file
 final class HeroView extends View {
     private final Cast cast;
     private final CanvasPaper paper = new CanvasPaper();

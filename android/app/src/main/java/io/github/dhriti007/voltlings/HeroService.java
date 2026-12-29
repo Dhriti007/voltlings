@@ -1,6 +1,7 @@
 package io.github.dhriti007.voltlings;
 
 import android.accessibilityservice.AccessibilityService;
+import android.annotation.SuppressLint;
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -408,6 +409,7 @@ public final class HeroService extends AccessibilityService {
         final int width, height, bar, corner;
         final float density = getResources().getDisplayMetrics().density;
 
+        @SuppressLint({"InternalInsetResource", "DiscouragedApi"}) // before Android 11 there is no other way to ask
         Screen(Display display) {
             int b = 0, c = 0;
             if (Build.VERSION.SDK_INT >= 30) {
@@ -486,6 +488,7 @@ public final class HeroService extends AccessibilityService {
         view.setVisibility(View.VISIBLE);
     }
 
+    @SuppressLint("RtlHardcoded") // the icon's place is measured from the left, in every language
     private WindowManager.LayoutParams place(int x, int y, int w, int h) {
         WindowManager.LayoutParams p = new WindowManager.LayoutParams(
                 w, h, WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
