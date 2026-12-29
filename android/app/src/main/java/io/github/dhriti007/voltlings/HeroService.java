@@ -375,6 +375,15 @@ public final class HeroService extends AccessibilityService {
         }
     }
 
+    /**
+     * On Android 11 and 12 the watcher is the one to believe when it says that the bar is hidden: the
+     * list of windows can be old there, and still have a bar in it that an app has put away. Should the
+     * watcher's own news be old, askAgain puts that right within seconds.
+     */
+    private boolean barHidden() {
+        return !barShown && Build.VERSION.SDK_INT >= 30 && Build.VERSION.SDK_INT <= 32;
+    }
+
     private void barChanged(boolean shown) {
         if (shown == barShown || live != this) return;
         barShown = shown;
@@ -505,8 +514,9 @@ public final class HeroService extends AccessibilityService {
         if (!choices.shown) {
             state = "hidden";
             hide();
-        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil) {
-            // Screen off, or the always-on display (nothing may burn in), or an animation is playing.
+        } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || barHidden()) {
+            // Screen off, or the always-on display (nothing may burn in), or an animation is playing,
+            // or an app has the whole screen.
             state = "aside";
             hide();
         } else {
