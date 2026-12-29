@@ -70,9 +70,17 @@ a {
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px 24px;
   padding-block: 20px;
+}
+
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
 }
 
 .wordmark {
@@ -82,7 +90,7 @@ a {
 }
 
 .bar nav a {
-  margin-left: 22px;
+  padding-block: 4px;
   font-size: 16px;
   font-weight: 600;
 }
@@ -143,6 +151,19 @@ h1 {
 .btn.quiet {
   color: #fff;
   border-color: rgb(255 255 255 / 0.8);
+}
+
+/* the main button of a section on white */
+.btn.solid {
+  color: #fff;
+  background: var(--stage);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.3s ease;
+}
+
+.btn.solid:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .scene svg {
@@ -233,6 +254,26 @@ h1 {
 .tile input:focus-visible + .tile-art {
   outline: 3px solid #ffd43b;
   outline-offset: 3px;
+}
+
+/* the same switch further down the page, on white */
+.pills.on-white {
+  margin-bottom: 22px;
+}
+
+.pills.on-white span {
+  padding: 6px 15px;
+  font-size: 16px;
+  background: var(--mist);
+}
+
+.pills.on-white input:checked + span {
+  color: #fff;
+  background: var(--ink);
+}
+
+.pills.on-white input:focus-visible + span {
+  outline-color: #1877e6;
 }
 
 .roster {
@@ -526,6 +567,129 @@ figcaption p {
   background: rgb(255 255 255 / 0.6);
 }
 
+/* ---------- phones ---------- */
+
+.phones {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: 36px 52px;
+  align-items: center;
+}
+
+.phones p {
+  max-width: 38em;
+  margin-top: 0;
+}
+
+.phones h3 {
+  margin-top: 22px;
+}
+
+/* a plain, generic phone showing the app */
+.handset {
+  width: 250px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 36px;
+  background: var(--stage);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: background-color 0.3s ease;
+}
+
+.handset-stage {
+  padding: 28px 18px 34px;
+  color: #fff;
+  background: radial-gradient(circle at 50% 56%, rgb(255 255 255 / 0.17), transparent 60%);
+}
+
+.handset-stage b {
+  display: block;
+  font: 400 30px/1 'Titan One', sans-serif;
+  text-shadow: 0 2px 0 rgb(31 27 46 / 0.3);
+}
+
+#phScene svg {
+  display: block;
+  width: 100%;
+  height: 150px;
+  margin: 16px 0 12px;
+}
+
+.handset-stage span {
+  display: block;
+  min-height: 2.6em;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.handset-drawer {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 16px 16px 30px;
+  border-top: 3px solid var(--ink);
+  border-radius: 20px 20px 0 0;
+  background: #fff;
+}
+
+.handset-drawer i {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--mist);
+}
+
+.handset-drawer i:first-child {
+  background: var(--stage);
+  box-shadow: inset 0 0 0 2px var(--ink);
+  transition: background-color 0.3s ease;
+}
+
+.get-phone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin: 22px 0 6px;
+}
+
+.get-phone img {
+  display: block;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+}
+
+.get-phone img[hidden] {
+  display: none;
+}
+
+.get-phone .fine {
+  margin: 14px 0 0;
+}
+
+/* ---------- browsers ---------- */
+
+/* where links to ".../#brave" land: just above the section's heading */
+#brave {
+  display: block;
+  scroll-margin-top: 40px;
+}
+
+.ways {
+  max-width: 40em;
+  margin: 0 0 18px;
+  padding-left: 1.2em;
+}
+
+.ways li {
+  margin-bottom: 8px;
+}
+
+#braveNote p {
+  max-width: 40em;
+}
+
 .steps {
   max-width: 40em;
   margin: 22px 0;
@@ -648,7 +812,8 @@ footer a {
   }
 
   .where,
-  .windows {
+  .windows,
+  .phones {
     grid-template-columns: 1fr;
   }
 
@@ -666,8 +831,8 @@ footer a {
 }
 
 @media (max-width: 460px) {
-  .bar nav a {
-    margin-left: 14px;
+  .bar nav {
+    gap: 4px 16px;
   }
 
   .roster {

@@ -1,8 +1,10 @@
 # Voltlings: battery heroes
 
-Voltlings shows your laptop battery with a small hero, in the Chrome toolbar and in the Windows taskbar. There are 24 original heroes, and their faces change as the charge drops.
+Voltlings shows your battery with a small hero: in the browser toolbar, on the Windows taskbar and on your phone. There are 24 original heroes, and their faces change as the charge drops.
 
 **Website and live demo:** https://dhriti007.github.io/voltlings/
+
+**Phone app:** https://dhriti007.github.io/voltlings/app/
 
 ![The Voltlings popup: a hero with a battery on the left, and the hero picker and options on the right](site/img/popup-everyday.png)
 
@@ -10,23 +12,52 @@ Voltlings shows your laptop battery with a small hero, in the Chrome toolbar and
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
 - **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, with a level bar and the percentage, plus a floating battery on the desktop.
-- **Private:** it collects nothing and makes no network requests. See [privacy.html](privacy.html).
+- **Phone web app:** the same heroes on Android phones and iPhones. Add it to the home screen and it works without a connection. It has a full-screen view for a phone on its charger.
+- **Private:** it collects nothing and sends nothing anywhere. See [privacy.html](privacy.html).
 
 The heroes come in two packs:
 
 - **Power sources:** twelve creatures, each a different kind of power (a lemon battery, a potato battery, the sun, a firefly, and so on).
 - **Everyday heroes:** twelve caped people, each powered by something ordinary (pedal power, a power nap, a coffee kick, a strong signal, and so on).
 
-## Install the Chrome extension
+## Where it works
 
-Voltlings is built for current versions of Chrome, Edge and other Chromium browsers. Firefox and Safari do not let web code read the battery, so it cannot run there.
+| Where | What to use | Shows the real charge |
+| --- | --- | --- |
+| Chrome, Edge, Opera, Vivaldi on a computer | The extension | Yes |
+| Brave on a computer | The extension, hero only | No. Brave hides the battery (see below) |
+| Windows 11 | The taskbar app | Yes, whichever browser you use |
+| Android: Chrome, Samsung Internet and most other browsers | The phone app | Yes, and it follows the battery as it changes |
+| iPhone and iPad | The phone app with a Shortcut | Yes, each time you open it |
+| Firefox and Safari on a computer | Nothing yet | No. They do not let web code read the battery |
+
+## Install the browser extension
+
+The same extension works in every browser built on Chromium. Only the address of the extensions page differs.
 
 1. Download `voltlings-extension.zip` from the [latest release](../../releases/latest) and unzip it somewhere you will keep it.
-2. Open `chrome://extensions` and switch on **Developer mode** (top right).
+2. Open your browser's extensions page and switch on **Developer mode**.
 3. Click **Load unpacked** and pick the `voltlings` folder.
-4. Click the puzzle-piece button in the toolbar and pin **Voltlings**.
+4. Show the hero in the toolbar (last column of the table).
+
+| Browser | Extensions page | To show the hero in the toolbar |
+| --- | --- | --- |
+| Chrome | `chrome://extensions` | Click the puzzle-piece button and pin **Voltlings** |
+| Edge | `edge://extensions` | Click the puzzle-piece button and choose to show **Voltlings** in the toolbar |
+| Opera | `opera://extensions` | Click the cube button and pin **Voltlings** |
+| Vivaldi | `vivaldi://extensions` | It appears next to the address bar |
 
 A browser extension only changes things inside the browser. For the Windows taskbar, use the app below.
+
+### Brave
+
+Brave hides the battery from every website and extension, to stop sites from telling people apart by their battery. Whatever the real charge is, it answers "100%, plugged in". There is no setting for this and no extension can get around it.
+
+So in Brave, Voltlings shows your hero without a battery, puts a question mark where the percentage would be, and says why. It never shows a made-up 100%. On Windows, the taskbar app shows the real charge whichever browser you use. The DuckDuckGo browser hides the battery the same way, and the phone app handles it the same way.
+
+### Firefox and Safari
+
+Firefox and Safari do not have the battery reading at all, so there is no Voltlings extension for them.
 
 ## Install the Windows app
 
@@ -51,6 +82,45 @@ Windows does not let any app replace its own battery icon, and Windows 11 has no
 
 What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when the hero lands in the wrong place.
 
+## Use it on your phone
+
+Open **https://dhriti007.github.io/voltlings/app/** on the phone. It is a web app, so there is nothing to download from a store.
+
+### Android
+
+Open it in Chrome or Samsung Internet. It shows your real battery and follows it as it changes. To keep it, choose **Add to Home screen** (the app offers a button when the browser allows it). After that it opens like an app and works without a connection.
+
+**Full screen** shows only the hero and keeps the screen on, for a phone on its charger.
+
+Brave and DuckDuckGo hide the battery level on phones too, and Firefox does not share it. The app says so when that happens.
+
+### iPhone and iPad
+
+Apple does not let any web page read the battery, in any browser. The Shortcuts app can read it, and it can hand the number to Voltlings. The app shows these steps too:
+
+1. Open the app, pick your hero, battery and colour, and tap **Copy my link**.
+2. Open the **Shortcuts** app and tap **+**. Add the action **Get Battery Level**.
+3. Add the action **Open URLs** and paste your link into it. Then tap **Battery Level** above the keyboard, so it sits at the very end of the link.
+4. Name the shortcut Voltlings and tap **Done**.
+
+Each tap on the shortcut takes a fresh reading and opens your hero in Safari. To keep it on the Home Screen, open the shortcut's details and choose **Add to Home Screen**. The app offers a picture of your hero to use as its icon.
+
+The link looks like this. Everything after the `#` stays in the browser and is never sent to a server:
+
+```
+https://dhriti007.github.io/voltlings/app/#hero=mocha&style=peek&color=grape&level=62
+```
+
+| Part | Values |
+| --- | --- |
+| `level` | 0 to 100. This is what the Shortcut fills in |
+| `charging` | `1` while plugged in (optional) |
+| `hero` | a hero's id, such as `citro` or `mocha` |
+| `style` | `sidekick`, `peek`, `halo` or `health` |
+| `color` | `auto`, `hero`, `mint`, `sky`, `grape`, `pink` or `tangerine` |
+
+To show the plugged-in face too, add a second **Get Battery Level** action set to **Is Charging**, then an **If** action on its result with an **Open URLs** action in each half: the link ending in `&charging=1&level=` in the first, and the usual link in the second.
+
 ## Moods
 
 | Battery | Face |
@@ -70,6 +140,7 @@ extension/            the extension itself (this folder is what gets installed)
   manifest.json         settings and permissions
   background.js         keeps the toolbar icon, badge and page widget up to date
   offscreen.html/.js    hidden page that reads the battery (a service worker cannot)
+  lib/browser.js        which browser this is, and whether it hides the battery
   lib/shapes.js         small vector toolkit: path builders, SVG and canvas renderers
   lib/parts.js          shared parts: moods, faces, capes, and the little person body
   lib/pack-sources.js   pack 1, "Power sources"
@@ -79,11 +150,19 @@ extension/            the extension itself (this folder is what gets installed)
   lib/digits.js         outlines of 0-9 and % (generated from the Titan One font)
   popup/                the popup window
   content/widget.js     the floating battery on web pages
+app/                  the phone web app (it also works in any browser tab)
+  index.html, app.css   the page
+  app.js                reads the battery, or takes it from a Shortcut's link
+  manifest.webmanifest  name, colours and icons for the home screen
+  sw.js                 keeps a copy of the files, so the app opens offline
+  icons/                home-screen icons
+  tools/make-icons.mjs  remakes those icons from the drawing code
 windows/              the Windows taskbar app (C#, one small exe)
   Program.cs            the whole app
   assets/               hero pictures, made from the extension's drawing code
   tools/make-assets.mjs remakes those pictures after you change or add heroes
 index.html, site/     the project website, with a live demo that uses the extension's code
+site/img/phone-qr.svg QR code that opens the phone app
 privacy.html          the privacy policy
 store/                text and images for the Chrome Web Store listing
 .github/workflows/    builds the zip files for each release
@@ -98,7 +177,11 @@ Load the `extension` folder with **Load unpacked** (see Install). After a change
 To design at a fixed battery state, open the popup as a page:
 `chrome-extension://<your extension id>/popup/popup.html?level=15&charging=0&left=40`
 
-To preview the website, serve this folder with any static web server, for example `python3 -m http.server`, and open the address it prints.
+Add `&hidden=Brave` to see what the popup says in a browser that hides the battery.
+
+To preview the website and the phone app, serve this folder with any static web server, for example `python3 -m http.server`, and open the address it prints. The phone app is at `/app/`. To see it the way an iPhone Shortcut opens it, add a link ending such as `/app/#hero=mocha&style=peek&level=37`.
+
+The phone app keeps a copy of its files for offline use. When you add a file to `extension/lib/`, add it to the `CORE` list in `app/sw.js` as well.
 
 ### Add your own hero
 
@@ -130,6 +213,8 @@ On Windows with the .NET SDK: `dotnet build windows/Voltlings.Tray.csproj -c Rel
 2. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
 The release workflow builds `voltlings-extension.zip` (for installing by hand), `voltlings-store-upload.zip` (for the Chrome Web Store and Edge Add-ons) and `Voltlings-Windows.zip` (the Windows app), and attaches them to a new GitHub release. You can also start it with **Run workflow** on the Actions tab.
+
+The website and the phone app are not part of a release. They are live a minute or two after a push to `main`.
 
 ## Permissions
 

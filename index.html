@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Voltlings: battery heroes for your browser</title>
-  <meta name="description" content="Voltlings puts a small hero in your Chrome toolbar and your Windows taskbar. It shows how much charge your laptop has left, and its face changes as the battery drains.">
+  <title>Voltlings: battery heroes for your browser, taskbar and phone</title>
+  <meta name="description" content="Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains.">
   <link rel="icon" href="extension/icons/icon48.png">
   <link rel="stylesheet" href="site/site.css">
 </head>
@@ -14,7 +14,8 @@
       <a class="wordmark" href="./">Voltlings</a>
       <nav>
         <a href="#windows">Windows</a>
-        <a href="#install">Chrome</a>
+        <a href="#install">Browsers</a>
+        <a href="#phones">Phones</a>
         <a href="privacy.html">Privacy</a>
         <a data-repo hidden>GitHub</a>
       </nav>
@@ -22,12 +23,13 @@
 
     <div class="hero">
       <div class="pitch">
-        <h1>Your laptop battery, with a face.</h1>
-        <p class="lede">Voltlings puts a small hero in your Chrome toolbar and your Windows taskbar. It shows how much charge is left, and its face changes as the battery drains.</p>
+        <h1>Your battery, with a face.</h1>
+        <p class="lede">Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains.</p>
         <div class="actions">
           <a class="btn primary" id="store" hidden>Add to Chrome</a>
           <a class="btn primary" id="download" href="#install">Download for Chrome</a>
           <a class="btn primary" id="downloadWin" href="#windows">Download for Windows</a>
+          <a class="btn primary" id="phone" href="#phones">Get it on your phone</a>
         </div>
       </div>
 
@@ -101,7 +103,7 @@
           </div>
         </div>
         <div>
-          <p>A small Windows app puts your hero on the battery icon in the taskbar: its face, a level bar and the percentage, right where Windows shows the battery. Click it and Windows opens its usual panel. A floating battery for the corner of the screen comes with it. Same heroes, same moods.</p>
+          <p>A small Windows app puts your hero on the battery icon in the taskbar: its face, a level bar and the percentage, right where Windows shows the battery. Click it and Windows opens its usual panel. A floating battery for the corner of the screen comes with it. Same heroes, same moods, whichever browser you use.</p>
           <ol class="steps">
             <li><a id="downloadWin2" href="#windows">Download the zip</a> and unzip it.</li>
             <li>Double-click <strong>Voltlings.exe</strong>. If Windows says it protected your PC, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
@@ -112,22 +114,67 @@
       </div>
     </section>
 
+    <section id="phones">
+      <h2>On your phone</h2>
+      <div class="phones">
+        <div class="handset" aria-hidden="true">
+          <div class="handset-stage">
+            <b id="phName"></b>
+            <div id="phScene"></div>
+            <span id="phMood"></span>
+          </div>
+          <div class="handset-drawer"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div>
+          <p>Voltlings for phones is a web app, so there is no store to go through. Open it, add it to your home screen, and it works without a connection. Same heroes, same moods, and a full-screen view for when the phone is on its charger.</p>
+          <div class="get-phone">
+            <img id="qr" src="site/img/phone-qr.svg" width="148" height="148" alt="QR code that opens Voltlings for phones" hidden>
+            <div>
+              <a class="btn solid" id="openApp" href="app/">Open Voltlings for phones</a>
+              <p class="fine" id="qrHint" hidden>On a computer? Point your phone's camera at the code.</p>
+            </div>
+          </div>
+          <h3>Android</h3>
+          <p>Open it in Chrome or Samsung Internet and choose <strong>Add to Home screen</strong>. It reads your real battery and follows it as it changes. Most other Android browsers work too.</p>
+          <h3>iPhone and iPad</h3>
+          <p>Apple does not let web pages read the battery. Voltlings works there with a small Shortcut that hands it the number each time you open it. The app shows the four steps.</p>
+          <p class="fine">Brave and DuckDuckGo hide the battery level from web pages, on phones too, and Firefox does not share it. Voltlings tells you when that happens, instead of showing a wrong number.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="install">
-      <h2>Install the Chrome extension</h2>
-      <p class="store-line" id="storeLine" hidden>Voltlings is on the Chrome Web Store. <a id="storeLink">Add it to Chrome</a> in one click.</p>
-      <p id="manualIntro">Chrome only installs with one click from its own store, so for now it takes four steps.</p>
-      <ol class="steps">
-        <li><a id="download2" href="#install">Download the zip</a> and unzip it somewhere you will keep it.</li>
-        <li>Open <code>chrome://extensions</code> and switch on <strong>Developer mode</strong>.</li>
-        <li>Click <strong>Load unpacked</strong> and pick the <code>voltlings</code> folder.</li>
-        <li>Click the puzzle-piece button in the toolbar and pin <strong>Voltlings</strong>.</li>
-      </ol>
-      <p class="fine">Works in Chrome, Edge and other Chromium browsers. Firefox and Safari do not let web code read the battery.</p>
+      <span id="brave"></span>
+      <h2>Install the browser extension</h2>
+      <div class="pills on-white" id="browsers" role="radiogroup" aria-label="Your browser"></div>
+
+      <div id="steps">
+        <p class="store-line" id="storeLine" hidden>Voltlings is on the Chrome Web Store. <a id="storeLink">Add it to Chrome</a> in one click.</p>
+        <p id="manualIntro">Chrome only installs with one click from its own store, so for now it takes four steps.</p>
+        <ol class="steps">
+          <li><a id="download2" href="#install">Download the zip</a> and unzip it somewhere you will keep it.</li>
+          <li>Open <code id="extPage">chrome://extensions</code> and switch on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and pick the <code>voltlings</code> folder.</li>
+          <li id="pinStep">Click the puzzle-piece button in the toolbar and pin <strong>Voltlings</strong>.</li>
+        </ol>
+      </div>
+
+      <div id="braveNote" hidden>
+        <p><strong>Brave hides the battery from every website and extension.</strong> Whatever the real charge is, Brave answers "100%, plugged in". So in Brave, Voltlings can show your hero but not your battery, and it says so instead of showing a wrong number.</p>
+        <p>What works instead:</p>
+        <ul class="ways">
+          <li>On Windows, the <a href="#windows">taskbar app</a> shows your hero and your real charge, whichever browser you use.</li>
+          <li>The extension shows the real charge in Chrome, Edge, Opera and Vivaldi.</li>
+        </ul>
+        <p class="fine">The extension does install in Brave, the same way as in Chrome, at <code>brave://extensions</code>. You get the hero and the "Try a charge level" slider, and a question mark where the percentage would be.</p>
+      </div>
+
+      <p class="fine">The same extension works in Chrome, Edge, Opera, Vivaldi and other browsers built on Chromium. Firefox and Safari do not let web code read the battery, so there is no Voltlings for them.</p>
     </section>
 
     <section class="private">
-      <h2>Nothing leaves your browser</h2>
-      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere, in Chrome and on Windows. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
+      <h2>Nothing leaves your device</h2>
+      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere: in the browser, on Windows and on your phone. The floating battery reads nothing from the pages it sits on. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
     </section>
   </main>
 
@@ -135,6 +182,7 @@
     <p>
       <a data-repo hidden>Source code on GitHub</a>
       <a data-releases hidden>All downloads</a>
+      <a href="app/">Voltlings for phones</a>
       <a href="privacy.html">Privacy</a>
     </p>
     <p class="fine">Fonts: Titan One by Rodrigo Fuenzalida and Gabarito by Naipe Foundry, under the SIL Open Font License.</p>
