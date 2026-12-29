@@ -56,6 +56,7 @@ import java.util.Set;
 public final class HeroService extends AccessibilityService {
     private static final String TAG = "Voltlings";
     private static final String SYSTEM_UI = "com.android.systemui";
+    private static final boolean SAMSUNG = "samsung".equalsIgnoreCase(Build.MANUFACTURER);
 
     /** The running service, for the settings screen (which runs in the same process). */
     private static volatile HeroService live;
@@ -85,9 +86,14 @@ public final class HeroService extends AccessibilityService {
     private long missingSince;
     /** The hero steps aside until then. */
     private long asideUntil;
-    /** Cameras that are in use by some app, and whether the microphone is. */
+    /** Until then an animation may be playing in the bar, so every look is a thorough one. */
+    private long unsettledUntil;
+    /** The last thorough look found the icon. */
+    private boolean sure;
+    /** Cameras that are in use by some app, and whether the microphone is, or a call is going on. */
     private final Set<String> cameras = new HashSet<>();
-    private boolean microphone;
+    private boolean microphone, call;
+    private Object onCall; // a listener that only exists on Android 12 and newer
     private int looks;
     private long lookTime;
     private String trouble; // the last thing that went wrong
@@ -146,7 +152,16 @@ public final class HeroService extends AccessibilityService {
         if (Build.VERSION.SDK_INT >= 33) setCacheEnabled(false);
         if (Build.VERSION.SDK_INT >= 31) {
             getSystemService(CameraManager.class).registerAvailabilityCallback(onCamera, main);
-            getSystemService(AudioManager.class).registerAudioRecordingCallback(onMicrophone, main);
+            AudioManager audio = getSystemService(AudioManager.class);
+            audio.registerAudioRecordingCallback(onMicrophone, main);
+            AudioManager.OnModeChangedListener calls = mode -> {
+                boolean now = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION;
+                if (now == call) return;
+                call = now;
+                inUseChanged(now);
+            };
+            audio.addOnModeChangedListener(main::post, calls);
+            onCall = calls;
         }
 
         live = this;
@@ -175,7 +190,9 @@ public final class HeroService extends AccessibilityService {
         getContentResolver().unregisterContentObserver(onSetting);
         if (Build.VERSION.SDK_INT >= 31) {
             getSystemService(CameraManager.class).unregisterAvailabilityCallback(onCamera);
-            getSystemService(AudioManager.class).unregisterAudioRecordingCallback(onMicrophone);
+            AudioManager audio = getSystemService(AudioManager.class);
+            audio.unregisterAudioRecordingCallback(onMicrophone);
+            if (onCall != null) audio.removeOnModeChangedListener((AudioManager.OnModeChangedListener) onCall);
         }
         Choices.store(this).unregisterOnSharedPreferenceChangeListener(onChoice);
         if (view != null) windows.removeViewImmediate(view);
@@ -213,9 +230,9 @@ public final class HeroService extends AccessibilityService {
                 main.post(thoroughLook);
                 return;
             }
-            // Newer Samsung phones play a wide green animation in this spot, for about four seconds.
-            // Let it play; the hero comes back powered up.
-            if (battery.plugged && Build.VERSION.SDK_INT >= 35 && "samsung".equalsIgnoreCase(Build.MANUFACTURER)) asideUntil = SystemClock.uptimeMillis() + 4200;
+            // Newer phones play an animation in this spot when a charger is connected. Let it play; the
+            // hero comes back powered up. Samsung's is wide and green and takes about four seconds.
+            if (battery.plugged && SAMSUNG && Build.VERSION.SDK_INT >= 31) stepAside(4200);
             keepLooking();
         }
     };
@@ -260,15 +277,28 @@ public final class HeroService extends AccessibilityService {
     // microphone, and keeps a small green dot there. The hero must never hide those. Android tells
     // every app that a camera or the microphone is in use (not which app uses it).
 
+    private void inUseChanged(boolean started) {
+        // Other phones say when the sign is there (see Finder). Samsung's have not been tried yet, so
+        // there the hero also waits until the sign is surely gone. Not while the phone is locked:
+        // then it is the phone itself that looks for its owner's face, and there is no sign.
+        if (started && SAMSUNG && (keyguard == null || !keyguard.isKeyguardLocked())) stepAside(5500);
+        keepLooking();
+    }
+
+    private void stepAside(int ms) {
+        asideUntil = Math.max(asideUntil, SystemClock.uptimeMillis() + ms);
+        main.postDelayed(lateLook, ms + 50);
+    }
+
     private final CameraManager.AvailabilityCallback onCamera = new CameraManager.AvailabilityCallback() {
         @Override
         public void onCameraUnavailable(String id) {
-            if (cameras.add(id)) keepLooking();
+            if (cameras.add(id)) inUseChanged(true);
         }
 
         @Override
         public void onCameraAvailable(String id) {
-            if (cameras.remove(id)) keepLooking();
+            if (cameras.remove(id)) inUseChanged(false);
         }
     };
 
@@ -280,7 +310,7 @@ public final class HeroService extends AccessibilityService {
             for (AudioRecordingConfiguration use : uses) if (use.getClientAudioSource() < 1990) now = true;
             if (now == microphone) return;
             microphone = now;
-            keepLooking();
+            inUseChanged(now);
         }
     };
 
@@ -307,8 +337,8 @@ public final class HeroService extends AccessibilityService {
 
     /** For changes that Android plays an animation for in the status bar: follows it to its end. */
     private void keepLooking() {
+        unsettledUntil = SystemClock.uptimeMillis() + 8100;
         lookSoon();
-        main.removeCallbacks(lateLook);
         for (int ms : new int[] {700, 1600, 2500, 3400, 4300, 6000, 8000}) main.postDelayed(lateLook, ms);
     }
 
@@ -344,7 +374,8 @@ public final class HeroService extends AccessibilityService {
             // Asked afresh: the message about a change can be late when the phone is busy.
             battery = Battery.now(this);
             Screen s = new Screen(display);
-            found = find(s, thorough);
+            found = find(s, thorough || !sure || lookedAt < unsettledUntil);
+            sure = found != null;
             // Not in view although nothing is in front of it. On a phone where it was found before, that
             // is usually over in a moment. Some phones may not even show that they have a status bar;
             // there it is only certain while this app's own page is open.
@@ -520,7 +551,7 @@ public final class HeroService extends AccessibilityService {
         around.corner = s.corner / d;
         around.gapLeft = f.gapLeft < 0 ? -1 : f.gapLeft / d;
         around.gapRight = f.gapRight < 0 ? -1 : f.gapRight / d;
-        if (!cameras.isEmpty() || microphone) around.gapRight = 0; // keep clear of the green dot
+        if (!cameras.isEmpty() || microphone || call) around.gapRight = 0; // keep clear of the green dot
         fit = Fit.plan(f.left / d, f.top / d, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
 
         if (!fit.look.equals(shownLook)) {
@@ -583,7 +614,7 @@ public final class HeroService extends AccessibilityService {
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(foundEver ? ", found before" : ", never found").append('\n');
-        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append('\n');
+        b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);

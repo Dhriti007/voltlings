@@ -93,7 +93,6 @@ public final class MainActivity extends Activity {
         setContentView(web);
         useWholeScreen();
         web.loadUrl(HOME);
-        if (getIntent().getBooleanExtra("full", false)) setFull(true); // used by the tests
     }
 
     @Override

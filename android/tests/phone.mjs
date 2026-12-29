@@ -232,6 +232,7 @@ for (let i = 0; i < 10; i++) {
   seen += `\n===== ${at} s\n${now.text}\n`;
 }
 keep('plug.txt', seen);
+check("the phone's own charging animation is left alone", seen.split('=====').filter((t) => /state: on/.test(t) && /(system_icons|battery) [^\n]* hidden/.test(t)).length <= 1, seen);
 await sleep(6000);
 shot('plug-9', { full: false });
 plug.push(['later', join(out, 'plug-9-bar.png')]);
@@ -398,6 +399,9 @@ for (let i = 0; i < 12; i++) {
 }
 sheet('16-sign-in-camera', sign);
 keep('sign.txt', seen);
+// One moment in between is fine, the hero needs a moment to notice.
+const onTop = (text, is) => text.split('=====').filter((t) => /state: on/.test(t) && is.test(t)).length;
+check('the green sign is never covered', onTop(seen, /privacy_chip [^\n]*\](?! hidden)/) <= 1, seen);
 shot('16-camera');
 log(`\nin the camera: ${details().text}\n`);
 if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('it knows that the camera is in use', /camera in use/.test(details().text), details().text);
@@ -427,6 +431,7 @@ for (let i = 0; i < 26; i++) {
   seen += `\n===== ${i}\n${now.text}\n`;
 }
 keep('dot.txt', seen);
+check('the green sign in a web page is never covered', onTop(seen, /privacy_chip [^\n]*\](?! hidden)/) <= 1, seen);
 sheet('16-green-dot', dot);
 if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('camera and microphone in a web page: it knows', used, details().text);
 sh('am clear-debug-app; am force-stop com.android.chrome; rm /data/local/tmp/chrome-command-line');

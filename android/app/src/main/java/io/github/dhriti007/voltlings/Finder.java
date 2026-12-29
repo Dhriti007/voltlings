@@ -73,6 +73,10 @@ final class Finder {
 
     private final int percent, bar, screenWidth;
     private final List<Node> seen = new ArrayList<>();
+    /** The item being looked at with everything it sits in. */
+    private final List<Node> path = new ArrayList<>();
+    /** What the battery sits in, the battery, and its parts. */
+    private final List<Node> family = new ArrayList<>();
     private Node best;
     private int bestScore;
 
@@ -86,7 +90,7 @@ final class Finder {
     static Found find(List<? extends Node> roots, int percent, int bar, int screenWidth) {
         Finder f = new Finder(percent, bar, screenWidth);
         for (Node root : roots) f.walk(root, 0);
-        return f.best == null ? null : f.result();
+        return f.best == null || f.covered() ? null : f.result();
     }
 
     /**
@@ -115,15 +119,25 @@ final class Finder {
         if (n == null || depth > DEEPEST || seen.size() > MOST) return;
         // Below the bar there is nothing to find. On the lock screen this leaves out the notifications.
         if (n.bottom() > n.top() && n.top() > bar * 1.7f) return;
+        // Nothing in a hidden group is on show, even if it says so itself: while the camera sign or the
+        // charging bubble plays, Android 17 only hides the group around the battery. Boxes as wide as
+        // the bar don't count; it calls one of those hidden all the time.
+        if (!n.visible() && n.right() > n.left() && n.right() - n.left() < screenWidth * 0.9f) return;
+        path.add(n);
         if (inBar(n, bar, screenWidth)) {
             seen.add(n);
             int score = score(n);
             if (score > bestScore) {
                 bestScore = score;
                 best = n;
+                family.clear();
+                family.addAll(path);
+            } else if (best != null && path.contains(best)) {
+                family.add(n);
             }
         }
         for (int i = 0, c = n.count(); i < c; i++) walk(n.child(i), depth + 1);
+        path.remove(path.size() - 1);
     }
 
     /** On show, inside the status bar, and no bigger than an icon with a number beside it. */
@@ -180,6 +194,17 @@ final class Finder {
             }
         }
         return f;
+    }
+
+    /** Does something else with a meaning of its own lie over the battery, like the green camera sign? */
+    private boolean covered() {
+        float size = (float) (best.right() - best.left()) * (best.bottom() - best.top());
+        for (Node n : seen) {
+            if (n.description() == null || family.contains(n)) continue;
+            int w = Math.min(n.right(), best.right()) - Math.max(n.left(), best.left()), h = Math.min(n.bottom(), best.bottom()) - Math.max(n.top(), best.top());
+            if (w > 0 && h > 0 && w * h > size / 4) return true;
+        }
+        return false;
     }
 
     /** The row or group that holds the battery is not its neighbour. */
