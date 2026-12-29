@@ -1,0 +1,201 @@
+
+===== 3.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 27, 166 ms each
+    icon: by a similar name [901,32][1001,95] gaps 686 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 877,0, is 877,0, 148x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [853,44][892,83] hidden "Wifi signal full."
+      mobile_combo [892,35][931,93] hidden "Phone signal full."
+      battery [947,1][967,128] hidden "Battery charging, 45 percent."
+     battery_meter_view [901,32][1001,95] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 6.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 32, 149 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 7.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 33, 145 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 8.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 9.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 11.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 12.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 13.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 15.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging
+
+===== 16.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 473681a pid=4583 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 14 (34)
+    state: on, looks: 34, 141 ms each
+    icon: by name [986,1][1006,128] gaps 16 -1, found before
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 962,0, is 962,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,1][157,128] "11:00 AM"
+      - [157,1][215,128] "Android System notification: "
+      wifi_signal [892,44][931,83] "Wifi signal full."
+      mobile_combo [931,35][970,93] "Phone signal full."
+      battery [986,1][1006,128] "Battery charging, 45 percent."
+    battery: 45, charging

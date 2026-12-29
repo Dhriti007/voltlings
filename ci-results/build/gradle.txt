@@ -17,42 +17,42 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:preBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:javaPreCompileRelease
+> Task :app:releaseWebFiles
 > Task :app:mergeReleaseJniLibFolders
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:releaseWebFiles
-> Task :app:generateReleaseResValues
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
-> Task :app:processReleaseNavigationResources
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:extractDeepLinksRelease
+> Task :app:processReleaseNavigationResources
+> Task :app:checkReleaseAarMetadata
 > Task :app:generateReleaseResources
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
 > Task :app:packageReleaseResources
-> Task :app:processReleaseMainManifest
 > Task :app:compileReleaseNavigationResources
 > Task :app:desugarReleaseFileDependencies
+> Task :app:processReleaseMainManifest
 > Task :app:mergeReleaseStartupProfile
-> Task :app:mergeReleaseResources
+> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
-> Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
-> Task :app:extractProguardFiles
-> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:processReleaseManifest
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
 > Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:processReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseResources
 > Task :app:mergeReleaseJavaResource
-> Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
 > Task :app:parseReleaseLocalResources
 > Task :app:processReleaseResources
 > Task :app:optimizeReleaseResources
@@ -61,18 +61,18 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:generateReleaseLintVitalReportModel
 > Task :app:generateReleaseLintReportModel
+> Task :app:generateReleaseLintVitalReportModel
 > Task :app:bundleReleaseClassesToCompileJar
-> Task :app:generateReleaseUnitTestLintModel
 > Task :app:dexBuilderRelease
-> Task :app:mergeDexRelease
+> Task :app:generateReleaseUnitTestLintModel
 > Task :app:mergeReleaseGlobalSynthetics
+> Task :app:mergeDexRelease
 > Task :app:compileReleaseArtProfile
-> Task :app:lintAnalyzeReleaseUnitTest
 > Task :app:lintVitalAnalyzeRelease
 > Task :app:lintVitalReportRelease SKIPPED
 > Task :app:lintVitalRelease SKIPPED
+> Task :app:lintAnalyzeReleaseUnitTest
 > Task :app:packageRelease
 > Task :app:assembleRelease
 > Task :app:createReleaseApkListingFileRedirect
@@ -98,6 +98,6 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
 
 [Incubating] Problems report is available at: file:///home/runner/work/voltlings/voltlings/android/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 40s
+BUILD SUCCESSFUL in 44s
 48 actionable tasks: 48 executed
 Configuration cache entry stored.

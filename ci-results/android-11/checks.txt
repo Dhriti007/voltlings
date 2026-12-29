@@ -1,5 +1,5 @@
 # Android 11 (API 30), sdk_gphone_x86_64, Physical size: 1080x2280, Physical density: 440
-# adb root: , WebView com.google.android.webview, 83.0.4103.106
+# adb root: restarting adbd as root, WebView com.google.android.webview, 83.0.4103.106
 
 PASS  it installs
 PASS  it asks for no permission at all
@@ -8,15 +8,23 @@ PASS  it asks to put the hero on the icon
 PASS  it has the phone's own reading
 PASS  the button opens the Accessibility settings
 
-SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
+SERVICE io.github.dhriti007.voltlings/.HeroService a39581b pid=5668
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 6, 6 ms each
+    state: on, looks: 5, 37 ms each
     icon: by name [982,3][1003,83] gaps 17 -1, found before
-    panel open: false, bar seen: true, bar shown: true
+    panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "10:59 AM"
+      - [193,10][254,76] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
     battery: 64
 
 PASS  the hero is on the icon
@@ -40,15 +48,24 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService a39581b pid=5668
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 80, 22 ms each
+    state: on, looks: 78, 36 ms each
     icon: by name [2050,3][2071,83] gaps 17 -1, found before
-    panel open: false, bar seen: true, bar shown: true
+    panel open: false, bar seen: true
     screen: 2280x1080, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 2025,0, is 2025,0, 85x92, showing
+    in the bar:
+    - [0,0][2280,83]
+     status_bar [0,0][2148,83]
+      clock [77,3][193,83] "11:00 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,10][315,76] "Android System notification: Serial console enabled"
+      wifi_combo [1944,12][1992,73] "Wifi signal full."
+      mobile_combo [1992,12][2033,73] "Phone three bars."
+      battery [2050,3][2071,83] "Battery 64 percent."
     battery: 64
 
 PASS  on its side: on the icon, or no status bar
@@ -60,64 +77,71 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService a39581b pid=5668
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 157, 37 ms each
+    state: on, looks: 160, 52 ms each
     icon: by name [993,0][1014,110] gaps 17 -1, found before
-    panel open: false, bar seen: false, bar shown: true
+    panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 968,0, is 968,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      keyguard_carrier_text [99,0][843,110]
+      wifi_combo [887,24][935,85] "Wifi signal full."
+      mobile_combo [935,24][976,85] "Phone three bars."
+      battery [993,0][1014,110] "Battery 64 percent."
+     lock_icon [482,121][598,237] "Unlock"
     battery: 64
 
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService a39581b pid=5668
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: on, looks: 177, 40 ms each
+    state: on, looks: 179, 53 ms each
     icon: by name [898,3][1003,83] gaps 17 -1, found before
-    panel open: false, bar seen: true, bar shown: true
+    panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: sidekick for halo, size 100, nudged 0.0 0.0
     window: asked 873,0, is 873,0, 155x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:01 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [792,12][840,73] "Wifi signal full."
+      mobile_combo [840,12][881,73] "Phone three bars."
+      battery [898,3][1003,83] "Battery 64 percent."
     battery: 64
 
 PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService a39581b pid=5668
   Client:
     Google sdk_gphone_x86_64, Android 11 (30)
-    state: aside, looks: 192, 38 ms each
+    state: aside, looks: 195, 51 ms each
     icon: not in view, found before
-    panel open: false, bar seen: false, bar shown: false
+    panel open: false, bar seen: false
     screen: 1080x2280, bar 83, corner 0, density 2.75
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
     battery: 64
 
-FAIL  camera and microphone in a web page: it knows
-        got: SERVICE io.github.dhriti007.voltlings/.HeroService f7f7fd4 pid=5380
-          Client:
-            Google sdk_gphone_x86_64, Android 11 (30)
-            state: on, looks: 214, 40 ms each
-            icon: by name [982,3][1003,83] gaps 17 -1, found before
-            panel open: false, bar seen: true, bar shown: true
-            screen: 1080x2280, bar 83, corner 0, density 2.75
-            look: halo for halo, size 100, nudged 0.0 0.0
-            window: asked 957,0, is 957,0, 85x92, showing
-            battery: 64
 PASS  no longer in use: the hero has all its room again
 PASS  bigger display size: on the icon
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 229, 53 ms each; memory TOTAL    84040    36412    41976        0    84040    47947    32785    11320
+        looks: 230, 75 ms each; memory TOTAL    82534    35984    40868        0    82534    47679    31642    11882
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
-        memory without the app's page: TOTAL    19025    14568      104        0    19025    24067    16773     3179
+        memory without the app's page: TOTAL    19240    14616      104        0    19240    24077    16754     3223
 
-1 failed
+all passed
