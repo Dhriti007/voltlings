@@ -1,9 +1,9 @@
 
-===== 3.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 4.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 41, 55 ms each, careful
+    state: aside, looks: 53, 86 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -18,7 +18,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -32,11 +32,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
          battery_percentage_view [921,42][1001,85]
     battery: 45, charging
 
-===== 5.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 5.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 44, 55 ms each, careful
+    state: on, looks: 56, 82 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -52,7 +52,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -74,11 +74,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 6.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 6.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 47, 53 ms each, careful
+    state: on, looks: 60, 78 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -94,7 +94,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -116,11 +116,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 7.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 8.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 49, 52 ms each, careful
+    state: on, looks: 61, 77 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -136,7 +136,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -158,11 +158,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 9.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 9.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -178,7 +178,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -192,7 +192,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]
@@ -200,11 +200,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 10.3 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 10.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -220,7 +220,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -234,7 +234,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]
@@ -242,11 +242,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 11.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 11.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -262,7 +262,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -276,7 +276,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]
@@ -284,11 +284,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 12.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 12.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -304,7 +304,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -318,7 +318,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]
@@ -326,11 +326,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 12.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 13.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -346,7 +346,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -360,7 +360,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]
@@ -368,11 +368,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             - [985,47][1005,81]
     battery: 45, charging
 
-===== 13.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+===== 14.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: on, looks: 50, 53 ms each, careful
+    state: on, looks: 62, 76 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -388,7 +388,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "3:17 PM"
+           clock [50,43][154,86] "3:44 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -402,7 +402,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
               wifi_combo [891,44][930,83]
                wifi_signal [891,44][930,83] "Wifi signal full."
             - [884,64][884,64] hidden
-            mobile_combo [930,35][969,93] "T-Mobile, three bars."
+            mobile_combo [930,35][969,93] "T-Mobile, two bars."
              mobile_group [930,35][969,93]
               - [930,44][969,83]
                mobile_signal [930,44][969,83]

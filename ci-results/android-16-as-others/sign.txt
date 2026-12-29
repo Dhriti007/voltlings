@@ -1,9 +1,9 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 261, 51 ms each, careful
+    state: aside, looks: 259, 63 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -18,7 +18,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128] hidden
-           clock [50,43][154,86] hidden "3:19 PM"
+           clock [50,43][154,86] hidden "3:46 PM"
            notification_icon_area [154,1][212,128] hidden
             notificationIcons [154,1][212,128] hidden
              - [154,1][212,128] hidden "Android System notification: "
@@ -32,10 +32,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 272, 49 ms each, careful
+    state: aside, looks: 271, 60 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -50,7 +50,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128] hidden
-           clock [50,43][154,86] hidden "3:19 PM"
+           clock [50,43][154,86] hidden "3:46 PM"
            notification_icon_area [154,1][212,128] hidden
             notificationIcons [154,1][212,128] hidden
              - [154,1][212,128] hidden "Android System notification: "
@@ -64,10 +64,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 274, 48 ms each, careful
+    state: aside, looks: 274, 60 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
     panel open: false, bar seen: true, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -82,7 +82,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128] hidden
-           clock [50,43][154,86] hidden "3:19 PM"
+           clock [50,43][154,86] hidden "3:46 PM"
            notification_icon_area [154,1][212,128] hidden
             notificationIcons [154,1][212,128] hidden
              - [154,1][212,128] hidden "Android System notification: "
@@ -96,22 +96,22 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
             wifi_combo [884,35][930,93] hidden
              wifi_group [891,35][930,93] hidden
               wifi_combo [891,44][930,83] hidden
-               wifi_signal [891,43][930,82] hidden "Wifi signal full."
-            mobile_combo [930,34][969,92] hidden "T-Mobile, signal full."
-             mobile_group [930,34][969,92] hidden
-              - [930,43][969,82] hidden
-               mobile_signal [930,43][969,82] hidden
-           battery [985,46][1005,80] "Battery 64 percent."
-            - [985,-14][1005,19]
-       notification_lights_out [50,-61][108,66]
-     container [0,-61][1080,66]
+               wifi_signal [891,44][930,83] hidden "Wifi signal full."
+            mobile_combo [930,35][969,93] hidden "T-Mobile, three bars."
+             mobile_group [930,35][969,93] hidden
+              - [930,44][969,83] hidden
+               mobile_signal [930,44][969,83] hidden
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+       notification_lights_out [50,0][108,128]
+     container [0,0][1080,128]
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 285, 47 ms each, careful
+    state: aside, looks: 286, 58 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -121,10 +121,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 286, 47 ms each, careful
+    state: aside, looks: 286, 58 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -134,10 +134,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 286, 47 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -147,10 +147,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -160,10 +160,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -173,10 +173,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -186,10 +186,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -199,10 +199,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
@@ -212,10 +212,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService bf88c7b pid=4419 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 8427db pid=4432 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.6.0 (601)
-    state: aside, looks: 288, 46 ms each, careful
+    state: aside, looks: 288, 57 ms each, careful
     icon: not in view, all items asked
     panel open: false, bar seen: false, told that it is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
