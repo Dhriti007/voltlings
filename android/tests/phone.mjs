@@ -8,6 +8,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { join } from 'node:path';
 
 const [apk, out] = process.argv.slice(2);
@@ -69,14 +70,24 @@ async function until(state, ms = 6000) {
 }
 
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+let display = ''; // newer phones want to know which screen is meant
 function capture(file) {
-  for (let i = 0; i < 5; i++) {
-    const all = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] });
-    const start = all.indexOf(PNG); // newer phones say a few words first
+  let said = '';
+  for (let i = 0; i < 6; i++) {
+    let all;
+    try {
+      all = execFileSync('adb', ['exec-out', `screencap ${display} -p 2>&1`], { maxBuffer: 1 << 28 });
+    } catch (e) {
+      all = Buffer.from(String(e));
+    }
+    const start = all.indexOf(PNG); // some say a few words first
     if (start >= 0) return writeFileSync(file, all.subarray(start));
+    said = all.toString('latin1').slice(0, 600);
+    const id = sh('dumpsys SurfaceFlinger --display-id').match(/Display (\d+)/)?.[1];
+    display = !display && id ? `-d ${id}` : '';
     execFileSync('sleep', ['2']);
   }
-  throw new Error('no picture of the screen');
+  throw new Error(`no picture of the screen: ${said}\n${sh('dumpsys SurfaceFlinger --display-id')}`);
 }
 const magick = (...args) => execFileSync('convert', args, { stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -371,7 +382,7 @@ for (const p of ['CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARS
 const [wide1, tall1] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
 await sleep(4000);
-sh(`input tap ${wide1 / 2} ${Math.round(tall1 * 0.955)}`); // its first question
+for (const at of [0.93, 0.955]) sh(`input tap ${wide1 / 2} ${Math.round(tall1 * at)}`); // its first question
 await sleep(4000);
 shot('16-camera');
 log(`\nin the camera: ${details().text}\n`);
@@ -379,29 +390,33 @@ if (Number(sh('getprop ro.build.version.sdk')) >= 31) check('it knows that the c
 await home();
 await sleep(1000);
 
-// the sign on its own, over the home screen, for a pretended use of the camera
+// The same in an app with the status bar in view: a web page in Chrome that uses camera and microphone.
+const server = createServer((_, answer) => {
+  answer.setHeader('content-type', 'text/html');
+  answer.end('<body style="background:#dde"><h1 id=h>...</h1><video autoplay muted playsinline width=300></video><script>navigator.mediaDevices.getUserMedia({video:true,audio:true}).then((s)=>{document.querySelector("video").srcObject=s;h.textContent="in use"},(e)=>h.textContent=e)</script>');
+}).listen(8099);
+adb('reverse', 'tcp:8099', 'tcp:8099');
+for (const p of ['CAMERA', 'RECORD_AUDIO', 'POST_NOTIFICATIONS']) sh(`pm grant com.android.chrome android.permission.${p}`);
+sh(`echo "_ --disable-fre --no-first-run --no-default-browser-check --use-fake-ui-for-media-stream" > /data/local/tmp/chrome-command-line; chmod 644 /data/local/tmp/chrome-command-line; am set-debug-app --persistent com.android.chrome; am force-stop com.android.chrome`);
+sh('am start -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d http://localhost:8099/');
 const dot = [];
-sh('cmd appops start com.android.camera2 CAMERA');
-for (let i = 0; i < 9; i++) {
-  shot(`dot-${i}`, { full: false });
-  dot.push([`sign, ${details().state}`, join(out, `dot-${i}-bar.png`)]);
-  await sleep(500);
-}
-sh('cmd appops stop com.android.camera2 CAMERA');
-await sleep(1500);
-
-// a real use of the microphone: speech search
-sh('pm grant com.google.android.googlequicksearchbox android.permission.RECORD_AUDIO');
-sh('am start -a android.speech.action.RECOGNIZE_SPEECH --es android.speech.extra.LANGUAGE_MODEL free_form');
-for (let i = 0; i < 9; i++) {
-  shot(`mic-${i}`, { full: i === 3 });
+let used = false;
+for (let i = 0; i < 26; i++) {
+  await sleep(250);
   const now = details();
-  dot.push([`speech, ${now.state}${/microphone in use/.test(now.text) ? ', mic' : ''}`, join(out, `mic-${i}-bar.png`)]);
-  await sleep(500);
+  const inUse = [/camera in use/.test(now.text) && 'cam', /microphone in use/.test(now.text) && 'mic'].filter(Boolean).join('+');
+  used ||= Boolean(inUse);
+  if (!used && i < 16) continue; // Chrome is still starting
+  shot(`dot-${i}`, { full: dot.length === 2 || i === 25 });
+  dot.push([`${inUse || 'not in use'}, ${now.state}`, join(out, `dot-${i}-bar.png`)]);
 }
 sheet('16-green-dot', dot);
-sh('input keyevent KEYCODE_BACK');
+check('camera and microphone in a web page: it knows', used, details().text);
+sh('am clear-debug-app; am force-stop com.android.chrome; rm /data/local/tmp/chrome-command-line');
+server.close();
 await home();
+await sleep(6000);
+check('no longer in use: the hero has all its room again', !/in use/.test(details().text) && details().state === 'on', details().text);
 
 // another display size
 const density = Number(sh('wm density').match(/(\d+)\s*$/)[1]);

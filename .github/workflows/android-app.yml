@@ -25,8 +25,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    outputs:
+      phones: ${{ steps.phones.outputs.list }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Which virtual phones to try
+        id: phones
+        run: echo "list=$(jq -c . android/tests/phones.json)" >> "$GITHUB_OUTPUT"
 
       - name: The artwork is up to date
         run: |
@@ -69,12 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { name: android-16, image: 'system-images;android-36;google_apis;x86_64', device: pixel_6 }
-          - { name: android-14, image: 'system-images;android-34;google_apis;x86_64', device: pixel_6 }
-          - { name: android-11, image: 'system-images;android-30;google_apis;x86_64', device: pixel_4 }
-          - { name: android-16-new-icons, image: 'system-images;android-36.1;google_apis;x86_64', device: pixel_6 }
-          - { name: android-17, image: 'system-images;android-37.0;google_apis;x86_64', device: pixel_6 }
+        include: ${{ fromJson(needs.build.outputs.phones) }}
     steps:
       - uses: actions/checkout@v7
 
