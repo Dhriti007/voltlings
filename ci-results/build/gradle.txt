@@ -15,28 +15,27 @@ To honour the JVM settings for this build a single-use Daemon process will be fo
 Daemon will be stopped at the end of the build 
 Calculating task graph as no cached configuration is available for tasks: assembleRelease lintRelease
 > Task :app:preBuild UP-TO-DATE
-> Task :app:preReleaseUnitTestBuild UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:javaPreCompileRelease
-> Task :app:releaseWebFiles
 > Task :app:mergeReleaseJniLibFolders
-> Task :app:processReleaseNavigationResources
+> Task :app:javaPreCompileRelease
 > Task :app:mergeReleaseNativeLibs NO-SOURCE
-> Task :app:generateReleaseResValues
+> Task :app:releaseWebFiles
+> Task :app:processReleaseNavigationResources
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:checkReleaseAarMetadata
-> Task :app:generateReleaseResources
-> Task :app:mapReleaseSourceSetPaths
-> Task :app:createReleaseCompatibleScreenManifests
-> Task :app:extractDeepLinksRelease
-> Task :app:compileReleaseNavigationResources
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:generateReleaseResValues
 > Task :app:desugarReleaseFileDependencies
-> Task :app:mergeReleaseStartupProfile
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:generateReleaseResources
+> Task :app:extractDeepLinksRelease
+> Task :app:mapReleaseSourceSetPaths
 > Task :app:packageReleaseResources
 > Task :app:processReleaseMainManifest
+> Task :app:compileReleaseNavigationResources
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
@@ -50,6 +49,7 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:processReleaseManifestForPackage
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseResources
 > Task :app:mergeReleaseJavaResource
@@ -98,6 +98,6 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
 
 [Incubating] Problems report is available at: file:///home/runner/work/voltlings/voltlings/android/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 58s
+BUILD SUCCESSFUL in 55s
 48 actionable tasks: 48 executed
 Configuration cache entry stored.

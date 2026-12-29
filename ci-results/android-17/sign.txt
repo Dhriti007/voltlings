@@ -1,23 +1,10 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 222, 57 ms each
-    icon: not in view, found before
-    panel open: false, bar seen: false, camera in use
-    screen: 1080x2400, bar 63, corner 0, density 2.625
-    look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 911,0, is 911,0, 118x71, away
-    in the bar:
-    battery: 64
-
-===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
-  Client:
-    Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 232, 55 ms each
-    icon: not in view, found before
+    state: aside, looks: 222, 78 ms each
+    icon: not in view
     panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -29,12 +16,43 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
        - [0,0][1080,63] hidden
         status_bar [0,0][1080,63]
          status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] hidden "11:25 AM"
+          clock [11,2][147,60] hidden "11:38 AM"
           - [147,0][205,63] hidden "Android System notification: "
           - [147,0][147,63] hidden
            - [147,0][147,0] hidden
          system_icons [760,2][977,60] hidden
-          mobile_combo [768,2][829,60] hidden "T-Mobile, one bar."
+          mobile_combo [768,2][829,60] hidden "T-Mobile, signal full."
+          wifi_signal [837,15][880,47] hidden "Wifi signal full."
+          - [896,14][966,48] hidden
+           - [896,14][966,48]
+            battery [896,14][966,48]
+             - [896,14][959,48] "Battery 64 percent."
+     privacy_chip [880,0][1027,63] "camera in use."
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37)
+    state: aside, looks: 229, 78 ms each
+    icon: not in view
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    look: sidekick for halo, size 100, nudged 0.0 0.0
+    window: asked 911,0, is 911,0, 118x71, away
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] hidden "11:38 AM"
+          - [147,0][205,63] hidden "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [760,2][977,60] hidden
+          mobile_combo [768,2][829,60] hidden "T-Mobile, signal full."
           wifi_signal [837,15][880,47] hidden "Wifi signal full."
           - [896,14][966,48] hidden
            - [896,14][966,48]
@@ -44,74 +62,55 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 236, 55 ms each
-    icon: not in view, found before
+    state: on, looks: 231, 80 ms each
+    icon: by name [935,14][1005,48] gaps 730 -1
     panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 911,0, is 911,0, 118x71, away
+    window: asked 911,0, is 911,0, 118x71, showing
     in the bar:
     - [0,0][1080,63]
      - [0,0][1080,63]
       - [0,0][1080,63]
-       - [0,0][1080,63] hidden
-        status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] hidden "11:25 AM"
-          - [147,0][205,63] hidden "Android System notification: "
-          - [147,0][147,63] hidden
-           - [147,0][147,0] hidden
-         system_icons [760,2][977,60] hidden
-          mobile_combo [768,2][829,60] hidden "T-Mobile, one bar."
-          wifi_signal [837,15][880,47] hidden "Wifi signal full."
-          - [896,14][966,48] hidden
-           - [896,14][966,48]
-            battery [896,14][966,48]
-             - [896,14][959,48] "Battery 64 percent."
-     privacy_chip [880,0][1027,63] "camera in use."
+       - [0,-1][1080,61] hidden
+        status_bar [0,-1][1080,61]
+         status_bar_start_side_content [11,-1][205,61]
+          clock [11,0][147,58] hidden "11:38 AM"
+          - [147,-1][205,61] hidden "Android System notification: "
+          - [147,-1][147,61] hidden
+           - [147,-1][147,-1] hidden
+         system_icons [799,0][1016,58]
+          mobile_combo [807,0][868,58] hidden "T-Mobile, signal full."
+          wifi_signal [876,13][919,45] hidden "Wifi signal full."
+          - [935,12][1005,46]
+           - [935,12][1005,46]
+            battery [935,12][1005,46]
+             - [935,12][998,46] "Battery 64 percent."
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 240, 56 ms each
-    icon: not in view, found before
-    panel open: false, bar seen: true, camera in use
+    state: aside, looks: 241, 78 ms each
+    icon: not in view
+    panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
-    window: asked 911,0, is 911,0, 118x71, away
+    window: asked 911,0, is 911,0, 110x71, away
     in the bar:
-    - [0,0][1080,63]
-     - [0,0][1080,63]
-      - [0,0][1080,63]
-       - [0,0][1080,63] hidden
-        status_bar [0,0][1080,63]
-         status_bar_start_side_content [11,0][205,63]
-          clock [11,2][147,60] hidden "11:25 AM"
-          - [147,0][205,63] hidden "Android System notification: "
-          - [147,0][147,63] hidden
-           - [147,0][147,0] hidden
-         system_icons [760,2][977,60] hidden
-          mobile_combo [768,2][829,60] hidden "T-Mobile, one bar."
-          wifi_signal [837,15][880,47] hidden "Wifi signal full."
-          - [896,14][966,48] hidden
-           - [896,14][966,48]
-            battery [896,14][966,48]
-             - [896,14][959,48] "Battery 64 percent."
-     privacy_chip [880,0][1027,63] "camera in use."
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 250, 57 ms each
-    icon: not in view, found before
-    panel open: false, bar seen: true, camera in use
+    state: aside, looks: 241, 78 ms each
+    icon: not in view
+    panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
     window: asked 911,0, is 911,0, 110x71, away
@@ -119,11 +118,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 255, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -132,11 +131,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 256, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -145,11 +144,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 256, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -158,11 +157,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 257, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -171,11 +170,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 257, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -184,11 +183,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 257, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
@@ -197,11 +196,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 7f1202f pid=3473 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 638655c pid=3433 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 17 (37)
-    state: aside, looks: 257, 56 ms each
-    icon: not in view, found before
+    state: aside, looks: 242, 77 ms each
+    icon: not in view
     panel open: false, bar seen: false, camera in use
     screen: 1080x2400, bar 63, corner 0, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
