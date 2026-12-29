@@ -148,6 +148,7 @@ public final class MainActivity extends Activity {
             w.setStatusBarColor(Color.TRANSPARENT);
             w.setNavigationBarColor(Color.TRANSPARENT);
         }
+        if (Build.VERSION.SDK_INT >= 29) w.setNavigationBarContrastEnforced(false); // the page draws its own strip there
         if (Build.VERSION.SDK_INT >= 30) {
             w.setDecorFitsSystemWindows(false);
             w.getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
@@ -283,6 +284,7 @@ public final class MainActivity extends Activity {
                 float d = getResources().getDisplayMetrics().density;
                 o.put("allowed", allowed());
                 o.put("state", service == null ? "off" : service.state());
+                o.put("look", service == null ? null : service.shownLook());
                 o.put("shown", c.shown);
                 o.put("hero", c.hero).put("style", c.style).put("palette", c.palette);
                 o.put("size", c.size).put("dx", c.dx).put("dy", c.dy);

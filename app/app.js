@@ -639,6 +639,11 @@ function renderSpot() {
   } else {
     title = `${name} is on your battery icon`;
     text = 'Look at the top of your screen. Pick another hero, battery or colour and the icon follows.';
+    // Some phones have a very small icon. Say so, or the battery styles seem to do nothing.
+    const called = (id) => STYLES.find((s) => s.id === id)?.name;
+    if (spot.look && spot.look !== settings.style && spot.style === settings.style) {
+      text = `Look at the top of your screen. There is no room for ${called(settings.style)} up there, so your icon shows ${called(spot.look)}.`;
+    }
   }
   document.body.classList.toggle('asking', !running);
   $('spot').hidden = false;
@@ -711,6 +716,7 @@ function listenToPhone() {
 // ---------- start ----------
 
 if (phone) {
+  document.body.classList.add('droid');
   askPhone();
   listenToPhone();
   renderSpot();

@@ -245,6 +245,12 @@ if (page) {
     looks.push([`${hero} ${style}`, join(out, `look-${hero}-${style}-bar.png`)]);
   }
   sheet('08-looks', looks);
+  if (/look: halo/.test(details().text)) {
+    await page.click('input[name=style][value=sidekick]');
+    await sleep(700);
+    check('it says when a battery has no room', (await page.text('#spotText')).includes('There is no room for Sidekick'), await page.text('#spotText'));
+    await page.click('input[name=style][value=halo]');
+  }
   check('the page follows the choice', (await page.text('#spotTitle')) === 'Mocha is on your battery icon', await page.text('#spotTitle'));
 
   // fine-tuning
@@ -328,6 +334,22 @@ shot('16-with-percent', { full: false });
 log(`\nwith a percentage beside the icon: ${details().text}\n`);
 sh('settings put system status_bar_show_battery_percent 0');
 await sleep(1000);
+
+// ---- the camera: Android's green dot must stay in view ----
+for (const p of ['CAMERA', 'RECORD_AUDIO', 'ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'READ_MEDIA_IMAGES', 'READ_MEDIA_VIDEO', 'POST_NOTIFICATIONS']) sh(`pm grant com.android.camera2 android.permission.${p}`);
+sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
+await sleep(4000);
+shot('16-camera');
+log(`\nin the camera: ${details().text}\n`);
+sh('am start -a android.settings.SETTINGS');
+const dot = [];
+for (let i = 0; i < 5; i++) {
+  shot(`dot-${i}`, { full: false });
+  dot.push([`camera, ${i + 1}`, join(out, `dot-${i}-bar.png`)]);
+  await sleep(500);
+}
+sheet('16-camera-dot', dot);
+await home();
 
 // another display size
 const density = Number(sh('wm density').match(/(\d+)\s*$/)[1]);

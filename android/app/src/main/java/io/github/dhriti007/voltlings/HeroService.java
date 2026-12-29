@@ -77,7 +77,7 @@ public final class HeroService extends AccessibilityService {
     /** The status bar's window is there and in view, whether or not a battery was found in it. */
     private boolean barSeen;
     private int lastDisplayState = -1, lastRotation = -1;
-    private volatile String state = "starting";
+    private volatile String state = "starting", shownLook;
     private long lookedAt;
     /** Since when the battery icon has been missing for no reason that shows; 0 when that is not so. */
     private long missingSince;
@@ -88,6 +88,7 @@ public final class HeroService extends AccessibilityService {
     private boolean microphone;
     private int looks;
     private long lookTime;
+    private String trouble; // the last thing that went wrong
 
     // ---------- for the settings screen ----------
 
@@ -103,6 +104,11 @@ public final class HeroService extends AccessibilityService {
     /** "on" the icon, "hidden" by choice, "aside" for a moment, or "lost" when the icon can't be found. */
     String state() {
         return state;
+    }
+
+    /** The look that is on the icon: another one than was chosen when there is no room for it. */
+    String shownLook() {
+        return shownLook;
     }
 
     // ---------- life ----------
@@ -285,8 +291,22 @@ public final class HeroService extends AccessibilityService {
 
     private void look() {
         if (live == null) return;
-        lookedAt = SystemClock.uptimeMillis();
         String was = state;
+        lookedAt = SystemClock.uptimeMillis();
+        try {
+            lookNow();
+        } catch (RuntimeException e) {
+            // The status bar can go away or restart while it is being looked at. After a crash, Android
+            // would keep the service switched off, so this look is skipped; the next one comes soon.
+            Log.w(TAG, "This look did not work", e);
+            trouble = e.toString();
+        }
+        looks++;
+        lookTime += SystemClock.uptimeMillis() - lookedAt;
+        if (!was.equals(state)) tell();
+    }
+
+    private void lookNow() {
 
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (!choices.shown) {
@@ -325,9 +345,6 @@ public final class HeroService extends AccessibilityService {
                 hide();
             }
         }
-        looks++;
-        lookTime += SystemClock.uptimeMillis() - lookedAt;
-        if (!was.equals(state)) tell();
     }
 
     private Finder.Found find(Screen s) {
@@ -338,11 +355,12 @@ public final class HeroService extends AccessibilityService {
         for (AccessibilityWindowInfo w : getWindows()) {
             if (w.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) continue; // apps, keyboards: none of our business
             w.getBoundsInScreen(r);
-            if (r.top > s.bar) continue; // the navigation bar, the volume slider
+            // Not the navigation bar (which stands upright when the phone lies on its side) or the volume slider.
+            if (r.top > s.bar || r.width() < s.width / 2) continue;
             AccessibilityNodeInfo root = w.getRoot();
             if (root == null || !SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) continue;
             if (!locked && r.height() > s.height * 0.6f) panelOpen = true; // notifications, quick settings, power menu
-            if (r.height() <= s.bar * 1.7f && r.width() > s.width / 2) barSeen = true;
+            if (r.height() <= s.bar * 1.7f) barSeen = true;
             roots.add(new Item(root));
         }
         return panelOpen ? null : Finder.find(roots, battery.percent, s.bar, s.width);
@@ -462,6 +480,11 @@ public final class HeroService extends AccessibilityService {
         if (!cameras.isEmpty() || microphone) around.gapRight = 0; // keep clear of the green dot
         fit = Fit.plan(f.left / d, f.top / d, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
 
+        if (!fit.look.equals(shownLook)) {
+            shownLook = fit.look;
+            tell();
+        }
+
         // Whole pixels for the window; the drawing is told where the window really starts.
         int x = (int) Math.floor(fit.winX * d), y = (int) Math.floor(fit.winY * d);
         int w = (int) Math.ceil((fit.winX + fit.winW) * d) - x, h = (int) Math.ceil((fit.winY + fit.winH) * d) - y;
@@ -525,6 +548,8 @@ public final class HeroService extends AccessibilityService {
         StringBuilder b = new StringBuilder();
         b.append(Build.MANUFACTURER).append(' ').append(Build.MODEL).append(", Android ").append(Build.VERSION.RELEASE).append(" (").append(Build.VERSION.SDK_INT).append(")\n");
         b.append("state: ").append(state).append(", looks: ").append(looks).append(looks == 0 ? "" : ", " + lookTime / looks + " ms each").append('\n');
+        if (live != this) return b.append("not running\n").toString();
+        if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(foundEver ? ", found before" : ", never found").append('\n');
         b.append("panel open: ").append(panelOpen).append(", bar seen: ").append(barSeen).append(", bar shown: ").append(barShown).append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);

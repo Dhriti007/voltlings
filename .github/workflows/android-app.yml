@@ -73,7 +73,8 @@ jobs:
           - { name: android-16, image: 'system-images;android-36;google_apis;x86_64', device: pixel_6 }
           - { name: android-14, image: 'system-images;android-34;google_apis;x86_64', device: pixel_6 }
           - { name: android-11, image: 'system-images;android-30;google_apis;x86_64', device: pixel_4 }
-          - { name: android-17, image: 'system-images;android-37.2;google_apis;x86_64', device: pixel_6 }
+          - { name: android-16-new-icons, image: 'system-images;android-36.1;google_apis;x86_64', device: pixel_6 }
+          - { name: android-17, image: 'system-images;android-37.0;google_apis;x86_64', device: pixel_6 }
     steps:
       - uses: actions/checkout@v7
 
@@ -100,10 +101,10 @@ jobs:
           yes | "$tools/sdkmanager" --licenses > /dev/null || true
           "$tools/sdkmanager" --install emulator platform-tools "$IMAGE" > /dev/null
           echo no | "$tools/avdmanager" create avd --force --name phone --package "$IMAGE" --device "$DEVICE"
-          printf 'hw.ramSize=3072\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
+          printf 'hw.ramSize=4096\nhw.keyboard=yes\nhw.gpu.enabled=yes\nhw.gpu.mode=swiftshader_indirect\nhw.camera.front=emulated\nhw.camera.back=emulated\n' >> "$ANDROID_AVD_HOME/phone.avd/config.ini"
           nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -no-audio -no-boot-anim > /tmp/emulator.log 2>&1 &
           timeout 420 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
-          sleep 15
+          sleep 25
 
       - name: Try the app
         run: node android/tests/phone.mjs out/voltlings-test.apk "results/${{ matrix.name }}"
@@ -120,8 +121,18 @@ jobs:
           name: results-${{ matrix.name }}
           path: results
 
+  # "Install on my phone.bat" on a real Windows, with a stand-in for the phone.
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Try the installer
+        shell: powershell
+        run: ./android/tests/installer.ps1
+
   results:
-    needs: [build, phones]
+    needs: [build, phones, installer]
     if: always() && needs.build.result != 'cancelled' && needs.phones.result != 'cancelled'
     runs-on: ubuntu-24.04
     steps:
@@ -138,7 +149,7 @@ jobs:
           # one artifact is unpacked straight into "all", several get a folder each
           if [ -d all/build/build ]; then cp -r all/build/build ci-results/; else cp -r all/build ci-results/; fi
           for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* ci-results/; done
-          echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}" > ci-results/run.txt
+          echo "commit ${{ github.sha }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > ci-results/run.txt
           rm -rf all
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
