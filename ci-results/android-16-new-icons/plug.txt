@@ -1,9 +1,9 @@
 
-===== 3.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 2.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 15, 231 ms each
+    state: aside, looks: 20, 103 ms each
     icon: not in view, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -18,7 +18,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [750,2][977,60] hidden
@@ -34,11 +34,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
         - [913,14][976,48] ""
     battery: 45, charging
 
-===== 4.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 4.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: aside, looks: 21, 201 ms each
+    state: aside, looks: 22, 99 ms each
     icon: not in view, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -53,7 +53,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -65,11 +65,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 6.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 6.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 23, 191 ms each
+    state: on, looks: 23, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -84,7 +84,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -96,11 +96,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 7.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 7.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 23, 191 ms each
+    state: on, looks: 24, 99 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -115,7 +115,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -127,11 +127,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 8.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 9.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -146,7 +146,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -158,11 +158,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 10.1 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -177,7 +177,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -189,11 +189,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 10.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 11.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -208,7 +208,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -220,11 +220,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 11.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 12.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -239,7 +239,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -251,11 +251,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 12.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 13.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -270,7 +270,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
@@ -282,11 +282,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
              - [925,14][988,48] "Battery charging, 45 percent."
     battery: 45, charging
 
-===== 13.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
+===== 14.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService cfa0567 pid=3680 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 16 (36)
-    state: on, looks: 24, 185 ms each
+    state: on, looks: 25, 97 ms each
     icon: by name [925,14][1005,48] gaps 16 -1, found before
     panel open: false, bar seen: true
     screen: 1080x2400, bar 63, corner 0, density 2.625
@@ -301,7 +301,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService b6566f2 pid=3742 user=0
          status_bar_start_side_content [11,0][263,63]
           - [147,0][147,0] hidden
            - [147,0][147,0]
-          clock [11,2][147,60] "11:12 AM"
+          clock [11,2][147,60] "11:23 AM"
           - [147,0][205,63] "Android System notification: "
           - [205,0][263,63] "Android System notification: "
          system_icons [789,2][1016,60]
