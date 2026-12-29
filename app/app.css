@@ -1,0 +1,823 @@
+/* Voltlings for phones.
+   The same idea as the extension's popup, turned on its side: the chosen hero owns
+   the top of the screen in its own colour, right up under the status bar, and the
+   choices sit in a white drawer below, within reach of a thumb. On a wide screen
+   (a phone on its side, a tablet, a computer) the two sit next to each other. */
+
+@font-face {
+  font-family: 'Titan One';
+  src: url('../extension/fonts/titan-one-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gabarito';
+  src: url('../extension/fonts/gabarito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1f1b2e;
+  --soft: #676179;
+  --mist: #f1f0f6;
+  --line: #dedbe9;
+  --focus: #1877e6;
+  --stage: #5b3fd9;
+  /* Space at the sides. On a wide upright screen (a tablet, an unfolded phone) it
+     grows, so everything keeps to one comfortable column in the middle. */
+  --edge: max(20px, calc((100vw - 600px) / 2));
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* The page itself takes the hero's colour, so the strip behind the status bar and
+   the bounce at the top of the scroll are part of the stage. */
+html,
+body {
+  margin: 0;
+  background: var(--stage);
+  transition: background-color 0.25s ease;
+}
+
+body {
+  font: 500 17px/1.45 'Gabarito', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) max(var(--edge), env(safe-area-inset-right, 0px)) 46px
+    max(var(--edge), env(safe-area-inset-left, 0px));
+  color: #fff;
+  background: radial-gradient(circle at 50% 55%, rgb(255 255 255 / 0.17), transparent 58%), var(--stage);
+  transition: background-color 0.25s ease;
+}
+
+.stage :focus-visible {
+  outline: 3px solid #ffd43b;
+  outline-offset: 3px;
+}
+
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.wordmark {
+  padding: 8px 0;
+  font: 400 20px/1 'Titan One', sans-serif;
+  text-decoration: none;
+  text-shadow: 0 2px 0 rgb(31 27 46 / 0.3);
+  opacity: 0.92;
+}
+
+/* small rounded buttons: "Full screen", "Back to live" */
+.chip {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: rgb(255 255 255 / 0.18);
+  cursor: pointer;
+}
+
+.chip.dark {
+  flex: none;
+  background: var(--ink);
+}
+
+.who {
+  margin-top: 10px;
+}
+
+.hero-name {
+  font: 400 clamp(40px, 13vw, 58px) / 1 'Titan One', 'Gabarito', sans-serif;
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 0 rgb(31 27 46 / 0.32);
+}
+
+.hero-power {
+  margin-top: 8px;
+  font-size: 18px;
+  opacity: 0.92;
+}
+
+.stage-art {
+  margin: 14px 0 10px;
+}
+
+.stage-art svg {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 31vh, 360px);
+  height: clamp(170px, 31dvh, 360px);
+}
+
+.stage-art.pop svg {
+  animation: pop 0.26s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.9);
+  }
+}
+
+.status {
+  min-height: 4.4em;
+  line-height: 1.35;
+}
+
+.status strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.status span {
+  opacity: 0.94;
+}
+
+.status-link {
+  display: block;
+  margin: 2px 0 0 -10px;
+  padding: 10px;
+  border: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  background: none;
+  cursor: pointer;
+}
+
+/* ---------- drawer ---------- */
+
+/* An ink line and round shoulders, like the top of a battery cell. */
+.controls {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: -24px;
+  padding: 24px max(var(--edge), env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 28px)
+    max(var(--edge), env(safe-area-inset-left, 0px));
+  border-top: 3px solid var(--ink);
+  border-radius: 26px 26px 0 0;
+  background: #fff;
+}
+
+.controls :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.group > h2,
+.group-head > h2,
+.try label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--soft);
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.group-head > h2 {
+  margin-bottom: 0;
+}
+
+/* pack switch */
+
+.pills {
+  display: flex;
+  gap: 6px;
+}
+
+.pills label {
+  position: relative;
+  cursor: pointer;
+}
+
+.pills input,
+.tile input,
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pills span {
+  display: block;
+  padding: 12px 15px;
+  border-radius: 999px;
+  font-size: 15px;
+  line-height: 1.3;
+  background: var(--mist);
+}
+
+.pills input:checked + span {
+  color: #fff;
+  background: var(--ink);
+}
+
+.pills input:focus-visible + span,
+.tile input:focus-visible + .tile-art,
+.swatch input:focus-visible + span {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* hero and battery tiles */
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.styles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.tile {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: var(--mist);
+  transition: background-color 0.15s ease;
+}
+
+.tile-art svg {
+  display: block;
+  width: 88%;
+  height: 88%;
+}
+
+/* The chosen tile turns into a little battery: ink outline plus a cap on the side. */
+.tile input:checked + .tile-art {
+  background: var(--tile);
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+
+.tile input:checked + .tile-art::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  width: 5px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 0 3px 3px 0;
+  background: var(--ink);
+}
+
+.styles .tile-art {
+  aspect-ratio: auto;
+  height: 74px;
+}
+
+.styles .tile-art svg {
+  width: auto;
+  max-width: 88%;
+  height: 54px;
+}
+
+.tile-name {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--soft);
+}
+
+.tile input:checked ~ .tile-name {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* fill colours */
+
+.swatches {
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+}
+
+/* The label is the touch target; the dot inside it can be a little smaller. */
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.swatch span {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1.5px rgb(31 27 46 / 0.16);
+}
+
+.swatch input:checked + span {
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 6px #fff;
+}
+
+/* try a level */
+
+.try-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.try-row input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* ---------- home screen, iPhone steps ---------- */
+
+.more {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+/* headings of the longer sections; two classes, so the small group labels above do not win */
+.controls .big,
+dialog .big {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.more > p {
+  max-width: 34em;
+  margin-top: 8px;
+}
+
+.btn {
+  display: inline-block;
+  min-height: 50px;
+  margin-top: 16px;
+  padding: 0 22px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+summary {
+  position: relative;
+  padding-right: 34px;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* a small arrow that turns when the steps are open */
+summary::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 10px;
+  height: 10px;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+details[open] > summary::after {
+  transform: translateY(5px) rotate(225deg);
+}
+
+.steps {
+  max-width: 34em;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  min-height: 44px;
+  margin-bottom: 18px;
+  padding: 8px 0 0 58px;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font: 400 22px/38px 'Titan One', sans-serif;
+  text-align: center;
+  color: #fff;
+  background: var(--stage);
+  transition: background-color 0.25s ease;
+}
+
+.steps .btn {
+  display: block;
+}
+
+/* The whole link, wrapped, so its end ("level=") can be seen. One touch selects all of it. */
+.link-box {
+  display: block;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font: 500 14px/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  color: var(--soft);
+  background: var(--mist);
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.fine {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.more > .fine {
+  margin-top: 14px;
+}
+
+/* the picture for the Home Screen icon, next to how to use it */
+.icon-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 34em;
+  margin-top: 6px;
+}
+
+.icon-tip img {
+  flex: none;
+  border-radius: 17px;
+  -webkit-touch-callout: default;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.foot a {
+  padding: 11px 0;
+}
+
+/* ---------- the "always at 100%?" note ---------- */
+
+dialog {
+  width: min(92vw, 420px);
+  padding: 24px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(31 27 46 / 0.55);
+}
+
+dialog p {
+  margin-top: 10px;
+}
+
+dialog :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.noscript {
+  padding: 24px var(--edge);
+  color: #fff;
+}
+
+/* ---------- full screen: only the hero ---------- */
+
+.stand .controls,
+.stand .wordmark {
+  display: none;
+}
+
+.stand .stage-top {
+  justify-content: flex-end;
+}
+
+.stand .stage {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  justify-content: center;
+}
+
+.stand .stage-top {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: max(var(--edge), env(safe-area-inset-right, 0px));
+}
+
+.stand .who,
+.stand .status {
+  text-align: center;
+}
+
+.stand .status {
+  min-height: 0;
+}
+
+.stand .status-link {
+  margin-inline: auto;
+}
+
+.stand .stage-art svg {
+  height: min(52vh, 92vw);
+  height: min(52dvh, 92vw);
+}
+
+/* ---------- narrow phones ---------- */
+
+@media (max-width: 345px) {
+  :root {
+    --edge: 16px;
+  }
+
+  .roster {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .pills span {
+    padding-inline: 11px;
+    font-size: 14px;
+  }
+
+  .tile-name {
+    font-size: 13px;
+  }
+
+  .swatch {
+    width: 40px;
+  }
+
+  .swatch span {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- side by side: a phone or tablet on its side, a computer ---------- */
+
+@media (orientation: landscape) and (min-width: 540px) {
+  :root {
+    --edge: 24px;
+  }
+
+  .app {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    flex: 0 0 42%;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+    padding-right: 26px;
+  }
+
+  .stage-art {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    align-items: center;
+  }
+
+  .stage-art svg {
+    height: 100%;
+    max-height: 340px;
+  }
+
+  .status {
+    min-height: 0;
+  }
+
+  .controls {
+    align-self: stretch;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 26px);
+    padding-left: 28px;
+    border-top: 0;
+    border-left: 3px solid var(--ink);
+    border-radius: 0;
+  }
+
+  .stand .stage {
+    flex-basis: 100%;
+  }
+
+  .stand .stage-art {
+    flex: 0 1 auto;
+  }
+
+  .stand .stage-art svg {
+    height: min(56vh, 60vw);
+    height: min(56dvh, 60vw);
+    max-height: none;
+  }
+}
+
+/* a phone on its side has very little height: tighten the stage */
+@media (orientation: landscape) and (max-height: 480px) {
+  .who {
+    margin-top: 0;
+  }
+
+  .hero-name {
+    font-size: 34px;
+  }
+
+  .hero-power {
+    margin-top: 2px;
+    font-size: 16px;
+  }
+
+  .stage-art {
+    margin: 4px 0;
+  }
+
+  .status strong {
+    font-size: 18px;
+  }
+
+  .status span {
+    font-size: 15px;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 1000px) {
+  .controls {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .styles .tile-art {
+    height: 96px;
+  }
+
+  .styles .tile-art svg {
+    height: 70px;
+  }
+
+  .group,
+  .foot {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  .roster {
+    gap: 10px;
+  }
+}
+
+@media (hover: hover) {
+  .tile:hover .tile-art {
+    background: color-mix(in srgb, var(--tile) 24%, var(--mist));
+  }
+
+  .tile:hover input:checked + .tile-art {
+    background: var(--tile);
+  }
+
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .chip:hover {
+    background: rgb(255 255 255 / 0.28);
+  }
+
+  .chip.dark:hover {
+    background: #38324f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
