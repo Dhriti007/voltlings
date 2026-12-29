@@ -1,9 +1,9 @@
 
-===== 1.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+===== 1.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 31, 40 ms each, careful
+    state: aside, looks: 30, 45 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -16,7 +16,47 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
+          notification_icon_area [171,3][540,83]
+           notification_icon_area_inner [171,3][540,83]
+            notificationIcons [171,3][540,83]
+             - [171,10][232,76] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone three bars."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+    battery: 45, charging
+
+===== 1.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
+    state: aside, looks: 31, 44 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    look: halo for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -40,10 +80,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
     battery: 45, charging
 
 ===== 2.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 31, 40 ms each, careful
+    state: aside, looks: 31, 44 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -56,7 +96,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -80,10 +120,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
     battery: 45, charging
 
 ===== 2.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 33, 37 ms each, careful
+    state: aside, looks: 33, 41 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -96,7 +136,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -120,10 +160,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
     battery: 45, charging
 
 ===== 3.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 33, 37 ms each, careful
+    state: aside, looks: 33, 41 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -136,7 +176,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -159,11 +199,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
           centeredIcon [540,3][540,83] hidden
     battery: 45, charging
 
-===== 3.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+===== 3.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 34, 36 ms each, careful
+    state: aside, looks: 34, 40 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -176,7 +216,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -200,10 +240,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
     battery: 45, charging
 
 ===== 4.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: aside, looks: 34, 36 ms each, careful
+    state: aside, looks: 34, 40 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -216,7 +256,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -239,11 +279,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
           centeredIcon [540,3][540,83] hidden
     battery: 45, charging
 
-===== 4.5 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+===== 4.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 38, 33 ms each, careful
+    state: on, looks: 37, 37 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -256,7 +296,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -280,10 +320,10 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
     battery: 45, charging
 
 ===== 4.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 39, 32 ms each, careful
+    state: on, looks: 39, 35 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -296,7 +336,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]
@@ -319,11 +359,11 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
           centeredIcon [540,3][540,83] hidden
     battery: 45, charging
 
-===== 5.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
+===== 5.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 33019a9 pid=6156
   Client:
     Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 40, 31 ms each, careful
+    state: on, looks: 40, 34 ms each, careful
     icon: by name [982,3][1003,83] gaps 0 -1, all items asked
     panel open: false, bar seen: true
     screen: 1080x2280, bar 83, corner 0, density 2.75
@@ -336,47 +376,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
        status_bar_contents [55,0][1025,83]
         - [77,3][540,83]
          status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
-          notification_icon_area [171,3][540,83]
-           notification_icon_area_inner [171,3][540,83]
-            notificationIcons [171,3][540,83]
-             - [171,10][232,76] "Android System notification: Serial console enabled"
-        system_icon_area [540,3][1003,83]
-         system_icons [540,3][1003,83]
-          statusIcons [540,3][982,83]
-           wifi_combo [876,12][924,73] "Wifi signal full."
-            wifi_group [883,12][924,73]
-             wifi_combo [883,22][924,63]
-              wifi_signal [883,22][924,63]
-           mobile_combo [924,12][965,73] "Phone three bars."
-            mobile_group [924,12][965,73]
-             - [924,22][965,63]
-              mobile_signal [924,22][965,63]
-          battery [982,3][1003,83] "Battery charging, 45 percent."
-           - [982,25][1003,61]
-        centered_icon_area [540,3][540,83] hidden
-         center_icon_area_inner [540,3][540,83] hidden
-          centeredIcon [540,3][540,83] hidden
-    battery: 45, charging
-
-===== 5.8 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 9edc5f7 pid=5923
-  Client:
-    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.6.0 (601)
-    state: on, looks: 40, 31 ms each, careful
-    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
-    panel open: false, bar seen: true
-    screen: 1080x2280, bar 83, corner 0, density 2.75
-    look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 967,0, is 967,0, 75x92, showing
-    in the bar:
-    - [0,0][1080,83]
-     status_bar_container [0,0][1080,83]
-      status_bar [0,0][1080,83]
-       status_bar_contents [55,0][1025,83]
-        - [77,3][540,83]
-         status_bar_left_side [77,3][540,83]
-          clock [77,3][171,83] "3:59 PM"
+          clock [77,3][171,83] "4:12 PM"
           notification_icon_area [171,3][540,83]
            notification_icon_area_inner [171,3][540,83]
             notificationIcons [171,3][540,83]

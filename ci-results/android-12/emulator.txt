@@ -1,10 +1,3 @@
-INFO         |   androidboot.qemu.cpuvulkan.version=4202496
-INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
-INFO         |   androidboot.qemu.gltransport.name=pipe
-INFO         |   androidboot.qemu.hwcodec.avcdec=2
-INFO         |   androidboot.qemu.hwcodec.hevcdec=2
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
 INFO         |   androidboot.qemu.skin=1080x2280
 INFO         |   androidboot.qemu.virtiowifi=1
 INFO         |   androidboot.qemu.vsync=60
@@ -13,48 +6,55 @@ INFO         |   androidboot.vbmeta.digest=7d2f2089ebfa11b6d9898d8053a23a0cd276a
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6208
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7fcbbe601000 as it is in the protected range from 0x7fcabe600000 to 0x7fcbbe800000
+WARNING: cannnot unmap ptr 0x7feb4ec01000 as it is in the protected range from 0x7fea4ec00000 to 0x7feb4ee00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3577/jwks/be1dd8ce-4869-4fa0-b11c-894d6669815c/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3577/jwks/be1dd8ce-4869-4fa0-b11c-894d6669815c for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3365/jwks/239010af-6ba3-438e-947b-966a825b01b5/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3365/jwks/239010af-6ba3-438e-947b-966a825b01b5 for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3577.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3365.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2280, dpi: 440x440 
 INFO         | setDisplayActiveConfig: id:0, 1080x2280
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 33483 ms
+INFO         | Boot completed in 33522 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 232
+ERROR        | Failed to find ColorBuffer: 91
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 264
+ERROR        | Failed to find ColorBuffer: 100
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 268
+ERROR        | Failed to find ColorBuffer: 307
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 272
+ERROR        | Failed to find ColorBuffer: 525
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 276
+INFO         | Created VkInstance:0x55b4c91c9800 for application:'Chromium' engine:''.
+INFO         | Created VkDevice:0x55b51aeb6010 for application:'Chromium' instance:0x55b4c91c9800. ASTC emulation:on CPU decoding:off. Protected memory:off
+ERROR        | Failed to find ColorBuffer: 600
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 280
+INFO         | Destroyed VkDevice:0x55b51aeb6010
+INFO         | Destroyed VkInstance:0x55b4c91c9800 for application:'Chromium' engine:''.
+ERROR        | Failed to find ColorBuffer: 776
 ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 284
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 288
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 292
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 361
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 425
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 540
-ERROR        | Failed to bind to texture: invalid color buffer.
-ERROR        | Failed to find ColorBuffer: 580
+INFO         | Boot completed in 27312 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.internal.emulation.pixel_4 ' failed: ''
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device offline'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device offline'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user current --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay enable-exclusive --user 0 --category com.android.systemui.emulation.pixel_4 ' failed: 'adb: device 'emulator-5554' not found'
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell am broadcast -a com.android.emulator.multidisplay.START -n com.android.emulator.multidisplay/.MultiDisplayServiceReceiver --user 0 ' failed: 'adb: device 'emulator-5554' not found'
+ERROR        | Failed to find ColorBuffer: 898
 ERROR        | Failed to bind to texture: invalid color buffer.

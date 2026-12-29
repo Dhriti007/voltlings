@@ -1,26 +1,26 @@
+INFO         |   androidboot.vbmeta.size=6656
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f5f79201000 as it is in the protected range from 0x7f5e79200000 to 0x7f5f79400000
+WARNING: cannnot unmap ptr 0x7fd995a01000 as it is in the protected range from 0x7fd895a00000 to 0x7fd995c00000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
 INFO         | Using security allow list from: /usr/local/lib/android/sdk/emulator/lib/emulator_access.json
-INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3300/jwks/d7681cfa-fbbd-44e1-b136-10dc166e7dd9/active.jwk
-INFO         | Scanning /run/user/1001/avd/running/3300/jwks/d7681cfa-fbbd-44e1-b136-10dc166e7dd9 for jwk keys.
+INFO         | The active JSON Web Key Sets can be found here: /run/user/1001/avd/running/3386/jwks/025ad19f-5b08-4795-820b-f6e10b04d09b/active.jwk
+INFO         | Scanning /run/user/1001/avd/running/3386/jwks/025ad19f-5b08-4795-820b-f6e10b04d09b for jwk keys.
 INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
-INFO         | Advertising in: /run/user/1001/avd/running/pid_3300.ini
-INFO         | Successfully initialized netsim WiFi
+INFO         | Advertising in: /run/user/1001/avd/running/pid_3386.ini
 INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
 WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 32224 ms
+INFO         | Boot completed in 32597 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | bad color buffer handle 342
-ERROR        | bad color buffer handle 382
-INFO         | Created VkInstance:0x56223a92e000 for application:'Chromium' engine:''.
+ERROR        | bad color buffer handle 367
+INFO         | Created VkInstance:0x55ba4afe2000 for application:'Chromium' engine:''.
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
@@ -37,7 +37,7 @@ INFO         | Created VkInstance:0x56223a92e000 for application:'Chromium' engi
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Created VkDevice:0x56223e1bc010 for application:'Chromium' instance:0x56223a92e000. ASTC emulation:on CPU decoding:off. Protected memory:off
+INFO         | Created VkDevice:0x55ba770e8010 for application:'Chromium' instance:0x55ba4afe2000. ASTC emulation:on CPU decoding:off. Protected memory:off
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
@@ -54,7 +54,7 @@ INFO         | Created VkDevice:0x56223e1bc010 for application:'Chromium' instan
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000338000
 ../../third_party/SwiftShader/src/Vulkan/VkPhysicalDevice.cpp:649 WARNING: UNSUPPORTED: curExtension->sType: 1000437000
-INFO         | Destroyed VkDevice:0x56223e1bc010
-INFO         | Destroyed VkInstance:0x56223a92e000 for application:'Chromium' engine:''.
-INFO         | Boot completed in 22432 ms
+INFO         | Destroyed VkDevice:0x55ba770e8010
+INFO         | Destroyed VkInstance:0x55ba4afe2000 for application:'Chromium' engine:''.
+INFO         | Boot completed in 22356 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.

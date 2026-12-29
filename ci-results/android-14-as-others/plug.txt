@@ -1,11 +1,11 @@
 
-===== 3.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 2.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: aside, looks: 52, 23 ms each, careful
+    state: aside, looks: 37, 19 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, away
@@ -14,16 +14,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      status_bar_launch_animation_container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [846,1][967,128] hidden
           system_icons [846,1][967,128] hidden
            statusIcons [846,1][947,128] hidden
@@ -45,13 +45,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
          battery_percentage_view [921,32][1001,95]
     battery: 45, charging
 
-===== 3.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 3.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: aside, looks: 54, 22 ms each, careful
+    state: aside, looks: 39, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, away
@@ -60,16 +60,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      status_bar_launch_animation_container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [846,1][967,128] hidden
           system_icons [846,1][967,128] hidden
            statusIcons [846,1][947,128] hidden
@@ -91,32 +91,32 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
          battery_percentage_view [921,32][1001,95]
     battery: 45, charging
 
-===== 5.0 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 4.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 57, 21 ms each, careful
+    state: aside, looks: 40, 17 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
-    window: asked 971,0, is 971,0, 72x136, showing
+    window: asked 971,0, is 971,0, 72x136, away
     in the bar:
     - [0,0][1080,128]
      status_bar_launch_animation_container [0,0][1080,128]
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -132,13 +132,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 5.7 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 5.3 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 59, 21 ms each, careful
+    state: on, looks: 43, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -148,16 +148,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -173,13 +173,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 6.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 6.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 61, 20 ms each, careful
+    state: on, looks: 45, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -189,16 +189,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -214,13 +214,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 7.2 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 6.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 62, 20 ms each, careful
+    state: on, looks: 47, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -230,16 +230,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -255,13 +255,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 7.9 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 7.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 62, 20 ms each, careful
+    state: on, looks: 47, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -271,16 +271,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -296,13 +296,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 8.6 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 8.2 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 62, 20 ms each, careful
+    state: on, looks: 47, 18 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -312,16 +312,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -337,13 +337,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 9.4 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 8.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 63, 20 ms each, careful
+    state: on, looks: 48, 17 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -353,16 +353,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]
@@ -378,13 +378,13 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
             - [986,47][1006,81]
     battery: 45, charging
 
-===== 10.1 s
-SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
+===== 9.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService e657a24 pid=5951 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 14 (34), Voltlings 0.6.0 (601)
-    state: on, looks: 63, 20 ms each, careful
+    state: on, looks: 48, 17 ms each, careful
     icon: by name [986,1][1006,128] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 72x136, showing
@@ -394,16 +394,16 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 84465a1 pid=5892 user=0
      container [0,0][1080,128]
      status_bar_container [0,0][1080,128]
       status_bar [0,0][1080,128]
-       status_bar_contents [50,0][1027,128]
-        status_bar_start_side_container [50,1][469,128]
-         status_bar_start_side_content [50,1][194,128]
-          status_bar_start_side_except_heads_up [50,1][194,128]
-           clock [50,1][136,128] "4:05 PM"
-           notification_icon_area [136,1][194,128]
-            notificationIcons [136,1][194,128]
-             - [136,1][194,128] "Android System notification: "
-        cutout_space_view [469,1][587,128]
-        status_bar_end_side_container [587,1][1006,128]
+       status_bar_contents [0,0][1027,128]
+        status_bar_start_side_container [0,1][444,128]
+         status_bar_start_side_content [0,1][144,128]
+          status_bar_start_side_except_heads_up [0,1][144,128]
+           clock [0,1][86,128] "4:12 PM"
+           notification_icon_area [86,1][144,128]
+            notificationIcons [86,1][144,128]
+             - [86,1][144,128] "Android System notification: "
+        cutout_space_view [444,1][562,128]
+        status_bar_end_side_container [562,1][1006,128]
          status_bar_end_side_content [885,1][1006,128]
           system_icons [885,1][1006,128]
            statusIcons [885,1][986,128]

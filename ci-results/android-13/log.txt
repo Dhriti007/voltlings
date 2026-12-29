@@ -1,150 +1,150 @@
-12-29 15:58:57.535   957   957 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
-12-29 15:58:57.567   984   984 D CarrierSvcBindHelper: onPackageAdded: io.github.dhriti007.voltlings
-12-29 15:58:57.577   957   957 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
-12-29 15:58:57.587  5969  6850 I FontLog : Package io.github.dhriti007.voltlings has no metadata [CONTEXT service_id=132 ]
-12-29 15:58:57.590   488  1592 W BackupTransportManager: Package io.github.dhriti007.voltlings enabled setting: 0
-12-29 15:58:57.591  5969  6794 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.dhriti007.voltlings
-12-29 15:58:57.610   984   984 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
-12-29 15:58:57.639  6023  6872 I BlockstoreStorage: Clearing Blockstore Data for package io.github.dhriti007.voltlings [CONTEXT service_id=258 ]
-12-29 15:58:57.644  1572  1572 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=24, reason=io.github.dhriti007.voltlings is added]
-12-29 15:58:57.711   984   984 D CarrierSvcBindHelper: onPackageModified: io.github.dhriti007.voltlings
-12-29 15:58:57.713   984   984 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
-12-29 15:58:57.792   488   834 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:58:57.835   488  1061 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:58:57.909   488  2213 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 15:58:57.942   488   521 I ActivityManager: Start proc 6912:io.github.dhriti007.voltlings/u0a174 for next-top-activity {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 15:58:57.985  6912  6912 I ti007.voltlings: Using CollectorTypeCC GC.
-12-29 15:58:57.986  6912  6912 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
-12-29 15:58:57.986  6912  6912 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-29 15:58:58.067  6912  6912 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:58:58.067  6912  6912 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:58:58.069  6912  6912 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
-12-29 15:58:58.075  6912  6912 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'
-12-29 15:58:58.075  6912  6912 V GraphicsEnvironment: ANGLE GameManagerService for io.github.dhriti007.voltlings: false
-12-29 15:58:58.571  6912  6912 W ti007.voltlings: Entry not found
-12-29 15:58:58.691  6912  6941 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed_new"
-12-29 15:58:58.691  6912  6941 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed"
-12-29 15:58:58.973   488   521 I ActivityManager: Start proc 6953:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:0}
-12-29 15:58:59.537   488   756 D CoreBackPreview: Window{5fb046 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5beb9ed, mPriority=-1}
-12-29 15:58:59.780   488   507 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:58:59.788   488   507 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +1s870ms
-12-29 15:59:00.027  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 15:59:00.630   488  2572 W InputManager-JNI: Input channel object '913664c Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
-12-29 15:59:00.999  6912  6956 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 15:59:24.839   765   765 D AndroidRuntime: Shutting down VM
-12-29 15:59:24.839   765   765 E AndroidRuntime: FATAL EXCEPTION: main
-12-29 15:59:24.839   765   765 E AndroidRuntime: Process: com.android.systemui, PID: 765
-12-29 15:59:24.839   765   765 E AndroidRuntime: java.lang.IllegalArgumentException: Unknown authority com.google.android.flipendo.api
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.content.ContentResolver.call(ContentResolver.java:2447)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at com.google.android.systemui.power.PowerNotificationWarningsGoogleImpl$1.onReceive(PowerNotificationWarningsGoogleImpl.java:958)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at com.android.systemui.broadcast.ActionReceiver$onReceive$1$1$1.run(ActionReceiver.kt:21)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
-12-29 15:59:24.839   765   765 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
-12-29 15:59:27.551  6953  6953 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:59:27.551  6953  6953 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:59:29.729   488   510 W WindowManager: Force clearing orientation change: Window{ec231e3 u0 Voltlings battery hero}
-12-29 15:59:29.729   488   510 W WindowManager: Force clearing orientation change: Window{529f32d u0 Voltlings watcher}
-12-29 15:59:29.734   488   511 I WindowManager: Screen frozen for +2s116ms due to Window{ec231e3 u0 Voltlings battery hero}
-12-29 15:59:54.659   488  1968 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 15:59:54.700   488  2572 D CoreBackPreview: Window{5fb046 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
-12-29 15:59:54.731   488  2572 W InputManager-JNI: Input channel object '5fb046 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
-12-29 15:59:55.205   488   852 D CoreBackPreview: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5c5e599, mPriority=-1}
-12-29 15:59:55.281   488   852 I WindowManager: finishDrawing of relaunch: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 600ms
-12-29 15:59:55.283   488   507 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 15:59:55.400  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 15:59:55.729   488  1761 W InputManager-JNI: Input channel object '431325f Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
-12-29 15:59:55.799  6912  6956 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:00:13.393   488  2505 D CoreBackPreview: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3e8d6e1, mPriority=0}
-12-29 16:00:15.900   488  2082 D CoreBackPreview: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dafc990, mPriority=-1}
-12-29 16:00:18.425  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:18.818   488  2213 I WindowManager: finishDrawing of orientation change: Window{529f32d u0 Voltlings watcher} 601ms
-12-29 16:00:18.818   488  2213 I WindowManager: finishDrawing of orientation change: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 601ms
-12-29 16:00:18.818   488  2213 I WindowManager: finishDrawing of orientation change: Window{ec231e3 u0 Voltlings battery hero} 601ms
-12-29 16:00:18.838   488   511 I WindowManager: Screen frozen for +753ms due to Window{529f32d u0 Voltlings watcher}
-12-29 16:00:19.972  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:00:22.484  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:22.594   488  2213 I WindowManager: finishDrawing of orientation change: Window{529f32d u0 Voltlings watcher} 399ms
-12-29 16:00:22.594   488  2213 I WindowManager: finishDrawing of orientation change: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 399ms
-12-29 16:00:22.594   488  2213 I WindowManager: finishDrawing of orientation change: Window{ec231e3 u0 Voltlings battery hero} 398ms
-12-29 16:00:22.620   488   511 I WindowManager: Screen frozen for +495ms due to Window{529f32d u0 Voltlings watcher}
-12-29 16:00:23.480  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:00:26.414  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:26.557  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:26.649  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:27.118   488  2575 D CoreBackPreview: Window{99c2b61 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
-12-29 16:00:27.121   488  2036 W InputManager-JNI: Input channel object '99c2b61 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
-12-29 16:00:27.230   488  2036 D CoreBackPreview: Window{4418d87 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7d7784e, mPriority=-1}
-12-29 16:00:27.331   488  2036 I WindowManager: finishDrawing of relaunch: Window{4418d87 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 886ms
-12-29 16:00:27.336   488   511 I WindowManager: Screen frozen for +942ms due to Window{4418d87 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:00:27.417  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:00:27.697  6912  6954 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:00:28.953   488   870 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:00:32.144  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:32.245  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:32.299  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
-12-29 16:00:32.706   488  2626 D CoreBackPreview: Window{4418d87 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
-12-29 16:00:32.709   488   756 W InputManager-JNI: Input channel object '4418d87 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
-12-29 16:00:32.750   488   756 D CoreBackPreview: Window{5212adb u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6d46851, mPriority=-1}
-12-29 16:00:32.911   488   756 I WindowManager: finishDrawing of relaunch: Window{5212adb u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 733ms
-12-29 16:00:32.923   488   511 I WindowManager: Screen frozen for +812ms due to Window{ec231e3 u0 Voltlings battery hero}
-12-29 16:00:33.077  6912  6919 W ti007.voltlings: Cleared Reference was only reachable from finalizer (only reported once)
-12-29 16:00:33.091  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:00:33.400  6912  6954 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:00:53.055  8283  8283 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:00:53.057  8283  8283 I AndroidRuntime: Using default boot image
-12-29 16:00:53.057  8283  8283 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:00:53.184  8283  8283 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
-12-29 16:00:53.531  8283  8283 D AndroidRuntime: Shutting down VM
-12-29 16:01:06.412  8392  8392 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
-12-29 16:01:06.414  8392  8392 I AndroidRuntime: Using default boot image
-12-29 16:01:06.414  8392  8392 I AndroidRuntime: Leaving lock profiling enabled
-12-29 16:01:06.478  8392  8392 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
-12-29 16:01:06.631  8392  8392 D AndroidRuntime: Shutting down VM
-12-29 16:01:17.646   488   756 D CoreBackPreview: Window{5212adb u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
-12-29 16:01:17.683   488   870 W InputManager-JNI: Input channel object '5212adb io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
-12-29 16:01:17.705  6953  6953 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
-12-29 16:01:17.722   488   519 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 57466069)
-12-29 16:02:06.233  1014  1097 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:02:06.434   488   511 I WindowManager: Screen frozen for +1s776ms due to Window{529f32d u0 Voltlings watcher}
-12-29 16:02:10.963  1014  1097 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:02:11.086   488   511 I WindowManager: Screen frozen for +1s405ms due to Window{ec231e3 u0 Voltlings battery hero}
-12-29 16:02:15.361   488  2658 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:02:15.430   488  2625 D CoreBackPreview: Window{d0d55d2 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4020d59, mPriority=-1}
-12-29 16:02:15.462   488   521 I ActivityManager: Start proc 9512:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
-12-29 16:02:15.811   488   507 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 16:02:15.815   488   507 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +449ms
-12-29 16:02:15.965  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:02:16.237   488  1073 W InputManager-JNI: Input channel object 'da057e9 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
-12-29 16:02:16.725  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:02:16.743  6912  6956 W Voltlings: Not in the app: /app/icons/icon-192.png
-12-29 16:02:29.338   488  2625 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
-12-29 16:02:29.597   488   507 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 16:02:29.920  1481  1481 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
-12-29 16:02:31.166   488  2625 D CoreBackPreview: Window{d0d55d2 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@fef7dfb, mPriority=0}
-12-29 16:02:33.714   488  2625 D CoreBackPreview: Window{d0d55d2 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@315233a, mPriority=-1}
-12-29 16:03:00.937  6912  6923 I ti007.voltlings: Explicit concurrent copying GC freed 42156(1820KB) AllocSpace objects, 21(548KB) LOS objects, 49% free, 2593KB/5187KB, paused 78us,5us total 4.188ms
-12-29 16:03:00.987   488  1073 I ActivityManager: Process io.github.dhriti007.voltlings (pid 6912) has died: vis BFGS
-12-29 16:03:00.993   488  1073 W ActivityManager: Exception when unbinding service io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1
-12-29 16:03:00.994   488   504 I WindowManager: WIN DEATH: Window{ec231e3 u0 Voltlings battery hero}
-12-29 16:03:00.995   488   504 W InputManager-JNI: Input channel object 'ec231e3 Voltlings battery hero (client)' was disposed without first being removed with the input manager!
-12-29 16:03:00.996   488  2626 I WindowManager: WIN DEATH: Window{529f32d u0 Voltlings watcher}
-12-29 16:03:00.996   488  2626 W InputManager-JNI: Input channel object '529f32d Voltlings watcher (client)' was disposed without first being removed with the input manager!
-12-29 16:03:00.996   488   570 I WindowManager: WIN DEATH: Window{d0d55d2 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
-12-29 16:03:00.997   488   570 W InputManager-JNI: Input channel object 'd0d55d2 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
-12-29 16:03:00.998   488  1073 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
-12-29 16:03:01.002   488   519 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 127737860)
-12-29 16:03:02.004   488   521 I ActivityManager: Start proc 9757:io.github.dhriti007.voltlings/u0a174 for service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
-12-29 16:03:02.007  9757  9757 I ti007.voltlings: Using CollectorTypeCC GC.
-12-29 16:03:02.008  9757  9757 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
-12-29 16:03:02.008  9757  9757 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, kabylake, default
-12-29 16:03:02.031  9757  9757 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 16:03:02.031  9757  9757 W ziparchive: Unable to open '/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.dm': No such file or directory
-12-29 16:03:02.032  9757  9757 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ljxm26b3bndPj-JcCbEtHg==/io.github.dhriti007.voltlings-Pw4SecYhmXpJfcm0meoFBQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
-12-29 16:03:02.035  9757  9757 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'
-12-29 16:03:02.035  9757  9757 V GraphicsEnvironment: ANGLE GameManagerService for io.github.dhriti007.voltlings: false
+12-29 16:13:04.501  6773  6773 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:13:04.565  6790  6790 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:13:04.622  6807  6807 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:13:43.472   492   553 V BackupManagerService: [UserID:0] restoreAtInstall pkg=io.github.dhriti007.voltlings token=1 restoreSet=0
+12-29 16:13:43.491   492   782 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='io.github.dhriti007.voltlings'}
+12-29 16:13:43.496  1006  1006 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
+12-29 16:13:43.538  1034  1034 D CarrierSvcBindHelper: onPackageAdded: io.github.dhriti007.voltlings
+12-29 16:13:43.541  1034  1034 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
+12-29 16:13:43.549  1006  1006 D MediaPlayerList: Name of package changed: io.github.dhriti007.voltlings
+12-29 16:13:43.559  1034  1034 D CarrierSvcBindHelper: onPackageModified: io.github.dhriti007.voltlings
+12-29 16:13:43.598  1034  1034 D ImsResolver: maybeAddedImsService, packageName: io.github.dhriti007.voltlings
+12-29 16:13:43.598   492  1643 W BackupTransportManager: Package io.github.dhriti007.voltlings enabled setting: 0
+12-29 16:13:43.599   492   577 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:13:43.615  6162  7022 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) io.github.dhriti007.voltlings
+12-29 16:13:43.635  6162  7022 I FontLog : Package io.github.dhriti007.voltlings has no metadata [CONTEXT service_id=132 ]
+12-29 16:13:43.648   492  2524 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:13:43.657  6210  7019 I BlockstoreStorage: Clearing Blockstore Data for package io.github.dhriti007.voltlings [CONTEXT service_id=258 ]
+12-29 16:13:43.684   492  2524 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:13:43.781  7061  7061 I ti007.voltlings: Using CollectorTypeCC GC.
+12-29 16:13:43.782  7061  7061 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
+12-29 16:13:43.782  7061  7061 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 16:13:43.794   492   794 I ActivityManager: Start proc 7061:io.github.dhriti007.voltlings/u0a174 for next-top-activity {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:13:43.904  1623  1623 I AiAiEcho: EchoSearch: AppFetcherImpl is initialized with [19] apps [time=105, reason=io.github.dhriti007.voltlings is added]
+12-29 16:13:44.171  7061  7061 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:13:44.171  7061  7061 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:13:44.173  7061  7061 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
+12-29 16:13:44.181  7061  7061 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'
+12-29 16:13:44.182  7061  7061 V GraphicsEnvironment: ANGLE GameManagerService for io.github.dhriti007.voltlings: false
+12-29 16:13:44.277  7061  7061 W ti007.voltlings: Entry not found
+12-29 16:13:44.387  7061  7094 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed_new"
+12-29 16:13:44.387  7061  7094 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.dhriti007.voltlings/app_webview/variations_seed"
+12-29 16:13:44.533   492   529 I ActivityManager: Start proc 7101:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 16:13:44.623  7061  7107 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/io.github.dhriti007.voltlings/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-29 16:13:44.774   492   577 D CoreBackPreview: Window{b885988 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@dcb1293, mPriority=-1}
+12-29 16:13:45.030   492   517 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:13:45.031   492   517 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +1s333ms
+12-29 16:13:45.323  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:13:45.699   492  3101 W InputManager-JNI: Input channel object '7124663 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:13:46.187  7061  7103 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:14:11.394   805   805 D AndroidRuntime: Shutting down VM
+12-29 16:14:11.401   805   805 E AndroidRuntime: FATAL EXCEPTION: main
+12-29 16:14:11.401   805   805 E AndroidRuntime: Process: com.android.systemui, PID: 805
+12-29 16:14:11.401   805   805 E AndroidRuntime: java.lang.IllegalArgumentException: Unknown authority com.google.android.flipendo.api
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.content.ContentResolver.call(ContentResolver.java:2447)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at com.google.android.systemui.power.PowerNotificationWarningsGoogleImpl$1.onReceive(PowerNotificationWarningsGoogleImpl.java:958)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at com.android.systemui.broadcast.ActionReceiver$onReceive$1$1$1.run(ActionReceiver.kt:21)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-29 16:14:11.401   805   805 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-29 16:14:14.255  7101  7101 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:14:14.256  7101  7101 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:14:16.448   492   520 W WindowManager: Force clearing orientation change: Window{4ef004b u0 Voltlings battery hero}
+12-29 16:14:16.461   492   521 I WindowManager: Screen frozen for +2s142ms due to Window{4ef004b u0 Voltlings battery hero}
+12-29 16:14:41.105   492  2526 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:14:41.176   492   875 D CoreBackPreview: Window{b885988 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
+12-29 16:14:41.282   492   736 W InputManager-JNI: Input channel object 'b885988 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:14:41.454   492   736 D CoreBackPreview: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@490be, mPriority=-1}
+12-29 16:14:41.705   492  1994 I WindowManager: finishDrawing of relaunch: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 573ms
+12-29 16:14:41.710   492   517 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:14:41.993  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:14:42.086   492   736 W InputManager-JNI: Input channel object '4c73955 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:14:42.318  7061  7107 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:14:59.940   492  2111 D CoreBackPreview: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6b680c1, mPriority=0}
+12-29 16:15:02.374   492   736 D CoreBackPreview: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b36d2f0, mPriority=-1}
+12-29 16:15:04.443  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:04.633   492  2319 I WindowManager: finishDrawing of orientation change: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 247ms
+12-29 16:15:04.637   492  2319 I WindowManager: finishDrawing of orientation change: Window{4ef004b u0 Voltlings battery hero} 250ms
+12-29 16:15:04.655   492   521 I WindowManager: Screen frozen for +344ms due to Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:15:05.193  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:15:08.622  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:08.725   492  2526 I WindowManager: finishDrawing of orientation change: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 169ms
+12-29 16:15:08.732   492   521 I WindowManager: Screen frozen for +235ms due to Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:15:08.854   492  1470 I WindowManager: finishDrawing of orientation change: Window{4ef004b u0 Voltlings battery hero} 298ms
+12-29 16:15:09.065  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:15:13.107  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:13.135   492  1470 D CoreBackPreview: Window{827c47d u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
+12-29 16:15:13.141   492   736 W InputManager-JNI: Input channel object '827c47d io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:15:13.217  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:13.335  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:13.721   492  2319 D CoreBackPreview: Window{96762fb u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e601014, mPriority=-1}
+12-29 16:15:13.827   492  2319 I WindowManager: finishDrawing of relaunch: Window{96762fb u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 718ms
+12-29 16:15:13.832  7061  7103 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:15:13.846   492   521 I WindowManager: Screen frozen for +764ms due to Window{4ef004b u0 Voltlings battery hero}
+12-29 16:15:14.285  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:15:15.618   492  3098 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:15:18.783  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:18.842   492  2111 W InputManager-JNI: Input channel object '96762fb io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:15:18.843   492  2524 E WindowManager: setOnBackInvokedCallback(): No window state for package:io.github.dhriti007.voltlings
+12-29 16:15:18.940  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:19.039  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, true)
+12-29 16:15:19.473   492  1470 D CoreBackPreview: Window{ec7fb6e u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c6cfe97, mPriority=-1}
+12-29 16:15:19.547   492  1470 I WindowManager: finishDrawing of relaunch: Window{ec7fb6e u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity} 712ms
+12-29 16:15:19.587   492   521 I WindowManager: Screen frozen for +815ms due to Window{4ef004b u0 Voltlings battery hero}
+12-29 16:15:19.699  7061  7106 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:15:20.012  7061  7068 W ti007.voltlings: Cleared Reference was only reachable from finalizer (only reported once)
+12-29 16:15:20.013  7061  7068 I ti007.voltlings: Background young concurrent copying GC freed 55371(2257KB) AllocSpace objects, 10(200KB) LOS objects, 45% free, 2977KB/5472KB, paused 50us,13us total 219.822ms
+12-29 16:15:20.074  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:15:39.982  8453  8453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:15:39.985  8453  8453 I AndroidRuntime: Using default boot image
+12-29 16:15:39.985  8453  8453 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:15:40.052  8453  8453 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:15:40.513  8453  8453 D AndroidRuntime: Shutting down VM
+12-29 16:15:53.289  8573  8573 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-29 16:15:53.292  8573  8573 I AndroidRuntime: Using default boot image
+12-29 16:15:53.292  8573  8573 I AndroidRuntime: Leaving lock profiling enabled
+12-29 16:15:53.355  8573  8573 D AndroidRuntime: Calling main entry com.android.commands.locksettings.LockSettingsCmd
+12-29 16:15:53.508  8573  8573 D AndroidRuntime: Shutting down VM
+12-29 16:16:04.572   492   907 D CoreBackPreview: Window{ec7fb6e u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback null
+12-29 16:16:04.576   492   875 W InputManager-JNI: Input channel object 'ec7fb6e io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:16:04.604   492   527 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 199749411)
+12-29 16:16:45.221  9122  9122 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-29 16:16:54.375  1059  1110 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:16:54.561   492   521 I WindowManager: Screen frozen for +1s691ms due to Window{4ef004b u0 Voltlings battery hero}
+12-29 16:16:58.859  1059  1110 I Launcher.IconCache: Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:16:59.195   492   521 I WindowManager: Screen frozen for +1s310ms due to Window{4ef004b u0 Voltlings battery hero}
+12-29 16:17:03.557   492  1140 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:17:03.652   492  2319 D CoreBackPreview: Window{341c266 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f979ef2, mPriority=-1}
+12-29 16:17:03.752   492   529 I ActivityManager: Start proc 9738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {io.github.dhriti007.voltlings/org.chromium.content.app.SandboxedProcessService0:1}
+12-29 16:17:03.814   492   517 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:17:03.817   492   517 I ActivityTaskManager: Displayed io.github.dhriti007.voltlings/.MainActivity: +256ms
+12-29 16:17:04.086  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:17:04.575   492  2319 W InputManager-JNI: Input channel object '9177424 Splash Screen io.github.dhriti007.voltlings (client)' was disposed without first being removed with the input manager!
+12-29 16:17:04.817  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:17:04.976  7061  7106 W Voltlings: Not in the app: /app/icons/icon-192.png
+12-29 16:17:17.191   492   907 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.dhriti007.voltlings/.MainActivity} from uid 0
+12-29 16:17:17.461   492   517 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:17:18.259  1537  1537 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=io.github.dhriti007.voltlings fieldId=-1 fieldName=null extras=null}, false)
+12-29 16:17:18.909   492   907 D CoreBackPreview: Window{341c266 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b18bacb, mPriority=0}
+12-29 16:17:21.472   492  2111 D CoreBackPreview: Window{341c266 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@79cb54a, mPriority=-1}
+12-29 16:17:48.524  7061  7229 I ti007.voltlings: Explicit concurrent copying GC freed 41946(1813KB) AllocSpace objects, 18(488KB) LOS objects, 49% free, 2609KB/5219KB, paused 12us,4us total 3.812ms
+12-29 16:17:48.562   492  1227 I ActivityManager: Process io.github.dhriti007.voltlings (pid 7061) has died: vis BFGS
+12-29 16:17:48.565   492  1140 W InputManager-JNI: Input channel object '4ef004b Voltlings battery hero (client)' was disposed without first being removed with the input manager!
+12-29 16:17:48.566   492  1227 W ActivityManager: Scheduling restart of crashed service io.github.dhriti007.voltlings/.HeroService in 1000ms for connection
+12-29 16:17:48.566   492  2115 I WindowManager: WIN DEATH: Window{341c266 u0 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity}
+12-29 16:17:48.566   492  2115 W InputManager-JNI: Input channel object '341c266 io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity (client)' was disposed without first being removed with the input manager!
+12-29 16:17:48.569   492   527 W UsageStatsService: Unexpected activity event reported! (io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.MainActivity event : 23 instanceId : 235169243)
+12-29 16:17:49.573   492   529 I ActivityManager: Start proc 9964:io.github.dhriti007.voltlings/u0a174 for service {io.github.dhriti007.voltlings/io.github.dhriti007.voltlings.HeroService}
+12-29 16:17:49.576  9964  9964 I ti007.voltlings: Using CollectorTypeCC GC.
+12-29 16:17:49.576  9964  9964 W ti007.voltlings: Unexpected CPU variant for x86: x86_64.
+12-29 16:17:49.576  9964  9964 W ti007.voltlings: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 16:17:49.598  9964  9964 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:17:49.598  9964  9964 W ziparchive: Unable to open '/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.dm': No such file or directory
+12-29 16:17:49.599  9964  9964 D nativeloader: Configuring classloader-namespace for other apk /data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~EaGC5teUBIlSSFfa2E6qLQ==/io.github.dhriti007.voltlings-0QmuF1WGodCig8gADV-rLQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.dhriti007.voltlings
+12-29 16:17:49.601  9964  9964 V GraphicsEnvironment: ANGLE Developer option for 'io.github.dhriti007.voltlings' set to: 'default'
+12-29 16:17:49.601  9964  9964 V GraphicsEnvironment: ANGLE GameManagerService for io.github.dhriti007.voltlings: false

@@ -1,11 +1,11 @@
 
 ===== 0
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 244, 112 ms each
+    state: aside, looks: 230, 115 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 962,0, is 962,0, 81x136, away
@@ -13,78 +13,77 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 1
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 255, 111 ms each
+    state: aside, looks: 239, 114 ms each
     icon: not in view
-    panel open: false, bar seen: true, told that it is hidden, camera in use
+    panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 962,0, is 962,0, 81x136, away
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,1][127,128] hidden "4:01 PM"
+      clock [50,1][127,128] hidden "4:16 PM"
       - [127,1][185,128] hidden "Android System notification: "
-      - [764,35][827,93] hidden "Location requests active"
-      mobile_combo [827,35][931,93] hidden "Phone signal full."
-       mobile_type [827,43][892,85] hidden "3G"
+      - [783,35][846,93] hidden "Location requests active"
+      wifi_combo [846,35][892,93] hidden "Wifi signal full."
+      mobile_combo [892,35][931,93] hidden "Phone signal full."
       battery [947,1][967,128] hidden "Battery 64 percent."
      privacy_chip [880,32][1027,95] "Applications are using your camera."
     battery: 64
 
 ===== 2
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 257, 111 ms each
+    state: aside, looks: 246, 112 ms each
     icon: not in view
-    panel open: false, bar seen: true, told that it is hidden, camera in use
+    panel open: false, bar seen: true, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 962,0, is 962,0, 81x136, away
     in the bar:
     - [0,0][1080,128]
      status_bar [0,0][1080,128]
-      clock [50,1][127,128] hidden "4:01 PM"
+      clock [50,1][127,128] hidden "4:16 PM"
       - [127,1][185,128] hidden "Android System notification: "
-      - [764,35][827,93] hidden "Location requests active"
-      mobile_combo [827,35][931,93] hidden "Phone signal full."
-       mobile_type [827,43][892,85] hidden "3G"
+      - [783,35][846,93] hidden "Location requests active"
+      wifi_combo [846,35][892,93] hidden "Wifi signal full."
+      mobile_combo [892,35][931,93] hidden "Phone signal full."
       battery [947,1][967,128] hidden "Battery 64 percent."
      privacy_chip [880,32][1027,95] "Applications are using your camera."
     battery: 64
 
 ===== 3
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 259, 110 ms each
+    state: aside, looks: 251, 113 ms each
     icon: not in view
-    panel open: false, bar seen: true, told that it is hidden, camera in use
+    panel open: false, bar seen: true, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
-    window: asked 962,0, is 962,0, 81x136, away
+    window: asked 971,0, is 962,0, 81x136, away
     in the bar:
-    - [0,0][1080,128]
-     status_bar [0,0][1080,128]
-      clock [50,1][127,128] hidden "4:01 PM"
-      - [127,1][185,128] hidden "Android System notification: "
-      - [764,35][827,93] hidden "Location requests active"
-      mobile_combo [827,35][931,93] hidden "Phone signal full."
-       mobile_type [827,43][892,85] hidden "3G"
-      battery [947,1][967,128] hidden "Battery 64 percent."
-     privacy_chip [880,32][1027,95] "Applications are using your camera."
+    - [0,-44][1080,83]
+     status_bar [0,-44][1080,83]
+      clock [50,-43][127,83] hidden "4:16 PM"
+      - [127,-43][185,83] hidden "Android System notification: "
+      - [822,-9][885,48] hidden "Location requests active"
+      wifi_combo [885,-9][931,48] hidden "Wifi signal full."
+      mobile_combo [931,-9][970,48] hidden "Phone signal full."
+      battery [986,-43][1006,83] "Battery 64 percent."
     battery: 64
 
 ===== 4
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 264, 112 ms each
+    state: aside, looks: 257, 111 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -92,12 +91,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 5
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 268, 111 ms each
+    state: aside, looks: 258, 111 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -105,12 +104,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 6
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 268, 111 ms each
+    state: aside, looks: 259, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -118,12 +117,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 7
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 270, 110 ms each
+    state: aside, looks: 260, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -131,12 +130,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 8
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 270, 110 ms each
+    state: aside, looks: 260, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -144,12 +143,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 9
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 270, 110 ms each
+    state: aside, looks: 260, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -157,12 +156,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 10
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 270, 110 ms each
+    state: aside, looks: 260, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away
@@ -170,12 +169,12 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
     battery: 64
 
 ===== 11
-SERVICE io.github.dhriti007.voltlings/.HeroService 3b54a4d pid=6912 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService ba0a pid=7061 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 13 (33), Voltlings 0.6.0 (601)
-    state: aside, looks: 270, 110 ms each
+    state: aside, looks: 260, 110 ms each
     icon: not in view
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 971,0, is 971,0, 51x136, away

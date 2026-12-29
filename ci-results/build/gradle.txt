@@ -19,25 +19,25 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:extractProguardFiles
 > Task :app:checkReleaseDuplicateClasses
-> Task :app:mergeReleaseJniLibFolders
-> Task :app:checkReleaseAarMetadata
-> Task :app:mergeReleaseNativeLibs NO-SOURCE
 > Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:releaseWebFiles
+> Task :app:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:generateReleaseResValues
 > Task :app:stripReleaseDebugSymbols NO-SOURCE
 > Task :app:extractReleaseNativeSymbolTables NO-SOURCE
-> Task :app:releaseWebFiles
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
-> Task :app:generateReleaseResValues
-> Task :app:processReleaseNavigationResources
-> Task :app:desugarReleaseFileDependencies
-> Task :app:mapReleaseSourceSetPaths
 > Task :app:createReleaseCompatibleScreenManifests
+> Task :app:processReleaseNavigationResources
 > Task :app:extractDeepLinksRelease
 > Task :app:generateReleaseResources
-> Task :app:mergeReleaseStartupProfile
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:processReleaseMainManifest
 > Task :app:packageReleaseResources
 > Task :app:compileReleaseNavigationResources
-> Task :app:processReleaseMainManifest
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
 > Task :app:mergeExtDexRelease
 > Task :app:mergeReleaseArtProfile
 > Task :app:mergeReleaseShaders
@@ -47,11 +47,11 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:processReleaseManifest
-> Task :app:processReleaseManifestForPackage
-> Task :app:writeReleaseAppMetadata
-> Task :app:writeReleaseSigningConfigVersions
 > Task :app:processReleaseJavaRes NO-SOURCE
 > Task :app:mergeReleaseResources
+> Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseManifestForPackage
+> Task :app:writeReleaseSigningConfigVersions
 > Task :app:mergeReleaseJavaResource
 > Task :app:parseReleaseLocalResources
 > Task :app:processReleaseResources
@@ -61,13 +61,13 @@ Calculating task graph as no cached configuration is available for tasks: assemb
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
-> Task :app:generateReleaseLintReportModel
 > Task :app:generateReleaseLintVitalReportModel
+> Task :app:generateReleaseLintReportModel
 > Task :app:bundleReleaseClassesToCompileJar
-> Task :app:dexBuilderRelease
 > Task :app:generateReleaseUnitTestLintModel
-> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:dexBuilderRelease
 > Task :app:mergeDexRelease
+> Task :app:mergeReleaseGlobalSynthetics
 > Task :app:compileReleaseArtProfile
 > Task :app:lintAnalyzeReleaseUnitTest
 > Task :app:lintVitalAnalyzeRelease
@@ -93,29 +93,11 @@ distributionUrl=https\://services.gradle.org/distributions/gradle-8.14.3-bin.zip
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-/home/runner/work/voltlings/voltlings/android/app/src/main/java/io/github/dhriti007/voltlings/HeroService.java:63: Warning: Do not place Android context classes in static fields (static reference to HeroService which has field barWatcher pointing to View); this is a memory leak [StaticFieldLeak]
-    private static volatile HeroService live;
-            ~~~~~~
-
-   Explanation for issues of type "StaticFieldLeak":
-   A static field will leak contexts.
-
-   Non-static inner classes have an implicit reference to their outer class.
-   If that outer class is for example a Fragment or Activity, then this
-   reference means that the long-running handler/loader/task will hold a
-   reference to the activity which prevents it from getting garbage
-   collected.
-
-   Similarly, direct field references to activities and fragments from these
-   longer running instances can cause leaks.
-
-   ViewModel classes should never point to Views or non-application Contexts.
-
-0 errors, 2 warnings
+0 errors, 1 warning
 
 
 [Incubating] Problems report is available at: file:///home/runner/work/voltlings/voltlings/android/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 53s
+BUILD SUCCESSFUL in 54s
 48 actionable tasks: 48 executed
 Configuration cache entry stored.

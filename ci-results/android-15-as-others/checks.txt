@@ -11,12 +11,12 @@ PASS  the button opens the Accessibility settings
 as on another maker's phone: all-items careful
 
 
-SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 19, 27 ms each, careful
+    state: on, looks: 8, 74 ms each, careful
     icon: by name [985,47][1005,81] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for sidekick, size 100, nudged 0.0 0.0
     window: asked 970,0, is 970,0, 72x136, showing
@@ -29,7 +29,7 @@ SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
         status_bar_start_side_container [0,1][449,128]
          status_bar_start_side_content [0,1][162,128]
           status_bar_start_side_except_heads_up [0,1][162,128]
-           clock [0,43][104,86] "3:58 PM"
+           clock [0,43][104,86] "4:12 PM"
            notification_icon_area [104,1][162,128]
             notificationIcons [104,1][162,128]
              - [104,1][162,128] "Android System notification: "
@@ -74,12 +74,12 @@ PASS  it says when a battery has no room
 PASS  the page follows the choice
 PASS  fine-tuning moves the hero
 
-in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: aside, looks: 110, 42 ms each, careful
+    state: aside, looks: 96, 113 ms each, careful
     icon: not in view, all items asked
-    panel open: false, bar seen: false, told that it is hidden
+    panel open: false, bar seen: false, Android says the bar is hidden
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 970,0, is 970,0, 72x136, away
@@ -90,12 +90,12 @@ PASS  full screen: the hero steps aside
 PASS  back: it returns
 PASS  back closed only the full screen
 
-on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 122, 43 ms each, careful
+    state: on, looks: 111, 108 ms each, careful
     icon: by name [2305,15][2325,49] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 2400x1080, bar 63, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 2290,0, is 2290,0, 72x71, showing
@@ -109,7 +109,7 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251
         status_bar_start_side_container [128,1][1232,63]
          status_bar_start_side_content [128,1][290,63]
           status_bar_start_side_except_heads_up [128,1][290,63]
-           clock [128,10][232,53] "4:00 PM"
+           clock [128,10][232,53] "4:13 PM"
            notification_icon_area [232,1][290,63]
             notificationIcons [232,1][290,63]
              - [232,1][290,63] "Android System notification: "
@@ -122,7 +122,7 @@ on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251
               wifi_combo [2211,12][2250,51]
                wifi_signal [2211,12][2250,51] "Wifi signal full."
             - [2204,32][2204,32] hidden
-            mobile_combo [2250,3][2289,61] "Phone signal full."
+            mobile_combo [2250,3][2289,61] "Phone three bars."
              mobile_group [2250,3][2289,61]
               - [2250,12][2289,51]
                mobile_signal [2250,12][2289,51]
@@ -139,12 +139,12 @@ PASS  closed again: it returns
 PASS  screen off: the hero is away
 PASS  screen on again: it is on the icon
 
-lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 205, 63 ms each, careful
+    state: on, looks: 200, 106 ms each, careful
     icon: by name [927,47][947,81] gaps 0 22, all items asked
-    panel open: false, bar seen: false, told that it is hidden
+    panel open: false, bar seen: false
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 912,0, is 912,0, 69x136, showing
@@ -199,12 +199,12 @@ lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251
 PASS  lock screen: on the icon
 PASS  unlocked: it is on the icon
 
-with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: on, looks: 220, 76 ms each, careful
+    state: on, looks: 216, 121 ms each, careful
     icon: by name [905,42][1005,85] gaps 0 -1, all items asked
-    panel open: false, bar seen: true, told that it is hidden
+    panel open: false, bar seen: true
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: sidekick for halo, size 100, nudged 0.0 0.0
     window: asked 890,0, is 890,0, 139x136, showing
@@ -218,7 +218,7 @@ with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroSe
         status_bar_start_side_container [50,1][474,128]
          status_bar_start_side_content [50,1][212,128]
           status_bar_start_side_except_heads_up [50,1][212,128]
-           clock [50,43][154,86] "4:00 PM"
+           clock [50,43][154,86] "4:14 PM"
            notification_icon_area [154,1][212,128]
             notificationIcons [154,1][212,128]
              - [154,1][212,128] "Android System notification: "
@@ -245,12 +245,12 @@ PASS  percentage on: the hero covers icon and number
 PASS  percentage off: it follows back
 PASS  the green sign is never covered
 
-in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 99c6c3d pid=4251 user=0
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 3895026 pid=4277 user=0
   Client:
     Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.6.0 (601)
-    state: aside, looks: 308, 57 ms each, careful
+    state: aside, looks: 299, 90 ms each, careful
     icon: not in view, all items asked
-    panel open: false, bar seen: false, told that it is hidden, camera in use
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
     screen: 1080x2400, bar 128, corner 28, density 2.625
     look: halo for halo, size 100, nudged 0.0 0.0
     window: asked 970,0, is 970,0, 72x136, away
@@ -269,11 +269,11 @@ PASS  but not in full screen
 PASS  the icon is back: the hero is on it again
 PASS  nothing went wrong on the way
 PASS  at rest it does nothing
-        looks: 453, 67 ms each, careful; memory TOTAL    53522    26424     5308        0   219404    36070    24656     6580
+        looks: 445, 94 ms each, careful; memory TOTAL    53184    25996     5476        0   218932    35774    24465     6664
 PASS  ended by the system: it comes back by itself
 PASS  no crashes
 PASS  after a restart of the phone: on the icon, without opening the app
 PASS  and it still asks for all items
-        memory without the app's page: TOTAL    14682    10664       36        0   135496    26322    17605     4083
+        memory without the app's page: TOTAL    14303    10452       44        0   134392    26017    17320     3769
 
 all passed
