@@ -84,7 +84,13 @@ public final class HeroService extends AccessibilityService {
     private View barWatcher;
     /** What it was told last. */
     private boolean barShown = true;
-    private final Runnable nudge = this::nudgeWatcher;
+    private final Runnable blink = this::blinkWatcher, unblink = () -> {
+        if (barWatcher != null) barWatcher.setVisibility(View.VISIBLE);
+    };
+    /** Android 11 and 12 only: while the hero is away for no reason that shows, ask again now and then. */
+    private final Runnable askAgain = () -> {
+        if (this.state.equals("aside")) blinkWatcher();
+    };
 
     // The last things that were seen, also for the details in dump().
     private Finder.Found found, lastFound;
@@ -344,7 +350,8 @@ public final class HeroService extends AccessibilityService {
     // Android 12 does not always tell an accessibility service that the status bar has hidden or come
     // back, when no window opened or closed for it: the hero would stay away after a full-screen
     // video, or stay on top of one. Every window is told about the bars, though, so the service keeps
-    // a window of its own for that: one pixel, see-through, in the corner.
+    // a window of its own for that: one pixel, see-through, in the corner. And when a window comes
+    // or goes, Android lists the windows afresh, so this one is made to blink.
 
     @SuppressWarnings("deprecation") // the old way to be told is the only one before Android 11
     private void watchTheBar() {
@@ -371,24 +378,22 @@ public final class HeroService extends AccessibilityService {
     private void barChanged(boolean shown) {
         if (shown == barShown || live != this) return;
         barShown = shown;
-        // The bar slides in or out for a moment, so once now and once when that is over.
-        nudgeWatcher();
-        main.removeCallbacks(nudge);
-        main.postDelayed(nudge, 500);
         lookSoon();
+        // The bar slides in or out for a moment, so more than once: until that is surely over.
+        main.removeCallbacks(blink);
+        for (int ms : new int[] {0, 600, 1500, 3000}) main.postDelayed(blink, ms);
     }
 
-    /** Moves the watcher by a pixel. A window that moves makes Android list the windows afresh. */
-    private void nudgeWatcher() {
-        if (barWatcher == null) return;
-        WindowManager.LayoutParams p = (WindowManager.LayoutParams) barWatcher.getLayoutParams();
-        p.x = p.x == 0 ? 1 : 0;
-        try {
-            windows.updateViewLayout(barWatcher, p);
-        } catch (RuntimeException e) {
-            Log.w(TAG, "The watcher could not be moved", e);
-        }
-        main.postDelayed(lateLook, 250);
+    /**
+     * Takes the watcher away for a moment. That makes Android list the windows afresh, and the
+     * watcher is told anew what the bars are doing when it returns.
+     */
+    private void blinkWatcher() {
+        if (barWatcher == null || live != this) return;
+        barWatcher.setVisibility(View.INVISIBLE);
+        main.removeCallbacks(unblink);
+        main.postDelayed(unblink, 60);
+        main.postDelayed(lateLook, 350);
     }
 
     // Android shows a green sign in this corner when an app starts to use the camera or the
@@ -483,6 +488,13 @@ public final class HeroService extends AccessibilityService {
         looks++;
         lookTime += SystemClock.uptimeMillis() - lookedAt;
         if (!was.equals(state)) tell();
+        // Away, with the screen on, nothing playing and no panel open? On Android 11 and 12 that can be
+        // old news (see watchTheBar), and no message will come to say so.
+        main.removeCallbacks(askAgain);
+        if (Build.VERSION.SDK_INT >= 30 && Build.VERSION.SDK_INT <= 32 && state.equals("aside") && !panelOpen && lookedAt >= asideUntil) {
+            Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
+            if (display != null && display.getState() == Display.STATE_ON) main.postDelayed(askAgain, 3000);
+        }
     }
 
     private void lookNow(boolean thorough) {

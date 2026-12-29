@@ -41,8 +41,11 @@ const log = (line) => {
 const check = (name, ok, got = '') => {
   if (!ok) failures++;
   log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '\n        got: ' + (typeof got === 'string' ? got : JSON.stringify(got)).replace(/\n/g, '\n        ')}`);
-  // what the screen looked like when it went wrong
-  if (!ok) try { shot(`failed-${failures}`); } catch { /* the phone may be the thing that is wrong */ }
+  // what the screen looked like when it went wrong, and what Android says about its bars and windows
+  if (!ok) {
+    try { shot(`failed-${failures}`); } catch { /* the phone may be the thing that is wrong */ }
+    keep(`failed-${failures}.txt`, sh('dumpsys window | grep -i -E "InsetsSource|ITYPE_STATUS_BAR|statusBars|ControlTarget|Transient|mCurrentFocus|mFocusedApp|requestedVisib|Voltlings|StatusBar" | head -120'));
+  }
 };
 writeFileSync(join(out, 'checks.txt'), '');
 
