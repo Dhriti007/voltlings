@@ -303,9 +303,9 @@ if "%MAKER%"=="xiaomi" (
   echo.
 )
 if "%MAKER%"=="realme" (
-  echo   Important on realme: the phone closes apps to save battery.
-  echo   Open the tip "Does it switch off by itself?" in the app and do what it says:
-  echo   Allow background activity, on.
+  echo   Important on realme, OPPO and OnePlus: the phone closes apps to save
+  echo   battery. Open the tip "Does it switch off by itself?" in the app and do
+  echo   what it says: Allow background activity, on.
   echo.
 )
 goto tidy_%MAKER%
