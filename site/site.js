@@ -118,8 +118,12 @@ function draw(pop = false) {
   $('tbIcon').innerHTML = toSVG(iconScene(settings, battery()));
   Object.assign($('tbBadge'), { textContent: words.badge.text });
   Object.assign($('tbBadge').style, { background: words.badge.color, color: words.badge.textColor });
-  $('float').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
-  $('winFloat').innerHTML = toSVG(buildScene({ ...settings, style: 'sidekick' }, battery()));
+  // (the floating batteries are as big as their shape is, like the real ones)
+  const floating = buildScene(settings, battery());
+  for (const [id, zoom] of [['float', 0.69], ['winFloat', 0.95]]) {
+    $(id).innerHTML = toSVG(floating);
+    $(id).style.width = `${Math.round(floating.w * zoom)}px`;
+  }
   $('winTray').innerHTML = toSVG(iconScene(settings, battery(), { bar: true }));
   $('winPct').textContent = `${words.pct}%`;
   $('phName').textContent = hero.name;

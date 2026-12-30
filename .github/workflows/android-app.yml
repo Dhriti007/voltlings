@@ -12,6 +12,7 @@ on:
       - 'android/**'
       - 'app/**'
       - 'extension/lib/**'
+      - 'tests/**'
       - '.github/workflows/android-app.yml'
   workflow_dispatch:
 
@@ -33,6 +34,12 @@ jobs:
       - name: Which virtual phones to try
         id: phones
         run: echo "list=$(jq -c . android/tests/phones.json)" >> "$GITHUB_OUTPUT"
+
+      # The page inside the app is drawn by this code. The checks need a moment, the phones much longer.
+      - name: Check the drawing code
+        run: |
+          node tests/pictures.mjs
+          node tests/shapes.mjs
 
       - name: The artwork is up to date
         run: |

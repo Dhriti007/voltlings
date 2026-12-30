@@ -1,9 +1,11 @@
 package io.github.dhriti007.voltlings;
 
 /**
- * Works out how the hero fits over the phone's own battery icon: which look has room, how far
- * it may reach to each side, and where its window goes. Everything here is in dp, measured
- * from the top left corner of the screen. Plain Java, so it can be tested without a phone.
+ * Works out how the hero fits over the phone's own battery icon: how far it may reach to each
+ * side, and where its window goes. The look is always the one that was chosen: each look is
+ * drawn smaller, lower or longer where the icon leaves little room (see Looks). Everything here
+ * is in dp, measured from the top left corner of the screen. Plain Java, so it can be tested
+ * without a phone.
  */
 final class Fit {
     static final String SIDEKICK = "sidekick", PEEK = "peek", HALO = "halo", HEALTH = "health";
@@ -43,6 +45,16 @@ final class Fit {
         return y + h / 2;
     }
 
+    /** All the room from side to side: the icon and what is free beside it. */
+    float room() {
+        return left + w + right;
+    }
+
+    /** Does a round ring go around the whole icon? If not, the ring is drawn long, like the icon. */
+    boolean ringFits() {
+        return w <= Math.min(bar - 3.5f, 30) - 1.6f;
+    }
+
     /** The battery the hero looks over: its height and its top edge. */
     float peekHeight() {
         return Math.max(h + 0.6f, 14.4f);
@@ -66,7 +78,8 @@ final class Fit {
             f.h = h;
         }
 
-        f.boxy = w > 31 || w < 12;
+        // Only a box that is clearly longer than it is high can be a lying pill.
+        f.boxy = w > 31 || w < 1.5f * f.h;
 
         // ---- room to the sides ----
         f.left = s.gapLeft < 0 ? 3 : clamp(s.gapLeft - 0.8f, 1.4f, 5);
@@ -81,19 +94,9 @@ final class Fit {
         float free = s.screenWidth - (x + w) - inset + 1.2f;
         if (s.gapRight >= 0) free = Math.min(free, s.gapRight - 0.8f);
         f.right = clamp(free, 0.8f, w < 14 ? 9 : 4);
-        float width = f.left + w + f.right;
 
-        // ---- which look has room ----
-        boolean ringFits = w <= Math.min(f.bar - 3.5f, 30) - 1.6f;
-        f.look = style;
-        if (PEEK.equals(style)) {
-            if (width < 24 || f.peekTop() < 8.6f) f.look = HALO; // no room for the head
-        } else if (HEALTH.equals(style)) {
-            if (width < 20) f.look = HALO;
-        } else if (!HALO.equals(style)) {
-            f.look = width < 26 ? HALO : SIDEKICK;
-        }
-        if (HALO.equals(f.look) && !ringFits) f.look = width < 26 ? HEALTH : SIDEKICK;
+        // ---- the look: the one that was chosen, whatever the room ----
+        f.look = PEEK.equals(style) || HALO.equals(style) || HEALTH.equals(style) ? style : SIDEKICK;
 
         // ---- the person's own touch ----
         f.scale = clamp(size, 80, 160) / 100f;

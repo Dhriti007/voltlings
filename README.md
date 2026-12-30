@@ -8,11 +8,12 @@ Voltlings shows your battery with a small hero: in the browser toolbar, on the W
 
 ![The Voltlings popup: a hero with a battery on the left, and the hero picker and options on the right](site/img/popup-everyday.png)
 
-- **Toolbar icon:** the hero's face, redrawn whenever the battery changes, with the percentage as a badge.
+- **Toolbar icon:** the hero's face in the battery shape you picked, redrawn whenever the battery changes, with the percentage as a badge.
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
-- **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, with a level bar and the percentage, plus a floating battery on the desktop.
+- **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, in the battery shape you pick and with the percentage, plus a floating battery on the desktop.
 - **Android app:** the hero sits on the phone's own battery icon, at the top of the screen, in every app.
+- **Four battery shapes:** Sidekick, Peekaboo, Halo and Health bar. The one you pick shows everywhere, on the small icons too. See [Battery shapes](#battery-shapes).
 - **Phone web app:** the same heroes on Android phones and iPhones. Add it to the home screen and it works without a connection. It has a full-screen view for a phone on its charger.
 - **Your own pictures (new):** add any picture from your device and it becomes a hero, in the extension, the phone app, the Android app and the Windows app. See [Use your own picture](#use-your-own-picture).
 - **Private:** it collects nothing and sends nothing anywhere. Pictures you add stay on your device. See [privacy.html](privacy.html).
@@ -196,6 +197,21 @@ Where they are kept:
 
 Below 21% the fill always turns red, whatever colour is picked. Use **Try a charge level** in the popup to see every mood without draining your battery.
 
+## Battery shapes
+
+| Shape | The big picture | On a small icon |
+| --- | --- | --- |
+| Sidekick | The hero stands beside a wide battery. | The face with a level bar. |
+| Peekaboo | The hero looks over the top of the battery, paws on its edge. | The face over a small battery. |
+| Halo | A ring around the hero that empties clockwise. | The face in the ring. |
+| Health bar | Five blocks under the hero, like in a game. | The face with five blocks. |
+
+The shape you pick shows everywhere: in the popup and the floating battery, on the toolbar icon, on the Windows taskbar and on the phone's battery icon.
+
+- **Toolbar icon.** With **Number on the toolbar icon** switched on, the browser writes the number over the lower half of the icon. The blocks of the Health bar then sit above the hero's head, and Sidekick leaves its level bar out.
+- **Windows app.** Right-click the hero, then **Battery shape**. The taskbar battery, the floating battery and the card all take the shape.
+- **Android app.** Phones leave very different room around their battery icon, so each shape is fitted to it. Around a wide icon the ring of Halo is long instead of round. Beside a narrow icon the blocks of the Health bar are thinner, and Sidekick puts its battery small in front of the hero's portrait. In a low status bar Peekaboo's hero sinks deeper behind the battery.
+
 ## What is in this repository
 
 ```
@@ -212,7 +228,7 @@ extension/            the extension itself (this folder is what gets installed)
   lib/pictures.js       any picture as a hero: cutting out, sticker edge, colours, moods
   lib/picture-store.js  keeps people's pictures on their device and gets them ready for drawing
   lib/picture-ui.js     the "My pictures" tiles and the small window for changing a picture
-  lib/scenes.js         battery styles, colours, toolbar icon, status wording
+  lib/scenes.js         battery shapes (big and as small icons), colours, status wording
   lib/digits.js         outlines of 0-9 and % (generated from the Titan One font)
   popup/                the popup window
   content/widget.js     the floating battery on web pages
@@ -232,7 +248,7 @@ windows/              the Windows taskbar app (C#, one small exe)
   Program.cs            the whole app
   assets/               hero pictures, made from the extension's drawing code
   tools/make-assets.mjs remakes those pictures after you change or add heroes
-tests/                checks of the drawing code that run in Node (node tests/pictures.mjs)
+tests/                checks of the drawing code that run in Node (node tests/pictures.mjs, node tests/shapes.mjs)
 index.html, site/     the project website, with a live demo that uses the extension's code
 site/img/phone-qr.svg QR code that opens the phone app
 privacy.html          the privacy policy
@@ -255,7 +271,7 @@ To preview the website and the phone app, serve this folder with any static web 
 
 The phone app keeps a copy of its files for offline use. When you add a file to `extension/lib/`, add it to the `CORE` list in `app/sw.js` as well.
 
-To check the code that turns a picture into a hero, run `node tests/pictures.mjs`. It needs nothing but Node.
+To check the code that turns a picture into a hero, run `node tests/pictures.mjs`. To check that every battery shape has its own small icon, run `node tests/shapes.mjs`. Both need nothing but Node.
 
 ### Add your own hero
 

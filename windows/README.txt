@@ -12,9 +12,12 @@ Double-click the new Voltlings.exe. It takes over from the copy that is
 running. You can delete the old file afterwards.
 
 WHAT YOU GET
-- Your hero on the battery icon in the taskbar: its face, a level bar and the
-  percentage, right where Windows shows the battery. Clicks go through to
-  Windows, so the battery icon works as before.
+- Your hero on the battery icon in the taskbar: its face in the battery shape
+  you pick, and the percentage, right where Windows shows the battery. Clicks
+  go through to Windows, so the battery icon works as before.
+- Four battery shapes: Sidekick (a level bar), Peekaboo (the hero looks over
+  a small battery), Halo (a ring that empties clockwise) and Health bar (five
+  blocks, like in a game).
 - A floating battery with your hero in the corner of the screen. Drag it
   anywhere. It steps aside for full-screen videos and games.
 - A small hero icon in the tray. Windows keeps it under the ^ arrow near the
@@ -22,9 +25,9 @@ WHAT YOU GET
 
 HOW TO USE IT
 - Click the ^ arrow near the clock and right-click the hero there (or
-  right-click the floating battery) to pick a hero or a fill colour, to switch
-  the floating battery or the taskbar battery on or off, and to start
-  Voltlings with Windows.
+  right-click the floating battery) to pick a hero, a battery shape or a fill
+  colour, to switch the floating battery or the taskbar battery on or off, and
+  to start Voltlings with Windows.
 - Click the hero under the ^ arrow for the battery card.
 
 YOUR OWN PICTURE AS THE HERO

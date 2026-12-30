@@ -5,8 +5,12 @@
 // Output, in windows/assets:
 //   faces.png        tray faces, 64 px cells, one row per hero, one column per frame
 //   body_<id>.png    full-body stickers, 200 px cells, one column per frame
+//   faces_peek.png, body_<id>_peek.png
+//                    the same for the few heroes that stand differently when they look over a
+//                    battery (raised arms come down); one row per such hero in faces_peek.png
 //   digits.png       0-9 and % with an ink outline, 140 x 120 px cells
-//   heroes.txt       id|name|power|pack|stage colour|signature colour
+//   heroes.txt       id|name|power|pack|stage colour|signature colour|skin colour|height of the
+//                    face in the hero's 100 x 100 box|row in faces_peek.png, or -1
 //   digits.txt       spacing numbers for the digits
 // and windows/voltlings.ico, the app icon.
 //
@@ -16,9 +20,9 @@ import { writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { HEROES, drawHero, BOLT } from '../../extension/lib/cast.js';
+import { HEROES, drawHero } from '../../extension/lib/cast.js';
 import { buildScene, iconScene } from '../../extension/lib/scenes.js';
-import { INK, place, sticker, inked, fill, rrect, toSVG } from '../../extension/lib/shapes.js';
+import { INK, place, sticker, fill, rrect, toSVG } from '../../extension/lib/shapes.js';
 import { GLYPHS, GLYPH_META } from '../../extension/lib/digits.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -46,23 +50,28 @@ function render(name, width, height, cells) {
   execFileSync('rsvg-convert', ['-w', String(width), '-h', String(height), svg, '-o', join(assets, name + '.png')]);
 }
 
+// The heroes whose drawing changes when they look over a battery.
+const peeking = (f) => ({ ...f, peek: true });
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+export const PEEKERS = HEROES.filter((h) => FRAMES.some((f) => !same(drawHero(h, f), drawHero(h, peeking(f)))));
+
 // ---- tray faces: zoomed on the face, room left underneath for the level bar ----
+// (The bolt of a charging battery is not in these pictures. The app draws it on top of whatever
+// battery shape it shows.)
 const FACE = 64;
 const ZOOM = 1.38;
-const faceScene = (hero, state) => {
-  const shapes = place(drawHero(hero, state, { bolt: false }), 50 - ZOOM * 50, 38 - ZOOM * hero.faceY, ZOOM);
-  if (state.charging) shapes.push({ ...inked(BOLT, '#FFE14D', 2.2), tf: [17, 21, 1.7] });
-  return { w: 100, h: 100, shapes };
-};
-render('faces', FACE * FRAMES.length, FACE * HEROES.length,
-  HEROES.flatMap((h, r) => FRAMES.map((f, c) => cell(c * FACE, r * FACE, FACE, faceScene(h, f)))));
+const faceScene = (hero, state) => ({ w: 100, h: 100, shapes: place(drawHero(hero, state, { bolt: false }), 50 - ZOOM * 50, 38 - ZOOM * hero.faceY, ZOOM) });
+const faces = (name, heroes, pose) => render(name, FACE * FRAMES.length, FACE * heroes.length,
+  heroes.flatMap((h, r) => FRAMES.map((f, c) => cell(c * FACE, r * FACE, FACE, faceScene(h, pose(f))))));
+faces('faces', HEROES, (f) => f);
+faces('faces_peek', PEEKERS, peeking);
 
 // ---- full-body stickers, with a little margin so the white edge is never cut ----
 const BODY = 200;
-for (const h of HEROES) {
-  render('body_' + h.id, BODY * FRAMES.length, BODY,
-    FRAMES.map((f, c) => cell(c * BODY, 0, BODY, { w: 112, h: 112, shapes: place(sticker(drawHero(h, f)), 6, 6, 1) })));
-}
+const body = (name, h, pose) => render(name, BODY * FRAMES.length, BODY,
+  FRAMES.map((f, c) => cell(c * BODY, 0, BODY, { w: 112, h: 112, shapes: place(sticker(drawHero(h, pose(f))), 6, 6, 1) })));
+for (const h of HEROES) body('body_' + h.id, h, (f) => f);
+for (const h of PEEKERS) body('body_' + h.id + '_peek', h, peeking);
 
 // ---- digits: white with an ink outline, 4 px per drawing unit ----
 const DIGIT_HEIGHT = 22; // drawing units, the size used inside the battery
@@ -78,7 +87,7 @@ writeFileSync(join(assets, 'digits.txt'),
     ...[...chars].map((ch) => `${ch} ${(GLYPHS[ch].adv * s).toFixed(3)}`)].join('\n') + '\n');
 
 // ---- hero list ----
-writeFileSync(join(assets, 'heroes.txt'), HEROES.map((h) => [h.id, h.name, h.power, h.pack, h.stage, h.color].join('|')).join('\n') + '\n');
+writeFileSync(join(assets, 'heroes.txt'), HEROES.map((h) => [h.id, h.name, h.power, h.pack, h.stage, h.color, h.skin, h.faceY, PEEKERS.indexOf(h)].join('|')).join('\n') + '\n');
 
 // ---- app icon ----
 const battery = { level: 0.8, charging: false };

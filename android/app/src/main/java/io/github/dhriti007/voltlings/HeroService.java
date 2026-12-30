@@ -172,7 +172,7 @@ public final class HeroService extends AccessibilityService {
         return state;
     }
 
-    /** The look that is on the icon: another one than was chosen when there is no room for it. */
+    /** The look that is on the icon: the one that was chosen (see Fit). */
     String shownLook() {
         return shownLook;
     }
