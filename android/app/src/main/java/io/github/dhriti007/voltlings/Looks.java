@@ -301,7 +301,7 @@ final class Looks {
         p.save();
         p.clipBox(x0 + 0.9f, y0 + 0.9f, w - 1.8f, tall - 1.8f, round - 0.8f);
         float faceBox = tall - strip;
-        portrait(px, y0 + faceBox / 2 + 0.6f, Math.min(faceBox / 2, w * 0.42f) + 0.6f, 1.7f);
+        portrait(px, y0 + faceBox / 2 + 0.6f, Math.min(faceBox / 2, w * 0.54f) + 0.6f, 1.7f);
         p.box(x0, y0 + tall - strip, w, strip, 0, INK, 0, 0);
         p.restore();
         p.box(x0 + 0.9f + LINE / 2, y0 + 0.9f + LINE / 2, w - 1.8f - LINE, tall - 1.8f - LINE, round - 1.5f, 0, INK, LINE);
