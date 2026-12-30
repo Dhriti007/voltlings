@@ -16,7 +16,7 @@ is packed into the app when it is built.
 | `app/src/main/java/.../HeroService.java` | when to show the hero, and where |
 | `Finder.java` | recognises the battery icon among the items of the status bar |
 | `Maker.java` | whose Android it is: Samsung, Xiaomi (Redmi, POCO), realme, Motorola, Google |
-| `Fit.java`, `Looks.java` | which look has room, and how it is drawn |
+| `Fit.java`, `Looks.java` | how much room the icon leaves, and how each battery shape is drawn in it |
 | `MainActivity.java` | the screen, and what its page can ask the phone |
 | `Pictures.java` | keeps the pictures a person added ("My pictures"), so they can be drawn on the icon |
 | `tools/make-assets.mjs` | turns the heroes into `heroes.txt`; run it when a hero changes |

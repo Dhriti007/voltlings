@@ -4,6 +4,11 @@ package io.github.dhriti007.voltlings;
  * Draws the hero over the phone's battery icon. The four looks are small versions of the
  * battery styles in the app: a sidekick next to a battery, a hero looking over one, a hero in
  * a ring, and a hero above a health bar. Each one hides the icon underneath completely.
+ *
+ * The look is always the one that was chosen. Phones leave very different room for it: beside a
+ * narrow, upright icon there are 12 to 26 dp from side to side, over a lying one 27 to 40 and
+ * more, and a status bar is 20 to 50 dp high. So each look has a second way of being drawn for
+ * the room that would otherwise be too small for it.
  */
 final class Looks {
     private static final int INK = Cast.INK, WHITE = Cast.WHITE, EMPTY = 0xFFECEAF4;
@@ -57,10 +62,16 @@ final class Looks {
 
     /** A round portrait at the left end of a battery that carries the number. */
     private void sidekick() {
+        // Beside a narrow, upright icon there is no room for a portrait and a number side by side.
+        if (f.room() < 26 && f.w < 17) {
+            smallSidekick();
+            return;
+        }
         String t = String.valueOf(percent);
         float x0 = f.x - f.left, x1 = f.x + f.w + f.right, cy = f.midY();
         float ch = Math.max(f.h + 2.2f, 15.5f), end = x1 - CAP;
-        float d = Fit.clamp(x1 - x0 - CAP - LINE - numberWidth("88", 8.6f) - 1.6f, 16, Math.min(22, f.bar - 3));
+        // (a short battery gets a smaller portrait, so that the number keeps some room)
+        float d = Fit.clamp(x1 - x0 - CAP - LINE - numberWidth("88", 8.6f) - 1.6f, f.room() < 26 ? 12.5f : 16, Math.min(22, f.bar - 3));
         float r = d / 2 - LINE / 2, px = x0 + d / 2;
         float free = end - LINE - (px + d / 2) + 0.6f;
 
@@ -83,26 +94,70 @@ final class Looks {
         if (charging) bolt(px + r * 0.56f, cy + r * 0.86f, 0.36f);
     }
 
-    /** The hero looks over the top of the battery, paws on the edge. */
+    /**
+     * The sidekick where there is no room for a portrait and a number side by side: the portrait
+     * goes on top, and the battery with the number sits small in front of its lower right, like
+     * the badge on an app's icon.
+     */
+    private void smallSidekick() {
+        String t = String.valueOf(percent);
+        float x0 = f.x - f.left, x1 = f.x + f.w + f.right, w = x1 - x0;
+        float tall = Math.min(f.bar - 2.4f, 22.5f);
+        float cy = Fit.clamp(f.midY(), tall / 2 + 0.3f, Math.max(tall / 2 + 0.3f, f.bar - tall / 2 - 0.3f));
+        float top = cy - tall / 2, bottom = cy + tall / 2;
+        // (the battery reaches at least as far left as the icon underneath)
+        float bh = Fit.clamp(tall * 0.41f, 8.2f, 9.4f), bw = Math.min(w, Math.max(Fit.clamp(w - 3.5f, 13, 17), x1 - f.x + 0.6f));
+        float end = x1 - CAP, bx = x1 - bw, by = bottom - bh;
+        float d = Fit.clamp(Math.min(w - 2.5f, tall - bh * 0.72f), 9, 16);
+        // (the portrait over the icon, as far left as that allows, so the battery is beside it)
+        float r = d / 2 - LINE / 2, px = Fit.clamp(f.midX() - 0.6f, x0 + d / 2, Math.max(x0 + d / 2, x1 - d / 2)), py = top + d / 2;
+
+        // sticker edge
+        p.circle(px, py, r, WHITE, WHITE, LINE + 2 * EDGE);
+        p.box(bx + LINE / 2, by + LINE / 2, end - bx - LINE, bh - LINE, 3.4f, WHITE, WHITE, LINE + 2 * EDGE);
+        p.box(end, by + bh / 2 - 2, 1.3f, 4, 0.9f, WHITE, WHITE, LINE + 2 * EDGE);
+        // portrait
+        p.save();
+        p.clipCircle(px, py, r);
+        portrait(px, py, r, 1.8f);
+        p.restore();
+        p.circle(px, py, r, 0, INK, LINE);
+        // battery
+        p.box(end - 0.5f, by + bh / 2 - 2, CAP + 0.3f, 4, 0.9f, INK, 0, 0);
+        p.box(bx + LINE / 2, by + LINE / 2, end - bx - LINE, bh - LINE, 3.4f, WHITE, INK, LINE);
+        float span = end - bx - LINE * 3.1f;
+        if (percent > 2) p.box(bx + LINE * 1.55f, by + LINE * 1.55f, Math.max(1.8f, span * percent / 100f), bh - LINE * 3.1f, 1.9f, colour, 0, 0);
+        number(t, (bx + end) / 2, by + bh / 2 + 0.1f, bh - 3.2f, end - bx - 3.4f, 1.9f);
+        if (charging) bolt(px + r * 0.8f, py - r * 0.62f, 0.36f);
+    }
+
+    /**
+     * The hero looks over the top of the battery, paws on the edge. With little room above the
+     * battery the hero is smaller and sinks deeper behind it: down to its eyes.
+     */
     private void peek() {
         String t = String.valueOf(percent);
         float x0 = f.x - Math.min(f.left, 2.4f), x1 = f.x + f.w + f.right, cw = x1 - x0 - CAP;
         float ch = f.peekHeight(), y0 = f.peekTop();
         float cx = x0 + cw / 2, cy = y0 + ch / 2;
-        // as big as the space above allows, but not much wider than the battery
-        float zoom = Fit.clamp(Math.min((y0 + 2) / 40, (cw + 5) / 80), 0.27f, 0.4f);
-        float hx = cx - 50 * zoom, hy = y0 - (hero.faceY + 10) * zoom;
+        // As big as the space above allows, but not much wider than the battery. The battery's edge
+        // is at the hero's chin; where that would make the hero tiny, it is nearer to the eyes.
+        float above = y0 + 0.2f, sunk = Fit.clamp(above / 0.21f - 34, 4, 10);
+        float zoom = Fit.clamp(Math.min(above / (34 + sunk), (cw + 5) / 80), 0.19f, 0.4f);
+        float hx = cx - 50 * zoom, hy = y0 - (hero.faceY + sunk) * zoom;
         Cast.Shape[] shapes = hero.frame(percent, charging, true);
+        // Ears and capes may reach past the battery, but not onto an icon that is close by.
+        float clipX = x0 - (f.left < 3 ? f.left + 0.6f : 10), clipW = x1 + (f.right < 2 ? 0.6f : 12) - clipX;
 
         // The hero stops just below the battery's edge, so nothing sticks out underneath.
         p.save();
-        p.clipBox(x0 - 10, -20, cw + 24, y0 + 24, 0);
+        p.clipBox(clipX, -20, clipW, y0 + 24, 0);
         shapes(shapes, hx, hy, zoom, 0.85f);
         p.restore();
         p.box(x0 + LINE / 2, y0 + LINE / 2, cw - LINE, ch - LINE, 4.4f, WHITE, WHITE, LINE + 2 * EDGE);
         p.box(x0 + cw, cy - 2.6f, 1.4f, 5.2f, 1, WHITE, WHITE, LINE + 2 * EDGE);
         p.save();
-        p.clipBox(x0 - 10, -20, cw + 24, y0 + 24, 0);
+        p.clipBox(clipX, -20, clipW, y0 + 24, 0);
         shapes(shapes, hx, hy, zoom, 0);
         p.restore();
 
@@ -114,13 +169,21 @@ final class Looks {
             p.oval(cx - paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
             p.oval(cx + paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
         }
-        float shift = charging ? -2.6f : 0;
+        // The bolt goes into the battery, beside the number. A short battery has no room for both:
+        // there it sits on the battery's corner.
+        boolean inside = cw >= 20;
+        float shift = charging && inside ? -2.6f : 0;
         number(t, cx + shift, cy + 0.7f, 8.8f, cw - 5 + shift * 2, 2.2f);
-        if (charging) bolt(x0 + cw - 4.6f, cy + 0.6f, 0.42f);
+        if (charging && inside) bolt(x0 + cw - 4.6f, cy + 0.6f, 0.42f);
+        else if (charging) bolt(x0 + cw - 0.6f, y0 + 0.4f, 0.34f);
     }
 
     /** The hero in a ring that empties clockwise, with the number on a small tag. */
     private void halo() {
+        if (!f.ringFits()) {
+            longHalo();
+            return;
+        }
         String t = String.valueOf(percent);
         float width = f.left + f.w + f.right;
         float d = Math.min(f.bar - 3, Math.max(f.w + 2.2f, Math.min(27, width)));
@@ -157,21 +220,94 @@ final class Looks {
         if (charging) bolt(px + ro * 0.72f, cy - ro * 0.55f, 0.4f * Math.max(0.8f, small));
     }
 
-    /** The hero on a tile with five blocks of charge underneath, like a game. */
+    /**
+     * The ring around an icon that is too wide for a round one: it is long like the icon, and still
+     * empties clockwise from the middle of its top. The portrait and the number are inside it.
+     */
+    private void longHalo() {
+        String t = String.valueOf(percent);
+        float x0 = f.x - f.left, w = f.room();
+        float tall = Fit.clamp(f.h + 6.4f, 17.5f, Math.max(17.5f, Math.min(f.bar - 2.4f, 22)));
+        float cy = Fit.clamp(f.midY(), tall / 2 + 0.3f, Math.max(tall / 2 + 0.3f, f.bar - tall / 2 - 0.3f)), y0 = cy - tall / 2;
+        float line = 0.8f, ring = 2.3f;
+        float ink = EDGE + 0.1f, mid = ink + line + ring / 2, in = mid + ring / 2 + line * 0.7f;
+
+        p.box(x0, y0, w, tall, tall / 2, WHITE, 0, 0);
+        p.box(x0 + ink, y0 + ink, w - 2 * ink, tall - 2 * ink, tall / 2, INK, 0, 0);
+        p.box(x0 + mid, y0 + mid, w - 2 * mid, tall - 2 * mid, tall / 2, 0, EMPTY, ring);
+        if (percent > 0) p.path(around(x0 + mid, y0 + mid, w - 2 * mid, tall - 2 * mid, Math.max(0.03f, percent / 100f)), 0, colour, ring, 1, false);
+
+        // the window in the ring: the portrait at its left end, the number in the rest
+        float wx = x0 + in, wy = y0 + in, ww = w - 2 * in, wh = tall - 2 * in, r = wh / 2;
+        p.box(wx, wy, ww, wh, r, hero.stage, 0, 0);
+        p.save();
+        p.clipCircle(wx + r, cy, r);
+        portrait(wx + r, cy, r, 1.8f);
+        p.restore();
+        p.box(wx, wy, ww, wh, r, 0, INK, 0.7f);
+        float from = wx + wh - 0.4f, to = wx + ww - 1.5f;
+        number(t, (from + to) / 2, cy + 0.1f, Math.min(8.6f, wh - 2.4f), to - from, 1.9f);
+        if (charging) bolt(x0 + w - tall * 0.32f, y0 + 2.2f, 0.4f);
+    }
+
+    /**
+     * Part of the outline of a lying pill, as a path: clockwise from the middle of its top edge.
+     * The round ends are made of short lines, which the pen joins roundly.
+     */
+    private static String around(float x, float y, float w, float h, float part) {
+        float r = h / 2, straight = Math.max(0, w - h);
+        float left = (2 * straight + (float) (2 * Math.PI * r)) * Math.min(1, part);
+        StringBuilder d = new StringBuilder();
+        float go = Math.min(left, straight / 2);
+        d.append('M').append(n(x + w / 2)).append(',').append(n(y)).append('L').append(n(x + w / 2 + go)).append(',').append(n(y));
+        left -= go;
+        if (left > 0) left = bend(d, x + w - r, y + r, r, -90, left);
+        if (left > 0) {
+            go = Math.min(left, straight);
+            d.append('L').append(n(x + w - r - go)).append(',').append(n(y + h));
+            left -= go;
+        }
+        if (left > 0) left = bend(d, x + r, y + r, r, 90, left);
+        if (left > 0) d.append('L').append(n(x + r + Math.min(left, straight / 2))).append(',').append(n(y));
+        return d.toString();
+    }
+
+    /** Half a circle, or as much of it as there is length left, clockwise from an angle. Returns the length that is still left. */
+    private static float bend(StringBuilder d, float cx, float cy, float r, float from, float left) {
+        float half = (float) (Math.PI * r), go = Math.min(left, half);
+        int steps = Math.max(1, Math.round(14 * go / half));
+        for (int i = 1; i <= steps; i++) {
+            double a = Math.toRadians(from + 180.0 * go / half * i / steps);
+            d.append('L').append(n(cx + r * (float) Math.cos(a))).append(',').append(n(cy + r * (float) Math.sin(a)));
+        }
+        return left - go;
+    }
+
+    private static String n(float v) {
+        return String.valueOf(Math.round(v * 100) / 100f);
+    }
+
+    /**
+     * The hero on a tile with five blocks of charge underneath, like a game. Beside a narrow icon
+     * the tile is as narrow as the room, and its blocks are thinner.
+     */
     private void health() {
-        float w = Math.max(20, f.w + 4), tall = Math.min(f.bar - 2, 29), strip = 8.6f;
+        float w = Math.max(f.w + 2.2f, Math.min(f.room(), Math.max(20, f.w + 4)));
+        float tall = Math.min(f.bar - 2, 29), strip = tall < 20 ? 7.6f : 8.6f;
         float px = Fit.clamp(f.midX() + (f.right - f.left) / 2, f.x + f.w + 0.4f - w / 2, f.x - 0.4f + w / 2);
         float x0 = px - w / 2, y0 = Fit.clamp(f.midY() - tall * 0.52f, 0.8f, Math.max(0.8f, f.bar - tall - 1));
-        p.box(x0, y0, w, tall, 7, WHITE, 0, 0);
+        float round = Math.min(7, w * 0.36f);
+        p.box(x0, y0, w, tall, round, WHITE, 0, 0);
         p.save();
-        p.clipBox(x0 + 0.9f, y0 + 0.9f, w - 1.8f, tall - 1.8f, 6.2f);
+        p.clipBox(x0 + 0.9f, y0 + 0.9f, w - 1.8f, tall - 1.8f, round - 0.8f);
         float faceBox = tall - strip;
-        portrait(px, y0 + faceBox / 2 + 0.6f, faceBox / 2 + 0.6f, 1.7f);
+        portrait(px, y0 + faceBox / 2 + 0.6f, Math.min(faceBox / 2, w * 0.42f) + 0.6f, 1.7f);
         p.box(x0, y0 + tall - strip, w, strip, 0, INK, 0, 0);
         p.restore();
-        p.box(x0 + 0.9f + LINE / 2, y0 + 0.9f + LINE / 2, w - 1.8f - LINE, tall - 1.8f - LINE, 5.5f, 0, INK, LINE);
+        p.box(x0 + 0.9f + LINE / 2, y0 + 0.9f + LINE / 2, w - 1.8f - LINE, tall - 1.8f - LINE, round - 1.5f, 0, INK, LINE);
         int blocks = 5;
-        float gap = 1, bx = x0 + 3.4f, bw = (w - 6.8f - gap * (blocks - 1)) / blocks, by = y0 + tall - strip + 1.5f, bh = strip - 4.4f;
+        float side = Fit.clamp(w * 0.17f, 1.9f, 3.4f), gap = w < 16 ? 0.6f : 1;
+        float bx = x0 + side, bw = (w - 2 * side - gap * (blocks - 1)) / blocks, by = y0 + tall - strip + 1.5f, bh = strip - 4.4f;
         for (int i = 0; i < blocks; i++) {
             float part = Fit.clamp(percent / 100f * blocks - i, 0, 1);
             p.box(bx + i * (bw + gap), by, bw, bh, 1, 0xFF5A5468, 0, 0);
@@ -241,6 +377,7 @@ final class Looks {
      * first narrowed (down to two thirds), then made smaller.
      */
     private void number(String text, float cx, float cy, float height, float room, float outline) {
+        room = Math.max(room, 3); // never nothing, however little room there is
         float squeeze = Fit.clamp(room / numberWidth(text, height), 0.66f, 1);
         height = Math.min(height, room / (numberWidth(text, 1) * squeeze));
         float s = height / cast.digitHeight, sx = s * squeeze, x = cx - numberWidth(text, height) * squeeze / 2;

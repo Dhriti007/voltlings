@@ -4,7 +4,11 @@
 //   { d, fill, stroke, sw, op, tf: [tx, ty, scale], under, noKey }
 // The same list can be turned into SVG markup (popup), painted on a canvas
 // (toolbar icon, drawn in the service worker) or rebuilt with DOM calls
-// (the floating widget on web pages). No fonts, no clipping needed.
+// (the floating widget on web pages). No fonts needed.
+//
+// A shape can be cut off at an outline: { ..., clip: d, ctf: [tx, ty, scale] }. Only the part
+// of it inside the outline `clip` is drawn, and `ctf` says where that outline is. The small
+// icons use this to put a face into a ring. (The widget on web pages is never given one.)
 //
 // The drawn heroes need no images either. A picture that somebody added themselves
 // (see pictures.js) is the one exception. It is a shape of its own kind, a rectangle
@@ -90,11 +94,12 @@ export const stroke = (d, color = INK, sw = 3, extra) => ({ d, stroke: color, sw
 
 // Move / scale a group of shapes. Transforms compose, so groups can nest.
 export function place(shapes, tx, ty, s = 1) {
-  return shapes.map((sh) => {
-    const [a, b, c] = sh.tf || [0, 0, 1];
-    return { ...sh, tf: [n(tx + s * a), n(ty + s * b), +(s * c).toFixed(4)] };
-  });
+  const moved = ([a, b, c] = [0, 0, 1]) => [n(tx + s * a), n(ty + s * b), +(s * c).toFixed(4)];
+  return shapes.map((sh) => (sh.clip ? { ...sh, tf: moved(sh.tf), ctf: moved(sh.ctf) } : { ...sh, tf: moved(sh.tf) }));
 }
+
+// Cut a group of shapes off at an outline (a path, in the same coordinates as the group).
+export const clipped = (shapes, d) => shapes.map((sh) => ({ ...sh, clip: d, ctf: [0, 0, 1] }));
 
 // Die-cut sticker look: a white keyline under the whole drawing, so the art
 // stays readable on any background (dark stage, any web page).
@@ -102,10 +107,11 @@ export function sticker(shapes, pad = 5, color = '#FFFFFF') {
   const key = shapes
     .filter((sh) => !sh.noKey && (!sh.img || sh.key))
     .map((sh) => {
+      const cut = sh.clip ? { clip: sh.clip, ctf: sh.ctf } : null;
       // A picture cannot be made wider like an outline can. It brings its own white edge.
-      if (sh.img) return sh.tf ? { ...sh.key, tf: sh.tf } : { ...sh.key };
+      if (sh.img) return sh.tf ? { ...sh.key, tf: sh.tf, ...cut } : { ...sh.key, ...cut };
       const s = sh.tf ? sh.tf[2] : 1;
-      const out = { d: sh.d, stroke: color, sw: (sh.stroke ? sh.sw || 0 : 0) + (2 * pad) / s };
+      const out = { d: sh.d, stroke: color, sw: (sh.stroke ? sh.sw || 0 : 0) + (2 * pad) / s, ...cut };
       if (sh.fill) out.fill = color;
       if (sh.tf) out.tf = sh.tf;
       return out;
@@ -174,12 +180,31 @@ function imageTag(sh) {
   return `<image ${a}/>`;
 }
 
+// Outlines that shapes are cut off at need a name inside an SVG. Several drawings can be on one
+// page, so every name is used once only.
+let cuts = 0;
+
 export function toSVG(scene, { label, className } = {}) {
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
   const cls = className ? ` class="${className}"` : '';
+  const names = new Map();
+  let defs = '';
+  const body = scene.shapes
+    .map((sh) => {
+      const tag = pathTag(sh);
+      if (!sh.clip || !tag) return tag;
+      const [x, y, k] = sh.ctf || [0, 0, 1];
+      const key = `${sh.clip}|${x}|${y}|${k}`;
+      if (!names.has(key)) {
+        names.set(key, `vl-cut-${++cuts}`);
+        defs += `<clipPath id="${names.get(key)}"><path d="${sh.clip}" transform="translate(${x} ${y}) scale(${k})"/></clipPath>`;
+      }
+      return `<g clip-path="url(#${names.get(key)})">${tag}</g>`;
+    })
+    .join('');
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${scene.w} ${scene.h}"${cls} ${a11y} ` +
-    `stroke-linecap="round" stroke-linejoin="round">${scene.shapes.map(pathTag).join('')}</svg>`
+    `stroke-linecap="round" stroke-linejoin="round">${defs ? `<defs>${defs}</defs>` : ''}${body}</svg>`
   );
 }
 
@@ -191,6 +216,15 @@ export function paint(ctx, scene, scale = 1) {
   ctx.lineJoin = 'round';
   for (const sh of scene.shapes) {
     ctx.save();
+    if (sh.clip) {
+      // the outline has its own place: go there, cut, and come back
+      const [x, y, k] = sh.ctf || [0, 0, 1];
+      ctx.translate(x, y);
+      ctx.scale(k, k);
+      ctx.clip(new Path2D(sh.clip));
+      ctx.scale(1 / k, 1 / k);
+      ctx.translate(-x, -y);
+    }
     if (sh.tf) {
       ctx.translate(sh.tf[0], sh.tf[1]);
       ctx.scale(sh.tf[2], sh.tf[2]);

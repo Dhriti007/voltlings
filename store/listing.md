@@ -22,7 +22,7 @@ Pick a hero and it moves into your toolbar. Its face shows how the battery is do
 WHAT YOU GET
 - 24 original heroes in two packs. Power sources: a lemon battery, a potato battery, the sun, a firefly, a volcano and more. Everyday heroes: caped people powered by pedal power, a power nap, a coffee kick and more.
 - Your own pictures: add any picture from your computer and it becomes a hero. A plain background is taken away, and the picture gets a white sticker edge. It stays on your computer.
-- Four battery shapes: Sidekick, Peekaboo, Halo and Health bar.
+- Four battery shapes: Sidekick, Peekaboo, Halo and Health bar. The toolbar icon takes the shape you pick.
 - Seven fill colours, including one that follows the charge from green to amber to red.
 - Time left on battery, or time until full, when your computer reports it.
 - An optional floating battery on web pages that you can drag anywhere. It is off until you switch it on, and Chrome asks for your permission first.

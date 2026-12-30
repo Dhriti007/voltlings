@@ -32,12 +32,13 @@ jobs:
           if (Test-Path renders\error.txt) { Get-Content renders\error.txt }
           if (Test-Path renders\pick-tests.txt) { Get-Content renders\pick-tests.txt }
           if (Test-Path renders\picture-tests.txt) { Get-Content renders\picture-tests.txt }
+          if (Test-Path renders\shape-tests.txt) { Get-Content renders\shape-tests.txt }
           if ($p.ExitCode -ne 0) { throw "The render test failed with exit code $($p.ExitCode)." }
           Get-ChildItem renders | Format-Table Name, Length
           Get-Content renders\info.txt
 
       # Runs the app the way a person would. This machine has no battery, so the app is told to
-      # sit on the Network icon instead of the battery icon. Six things are tried in a row:
+      # sit on the Network icon instead of the battery icon. Seven things are tried in a row:
       #   1. the previous release is running and the new build is started: it must take over;
       #   2. the new build finds the icon by itself (screen.png);
       #   3. the new build is started again, set to "place it by hand": the copy from step 2
@@ -47,7 +48,9 @@ jobs:
       #   5. the taskbar is switched to dark while the app runs (screen-dark.png);
       #   6. a picture of one's own is added from the menu, through Windows' own file window
       #      (screen-own-picture.png). It must still be there after a new start, and it is then
-      #      removed from the menu.
+      #      removed from the menu;
+      #   7. each battery shape is chosen from the menu (screen-shape-halo.png and so on): the
+      #      taskbar battery and the floating battery must both take the shape.
       - name: Run the app and take screenshots
         shell: pwsh
         continue-on-error: true
@@ -233,6 +236,21 @@ jobs:
             Start-Sleep -Seconds 3
             $notes += "after removing it: $(Hero); pictures: $(Pictures); files left: $((Get-ChildItem "$env:APPDATA\Voltlings\pictures" -ErrorAction SilentlyContinue | Measure-Object).Count); still running: $(-not $fifth.HasExited)"
           } catch { $notes += "could not finish the own-picture test: $_" }
+
+          # 7. the battery shapes, chosen from the menu the way a person does it
+          try {
+            function Shape() { ((Get-Content "$env:APPDATA\Voltlings\settings.txt") -match '^style=') -join ', ' }
+            foreach ($shape in 'Halo', 'Health bar', 'Peekaboo', 'Sidekick') {
+              ClickAt $x $y 8 16
+              $shapes = Find 'Battery shape'
+              if ($shape -eq 'Halo') { $notes += "the menu has Battery shape: $([bool]$shapes)" }
+              ClickOn $shapes
+              ClickOn (Find $shape)
+              Start-Sleep -Seconds 2
+              $notes += "after choosing ${shape}: $(Shape); still running: $(-not $fifth.HasExited)"
+              Shot ("screen-shape-" + ($shape.ToLower() -replace ' ', '-') + ".png")
+            }
+          } catch { $notes += "could not finish the battery-shape test: $_" }
 
           $notes | Out-File renders\run.txt
           $notes

@@ -37,7 +37,12 @@ namespace Voltlings
     {
         public int Index;
         public string Id, Name, Power, Pack;
-        public Color Stage, Signature;
+        public Color Stage, Signature, Skin;
+
+        // Where the face is in the hero's 100 x 100 box, from the top. And for the few heroes that
+        // stand differently when they look over a battery: their row in faces_peek.png.
+        public float Face = 56f;
+        public int PeekRow = -1;
 
         // A picture that the person added themselves (see Pictures): the file it is kept in, or the
         // picture itself while it has no file, whether a plain background was taken away, and the
@@ -46,6 +51,17 @@ namespace Voltlings
         public string File;
         public Bitmap Pixels;
         public float FocusX = 50f, FocusY = 51f, FocusSize = Pictures.WholeSize;
+
+        public float FaceY
+        {
+            get { return IsPicture ? FocusY : Face; }
+        }
+
+        // A drawn hero puts its paws on the edge of the battery it looks over. A picture has none.
+        public bool Paws
+        {
+            get { return !IsPicture; }
+        }
     }
 
     internal struct Battery
@@ -61,6 +77,7 @@ namespace Voltlings
     internal sealed class Settings
     {
         public string Hero = "citro";
+        public string Style = "sidekick";
         public string Palette = "auto";
         public bool Widget = true;
         public string WidgetSize = "m";
@@ -104,6 +121,7 @@ namespace Voltlings
                     switch (key)
                     {
                         case "hero": s.Hero = value; break;
+                        case "style": s.Style = Painter.KnownStyle(value); break;
                         case "palette": s.Palette = value; break;
                         case "widget": s.Widget = value == "1"; break;
                         case "widgetSize": s.WidgetSize = value; break;
@@ -132,6 +150,7 @@ namespace Voltlings
                 File.WriteAllLines(FileIn("settings.txt"), new[]
                 {
                     "hero=" + Hero,
+                    "style=" + Style,
                     "palette=" + Palette,
                     "widget=" + (Widget ? "1" : "0"),
                     "widgetSize=" + WidgetSize,
@@ -330,6 +349,7 @@ namespace Voltlings
         public static float Tracking = 0.6f, BaselineOffset = 10.7f;
 
         private static Bitmap faces;
+        private static Bitmap peekFaces;
         private static Bitmap digits;
         private static string bodyId;
         private static Bitmap bodySheet;
@@ -385,6 +405,9 @@ namespace Voltlings
                     h.Pack = p[3];
                     h.Stage = ColorTranslator.FromHtml(p[4]);
                     h.Signature = ColorTranslator.FromHtml(p[5]);
+                    h.Skin = p.Length > 6 ? ColorTranslator.FromHtml(p[6]) : h.Signature;
+                    if (p.Length > 7) h.Face = Number(p[7]);
+                    if (p.Length > 8) h.PeekRow = int.Parse(p[8], CultureInfo.InvariantCulture);
                     Heroes.Add(h);
                 }
             }
@@ -427,22 +450,29 @@ namespace Voltlings
             return Heroes[0];
         }
 
-        // The caller disposes the returned pictures.
-        public static Bitmap Face(Hero hero, int frame)
+        // The caller disposes the returned pictures. `peek` asks for the hero as it looks over a
+        // battery: a few heroes lower their arms for that, the others stand as they always do.
+        public static Bitmap Face(Hero hero, int frame, bool peek = false)
         {
             if (hero.IsPicture) return Pictures.Face(hero, frame);
+            if (peek && hero.PeekRow >= 0)
+            {
+                if (peekFaces == null) peekFaces = LoadBitmap("faces_peek.png");
+                return peekFaces.Clone(new Rectangle(frame * FaceCell, hero.PeekRow * FaceCell, FaceCell, FaceCell), PixelFormat.Format32bppArgb);
+            }
             return faces.Clone(new Rectangle(frame * FaceCell, hero.Index * FaceCell, FaceCell, FaceCell), PixelFormat.Format32bppArgb);
         }
 
-        public static Bitmap Body(Hero hero, int frame)
+        public static Bitmap Body(Hero hero, int frame, bool peek = false)
         {
             if (hero.IsPicture) return Pictures.Body(hero, frame);
-            if (bodyId != hero.Id)
+            string sheet = hero.Id + (peek && hero.PeekRow >= 0 ? "_peek" : "");
+            if (bodyId != sheet)
             {
                 // Only the current hero's sheet stays in memory.
                 if (bodySheet != null) bodySheet.Dispose();
-                bodySheet = LoadBitmap("body_" + hero.Id + ".png");
-                bodyId = hero.Id;
+                bodySheet = LoadBitmap("body_" + sheet + ".png");
+                bodyId = sheet;
             }
             return bodySheet.Clone(new Rectangle(frame * BodyCell, 0, BodyCell, BodyCell), PixelFormat.Format32bppArgb);
         }
@@ -546,25 +576,187 @@ namespace Voltlings
             }
         }
 
-        // The tray icon: the hero's face with a level bar underneath.
-        public static Bitmap TrayIcon(int size, Hero hero, Battery b, string palette)
+        // The battery shapes, as the browser extension has them (extension/lib/scenes.js).
+        public static readonly string[][] Styles =
+        {
+            new[] { "sidekick", "Sidekick" },
+            new[] { "peek", "Peekaboo" },
+            new[] { "halo", "Halo" },
+            new[] { "health", "Health bar" },
+        };
+
+        public static string KnownStyle(string style)
+        {
+            foreach (string[] pair in Styles)
+            {
+                if (pair[0] == style) return style;
+            }
+            return "sidekick";
+        }
+
+        private static float Level(Battery b)
+        {
+            return Math.Max(0f, Math.Min(1f, b.Level));
+        }
+
+        private static void Outline(Graphics g, float x, float y, float w, float h, float r, float width)
+        {
+            using (GraphicsPath outline = RoundRect(x, y, w, h, r))
+            using (Pen pen = new Pen(Ink, width))
+            {
+                pen.LineJoin = LineJoin.Round;
+                g.DrawPath(pen, outline);
+            }
+        }
+
+        private static void Oval(Graphics g, Color color, float cx, float cy, float rx, float ry, float ink)
+        {
+            using (SolidBrush brush = new SolidBrush(color))
+            {
+                g.FillEllipse(brush, cx - rx, cy - ry, 2f * rx, 2f * ry);
+            }
+            if (ink <= 0f) return;
+            using (Pen pen = new Pen(Ink, ink))
+            {
+                g.DrawEllipse(pen, cx - rx, cy - ry, 2f * rx, 2f * ry);
+            }
+        }
+
+        // A ring around (cx, cy) that empties clockwise from the top: ink, the empty track, and the
+        // part that is still full.
+        private static void Ring(Graphics g, float cx, float cy, float r, float ink, float width, float level, Color colour, float least)
+        {
+            RectangleF box = new RectangleF(cx - r, cy - r, 2f * r, 2f * r);
+            using (Pen pen = new Pen(Ink, ink))
+            {
+                g.DrawEllipse(pen, box);
+            }
+            using (Pen pen = new Pen(ColorTranslator.FromHtml("#ECEAF4"), width))
+            {
+                g.DrawEllipse(pen, box);
+            }
+            if (level <= 0.004f) return;
+            using (Pen pen = new Pen(colour, width))
+            {
+                pen.StartCap = LineCap.Round;
+                pen.EndCap = LineCap.Round;
+                if (level >= 0.999f) g.DrawEllipse(pen, box);
+                else g.DrawArc(pen, box, -90f, Math.Max(level * 360f, least));
+            }
+        }
+
+        // The tray icon, in the battery shape that was picked. It is 16 to 32 pixels, so each shape
+        // is cut down to what can still be told apart there, the same way as the extension's toolbar
+        // icon: the face with a level bar underneath, the face looking over the edge of a small
+        // battery, the face in a ring that empties clockwise, and the face with five blocks of charge.
+        public static Bitmap TrayIcon(int size, Hero hero, Battery b, string palette, string style)
         {
             Bitmap bitmap = new Bitmap(size, size, PixelFormat.Format32bppArgb);
             using (Graphics g = Graphics.FromImage(bitmap))
             {
                 Quality(g);
                 g.Clear(Color.Transparent);
-                using (Bitmap face = Assets.Face(hero, FrameFor(b)))
+                Color colour = FillColor(b, palette, hero);
+                float level = Level(b), k = size / 100f;
+                int frame = FrameFor(b);
+                if (style == "halo")
                 {
-                    Draw(g, face, 0, 0, size, size);
+                    HaloIcon(g, size, hero, frame, level, colour);
+                    g.ScaleTransform(k, k);
                 }
-                float k = size / 100f;
-                g.ScaleTransform(k, k);
-                Fill(g, Ink, 1, 74, 98, 25, 10);
-                Fill(g, Color.White, 6, 79, 88, 15, 6);
-                if (b.Level > 0.01f) Fill(g, FillColor(b, palette, hero), 6, 79, Math.Max(88f * b.Level, 9f), 15, 6);
+                else
+                {
+                    using (Bitmap face = Assets.Face(hero, frame, style == "peek"))
+                    {
+                        Draw(g, face, 0, 0, size, size);
+                    }
+                    if (style == "health") BlockStrip(g, size, level, colour);
+                    g.ScaleTransform(k, k);
+                    if (style == "peek")
+                    {
+                        Fill(g, Ink, 91, 69, 8, 17, 3);
+                        Fill(g, Color.White, 4, 59, 86, 37, 11);
+                        if (level > 0.01f) Fill(g, colour, 11.5f, 66.5f, Math.Max(71f * level, 9f), 22, 5);
+                        Outline(g, 4, 59, 86, 37, 11, 7f);
+                        if (hero.Paws)
+                        {
+                            Oval(g, hero.Skin, 32f, 59.5f, 7.5f, 6f, 4f);
+                            Oval(g, hero.Skin, 62f, 59.5f, 7.5f, 6f, 4f);
+                        }
+                    }
+                    else if (style != "health")
+                    {
+                        Fill(g, Ink, 1, 74, 98, 25, 10);
+                        Fill(g, Color.White, 6, 79, 88, 15, 6);
+                        if (b.Level > 0.01f) Fill(g, colour, 6, 79, Math.Max(88f * b.Level, 9f), 15, 6);
+                    }
+                }
+                // (The face pictures have no bolt in them: it goes on top of every shape.)
+                if (b.Plugged) Pictures.Bolt(g, 17f, 21f, 1.7f, 2.2f, 0f, false);
             }
             return bitmap;
+        }
+
+        // The face in a ring. The face pictures are made for a level bar underneath: 1.38 times life
+        // size with the face at (50, 38), and a picture of one's own 73 wide around (50, 36.5). In
+        // the ring a face is 1.26 times life size, a little under the middle, and a picture fills it.
+        // The round cut is made by filling a circle with the picture, which gives it a smooth edge.
+        private static void HaloIcon(Graphics g, int size, Hero hero, int frame, float level, Color colour)
+        {
+            const float R = 35f;
+            float k = size / 100f;
+            float s = hero.IsPicture ? 2f * R / 73f : 2f * R * 1.8f / 100f / 1.38f;
+            float faceY = hero.IsPicture ? 36.5f : 38f, at = hero.IsPicture ? 50f : 50f + R * 0.08f;
+            using (Bitmap inner = new Bitmap(size, size, PixelFormat.Format32bppArgb))
+            {
+                using (Graphics ig = Graphics.FromImage(inner))
+                {
+                    Quality(ig);
+                    ig.Clear(hero.Stage);
+                    using (Bitmap face = Assets.Face(hero, frame))
+                    {
+                        Draw(ig, face, (50f - 50f * s) * k, (at - faceY * s) * k, 100f * s * k, 100f * s * k);
+                    }
+                }
+                using (TextureBrush picture = new TextureBrush(inner))
+                {
+                    g.FillEllipse(picture, (50f - R) * k, (50f - R) * k, 2f * R * k, 2f * R * k);
+                }
+            }
+            GraphicsState before = g.Save();
+            g.ScaleTransform(k, k);
+            Ring(g, 50f, 50f, 42f, 16f, 12f, level, colour, 10f);
+            g.Restore(before);
+        }
+
+        // Five blocks of charge on an ink strip along the bottom of an icon of `size` pixels. The
+        // blocks, the gaps between them and the strip are whole pixels, so they stay sharp at every
+        // size a tray icon can have.
+        private static void BlockStrip(Graphics g, int size, float level, Color colour)
+        {
+            const int blocks = 5;
+            int strip = Math.Max(4, (int)Math.Round(size * 0.25f)), pad = Math.Max(1, strip / 4);
+            int gap = Math.Max(1, (int)Math.Round(size / 16f)), wide = Math.Max(1, (size - gap * (blocks - 1)) / blocks);
+            int left = (size - wide * blocks - gap * (blocks - 1)) / 2, top = size - strip + pad, high = strip - 2 * pad;
+            Fill(g, Ink, 0, size - strip, size, strip, strip * 0.36f);
+            // plain rectangles on whole pixels, with no smoothing that could run into the gaps
+            SmoothingMode smoothing = g.SmoothingMode;
+            PixelOffsetMode offset = g.PixelOffsetMode;
+            g.SmoothingMode = SmoothingMode.None;
+            g.PixelOffsetMode = PixelOffsetMode.None;
+            using (SolidBrush empty = new SolidBrush(ColorTranslator.FromHtml("#5A5468")))
+            using (SolidBrush full = new SolidBrush(colour))
+            {
+                for (int i = 0; i < blocks; i++)
+                {
+                    int x = left + i * (wide + gap);
+                    float part = Math.Max(0f, Math.Min(1f, level * blocks - i));
+                    g.FillRectangle(empty, x, top, wide, high);
+                    if (part > 0.04f) g.FillRectangle(full, x, top, Math.Max(1, (int)Math.Round(wide * part)), high);
+                }
+            }
+            g.SmoothingMode = smoothing;
+            g.PixelOffsetMode = offset;
         }
 
         private static void Digits(Graphics g, string text, float cx, float cy, float scale)
@@ -606,9 +798,9 @@ namespace Voltlings
 
         // The battery that sits on top of the Windows battery icon. It is as tall as the taskbar and as
         // wide as the Windows icon. The middle band is painted in the taskbar's own colour, which hides
-        // the Windows icon; the hero's face (and the number, when there is room) go on top of that.
-        // Above and below the band the picture stays see-through.
-        public static Bitmap TaskbarBadge(Size size, Hero hero, Battery b, string palette, Color back)
+        // the Windows icon; the hero's face in the chosen battery shape (and the number, when there is
+        // room) go on top of that. Above and below the band the picture stays see-through.
+        public static Bitmap TaskbarBadge(Size size, Hero hero, Battery b, string palette, Color back, string style)
         {
             Bitmap bitmap = new Bitmap(Math.Max(1, size.Width), Math.Max(1, size.Height), PixelFormat.Format32bppArgb);
             int top, band;
@@ -654,7 +846,7 @@ namespace Voltlings
                     int face = number ? (int)Math.Min(tallest, room) : Math.Max(8, Math.Min(tallest, size.Width - 2 * margin));
                     float total = number ? face + gap + textWidth : face;
                     int left = (int)Math.Round((size.Width - total) / 2f), up = top + (band - face) / 2;
-                    using (Bitmap icon = TrayIcon(face, hero, b, palette))
+                    using (Bitmap icon = TrayIcon(face, hero, b, palette, style))
                     {
                         if (dark) Keyline(g, icon, left, up, edge);
                         g.DrawImageUnscaled(icon, left, up);
@@ -746,45 +938,131 @@ namespace Voltlings
             }
         }
 
-        // The hero beside a battery, as a sticker with a white edge. `k` is pixels per drawing unit.
-        public static Bitmap Scene(Hero hero, Battery b, string palette, float k)
+        // How big each battery shape is, in drawing units (the sizes of extension/lib/scenes.js).
+        public static SizeF SceneSize(string style)
         {
-            int width = (int)Math.Ceiling(SceneW * k), height = (int)Math.Ceiling(SceneH * k);
+            switch (style)
+            {
+                case "peek": return new SizeF(170f, 156f);
+                case "halo": return new SizeF(150f, 158f);
+                case "health": return new SizeF(162f, 146f);
+            }
+            return new SizeF(SceneW, SceneH);
+        }
+
+        // The white sticker edge behind a battery cell, and the cell itself: white body, coloured
+        // fill, ink outline and a small cap on the right.
+        private static void CellEdge(Graphics g, float x, float y, float w, float h)
+        {
+            float r = Math.Min(16f, h / 2.6f);
+            Fill(g, Color.White, x - 7.5f, y - 7.5f, w + 15f, h + 15f, r + 7.5f);
+            Fill(g, Color.White, x + w + 1.5f - 5f, y + h / 2f - 15f, 18f, 30f, 8.5f);
+        }
+
+        private static void Cell(Graphics g, float x, float y, float w, float h, float level, Color colour)
+        {
+            float r = Math.Min(16f, h / 2.6f), fill = (w - 12f) * level;
+            Fill(g, Color.White, x, y, w, h, r);
+            if (fill > 0.5f)
+            {
+                float wide = Math.Max(fill, 7f);
+                Fill(g, colour, x + 6f, y + 6f, wide, h - 12f, r - 5f);
+                if (wide > 16f) Fill(g, Color.FromArgb(102, 255, 255, 255), x + 10f, y + 9.5f, wide - 8f, 4.5f, 2.25f);
+            }
+            Outline(g, x, y, w, h, r, 5f);
+            Fill(g, Ink, x + w + 1.5f, y + h / 2f - 10f, 8f, 20f, 3.5f);
+        }
+
+        // A dark tag with the number on it, and its white edge.
+        private static void Tag(Graphics g, string text, float x, float y, float w, float h, float digits, bool edge)
+        {
+            if (edge) Fill(g, Color.White, x - 5f, y - 5f, w + 10f, h + 10f, h / 2f + 5f);
+            else
+            {
+                Fill(g, Ink, x, y, w, h, h / 2f);
+                Digits(g, text, x + w / 2f, y + h / 2f, digits / 22f);
+            }
+        }
+
+        // The hero and the battery in the chosen shape, as a sticker with a white edge. `k` is pixels
+        // per drawing unit. The four shapes are the ones of the extension's popup, measure for measure.
+        public static Bitmap Scene(Hero hero, Battery b, string palette, float k, string style)
+        {
+            SizeF units = SceneSize(style);
+            int width = (int)Math.Ceiling(units.Width * k), height = (int)Math.Ceiling(units.Height * k);
             Bitmap bitmap = new Bitmap(Math.Max(1, width), Math.Max(1, height), PixelFormat.Format32bppArgb);
             using (Graphics g = Graphics.FromImage(bitmap))
             {
                 Quality(g);
                 g.Clear(Color.Transparent);
                 g.ScaleTransform(k, k);
+                Color colour = FillColor(b, palette, hero);
+                float level = Level(b);
+                string text = Words.Percent(b) + "%";
+                int frame = FrameFor(b);
 
-                // white edge behind the battery
-                Fill(g, Color.White, 112 - 7.5f, 32 - 7.5f, 118 + 15f, 50 + 15f, 16 + 7.5f);
-                Fill(g, Color.White, 231.5f - 5f, 47 - 5f, 8 + 10f, 20 + 10f, 3.5f + 5f);
-
-                using (Bitmap body = Assets.Body(hero, FrameFor(b)))
+                if (style == "peek")
                 {
-                    Draw(g, body, -2f, 0f, 112f, 112f);
+                    // The hero looks over the top of the battery, paws on the edge.
+                    CellEdge(g, 12f, 88f, 136f, 56f);
+                    using (Bitmap body = Assets.Body(hero, frame, true))
+                    {
+                        Draw(g, body, 30f - 6f, 67f - hero.FaceY - 6f, 112f, 112f);
+                    }
+                    Cell(g, 12f, 88f, 136f, 56f, level, colour);
+                    if (hero.Paws)
+                    {
+                        Oval(g, hero.Skin, 60f, 88.5f, 6.5f, 5f, 3f);
+                        Oval(g, hero.Skin, 100f, 88.5f, 6.5f, 5f, 3f);
+                    }
+                    Digits(g, text, 80f, 116f, 24f / 22f);
                 }
-
-                // battery: white body, coloured fill, ink outline, small cap
-                Fill(g, Color.White, 112, 32, 118, 50, 16);
-                float level = Math.Max(0f, Math.Min(1f, b.Level));
-                float fill = 106f * level;
-                if (fill > 0.5f)
+                else if (style == "halo")
                 {
-                    float w = Math.Max(fill, 7f);
-                    Fill(g, FillColor(b, palette, hero), 118, 38, w, 38, 11);
-                    if (w > 16f) Fill(g, Color.FromArgb(102, 255, 255, 255), 122, 41.5f, w - 8f, 4.5f, 2.25f);
+                    // A ring around the hero that empties clockwise.
+                    const float cx = 75f, cy = 72f, r = 58f;
+                    using (Pen white = new Pen(Color.White, 27f))
+                    {
+                        g.DrawEllipse(white, cx - r, cy - r, 2f * r, 2f * r);
+                    }
+                    Tag(g, text, cx - 29f, 124f, 58f, 27f, 13.5f, true);
+                    Ring(g, cx, cy, r, 17f, 11f, level, colour, 1f);
+                    using (Bitmap body = Assets.Body(hero, frame))
+                    {
+                        Draw(g, body, cx - 39f - 6f * 0.78f, cy - 41.5f - 6f * 0.78f, 112f * 0.78f, 112f * 0.78f);
+                    }
+                    Tag(g, text, cx - 29f, 124f, 58f, 27f, 13.5f, false);
                 }
-                using (GraphicsPath outline = RoundRect(112, 32, 118, 50, 16))
-                using (Pen pen = new Pen(Ink, 5f))
+                else if (style == "health")
                 {
-                    pen.LineJoin = LineJoin.Round;
-                    g.DrawPath(pen, outline);
+                    // A chunky five-block health bar under the hero, like a game.
+                    const int blocks = 5;
+                    for (int i = 0; i < blocks; i++) Fill(g, Color.White, 8f + i * 20f - 6.75f, 113f - 6.75f, 17f + 13.5f, 23f + 13.5f, 5f + 6.75f);
+                    Tag(g, text, 110f, 112f, 44f, 25f, 11.5f, true);
+                    using (Bitmap body = Assets.Body(hero, frame))
+                    {
+                        Draw(g, body, 30f - 6f, 2f - 6f, 112f, 112f);
+                    }
+                    for (int i = 0; i < blocks; i++)
+                    {
+                        float x = 8f + i * 20f, part = Math.Max(0f, Math.Min(1f, level * blocks - i));
+                        Fill(g, Color.White, x, 113f, 17f, 23f, 5f);
+                        if (part > 0.04f) Fill(g, colour, x + 3.5f, 116.5f, Math.Max(10f * part, 2.5f), 16f, 2.5f);
+                        Outline(g, x, 113f, 17f, 23f, 5f, 3.5f);
+                    }
+                    Tag(g, text, 110f, 112f, 44f, 25f, 11.5f, false);
                 }
-                Fill(g, Ink, 231.5f, 47, 8, 20, 3.5f);
-
-                Digits(g, Words.Percent(b) + "%", 171f, 57f, 1f);
+                else
+                {
+                    // The hero stands beside a wide battery.
+                    CellEdge(g, 112f, 32f, 118f, 50f);
+                    using (Bitmap body = Assets.Body(hero, frame))
+                    {
+                        Draw(g, body, -2f, 0f, 112f, 112f);
+                    }
+                    Cell(g, 112f, 32f, 118f, 50f, level, colour);
+                    Digits(g, text, 171f, 57f, 1f);
+                }
             }
             return bitmap;
         }
@@ -795,7 +1073,7 @@ namespace Voltlings
         }
 
         // The card that opens when the tray icon is clicked. Designed 300 x 296 and scaled to fit.
-        public static void Card(Graphics g, Size size, Hero hero, Battery b, string palette)
+        public static void Card(Graphics g, Size size, Hero hero, Battery b, string palette, string style)
         {
             Quality(g);
             g.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
@@ -829,10 +1107,12 @@ namespace Voltlings
                 g.DrawString(hero.Name, nameFont, white, left, 12f * u);
                 g.DrawString(hero.Power, powerFont, soft, left + 2f * u, 52f * u);
 
-                float k = 262f * u / SceneW;
-                using (Bitmap scene = Scene(hero, b, palette, k))
+                // as wide as the card allows; a tall shape as tall as the room above the words allows
+                SizeF units = SceneSize(style);
+                float k = Math.Min(262f * u / units.Width, 128f * u / units.Height);
+                using (Bitmap scene = Scene(hero, b, palette, k, style))
                 {
-                    g.DrawImageUnscaled(scene, (int)((size.Width - scene.Width) / 2f), (int)(84f * u));
+                    g.DrawImageUnscaled(scene, (int)((size.Width - scene.Width) / 2f), (int)(84f * u + (SceneH * 262f / SceneW * u - units.Height * k) / 2f));
                 }
 
                 g.DrawString(Words.Headline(hero, b), headFont, white, left, 210f * u);
@@ -1663,7 +1943,7 @@ namespace Voltlings
         }
 
         // The bolt of a hero that is charging, at (x, y) and `size` times as big as it is drawn in the extension.
-        private static void Bolt(Graphics g, float x, float y, float size, float ink, float edge, bool edgePass)
+        internal static void Bolt(Graphics g, float x, float y, float size, float ink, float edge, bool edgePass)
         {
             GraphicsState before = g.Save();
             g.TranslateTransform(x, y);
@@ -1744,6 +2024,7 @@ namespace Voltlings
         // The same pictures of a hero that Assets has for the drawn ones. The caller disposes them.
 
         // For the tray icon: what small icons show of the picture, with room underneath for the level bar.
+        // (No bolt: the tray icon draws it on top of the battery shape it shows.)
         public static Bitmap Face(Hero hero, int frame)
         {
             string key = hero.Id + "|face|" + frame;
@@ -1762,7 +2043,6 @@ namespace Voltlings
                     g.ScaleTransform(zoom, zoom);
                     Draw(g, hero, frame, true, false, 0f, 0f, 0f);
                     g.Restore(before);
-                    if (frame == 0) Bolt(g, 17f, 21f, 1.7f, 2.2f, 0f, false);
                 }
                 Keep(key, drawn);
             }
@@ -1929,7 +2209,7 @@ namespace Voltlings
                         {
                             for (int c = 0; c < 6; c++)
                             {
-                                using (Bitmap icon = Painter.TrayIcon(size, hero, states[c], "auto"))
+                                using (Bitmap icon = Painter.TrayIcon(size, hero, states[c], "auto", "sidekick"))
                                 {
                                     g.DrawImageUnscaled(icon, c * 74 + 5, row * 74 + 5);
                                     g.DrawImageUnscaled(icon, half + c * 74 + 5, row * 74 + 5);
@@ -1981,7 +2261,7 @@ namespace Voltlings
                     {
                         for (int c = 0; c < 6; c++)
                         {
-                            using (Bitmap scene = Painter.Scene(heroes[h], states[c], c % 2 == 0 ? "auto" : "hero", k))
+                            using (Bitmap scene = Painter.Scene(heroes[h], states[c], c % 2 == 0 ? "auto" : "hero", k, "sidekick"))
                             {
                                 g.DrawImageUnscaled(scene, 10 + (c % 3) * (sw + 10), 10 + (h * 2 + c / 3) * (sh + 10));
                             }
@@ -2000,7 +2280,7 @@ namespace Voltlings
                     {
                         using (Bitmap one = new Bitmap(cardSize.Width, cardSize.Height, PixelFormat.Format32bppArgb))
                         {
-                            using (Graphics cg = Graphics.FromImage(one)) Painter.Card(cg, cardSize, heroes[h], states[(h * 3 + 1) % 6], "auto");
+                            using (Graphics cg = Graphics.FromImage(one)) Painter.Card(cg, cardSize, heroes[h], states[(h * 3 + 1) % 6], "auto", Painter.Styles[h % Painter.Styles.Length][0]);
                             g.DrawImageUnscaled(one, 10 + h * (cardSize.Width + 10), 10);
                         }
                     }
@@ -2021,8 +2301,8 @@ namespace Voltlings
                             using (SolidBrush strip = new SolidBrush(bars[b])) g.FillRectangle(strip, 0, y, sheet.Width, 48);
                             for (int c = 0; c < 6; c++)
                             {
-                                using (Bitmap wide = Painter.TaskbarBadge(new Size(66, 48), heroes[h], states[c], "auto", bars[b]))
-                                using (Bitmap narrow = Painter.TaskbarBadge(new Size(28, 48), heroes[h], states[c], "auto", bars[b]))
+                                using (Bitmap wide = Painter.TaskbarBadge(new Size(66, 48), heroes[h], states[c], "auto", bars[b], "sidekick"))
+                                using (Bitmap narrow = Painter.TaskbarBadge(new Size(28, 48), heroes[h], states[c], "auto", bars[b], "sidekick"))
                                 {
                                     g.DrawImageUnscaled(wide, 12 + c * 130, y);
                                     g.DrawImageUnscaled(narrow, 12 + c * 130 + 80, y);
@@ -2031,6 +2311,36 @@ namespace Voltlings
                         }
                     }
                     sheet.Save(Path.Combine(folder, "pictures-badge.png"), ImageFormat.Png);
+                }
+
+                // every battery shape with a picture in it: tray icon, taskbar battery and floating battery
+                using (Bitmap sheet = new Bitmap(4 * 400 + 10, heroes.Count * 250 + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x4A, 0x6F, 0xA5));
+                    for (int h = 0; h < heroes.Count; h++)
+                    {
+                        for (int n = 0; n < Painter.Styles.Length; n++)
+                        {
+                            string style = Painter.Styles[n][0];
+                            int x = 10 + n * 400, y = 10 + h * 250;
+                            using (Bitmap scene = Painter.Scene(heroes[h], states[2], "auto", 1.2f, style))
+                            using (Bitmap icon = Painter.TrayIcon(64, heroes[h], states[2], "auto", style))
+                            using (Bitmap small = Painter.TrayIcon(24, heroes[h], states[0], "auto", style))
+                            using (Bitmap badge = Painter.TaskbarBadge(new Size(66, 48), heroes[h], states[3], "auto", Color.FromArgb(0x1C, 0x1C, 0x1C), style))
+                            {
+                                g.DrawImageUnscaled(scene, x, y);
+                                g.DrawImageUnscaled(icon, x + 310, y);
+                                g.DrawImageUnscaled(small, x + 310, y + 70);
+                                g.DrawImageUnscaled(badge, x + 310, y + 100);
+                                int seen = 0, solid = 0;
+                                for (int py = 0; py < 64; py += 2) for (int px = 0; px < 64; px += 2) if (icon.GetPixel(px, py).A > 128) seen++;
+                                for (int py = 0; py < scene.Height; py += 3) for (int px = 0; px < scene.Width; px += 3) if (scene.GetPixel(px, py).A > 128) solid++;
+                                Check(report, ref failures, heroes[h].Name + " as " + Painter.Styles[n][1] + ": tray icon and floating battery are drawn", seen > 150 && solid > 600, seen + " and " + solid + " pixels");
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-shapes.png"), ImageFormat.Png);
                 }
             }
             finally
@@ -2793,7 +3103,7 @@ namespace Voltlings
     {
         private Hero hero;
         private Battery battery;
-        private string palette = "auto";
+        private string palette = "auto", style = "sidekick";
 
         public bool Pinned;
         public DateTime HiddenAt = DateTime.MinValue;
@@ -2819,17 +3129,18 @@ namespace Voltlings
             }
         }
 
-        public void SetState(Hero h, Battery b, string p)
+        public void SetState(Hero h, Battery b, string p, string shape)
         {
             hero = h;
             battery = b;
             palette = p;
+            style = shape;
             Invalidate();
         }
 
         protected override void OnPaint(PaintEventArgs e)
         {
-            if (hero != null) Painter.Card(e.Graphics, ClientSize, hero, battery, palette);
+            if (hero != null) Painter.Card(e.Graphics, ClientSize, hero, battery, palette, style);
         }
 
         protected override void OnDeactivate(EventArgs e)
@@ -2998,11 +3309,11 @@ namespace Voltlings
             battery = Power.Read();
             Hero hero = CurrentHero();
             int size = Math.Max(16, SystemInformation.SmallIconSize.Width);
-            string key = hero.Id + "|" + settings.Palette + "|" + settings.WidgetSize + "|" + Words.Percent(battery) + "|" + battery.Plugged + "|" + (battery.SecondsLeft / 60) + "|" + size;
+            string key = hero.Id + "|" + settings.Style + "|" + settings.Palette + "|" + settings.WidgetSize + "|" + Words.Percent(battery) + "|" + battery.Plugged + "|" + (battery.SecondsLeft / 60) + "|" + size;
             if (!force && key == lastKey) return;
             lastKey = key;
 
-            using (Bitmap bitmap = Painter.TrayIcon(size, hero, battery, settings.Palette))
+            using (Bitmap bitmap = Painter.TrayIcon(size, hero, battery, settings.Palette, settings.Style))
             {
                 SetIcon(bitmap);
             }
@@ -3011,7 +3322,7 @@ namespace Voltlings
             if (sticker != null && sticker.Visible) UpdateSticker();
             if (cover != null && cover.Visible) PaintCover(false);
             nextLook = tick; // the Windows icon may have changed width with the number, so look where it is now
-            if (card != null && card.Visible) card.SetState(hero, battery, settings.Palette);
+            if (card != null && card.Visible) card.SetState(hero, battery, settings.Palette, settings.Style);
         }
 
         private void SetIcon(Bitmap bitmap)
@@ -3063,7 +3374,7 @@ namespace Voltlings
                 sticker.MenuRequested += delegate { menu.Show(Cursor.Position); };
                 sticker.Opened += delegate { ToggleCard(); };
             }
-            using (Bitmap bitmap = Painter.Scene(CurrentHero(), battery, settings.Palette, StickerScale()))
+            using (Bitmap bitmap = Painter.Scene(CurrentHero(), battery, settings.Palette, StickerScale(), settings.Style))
             {
                 sticker.Location = StickerPosition(bitmap.Size);
                 sticker.SetBitmap(bitmap);
@@ -3308,11 +3619,11 @@ namespace Voltlings
                 cover.Raise(); // it may be mid-drag: leave it where the person is holding it
                 return;
             }
-            string key = coverSlot + "|" + hero.Id + "|" + settings.Palette + "|" + Words.Percent(battery) + "|" + Painter.FrameFor(battery) + "|" + coverBack.ToArgb() + "|" + clickThrough;
+            string key = coverSlot + "|" + hero.Id + "|" + settings.Style + "|" + settings.Palette + "|" + Words.Percent(battery) + "|" + Painter.FrameFor(battery) + "|" + coverBack.ToArgb() + "|" + clickThrough;
             if (force || key != coverKey || !cover.Visible)
             {
                 coverKey = key;
-                using (Bitmap bitmap = Painter.TaskbarBadge(coverSlot.Size, hero, battery, settings.Palette, coverBack))
+                using (Bitmap bitmap = Painter.TaskbarBadge(coverSlot.Size, hero, battery, settings.Palette, coverBack, settings.Style))
                 {
                     cover.Location = coverSlot.Location;
                     cover.SetBitmap(bitmap);
@@ -3335,9 +3646,29 @@ namespace Voltlings
             }, null);
         }
 
+        // The floating battery has another size in another shape. One that was never moved goes to
+        // its corner of the screen again; one that was moved stays, unless it now reaches off the screen.
+        private void FitSticker()
+        {
+            if (settings.WidgetX == int.MinValue || settings.WidgetY == int.MinValue)
+            {
+                ShowSticker();
+                return;
+            }
+            Rectangle area = Screen.FromPoint(sticker.Location).WorkingArea;
+            int x = Math.Max(area.Left, Math.Min(sticker.Left, area.Right - sticker.Width));
+            int y = Math.Max(area.Top, Math.Min(sticker.Top, area.Bottom - sticker.Height));
+            if (x == sticker.Left && y == sticker.Top) return;
+            sticker.Location = new Point(x, y);
+            settings.WidgetX = x;
+            settings.WidgetY = y;
+            settings.Save();
+            UpdateSticker();
+        }
+
         private void UpdateSticker()
         {
-            using (Bitmap bitmap = Painter.Scene(CurrentHero(), battery, settings.Palette, StickerScale()))
+            using (Bitmap bitmap = Painter.Scene(CurrentHero(), battery, settings.Palette, StickerScale(), settings.Style))
             {
                 sticker.SetBitmap(bitmap);
             }
@@ -3367,7 +3698,7 @@ namespace Voltlings
             Rectangle area = Screen.FromPoint(Cursor.Position).WorkingArea;
             if (pinned) card.Bounds = new Rectangle(area.Left + 40, area.Top + 40, w, h);
             else card.Bounds = new Rectangle(area.Right - w - margin, area.Bottom - h - margin, w, h);
-            card.SetState(CurrentHero(), battery, settings.Palette);
+            card.SetState(CurrentHero(), battery, settings.Palette, settings.Style);
             card.Show();
             card.Activate();
         }
@@ -3474,6 +3805,23 @@ namespace Voltlings
                 mine.DropDownItems.Add(removeItem);
             }
             menu.Items.Add(mine);
+
+            ToolStripMenuItem shapes = new ToolStripMenuItem("Battery shape");
+            foreach (string[] pair in Painter.Styles)
+            {
+                string id = pair[0];
+                ToolStripMenuItem item = new ToolStripMenuItem(pair[1]);
+                item.Checked = settings.Style == id;
+                item.Click += delegate
+                {
+                    settings.Style = id;
+                    settings.Save();
+                    Refresh(true);
+                    if (settings.Widget && sticker != null && sticker.Visible) FitSticker();
+                };
+                shapes.DropDownItems.Add(item);
+            }
+            menu.Items.Add(shapes);
 
             ToolStripMenuItem colours = new ToolStripMenuItem("Fill colour");
             foreach (string[] pair in Palettes)
@@ -3745,6 +4093,253 @@ namespace Voltlings
             return failed;
         }
 
+        private static void Check(List<string> report, ref int failures, string what, bool ok, string got)
+        {
+            if (!ok) failures++;
+            report.Add((ok ? "PASS  " : "FAIL  ") + what + (ok ? "" : ": " + got));
+        }
+
+        private static bool Near(Color a, Color b, int reach)
+        {
+            return a.A > 200 && Math.Abs(a.R - b.R) <= reach && Math.Abs(a.G - b.G) <= reach && Math.Abs(a.B - b.B) <= reach;
+        }
+
+        // How many pixels of two pictures of the same size are clearly not the same.
+        private static int Apart(Bitmap a, Bitmap b)
+        {
+            int n = 0;
+            for (int y = 0; y < a.Height; y++)
+            {
+                for (int x = 0; x < a.Width; x++)
+                {
+                    Color p = a.GetPixel(x, y), q = b.GetPixel(x, y);
+                    if (Math.Abs(p.A - q.A) + Math.Abs(p.R - q.R) + Math.Abs(p.G - q.G) + Math.Abs(p.B - q.B) > 90) n++;
+                }
+            }
+            return n;
+        }
+
+        // Draws the four battery shapes everywhere the app shows them, into shapes-*.png, and checks
+        // that each one is itself: that no two of them look alike, that the ring empties clockwise,
+        // and that the blocks count the charge. Returns how many checks failed; shape-tests.txt
+        // says which.
+        public static int ShapeTest(string folder)
+        {
+            List<string> report = new List<string>();
+            int failures = 0;
+            try
+            {
+                Battery[] states = { State(0.6f, true), State(0.92f, false), State(0.65f, false), State(0.35f, false), State(0.16f, false), State(0.05f, false) };
+                Color good = ColorTranslator.FromHtml("#2FBF71"), low = ColorTranslator.FromHtml("#E5383B"), track = ColorTranslator.FromHtml("#ECEAF4"), empty = ColorTranslator.FromHtml("#5A5468");
+                int shapes = Painter.Styles.Length;
+                string[] ids = { "citro", "mocha", "pedal", "kelvin", "glim" };
+
+                // ---- the tray icon, in the sizes Windows asks for, on a dark and a light taskbar
+                int[] sizes = { 16, 20, 24, 32, 48 };
+                int cell = 58, half = shapes * states.Length * cell;
+                using (Bitmap sheet = new Bitmap(half * 2, ids.Length * sizes.Length * cell, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x2B, 0x21, 0x1B));
+                    using (SolidBrush light = new SolidBrush(Color.FromArgb(0xF3, 0xF3, 0xF3))) g.FillRectangle(light, half, 0, half, sheet.Height);
+                    for (int h = 0; h < ids.Length; h++)
+                    {
+                        for (int z = 0; z < sizes.Length; z++)
+                        {
+                            for (int n = 0; n < shapes; n++)
+                            {
+                                for (int c = 0; c < states.Length; c++)
+                                {
+                                    using (Bitmap icon = Painter.TrayIcon(sizes[z], Assets.Find(ids[h]), states[c], "auto", Painter.Styles[n][0]))
+                                    {
+                                        int x = (n * states.Length + c) * cell + 5, y = (h * sizes.Length + z) * cell + 5;
+                                        g.DrawImageUnscaled(icon, x, y);
+                                        g.DrawImageUnscaled(icon, half + x, y);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "shapes-tray.png"), ImageFormat.Png);
+                }
+
+                foreach (int size in new[] { 16, 24, 32 })
+                {
+                    Bitmap[] icons = new Bitmap[shapes];
+                    try
+                    {
+                        for (int n = 0; n < shapes; n++) icons[n] = Painter.TrayIcon(size, Assets.Find("citro"), states[2], "auto", Painter.Styles[n][0]);
+                        int least = int.MaxValue;
+                        string pairs = "";
+                        for (int a = 0; a < shapes; a++)
+                        {
+                            for (int b = a + 1; b < shapes; b++)
+                            {
+                                int apart = Apart(icons[a], icons[b]);
+                                least = Math.Min(least, apart);
+                                pairs += " " + apart;
+                            }
+                        }
+                        Check(report, ref failures, "the four shapes are four different tray icons at " + size + " pixels", least >= size * size / 12, "pixels that differ, pair by pair:" + pairs);
+                    }
+                    finally
+                    {
+                        foreach (Bitmap icon in icons) if (icon != null) icon.Dispose();
+                    }
+                }
+
+                // ---- Halo: the ring is full from the top clockwise as far as the charge goes
+                foreach (int size in new[] { 16, 32, 48 })
+                {
+                    float c = size / 2f, r = size * 0.42f;
+                    int east = (int)(c + r - 0.5f), west = (int)(c - r), mid = (int)c;
+                    using (Bitmap more = Painter.TrayIcon(size, Assets.Find("citro"), State(0.65f, false), "auto", "halo"))
+                    using (Bitmap less = Painter.TrayIcon(size, Assets.Find("citro"), State(0.15f, false), "auto", "halo"))
+                    using (Bitmap full = Painter.TrayIcon(size, Assets.Find("citro"), State(1f, false), "auto", "halo"))
+                    {
+                        Check(report, ref failures, "Halo at " + size + " pixels, 65%: the ring is full on the right and empty on the left",
+                            Near(more.GetPixel(east, mid), good, 45) && Near(more.GetPixel(west, mid), track, 45), more.GetPixel(east, mid) + " and " + more.GetPixel(west, mid));
+                        Check(report, ref failures, "Halo at " + size + " pixels, 15%: empty on the right too", Near(less.GetPixel(east, mid), track, 45), less.GetPixel(east, mid).ToString());
+                        Check(report, ref failures, "Halo at " + size + " pixels, 100%: full all round",
+                            Near(full.GetPixel(east, mid), good, 45) && Near(full.GetPixel(west, mid), good, 45) && Near(full.GetPixel(mid, (int)(c + r - 0.5f)), good, 45), full.GetPixel(west, mid).ToString());
+                    }
+                }
+
+                // ---- Health bar: five blocks, and as many of them full as there are fifths of charge
+                foreach (int size in new[] { 16, 20, 24, 32, 48 })
+                {
+                    int[] want = { 5, 3, 1 };
+                    float[] levels = { 1f, 0.6f, 0.2f };
+                    for (int i = 0; i < levels.Length; i++)
+                    {
+                        using (Bitmap icon = Painter.TrayIcon(size, Assets.Find("citro"), State(levels[i], false), "auto", "health"))
+                        {
+                            // read the row through the middle of the blocks: runs of the fill colour, runs of the empty colour
+                            int strip = Math.Max(4, (int)Math.Round(size * 0.25f)), pad = Math.Max(1, strip / 4);
+                            int y = size - strip + pad + (strip - 2 * pad) / 2;
+                            int filled = 0, blocks = 0;
+                            bool inBlock = false;
+                            for (int x = 0; x < size; x++)
+                            {
+                                Color p = icon.GetPixel(x, y);
+                                bool fill = Near(p, good, 40) || Near(p, low, 40), block = fill || Near(p, empty, 30);
+                                if (block && !inBlock)
+                                {
+                                    blocks++;
+                                    if (fill) filled++;
+                                }
+                                inBlock = block;
+                            }
+                            Check(report, ref failures, "Health bar at " + size + " pixels, " + (int)(levels[i] * 100) + "%: " + want[i] + " of 5 blocks are full", blocks == 5 && filled == want[i], filled + " of " + blocks + " in row " + y);
+                        }
+                    }
+                }
+
+                // ---- Peekaboo: a battery under the face, full on the left and empty on the right at 35%
+                using (Bitmap icon = Painter.TrayIcon(32, Assets.Find("citro"), State(0.35f, false), "auto", "peek"))
+                {
+                    Color left = icon.GetPixel(6, 25), right = icon.GetPixel(24, 25);
+                    Check(report, ref failures, "Peekaboo at 32 pixels, 35%: the small battery is part full", Near(left, ColorTranslator.FromHtml("#FFB703"), 45) && Near(right, Color.White, 20), left + " and " + right);
+                }
+                using (Bitmap up = Assets.Face(Assets.Find("mocha"), 2))
+                using (Bitmap down = Assets.Face(Assets.Find("mocha"), 2, true))
+                using (Bitmap same = Assets.Face(Assets.Find("citro"), 2, true))
+                using (Bitmap citro = Assets.Face(Assets.Find("citro"), 2))
+                {
+                    Check(report, ref failures, "Mocha lowers the cup to look over the battery, Citro stands as always", Apart(up, down) > 40 && Apart(same, citro) == 0, Apart(up, down) + " and " + Apart(same, citro));
+                }
+
+                // ---- the floating battery
+                float k = 1.2f;
+                using (Bitmap sheet = new Bitmap(shapes * 310 + 10, ids.Length * 200 + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x4A, 0x6F, 0xA5));
+                    for (int h = 0; h < ids.Length; h++)
+                    {
+                        for (int n = 0; n < shapes; n++)
+                        {
+                            SizeF units = Painter.SceneSize(Painter.Styles[n][0]);
+                            using (Bitmap scene = Painter.Scene(Assets.Find(ids[h]), states[(h + n) % states.Length], h % 2 == 0 ? "auto" : "hero", k, Painter.Styles[n][0]))
+                            {
+                                g.DrawImageUnscaled(scene, 10 + n * 310, 10 + h * 200);
+                                bool sized = scene.Width == (int)Math.Ceiling(units.Width * k) && scene.Height == (int)Math.Ceiling(units.Height * k);
+                                int solid = 0;
+                                for (int y = 0; y < scene.Height; y += 3) for (int x = 0; x < scene.Width; x += 3) if (scene.GetPixel(x, y).A > 128) solid++;
+                                bool clear = scene.GetPixel(0, 0).A == 0 && scene.GetPixel(scene.Width - 1, 0).A == 0;
+                                if (h == 0) Check(report, ref failures, "the floating battery as " + Painter.Styles[n][1] + " has its size and its sticker shape", sized && clear && solid > 900, scene.Size + ", " + solid + " pixels");
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "shapes-floating.png"), ImageFormat.Png);
+                }
+
+                // ---- the taskbar battery, on a dark and a light taskbar of two heights
+                Color[] bars = { Color.FromArgb(0x1C, 0x1C, 0x1C), Color.FromArgb(0xF3, 0xF3, 0xF3) };
+                int[] heights = { 48, 72 };
+                using (Bitmap sheet = new Bitmap(shapes * 3 * 150 + 10, bars.Length * (48 + 72 + 20) + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x70, 0x70, 0x70));
+                    int y = 10;
+                    foreach (Color bar in bars)
+                    {
+                        foreach (int h in heights)
+                        {
+                            using (SolidBrush strip = new SolidBrush(bar)) g.FillRectangle(strip, 0, y, sheet.Width, h);
+                            for (int n = 0; n < shapes; n++)
+                            {
+                                for (int c = 0; c < 3; c++)
+                                {
+                                    int wide = 66 * h / 48, narrow = 28 * h / 48, x = 10 + (n * 3 + c) * 150;
+                                    using (Bitmap a = Painter.TaskbarBadge(new Size(wide, h), Assets.Find(ids[c]), states[c * 2], "auto", bar, Painter.Styles[n][0]))
+                                    using (Bitmap b = Painter.TaskbarBadge(new Size(narrow, h), Assets.Find(ids[c]), states[c * 2 + 1], "auto", bar, Painter.Styles[n][0]))
+                                    {
+                                        g.DrawImageUnscaled(a, x, y);
+                                        g.DrawImageUnscaled(b, x + wide + 8, y);
+                                        // the middle band hides the Windows icon: no see-through pixel in it
+                                        int top, band, holes = 0;
+                                        Painter.BadgeBand(h, out top, out band);
+                                        for (int px = 1; px < a.Width - 1; px++) if (a.GetPixel(px, top + band / 2).A < 255) holes++;
+                                        if (c == 0) Check(report, ref failures, "the taskbar battery as " + Painter.Styles[n][1] + " covers the Windows icon (" + h + " pixels high)", holes == 0, holes + " see-through pixels");
+                                    }
+                                }
+                            }
+                            y += h + 10;
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "shapes-badge.png"), ImageFormat.Png);
+                }
+
+                // ---- the card
+                Size cardSize = new Size(450, 444);
+                using (Bitmap sheet = new Bitmap((cardSize.Width + 10) * shapes + 10, cardSize.Height + 20, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x22, 0x22, 0x22));
+                    for (int n = 0; n < shapes; n++)
+                    {
+                        using (Bitmap one = new Bitmap(cardSize.Width, cardSize.Height, PixelFormat.Format32bppArgb))
+                        {
+                            using (Graphics cg = Graphics.FromImage(one)) Painter.Card(cg, cardSize, Assets.Find(ids[n]), states[n + 1], "auto", Painter.Styles[n][0]);
+                            g.DrawImageUnscaled(one, 10 + n * (cardSize.Width + 10), 10);
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "shapes-card.png"), ImageFormat.Png);
+                }
+
+                Check(report, ref failures, "a shape that is not known is shown as Sidekick", Painter.KnownStyle("ring of fire") == "sidekick" && Painter.KnownStyle("health") == "health", Painter.KnownStyle("ring of fire"));
+            }
+            catch (Exception ex)
+            {
+                failures++;
+                report.Add("FAIL  " + ex);
+            }
+            report.Insert(0, failures == 0 ? "all checks passed" : failures + " check(s) FAILED");
+            File.WriteAllLines(Path.Combine(folder, "shape-tests.txt"), report.ToArray());
+            return failures;
+        }
+
         public static int Run(string folder)
         {
             try
@@ -3769,7 +4364,7 @@ namespace Voltlings
                         {
                             for (int c = 0; c < states.Length; c++)
                             {
-                                using (Bitmap icon = Painter.TrayIcon(size, Assets.Heroes[r], states[c], "auto"))
+                                using (Bitmap icon = Painter.TrayIcon(size, Assets.Heroes[r], states[c], "auto", "sidekick"))
                                 {
                                     g.DrawImageUnscaled(icon, c * step + 5, r * step + 5);
                                     g.DrawImageUnscaled(icon, half + c * step + 5, r * step + 5);
@@ -3791,7 +4386,7 @@ namespace Voltlings
                     g.Clear(Color.FromArgb(0x4A, 0x6F, 0xA5));
                     for (int i = 0; i < ids.Length; i++)
                     {
-                        using (Bitmap scene = Painter.Scene(Assets.Find(ids[i]), states[i % states.Length], palettes[i % palettes.Length], k))
+                        using (Bitmap scene = Painter.Scene(Assets.Find(ids[i]), states[i % states.Length], palettes[i % palettes.Length], k, "sidekick"))
                         {
                             g.DrawImageUnscaled(scene, 10 + (i % 2) * (sw + 10), 10 + (i / 2) * (sh + 10));
                         }
@@ -3813,7 +4408,7 @@ namespace Voltlings
                         {
                             using (Graphics cg = Graphics.FromImage(one))
                             {
-                                Painter.Card(cg, cardSize, Assets.Find(cardIds[i]), cardStates[i], "auto");
+                                Painter.Card(cg, cardSize, Assets.Find(cardIds[i]), cardStates[i], "auto", "sidekick");
                             }
                             g.DrawImageUnscaled(one, 10 + i * (cardSize.Width + 10), 10);
                         }
@@ -3867,7 +4462,7 @@ namespace Voltlings
                                 if (i >= 0)
                                 {
                                     int n = i / 2;
-                                    using (Bitmap badge = Painter.TaskbarBadge(new Size(w, h), Assets.Find(badgeIds[n % badgeIds.Length]), states[n], n % 3 == 2 ? "hero" : "auto", bar))
+                                    using (Bitmap badge = Painter.TaskbarBadge(new Size(w, h), Assets.Find(badgeIds[n % badgeIds.Length]), states[n], n % 3 == 2 ? "hero" : "auto", bar, "sidekick"))
                                     {
                                         g.DrawImageUnscaled(badge, x, y);
                                     }
@@ -3888,6 +4483,9 @@ namespace Voltlings
 
                 // a picture of the person's own as a hero: two samples, checked and drawn
                 failed += PictureTest(folder, null);
+
+                // the four battery shapes: in the tray, on the taskbar, floating and on the card
+                failed += ShapeTest(folder);
 
                 // what this machine reports
                 Battery now = Power.Read();

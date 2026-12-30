@@ -11,7 +11,7 @@
 // Needs adb, ImageMagick, and a phone that allows "adb root": Google's virtual phones
 // without the Play Store do, and they also let us talk to the app's web page.
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, appendFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
@@ -102,6 +102,9 @@ function capture(file) {
   throw new Error(`no picture of the screen: ${said}\n${sh('dumpsys SurfaceFlinger --display-id')}`);
 }
 const magick = (...args) => execFileSync('convert', args, { stdio: ['ignore', 'pipe', 'pipe'] });
+
+/** How many pixels of two pictures are clearly not the same. */
+const differ = (a, b) => Number(String(spawnSync('compare', ['-metric', 'AE', '-fuzz', '12%', a, b, 'null:']).stderr).trim().split(/[\s(]/)[0]) || 0;
 
 let barHeight = 80;
 /** The whole screen at half size, and the right end of the status bar at full size. */
@@ -349,24 +352,32 @@ if (page) {
   d = await until('on');
   check('and brings it back', d.state === 'on' && d.showing, d.text);
 
+  // Every battery shape must show as itself, whatever room this phone's icon leaves.
   const looks = [["the phone's own", join(out, 'own-icon-bar.png')]];
-  for (const [hero, style, palette] of [['citro', 'sidekick', 'auto'], ['citro', 'peek', 'auto'], ['citro', 'halo', 'auto'], ['citro', 'health', 'auto'], ['mocha', 'sidekick', 'grape'], ['mocha', 'peek', 'hero'], ['mocha', 'halo', 'auto']]) {
+  const shown = [];
+  for (const [hero, style, palette] of [['citro', 'sidekick', 'auto'], ['citro', 'peek', 'auto'], ['citro', 'halo', 'auto'], ['citro', 'health', 'auto'], ['mocha', 'sidekick', 'grape'], ['mocha', 'peek', 'hero'], ['mocha', 'halo', 'auto'], ['mocha', 'health', 'pink']]) {
     const pack = await page.run(`import('../extension/lib/cast.js').then((m) => m.heroById('${hero}').pack)`);
     await page.click(`input[name=pack][value="${pack}"]`);
     await page.click(`input[name=hero][value="${hero}"]`);
     await page.click(`input[name=style][value="${style}"]`);
     await page.click(`input[name=palette][value="${palette}"]`);
     await sleep(900);
+    d = details();
+    shown.push(`${style}: ${d.text.match(/look: .*/)?.[0]}, ${d.state}`);
+    if (!new RegExp(`look: ${style} for ${style},`).test(d.text)) shown.push('WRONG');
     shot(`look-${hero}-${style}`, { full: false });
     looks.push([`${hero} ${style}`, join(out, `look-${hero}-${style}-bar.png`)]);
   }
   sheet('08-looks', looks);
-  if (/look: halo/.test(details().text)) {
-    await page.click('input[name=style][value=sidekick]');
-    await sleep(700);
-    check('it says when a battery has no room', (await page.text('#spotText')).includes('There is no room for Sidekick'), await page.text('#spotText'));
-    await page.click('input[name=style][value=halo]');
-  }
+  check('every battery shape shows as itself', !shown.includes('WRONG'), shown.join('\n'));
+  // ... and not only by name: the four pictures on the icon are four different pictures
+  const four = ['sidekick', 'peek', 'halo', 'health'].map((style) => join(out, `look-citro-${style}-bar.png`));
+  const apart = four.flatMap((a, i) => four.slice(i + 1).map((b) => differ(a, b)));
+  check('and the four shapes look different on the icon', apart.every((n) => n > 250), `pixels that differ, pair by pair: ${apart.join(' ')}`);
+  check('the page does not say that a shape has no room', !/no room/i.test(await page.text('#spotText')), await page.text('#spotText'));
+  await page.click('input[name=style][value=halo]');
+  await page.click('input[name=palette][value=auto]');
+  await sleep(700);
   check('the page follows the choice', (await page.text('#spotTitle')) === 'Mocha is on your battery icon', await page.text('#spotTitle'));
 
   // a picture of the person's own: an orange dot on white paper, dropped on the page
