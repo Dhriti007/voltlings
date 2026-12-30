@@ -11,6 +11,7 @@
 //   Voltlings.exe --render-test DIR  draw test pictures and run the self-tests into DIR, then quit (used by the build)
 //   Voltlings.exe --demo             run with the card pinned open (used by the build's screenshot)
 //   Voltlings.exe --taskbar-info F   write what the taskbar contains into file F and quit (for troubleshooting)
+//   Voltlings.exe --picture-test DIR [FILES]  make heroes of picture files (or of two samples) and draw them into DIR, then quit
 
 using System;
 using System.Collections.Generic;
@@ -24,6 +25,7 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
@@ -36,6 +38,14 @@ namespace Voltlings
         public int Index;
         public string Id, Name, Power, Pack;
         public Color Stage, Signature;
+
+        // A picture that the person added themselves (see Pictures): the file it is kept in, or the
+        // picture itself while it has no file, whether a plain background was taken away, and the
+        // part of its 100 x 100 box that small icons show (all of it).
+        public bool IsPicture, CutOut;
+        public string File;
+        public Bitmap Pixels;
+        public float FocusX = 50f, FocusY = 51f, FocusSize = Pictures.WholeSize;
     }
 
     internal struct Battery
@@ -420,11 +430,13 @@ namespace Voltlings
         // The caller disposes the returned pictures.
         public static Bitmap Face(Hero hero, int frame)
         {
+            if (hero.IsPicture) return Pictures.Face(hero, frame);
             return faces.Clone(new Rectangle(frame * FaceCell, hero.Index * FaceCell, FaceCell, FaceCell), PixelFormat.Format32bppArgb);
         }
 
         public static Bitmap Body(Hero hero, int frame)
         {
+            if (hero.IsPicture) return Pictures.Body(hero, frame);
             if (bodyId != hero.Id)
             {
                 // Only the current hero's sheet stays in memory.
@@ -827,6 +839,1209 @@ namespace Voltlings
                 g.DrawString(Words.Detail(b), textFont, soft, left, 232f * u);
                 g.DrawString("Right-click the hero in the taskbar for more.", hintFont, faint, left, 266f * u);
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ my pictures
+
+    // Any picture as a hero. The person adds a picture file from the menu ("My pictures"). It is
+    // looked at once: a plain background is taken away, the empty space around it is cut off, and
+    // it is made smaller. The result is kept as a PNG file next to the settings, in
+    // %AppData%\Voltlings\pictures, with its name and colours in pictures.txt. Nothing of it ever
+    // leaves the computer.
+    //
+    // A picture cannot change its face, so it shows the mood with small signs: sparkles when the
+    // battery is nearly full, a drop of sweat when it is low, and it loses its colour when it is
+    // nearly out. The browser extension does the same thing in extension/lib/pictures.js, which
+    // says more about each step.
+    internal static class Pictures
+    {
+        public const string Pack = "mine";
+        public const int Most = 60;
+
+        private const int Work = 1024;   // a picture is brought down to this size before it is looked at
+        private const int Side = 512;    // the longest side of the picture that is kept
+        private const float BoxX = 50f, BoxY = 51f, BoxSize = 84f;   // where a picture sits in the hero's 100 x 100 box
+        private const float EdgeUnits = 5f;                          // its white sticker edge, in the same units
+        public const float WholeSize = BoxSize + 2f;                 // what small icons show: all of it
+
+        private static readonly Color Sparkle = ColorTranslator.FromHtml("#FFE14D");
+        private static readonly Color Sweat = ColorTranslator.FromHtml("#7FD8FF");
+
+        private static readonly Dictionary<string, Bitmap> made = new Dictionary<string, Bitmap>();   // frames that were drawn before
+        private static string openId;
+        private static Bitmap open;   // the picture of the hero that was drawn last
+
+        private static string Folder
+        {
+            get { return Settings.FileIn("pictures"); }
+        }
+
+        // ---- the list ----
+
+        public static bool IsId(string id)
+        {
+            if (id == null || !id.StartsWith("pic-", StringComparison.Ordinal) || id.Length < 10 || id.Length > 16) return false;
+            for (int i = 4; i < id.Length; i++)
+            {
+                char c = id[i];
+                if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9'))) return false;
+            }
+            return true;
+        }
+
+        private static string NewId()
+        {
+            const string letters = "abcdefghijklmnopqrstuvwxyz0123456789";
+            byte[] dice = Guid.NewGuid().ToByteArray();
+            StringBuilder id = new StringBuilder("pic-");
+            for (int i = 0; i < 8; i++) id.Append(letters[dice[i] % letters.Length]);
+            return id.ToString();
+        }
+
+        public static int Count
+        {
+            get
+            {
+                int n = 0;
+                foreach (Hero h in Assets.Heroes) if (h.IsPicture) n++;
+                return n;
+            }
+        }
+
+        // Reads pictures.txt and puts the pictures at the end of the heroes.
+        public static void Load()
+        {
+            try
+            {
+                string list = Settings.FileIn("pictures.txt");
+                if (!File.Exists(list)) return;
+                foreach (string line in File.ReadAllLines(list, Encoding.UTF8))
+                {
+                    string[] p = line.Split('|');
+                    if (p.Length < 4 || !IsId(p[0]) || Count >= Most) continue;
+                    string file = Path.Combine(Folder, p[0] + ".png");
+                    if (!File.Exists(file) || Assets.Find(p[0]).Id == p[0]) continue;
+                    Hero h = new Hero();
+                    h.Id = p[0];
+                    h.Name = TidyName(p[1], "My picture");
+                    h.Power = "Your own picture";
+                    h.Pack = Pack;
+                    h.IsPicture = true;
+                    h.File = file;
+                    try
+                    {
+                        h.Stage = ColorTranslator.FromHtml(p[2]);
+                        h.Signature = ColorTranslator.FromHtml(p[3]);
+                    }
+                    catch
+                    {
+                        h.Stage = ColorTranslator.FromHtml("#3B2F7F");
+                        h.Signature = ColorTranslator.FromHtml("#8B5CF6");
+                    }
+                    Assets.Heroes.Add(h);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Write(ex);
+            }
+        }
+
+        private static void SaveList()
+        {
+            List<string> lines = new List<string>();
+            foreach (Hero h in Assets.Heroes)
+            {
+                if (h.IsPicture && h.File != null) lines.Add(h.Id + "|" + h.Name + "|" + ColorTranslator.ToHtml(h.Stage) + "|" + ColorTranslator.ToHtml(h.Signature));
+            }
+            Directory.CreateDirectory(Folder);
+            File.WriteAllLines(Settings.FileIn("pictures.txt"), lines.ToArray(), Encoding.UTF8);
+        }
+
+        // Adds a picture file as a hero. Throws when the file cannot be read as a picture.
+        public static Hero Add(string path)
+        {
+            if (Count >= Most) throw new InvalidOperationException("Voltlings keeps " + Most + " pictures at most. Remove one to add another.");
+            Hero h;
+            using (Bitmap seen = Read(path))
+            {
+                h = Make(seen, FreshName(NameFrom(Path.GetFileName(path))));
+            }
+            Directory.CreateDirectory(Folder);
+            h.File = Path.Combine(Folder, h.Id + ".png");
+            h.Pixels.Save(h.File, ImageFormat.Png);
+            h.Pixels.Dispose();
+            h.Pixels = null;
+            Assets.Heroes.Add(h);
+            SaveList();
+            return h;
+        }
+
+        public static void Remove(Hero hero)
+        {
+            if (!hero.IsPicture) return;
+            Assets.Heroes.Remove(hero);
+            Forget(hero.Id);
+            try
+            {
+                SaveList();
+                if (hero.File != null && File.Exists(hero.File)) File.Delete(hero.File);
+            }
+            catch (Exception ex)
+            {
+                Log.Write(ex);
+            }
+        }
+
+        // Lets go of what was drawn of a picture.
+        private static void Forget(string id)
+        {
+            List<string> keys = new List<string>(made.Keys);
+            foreach (string key in keys)
+            {
+                if (!key.StartsWith(id + "|", StringComparison.Ordinal)) continue;
+                made[key].Dispose();
+                made.Remove(key);
+            }
+            if (openId == id)
+            {
+                if (open != null) open.Dispose();
+                open = null;
+                openId = null;
+            }
+        }
+
+        // What cameras, phones and chats call a file: "IMG_20261230_101500", "WhatsApp Image 2026-12-30 at 10.15", "1000000018".
+        private static readonly Regex Code = new Regex(@"\b(?=[0-9a-f]*\d)[0-9a-f]{8,}\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        private static readonly Regex MadeUp = new Regex(@"\b(img|image|photo|picture|pic|dscn?|dscf|pxl|mvimg|scan|screen ?shot|whatsapp|wa|fb|signal|received|at|am|pm|edited|copy|unnamed|download|file)\d*\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+        // "my_dog-2.final.PNG" becomes "My dog 2 final". A file name that says nothing gives "My picture".
+        public static string NameFrom(string fileName)
+        {
+            string name = (Path.GetFileNameWithoutExtension(fileName ?? "") ?? "").Replace('_', ' ').Replace('-', ' ').Replace('.', ' ');
+            string says = MadeUp.Replace(Code.Replace(name, ""), "");
+            foreach (char c in says)
+            {
+                // letters of any language, or a small picture (an emoji is a pair of surrogates)
+                if (char.IsLetter(c) || char.IsSurrogate(c)) return TidyName(name, "My picture");
+            }
+            return "My picture";
+        }
+
+        // Two heroes with one name are hard to tell apart: a second "My picture" becomes "My picture 2".
+        private static string FreshName(string name)
+        {
+            string next = name;
+            for (int n = 2; Assets.Heroes.Exists(delegate(Hero h) { return h.IsPicture && h.Name == next; }); n++)
+            {
+                string tail = " " + n;
+                next = (name.Length + tail.Length > 18 ? name.Substring(0, 18 - tail.Length).TrimEnd() : name) + tail;
+            }
+            return next;
+        }
+
+        // Names are shown in big letters and written into pictures.txt: one line, no separators, not too long.
+        public static string TidyName(string name, string fallback)
+        {
+            StringBuilder b = new StringBuilder();
+            bool gap = false;
+            foreach (char c in name ?? "")
+            {
+                if (char.IsControl(c) || char.IsWhiteSpace(c) || c == '|' || c == '<' || c == '>')
+                {
+                    gap = b.Length > 0;
+                    continue;
+                }
+                if (gap) b.Append(' ');
+                gap = false;
+                b.Append(c);
+                if (b.Length >= 18) break;
+            }
+            string text = b.ToString().Trim();
+            return text.Length == 0 ? fallback : char.ToUpper(text[0], CultureInfo.CurrentCulture) + text.Substring(1);
+        }
+
+        // ---- from a file to a hero ----
+
+        // The pixels of a picture as plain numbers: blue, green, red and alpha for each pixel, row by row.
+        internal sealed class Pixels
+        {
+            public readonly int W, H;
+            public readonly byte[] D;
+
+            public Pixels(int w, int h)
+            {
+                W = w;
+                H = h;
+                D = new byte[w * h * 4];
+            }
+
+            public static Pixels From(Bitmap bitmap)
+            {
+                Pixels p = new Pixels(bitmap.Width, bitmap.Height);
+                BitmapData data = bitmap.LockBits(new Rectangle(0, 0, p.W, p.H), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+                try
+                {
+                    for (int y = 0; y < p.H; y++) Marshal.Copy(new IntPtr(data.Scan0.ToInt64() + (long)y * data.Stride), p.D, y * p.W * 4, p.W * 4);
+                }
+                finally
+                {
+                    bitmap.UnlockBits(data);
+                }
+                return p;
+            }
+
+            public Bitmap ToBitmap()
+            {
+                Bitmap bitmap = new Bitmap(W, H, PixelFormat.Format32bppArgb);
+                BitmapData data = bitmap.LockBits(new Rectangle(0, 0, W, H), ImageLockMode.WriteOnly, PixelFormat.Format32bppArgb);
+                try
+                {
+                    for (int y = 0; y < H; y++) Marshal.Copy(D, y * W * 4, new IntPtr(data.Scan0.ToInt64() + (long)y * data.Stride), W * 4);
+                }
+                finally
+                {
+                    bitmap.UnlockBits(data);
+                }
+                return bitmap;
+            }
+        }
+
+        // Opens a picture file the right way up, no bigger than Work pixels on its longer side.
+        private static Bitmap Read(string path)
+        {
+            // Read through memory, so the file is not held open, and a file that is no picture fails here.
+            using (MemoryStream bytes = new MemoryStream(File.ReadAllBytes(path)))
+            using (Image raw = Image.FromStream(bytes))
+            {
+                Upright(raw);
+                float k = Math.Min(1f, Work / (float)Math.Max(raw.Width, raw.Height));
+                int w = Math.Max(1, (int)Math.Round(raw.Width * k)), h = Math.Max(1, (int)Math.Round(raw.Height * k));
+                Bitmap copy = new Bitmap(w, h, PixelFormat.Format32bppArgb);
+                using (Graphics g = Graphics.FromImage(copy))
+                {
+                    Painter.Quality(g);
+                    g.CompositingMode = CompositingMode.SourceCopy;
+                    g.Clear(Color.Transparent);
+                    Painter.Draw(g, raw, 0, 0, w, h);
+                }
+                // A picture that has no see-through parts stays solid up to its edges, whatever the scaling did there.
+                if (Image.IsAlphaPixelFormat(raw.PixelFormat) || (raw.PixelFormat & PixelFormat.Indexed) != 0) return copy;
+                using (copy)
+                {
+                    Pixels solid = Pixels.From(copy);
+                    for (int i = 3; i < solid.D.Length; i += 4) solid.D[i] = 255;
+                    return solid.ToBitmap();
+                }
+            }
+        }
+
+        // A phone's camera notes which way up the photo was taken, and leaves the turning to whoever shows it.
+        private static void Upright(Image image)
+        {
+            const int Orientation = 0x0112;
+            try
+            {
+                if (Array.IndexOf(image.PropertyIdList, Orientation) < 0) return;
+                switch (image.GetPropertyItem(Orientation).Value[0])
+                {
+                    case 2: image.RotateFlip(RotateFlipType.RotateNoneFlipX); break;
+                    case 3: image.RotateFlip(RotateFlipType.Rotate180FlipNone); break;
+                    case 4: image.RotateFlip(RotateFlipType.Rotate180FlipX); break;
+                    case 5: image.RotateFlip(RotateFlipType.Rotate90FlipX); break;
+                    case 6: image.RotateFlip(RotateFlipType.Rotate90FlipNone); break;
+                    case 7: image.RotateFlip(RotateFlipType.Rotate270FlipX); break;
+                    case 8: image.RotateFlip(RotateFlipType.Rotate270FlipNone); break;
+                }
+            }
+            catch
+            {
+                // no such note, or one that cannot be read: the picture stays as it is
+            }
+        }
+
+        // Makes a hero of a picture's pixels. Its picture is in hero.Pixels until it is saved to a file.
+        internal static Hero Make(Bitmap seen, string name)
+        {
+            Pixels source = Pixels.From(seen), pixels = source;
+            bool cut = false, holes = SeeThrough(source);
+            byte[] colour = holes ? null : PlainBackground(source);
+            if (colour != null)
+            {
+                Pixels without = CutOut(source, colour);
+                // Hardly anything left? Then the "background" was the picture (a white logo on white, an empty page).
+                if (Covered(without) >= 0.01)
+                {
+                    pixels = without;
+                    cut = true;
+                }
+            }
+            pixels = Trim(pixels) ?? source;
+            if (!holes && !cut) pixels = RoundOff(pixels, Math.Min(pixels.W, pixels.H) * 0.14f);
+            float k = Math.Min(1f, Side / (float)Math.Max(pixels.W, pixels.H));
+            pixels = Shrink(pixels, Math.Max(1, (int)Math.Round(pixels.W * k)), Math.Max(1, (int)Math.Round(pixels.H * k)));
+
+            Hero h = new Hero();
+            h.Id = NewId();
+            h.Name = name;
+            h.Power = "Your own picture";
+            h.Pack = Pack;
+            h.IsPicture = true;
+            h.CutOut = cut;
+            Colours(pixels, out h.Signature, out h.Stage);
+            h.Pixels = pixels.ToBitmap();
+            return h;
+        }
+
+        private static float Far(byte[] d, int i, byte[] c)
+        {
+            float b = d[i] - c[0], g = d[i + 1] - c[1], r = d[i + 2] - c[2];
+            return (float)Math.Sqrt(b * b + g * g + r * r);
+        }
+
+        // True when the picture already has see-through parts, like a sticker or a logo.
+        private static bool SeeThrough(Pixels p)
+        {
+            int clear = 0;
+            for (int i = 3; i < p.D.Length; i += 4) if (p.D[i] < 250) clear++;
+            return clear > p.W * p.H * 0.005;
+        }
+
+        // The colour around the edge of the picture, when nearly all of the edge has one colour
+        // (a drawing on white paper, a product on a plain backdrop). Otherwise null.
+        private static byte[] PlainBackground(Pixels p)
+        {
+            int w = p.W, h = p.H;
+            if (w < 8 || h < 8) return null;
+            List<int> ring = new List<int>();
+            for (int x = 0; x < w; x++)
+            {
+                ring.Add(x * 4);
+                ring.Add(((h - 1) * w + x) * 4);
+            }
+            for (int y = 1; y < h - 1; y++)
+            {
+                ring.Add(y * w * 4);
+                ring.Add((y * w + w - 1) * 4);
+            }
+            // the middle value of each colour, so a few odd pixels do not matter
+            byte[] colour = new byte[3], values = new byte[ring.Count];
+            for (int c = 0; c < 3; c++)
+            {
+                for (int k = 0; k < values.Length; k++) values[k] = p.D[ring[k] + c];
+                Array.Sort(values);
+                colour[c] = values[values.Length / 2];
+            }
+            int same = 0;
+            foreach (int i in ring) if (Far(p.D, i, colour) <= 40f) same++;
+            return same >= ring.Count * 0.9 ? colour : null;
+        }
+
+        // The pixels around a pixel, up to three away, nearest first.
+        private static readonly int[][] Near = MakeNear();
+
+        private static int[][] MakeNear()
+        {
+            List<int[]> list = new List<int[]>();
+            for (int dy = -3; dy <= 3; dy++)
+            {
+                for (int dx = -3; dx <= 3; dx++)
+                {
+                    if (dx != 0 || dy != 0) list.Add(new[] { dx, dy, dx * dx + dy * dy });
+                }
+            }
+            list.Sort(delegate(int[] a, int[] b) { return a[2].CompareTo(b[2]); });
+            return list.ToArray();
+        }
+
+        // Takes a plain background away. It is followed in from the edge of the picture, so the same
+        // colour inside the subject (the white of an eye) stays. At the rim, a pixel is a blend of
+        // subject and background; it gets the colour of the subject next to it and is made as
+        // see-through as it is background, so no pale line is left around the subject.
+        private static Pixels CutOut(Pixels src, byte[] colour)
+        {
+            const float Clear = 16f, Solid = 56f;
+            int w = src.W, h = src.H, n = w * h;
+            Pixels dst = new Pixels(w, h);
+            Buffer.BlockCopy(src.D, 0, dst.D, 0, src.D.Length);
+            byte[] d = dst.D;
+            float[] dist = new float[n];
+            for (int p = 0, i = 0; p < n; p++, i += 4) dist[p] = Far(d, i, colour);
+
+            bool[] gone = new bool[n];
+            int[] todo = new int[n];
+            int top = 0;
+            for (int x = 0; x < w; x++)
+            {
+                Visit(x, dist, gone, todo, ref top, Solid);
+                Visit(n - w + x, dist, gone, todo, ref top, Solid);
+            }
+            for (int y = 0; y < h; y++)
+            {
+                Visit(y * w, dist, gone, todo, ref top, Solid);
+                Visit(y * w + w - 1, dist, gone, todo, ref top, Solid);
+            }
+            while (top > 0)
+            {
+                int p = todo[--top], x = p % w;
+                if (x > 0) Visit(p - 1, dist, gone, todo, ref top, Solid);
+                if (x < w - 1) Visit(p + 1, dist, gone, todo, ref top, Solid);
+                if (p >= w) Visit(p - w, dist, gone, todo, ref top, Solid);
+                if (p < n - w) Visit(p + w, dist, gone, todo, ref top, Solid);
+            }
+
+            // 0 background, 1 background that is not quite its colour, 2 subject touching background, 3 subject
+            byte[] kind = new byte[n];
+            for (int p = 0; p < n; p++)
+            {
+                if (gone[p])
+                {
+                    kind[p] = (byte)(dist[p] > Clear ? 1 : 0);
+                    continue;
+                }
+                int x = p % w;
+                bool up = p >= w, down = p < n - w, left = x > 0, right = x < w - 1;
+                bool touches =
+                    (left && gone[p - 1]) || (right && gone[p + 1]) || (up && gone[p - w]) || (down && gone[p + w]) ||
+                    (left && up && gone[p - w - 1]) || (right && up && gone[p - w + 1]) || (left && down && gone[p + w - 1]) || (right && down && gone[p + w + 1]);
+                kind[p] = (byte)(touches ? 2 : 3);
+            }
+
+            for (int p = 0; p < n; p++)
+            {
+                int i = p * 4;
+                if (kind[p] == 0) d[i + 3] = 0;
+                if (kind[p] != 1 && kind[p] != 2) continue;
+                int x = p % w, y = p / w, from = -1;
+                foreach (int[] step in Near)
+                {
+                    int nx = x + step[0], ny = y + step[1];
+                    if (nx < 0 || ny < 0 || nx >= w || ny >= h || kind[ny * w + nx] != 3) continue;
+                    from = (ny * w + nx) * 4;
+                    break;
+                }
+                float fb = 0, fg = 0, fr = 0, length = 0;
+                if (from >= 0)
+                {
+                    // `src` is read here, because pixels of `dst` may have been changed already
+                    fb = src.D[from] - colour[0];
+                    fg = src.D[from + 1] - colour[1];
+                    fr = src.D[from + 2] - colour[2];
+                    length = fb * fb + fg * fg + fr * fr;
+                }
+                if (from < 0 || length < 900f)
+                {
+                    // No plain subject close by: a shadow or a speck goes, a thin line stays as it is.
+                    if (kind[p] == 1) d[i + 3] = 0;
+                    continue;
+                }
+                float share = ((d[i] - colour[0]) * fb + (d[i + 1] - colour[1]) * fg + (d[i + 2] - colour[2]) * fr) / length;
+                share = Math.Max(0f, Math.Min(1f, share));
+                d[i] = src.D[from];
+                d[i + 1] = src.D[from + 1];
+                d[i + 2] = src.D[from + 2];
+                d[i + 3] = (byte)Math.Round(d[i + 3] * share);
+            }
+            return dst;
+        }
+
+        private static void Visit(int p, float[] dist, bool[] gone, int[] todo, ref int top, float solid)
+        {
+            if (gone[p] || dist[p] > solid) return;
+            gone[p] = true;
+            todo[top++] = p;
+        }
+
+        // How much of the picture is left: the share of pixels that can be seen.
+        private static double Covered(Pixels p)
+        {
+            int seen = 0;
+            for (int i = 3; i < p.D.Length; i += 4) if (p.D[i] > 24) seen++;
+            return seen / (double)(p.W * p.H);
+        }
+
+        // Cuts the empty space around the subject away. Null when nothing is left.
+        private static Pixels Trim(Pixels p)
+        {
+            int x0 = p.W, y0 = p.H, x1 = -1, y1 = -1;
+            for (int y = 0, i = 3; y < p.H; y++)
+            {
+                for (int x = 0; x < p.W; x++, i += 4)
+                {
+                    if (p.D[i] <= 12) continue;
+                    if (x < x0) x0 = x;
+                    if (x > x1) x1 = x;
+                    if (y < y0) y0 = y;
+                    if (y > y1) y1 = y;
+                }
+            }
+            if (x1 < 0) return null;
+            if (x0 == 0 && y0 == 0 && x1 == p.W - 1 && y1 == p.H - 1) return p;
+            Pixels cut = new Pixels(x1 - x0 + 1, y1 - y0 + 1);
+            for (int y = 0; y < cut.H; y++) Buffer.BlockCopy(p.D, ((y + y0) * p.W + x0) * 4, cut.D, y * cut.W * 4, cut.W * 4);
+            return cut;
+        }
+
+        // Round corners for a picture that fills its whole rectangle, like a photo: it then looks
+        // like a small card, not like a cut-off piece.
+        private static Pixels RoundOff(Pixels p, float radius)
+        {
+            int w = p.W, h = p.H;
+            float r = Math.Min(radius, Math.Min(w, h) / 2f);
+            Pixels cut = new Pixels(w, h);
+            Buffer.BlockCopy(p.D, 0, cut.D, 0, p.D.Length);
+            for (int y = 0; y < h; y++)
+            {
+                float dy = y < r ? r - y - 0.5f : y >= h - r ? y - (h - r) + 0.5f : 0f;
+                if (dy == 0f) continue;
+                for (int x = 0; x < w; x++)
+                {
+                    float dx = x < r ? r - x - 0.5f : x >= w - r ? x - (w - r) + 0.5f : 0f;
+                    if (dx == 0f) continue;
+                    int i = (y * w + x) * 4 + 3;
+                    float keep = Math.Max(0f, Math.Min(1f, r - (float)Math.Sqrt(dx * dx + dy * dy) + 0.5f));
+                    cut.D[i] = (byte)Math.Round(cut.D[i] * keep);
+                }
+            }
+            return cut;
+        }
+
+        // Makes a picture smaller. Every new pixel is the average of the old ones under it, weighted
+        // by how see-through they are, so no dark or light rim appears.
+        private static Pixels Shrink(Pixels p, int width, int height)
+        {
+            if (width >= p.W && height >= p.H) return p;
+            int w = p.W, h = p.H;
+            float[] row = new float[width * h * 4];   // narrower first, with the alpha multiplied in
+            float kx = w / (float)width;
+            for (int x = 0; x < width; x++)
+            {
+                float from = x * kx, to = from + kx;
+                for (int sx = (int)Math.Floor(from); sx < Math.Min(w, (int)Math.Ceiling(to)); sx++)
+                {
+                    float part = (Math.Min(to, sx + 1) - Math.Max(from, sx)) / kx;
+                    if (part <= 0f) continue;
+                    for (int y = 0; y < h; y++)
+                    {
+                        int i = (y * w + sx) * 4, o = (y * width + x) * 4;
+                        float a = p.D[i + 3] / 255f * part;
+                        row[o] += p.D[i] * a;
+                        row[o + 1] += p.D[i + 1] * a;
+                        row[o + 2] += p.D[i + 2] * a;
+                        row[o + 3] += a;
+                    }
+                }
+            }
+            Pixels small = new Pixels(width, height);
+            float ky = h / (float)height;
+            float[] sum = new float[4];
+            for (int y = 0; y < height; y++)
+            {
+                float from = y * ky, to = from + ky;
+                for (int x = 0; x < width; x++)
+                {
+                    sum[0] = sum[1] = sum[2] = sum[3] = 0f;
+                    for (int sy = (int)Math.Floor(from); sy < Math.Min(h, (int)Math.Ceiling(to)); sy++)
+                    {
+                        float part = (Math.Min(to, sy + 1) - Math.Max(from, sy)) / ky;
+                        if (part <= 0f) continue;
+                        int i = (sy * width + x) * 4;
+                        for (int c = 0; c < 4; c++) sum[c] += row[i + c] * part;
+                    }
+                    if (sum[3] <= 0.0005f) continue;
+                    int o = (y * width + x) * 4;
+                    for (int c = 0; c < 3; c++) small.D[o + c] = (byte)Math.Max(0, Math.Min(255, (int)Math.Round(sum[c] / sum[3])));
+                    small.D[o + 3] = (byte)Math.Max(0, Math.Min(255, (int)Math.Round(sum[3] * 255f)));
+                }
+            }
+            return small;
+        }
+
+        // Stage colours of the drawn heroes, with their place on the colour wheel in degrees.
+        private static readonly string[] Stages = { "#A63A1E", "#9A6700", "#5C7C0A", "#2C6E49", "#0F766E", "#0D5C8C", "#1D3557", "#2251CC", "#3F37C9", "#5B3FD9", "#4A2A6E", "#9C36B5", "#C2255C", "#7B1E3A" };
+        private static readonly int[] StageHues = { 12, 40, 77, 146, 175, 203, 215, 223, 243, 251, 268, 288, 339, 342 };
+
+        private static Color Hsl(double hue, double s, double l)
+        {
+            double a = s * Math.Min(l, 1 - l);
+            int[] rgb = new int[3];
+            int[] ns = { 0, 8, 4 };
+            for (int c = 0; c < 3; c++)
+            {
+                double k = (ns[c] + hue / 30.0) % 12.0;
+                rgb[c] = (int)Math.Round(255 * (l - a * Math.Max(-1, Math.Min(Math.Min(k - 3, 9 - k), 1))));
+            }
+            return Color.FromArgb(Math.Max(0, Math.Min(255, rgb[0])), Math.Max(0, Math.Min(255, rgb[1])), Math.Max(0, Math.Min(255, rgb[2])));
+        }
+
+        // Two colours that go with the picture: its own strongest colour, made bright enough to fill a
+        // battery with ("Hero's colour"), and for the card behind it the one of the drawn heroes'
+        // stage colours that lies nearest to the other side of the colour wheel.
+        private static void Colours(Pixels p, out Color signature, out Color stage)
+        {
+            const int Bins = 24;
+            double[] weight = new double[Bins], xs = new double[Bins], ys = new double[Bins];
+            int step = Math.Max(1, (int)Math.Floor(Math.Sqrt(p.W * p.H / 40000.0))) * 4;   // some 40 000 pixels are plenty
+            for (int i = 0; i + 3 < p.D.Length; i += step)
+            {
+                int b = p.D[i], g = p.D[i + 1], r = p.D[i + 2];
+                int max = Math.Max(r, Math.Max(g, b)), min = Math.Min(r, Math.Min(g, b));
+                double strong = (max - min) / 255.0 * (p.D[i + 3] / 255.0);
+                if (strong < 0.12 || max < 40) continue;
+                double d = max - min;
+                double hue = max == r ? ((g - b) / d) % 6 : max == g ? (b - r) / d + 2 : (r - g) / d + 4;
+                hue = (hue * 60 + 360) % 360;
+                int bin = (int)Math.Floor(hue / (360.0 / Bins)) % Bins;
+                weight[bin] += strong * strong;
+                xs[bin] += Math.Cos(hue * Math.PI / 180) * strong * strong;
+                ys[bin] += Math.Sin(hue * Math.PI / 180) * strong * strong;
+            }
+            int best = -1;
+            double bestAround = 0;
+            for (int b = 0; b < Bins; b++)
+            {
+                // a colour and its two neighbours on the wheel count together
+                double around = weight[(b + Bins - 1) % Bins] + weight[b] + weight[(b + 1) % Bins];
+                if (weight[b] > 0 && (best < 0 || around > bestAround))
+                {
+                    best = b;
+                    bestAround = around;
+                }
+            }
+            if (best < 0)
+            {
+                signature = ColorTranslator.FromHtml("#8B5CF6");
+                stage = ColorTranslator.FromHtml("#3B2F7F");
+                return;
+            }
+            double own = (Math.Atan2(ys[best], xs[best]) * 180 / Math.PI + 360) % 360;
+            double across = (own + 165) % 360;
+            int nearest = 0;
+            double nearestBy = 400;
+            for (int s = 0; s < Stages.Length; s++)
+            {
+                double apart = Math.Abs(((StageHues[s] - across + 540) % 360) - 180);
+                if (apart < nearestBy)
+                {
+                    nearest = s;
+                    nearestBy = apart;
+                }
+            }
+            signature = Hsl(own, 0.82, 0.56);
+            stage = ColorTranslator.FromHtml(Stages[nearest]);
+        }
+
+        // ---- drawing ----
+
+        // The rectangle a picture of w x h pixels takes up in the 100 x 100 box.
+        private static RectangleF BoxOf(int w, int h)
+        {
+            float k = BoxSize / Math.Max(w, h);
+            return new RectangleF(BoxX - w * k / 2f, BoxY - h * k / 2f, w * k, h * k);
+        }
+
+        private static Bitmap Open(Hero hero)
+        {
+            if (hero.Pixels != null) return hero.Pixels;   // not saved to a file (yet)
+            if (openId != hero.Id || open == null)
+            {
+                if (open != null) open.Dispose();
+                open = null;
+                openId = hero.Id;
+                try
+                {
+                    using (MemoryStream bytes = new MemoryStream(File.ReadAllBytes(hero.File)))
+                    using (Bitmap raw = new Bitmap(bytes))
+                    {
+                        open = new Bitmap(raw.Width, raw.Height, PixelFormat.Format32bppArgb);
+                        using (Graphics g = Graphics.FromImage(open))
+                        {
+                            g.CompositingMode = CompositingMode.SourceCopy;
+                            g.DrawImage(raw, new Rectangle(0, 0, raw.Width, raw.Height), 0, 0, raw.Width, raw.Height, GraphicsUnit.Pixel);
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // The file is gone or broken. An empty hero is better than an app that will not start.
+                    Log.Write(ex);
+                    if (open != null) open.Dispose();
+                    open = new Bitmap(1, 1, PixelFormat.Format32bppArgb);
+                }
+            }
+            return open;
+        }
+
+        private static Bitmap Keep(string key, Bitmap drawn)
+        {
+            if (made.Count > 48)
+            {
+                foreach (Bitmap old in made.Values) old.Dispose();
+                made.Clear();
+            }
+            made[key] = drawn;
+            return drawn;
+        }
+
+        private static readonly ColorMatrix Plain = new ColorMatrix();
+
+        // Without its colours and a little paler, for a battery that is nearly out.
+        private static readonly ColorMatrix Grey = new ColorMatrix(new[]
+        {
+            new float[] { 0.299f * 0.88f, 0.299f * 0.88f, 0.299f * 0.88f, 0, 0 },
+            new float[] { 0.587f * 0.88f, 0.587f * 0.88f, 0.587f * 0.88f, 0, 0 },
+            new float[] { 0.114f * 0.88f, 0.114f * 0.88f, 0.114f * 0.88f, 0, 0 },
+            new float[] { 0, 0, 0, 1, 0 },
+            new float[] { 30f / 255f, 30f / 255f, 30f / 255f, 0, 1 },
+        });
+
+        // The picture's own shape in white.
+        private static readonly ColorMatrix White = new ColorMatrix(new[]
+        {
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 0, 0 },
+            new float[] { 0, 0, 0, 1, 0 },
+            new float[] { 1, 1, 1, 0, 1 },
+        });
+
+        // Puts the picture into a rectangle of the drawing. Where that is in pixels is worked out here,
+        // and the picture is drawn straight onto those pixels. So it comes out the same wherever the
+        // drawing is moved or zoomed, and the picture is only ever made smaller once.
+        private static void Put(Graphics g, Bitmap picture, RectangleF at, ColorMatrix colours)
+        {
+            PointF[] dest = { new PointF(at.Left, at.Top), new PointF(at.Right, at.Top), new PointF(at.Left, at.Bottom) };
+            using (Matrix world = g.Transform)
+            {
+                world.TransformPoints(dest);
+            }
+            GraphicsState before = g.Save();
+            g.ResetTransform();
+            using (ImageAttributes attributes = new ImageAttributes())
+            {
+                attributes.SetWrapMode(WrapMode.TileFlipXY);
+                attributes.SetColorMatrix(colours);
+                g.DrawImage(picture, dest, new RectangleF(0, 0, picture.Width, picture.Height), GraphicsUnit.Pixel, attributes);
+            }
+            g.Restore(before);
+        }
+
+        private static PointF[] Star(float cx, float cy, float outer, float inner)
+        {
+            PointF[] points = new PointF[8];
+            for (int i = 0; i < 8; i++)
+            {
+                float r = i % 2 == 1 ? inner : outer;
+                double a = (-90 + i * 45) * Math.PI / 180;
+                points[i] = new PointF(cx + r * (float)Math.Cos(a), cy + r * (float)Math.Sin(a));
+            }
+            return points;
+        }
+
+        // One outline, as a sticker has it: on the first pass its white edge, on the second itself.
+        private static void Inked(Graphics g, GraphicsPath path, Color fill, float ink, float edge, bool edgePass)
+        {
+            if (edgePass)
+            {
+                using (Pen pen = new Pen(Color.White, ink + 2f * edge))
+                using (SolidBrush brush = new SolidBrush(Color.White))
+                {
+                    pen.LineJoin = LineJoin.Round;
+                    g.FillPath(brush, path);
+                    g.DrawPath(pen, path);
+                }
+                return;
+            }
+            using (Pen pen = new Pen(Painter.Ink, ink))
+            using (SolidBrush brush = new SolidBrush(fill))
+            {
+                pen.LineJoin = LineJoin.Round;
+                g.FillPath(brush, path);
+                g.DrawPath(pen, path);
+            }
+        }
+
+        // The bolt of a hero that is charging, at (x, y) and `size` times as big as it is drawn in the extension.
+        private static void Bolt(Graphics g, float x, float y, float size, float ink, float edge, bool edgePass)
+        {
+            GraphicsState before = g.Save();
+            g.TranslateTransform(x, y);
+            g.ScaleTransform(size, size);
+            using (GraphicsPath path = new GraphicsPath())
+            {
+                path.AddPolygon(new[] { new PointF(2, -11), new PointF(-7, 2), new PointF(-1, 2), new PointF(-3, 11), new PointF(7, -3), new PointF(1, -3) });
+                Inked(g, path, Sparkle, ink, edge / size, edgePass);
+            }
+            g.Restore(before);
+        }
+
+        // The hero in its 100 x 100 box: the picture, and the sign of its mood. `icon` is the close
+        // view of a small icon; `sticker` gives everything a white edge. A bolt can be drawn along
+        // (boltSize 0: none), so that its white edge lies under the picture like the other edges.
+        private static void Draw(Graphics g, Hero hero, int frame, bool icon, bool sticker, float boltX, float boltY, float boltSize)
+        {
+            Bitmap picture = Open(hero);
+            RectangleF at = BoxOf(picture.Width, picture.Height);
+            float wide = Math.Max(at.Width, 46f), high = Math.Max(at.Height, 46f);
+            RectangleF view = icon
+                ? new RectangleF(hero.FocusX - hero.FocusSize / 2f, hero.FocusY - hero.FocusSize / 2f, hero.FocusSize, hero.FocusSize)
+                : new RectangleF(BoxX - wide / 2f, BoxY - high / 2f, wide, high);
+            float k = Math.Max(view.Width, view.Height) / BoxSize;
+
+            for (int pass = sticker ? 0 : 1; pass < 2; pass++)
+            {
+                bool edge = pass == 0;
+                if (edge)
+                {
+                    // the picture's own shape in white, nudged all round: a wide ring and a narrow one, so no gaps show
+                    for (int step = 0; step < 24; step++)
+                    {
+                        float reach = step < 16 ? EdgeUnits : EdgeUnits / 2f;
+                        double angle = step * Math.PI / (step < 16 ? 8.0 : 4.0);
+                        RectangleF nudged = at;
+                        nudged.Offset((float)Math.Cos(angle) * reach, (float)Math.Sin(angle) * reach);
+                        Put(g, picture, nudged, White);
+                    }
+                    Put(g, picture, at, White);
+                }
+                else
+                {
+                    Put(g, picture, at, frame == 5 ? Grey : Plain);
+                }
+
+                if (frame == 1)
+                {
+                    using (GraphicsPath big = new GraphicsPath())
+                    using (GraphicsPath small = new GraphicsPath())
+                    {
+                        big.AddPolygon(Star(view.Left + 6f * k, view.Top + 7f * k, 7.5f * k, 2.6f * k));
+                        small.AddPolygon(Star(view.Right - 5f * k, view.Top + 17f * k, 5f * k, 1.8f * k));
+                        Inked(g, big, Sparkle, 1.8f * k, EdgeUnits, edge);
+                        Inked(g, small, Sparkle, 1.6f * k, EdgeUnits, edge);
+                    }
+                }
+                if (frame == 4)
+                {
+                    GraphicsState before = g.Save();
+                    float size = 1.6f * k;
+                    g.TranslateTransform(view.Right - 7f * k, view.Top + 10f * k);
+                    g.ScaleTransform(size, size);
+                    using (GraphicsPath drop = new GraphicsPath())
+                    {
+                        drop.AddBezier(0f, -6f, 3f, -2f, 4.5f, 1f, 4.5f, 3f);
+                        drop.AddArc(-4.5f, -1.5f, 9f, 9f, 0f, 180f);
+                        drop.AddBezier(-4.5f, 3f, -4.5f, 1f, -3f, -2f, 0f, -6f);
+                        drop.CloseFigure();
+                        Inked(g, drop, Sweat, 2f, EdgeUnits / size, edge);
+                    }
+                    g.Restore(before);
+                }
+                if (boltSize > 0f) Bolt(g, boltX, boltY, boltSize, 2.6f, EdgeUnits, edge);
+            }
+        }
+
+        // The same pictures of a hero that Assets has for the drawn ones. The caller disposes them.
+
+        // For the tray icon: what small icons show of the picture, with room underneath for the level bar.
+        public static Bitmap Face(Hero hero, int frame)
+        {
+            string key = hero.Id + "|face|" + frame;
+            Bitmap drawn;
+            if (!made.TryGetValue(key, out drawn))
+            {
+                drawn = new Bitmap(Assets.FaceCell, Assets.FaceCell, PixelFormat.Format32bppArgb);
+                using (Graphics g = Graphics.FromImage(drawn))
+                {
+                    Painter.Quality(g);
+                    g.Clear(Color.Transparent);
+                    float u = Assets.FaceCell / 100f, zoom = 73f / hero.FocusSize;
+                    g.ScaleTransform(u, u);
+                    GraphicsState before = g.Save();
+                    g.TranslateTransform(50f - zoom * hero.FocusX, 36.5f - zoom * hero.FocusY);
+                    g.ScaleTransform(zoom, zoom);
+                    Draw(g, hero, frame, true, false, 0f, 0f, 0f);
+                    g.Restore(before);
+                    if (frame == 0) Bolt(g, 17f, 21f, 1.7f, 2.2f, 0f, false);
+                }
+                Keep(key, drawn);
+            }
+            return (Bitmap)drawn.Clone();
+        }
+
+        // For the floating battery: the whole hero as a sticker, with a little margin for its white edge.
+        public static Bitmap Body(Hero hero, int frame)
+        {
+            string key = hero.Id + "|body|" + frame;
+            Bitmap drawn;
+            if (!made.TryGetValue(key, out drawn))
+            {
+                drawn = new Bitmap(Assets.BodyCell, Assets.BodyCell, PixelFormat.Format32bppArgb);
+                using (Graphics g = Graphics.FromImage(drawn))
+                {
+                    Painter.Quality(g);
+                    g.Clear(Color.Transparent);
+                    float u = Assets.BodyCell / 112f;
+                    g.ScaleTransform(u, u);
+                    g.TranslateTransform(6f, 6f);
+                    Draw(g, hero, frame, false, true, 13f, 18f, frame == 0 ? 1.05f : 0f);
+                }
+                Keep(key, drawn);
+            }
+            return (Bitmap)drawn.Clone();
+        }
+
+        // ---- checks, run by the build ----
+
+        // Two pictures made here, so the build needs no picture files: a shape on white paper, and
+        // one that fills its rectangle like a photo.
+        private static Bitmap SampleOnPaper()
+        {
+            Bitmap b = new Bitmap(360, 300, PixelFormat.Format32bppArgb);
+            using (Graphics g = Graphics.FromImage(b))
+            using (SolidBrush body = new SolidBrush(ColorTranslator.FromHtml("#17B5A6")))
+            using (SolidBrush eye = new SolidBrush(Color.White))
+            using (Pen ink = new Pen(Painter.Ink, 10f))
+            {
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.Clear(Color.White);
+                g.FillEllipse(body, 90, 60, 180, 200);
+                g.DrawEllipse(ink, 90, 60, 180, 200);
+                g.FillEllipse(eye, 130, 120, 36, 44);
+                g.FillEllipse(eye, 194, 120, 36, 44);
+            }
+            return b;
+        }
+
+        private static Bitmap SamplePhoto(int k)
+        {
+            Bitmap b = new Bitmap(400 * k, 260 * k, PixelFormat.Format32bppArgb);
+            using (Graphics g = Graphics.FromImage(b))
+            using (LinearGradientBrush sky = new LinearGradientBrush(new Rectangle(0, 0, 400 * k, 260 * k), ColorTranslator.FromHtml("#2B4FA8"), ColorTranslator.FromHtml("#F7A65A"), 90f))
+            using (SolidBrush hill = new SolidBrush(ColorTranslator.FromHtml("#3D2C5E")))
+            {
+                // A photo is solid up to its edges: the sky is filled without smoothing, the hills go past the edges.
+                g.FillRectangle(sky, 0, 0, 400 * k, 260 * k);
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.FillPolygon(hill, new[] { new Point(-9 * k, 196 * k), new Point(120 * k, 110 * k), new Point(220 * k, 180 * k), new Point(300 * k, 120 * k), new Point(409 * k, 175 * k), new Point(409 * k, 269 * k), new Point(-9 * k, 269 * k) });
+            }
+            return b;
+        }
+
+        // How many pixels of a sticker are plain white: its edge, mostly.
+        private static int Whites(Bitmap picture)
+        {
+            int n = 0;
+            for (int y = 0; y < picture.Height; y += 2)
+            {
+                for (int x = 0; x < picture.Width; x += 2)
+                {
+                    Color c = picture.GetPixel(x, y);
+                    if (c.A > 250 && c.R > 250 && c.G > 250 && c.B > 250) n++;
+                }
+            }
+            return n;
+        }
+
+        private static void Check(List<string> report, ref int failures, string what, bool ok, string got)
+        {
+            if (!ok) failures++;
+            report.Add((ok ? "PASS  " : "FAIL  ") + what + (ok ? "" : ": " + got));
+        }
+
+        // Makes heroes of the given picture files (or of the two samples), checks them, and draws them
+        // into `folder` the way the tray, the taskbar and the floating battery show them.
+        public static int SelfTest(string folder, string[] files, List<string> report)
+        {
+            int failures = 0;
+            List<Hero> heroes = new List<Hero>();
+            try
+            {
+                if (files != null && files.Length > 0)
+                {
+                    foreach (string file in files)
+                    {
+                        using (Bitmap seen = Read(file)) heroes.Add(Make(seen, NameFrom(Path.GetFileName(file))));
+                    }
+                }
+                else
+                {
+                    using (Bitmap paper = SampleOnPaper()) heroes.Add(Make(paper, "On paper"));
+                    using (Bitmap photo = SamplePhoto(1)) heroes.Add(Make(photo, "Photo"));
+
+                    Hero cut = heroes[0], card = heroes[1];
+                    Check(report, ref failures, "a plain background is taken away", cut.CutOut, "not cut");
+                    Check(report, ref failures, "and the empty space around the subject too", Math.Abs(cut.Pixels.Width - 190) <= 6 && Math.Abs(cut.Pixels.Height - 210) <= 6, cut.Pixels.Width + " x " + cut.Pixels.Height);
+                    Check(report, ref failures, "its corner is see-through", cut.Pixels.GetPixel(1, 1).A == 0, cut.Pixels.GetPixel(1, 1).A.ToString());
+                    Color middle = cut.Pixels.GetPixel(cut.Pixels.Width / 2, cut.Pixels.Height * 3 / 4);
+                    Check(report, ref failures, "its middle is still there", middle.A == 255 && middle.G > middle.R + 60, middle.ToString());
+                    Color eye = cut.Pixels.GetPixel(cut.Pixels.Width * 58 / 190, cut.Pixels.Height * 82 / 210);
+                    Check(report, ref failures, "white inside the subject stays", eye.A == 255 && eye.R > 240 && eye.B > 240, eye.ToString());
+                    Check(report, ref failures, "a photo keeps its background", !card.CutOut && card.Pixels.Width == 400 && card.Pixels.Height == 260, card.CutOut + " " + card.Pixels.Width + " x " + card.Pixels.Height);
+                    Check(report, ref failures, "and gets round corners", card.Pixels.GetPixel(0, 0).A == 0 && card.Pixels.GetPixel(200, 130).A == 255, card.Pixels.GetPixel(0, 0).A.ToString());
+
+                    // The same photo four times as big and as a file: the way every picture comes in.
+                    string file = Path.Combine(folder, "sample-photo.jpg");
+                    using (Bitmap photo = SamplePhoto(4)) photo.Save(file, ImageFormat.Jpeg);
+                    using (Bitmap read = Read(file))
+                    {
+                        int thin = 0;
+                        for (int x = 0; x < read.Width; x++) if (read.GetPixel(x, 0).A < 255 || read.GetPixel(x, read.Height - 1).A < 255) thin++;
+                        for (int y = 0; y < read.Height; y++) if (read.GetPixel(0, y).A < 255 || read.GetPixel(read.Width - 1, y).A < 255) thin++;
+                        Check(report, ref failures, "a photo is read from its file whole, up to its edges", read.Width == Work && thin == 0, read.Width + " x " + read.Height + ", " + thin + " thin");
+                        Hero h = Make(read, "Photo");
+                        Check(report, ref failures, "and becomes the same hero", !h.CutOut && h.Pixels.Width == Side && h.Pixels.GetPixel(0, 0).A == 0 && h.Pixels.GetPixel(Side / 2, h.Pixels.Height / 2).A == 255, h.CutOut + " " + h.Pixels.Width + " x " + h.Pixels.Height + ", corner " + h.Pixels.GetPixel(0, 0).A);
+                        h.Pixels.Dispose();
+                    }
+                    File.Delete(file);
+
+                    Check(report, ref failures, "the hero's colour comes from the picture", cut.Signature.G > cut.Signature.R + 40, cut.Signature.ToString());
+                    Check(report, ref failures, "names are made of file names", NameFrom("my_dog-2.final.PNG") == "My dog 2 final" && NameFrom("Photo of Bruno.jpg") == "Photo of Bruno" && TidyName("  a|b\n<c>  ", "x") == "A b c" && TidyName("", "x") == "x", NameFrom("my_dog-2.final.PNG") + " / " + TidyName("  a|b\n<c>  ", "x"));
+                    string wrong = "";
+                    foreach (string made in new string[] { "", "IMG_20261230_101500.jpg", "IMG-20261230-WA0012.jpg", "DSC01234.JPG", "1000000018.png", "WhatsApp Image 2026-12-30 at 10.15.00.jpeg", "Screenshot_20261230-101500.png", "7.png" })
+                    {
+                        if (NameFrom(made) != "My picture") wrong += made + " gave " + NameFrom(made) + "; ";
+                    }
+                    Check(report, ref failures, "a name that a camera or a chat made up is not used", wrong.Length == 0, wrong);
+                    Check(report, ref failures, "ids are told from other names", IsId(cut.Id) && !IsId("citro") && !IsId("pic-../../x") && !IsId("pic-ABCDEFGH"), cut.Id);
+                }
+
+                Battery[] states = new Battery[6];
+                float[] levels = { 0.6f, 0.92f, 0.65f, 0.35f, 0.16f, 0.05f };
+                for (int i = 0; i < 6; i++)
+                {
+                    states[i].Level = levels[i];
+                    states[i].Plugged = i == 0;
+                    states[i].HasBattery = true;
+                    states[i].SecondsLeft = -1;
+                }
+
+                // the tray icon in three sizes, on a dark and a light taskbar
+                int row = 0, rows = heroes.Count * 3, half = 6 * 74;
+                using (Bitmap sheet = new Bitmap(half * 2, rows * 74, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x2B, 0x21, 0x1B));
+                    using (SolidBrush light = new SolidBrush(Color.FromArgb(0xF3, 0xF3, 0xF3))) g.FillRectangle(light, half, 0, half, sheet.Height);
+                    foreach (Hero hero in heroes)
+                    {
+                        foreach (int size in new[] { 16, 32, 64 })
+                        {
+                            for (int c = 0; c < 6; c++)
+                            {
+                                using (Bitmap icon = Painter.TrayIcon(size, hero, states[c], "auto"))
+                                {
+                                    g.DrawImageUnscaled(icon, c * 74 + 5, row * 74 + 5);
+                                    g.DrawImageUnscaled(icon, half + c * 74 + 5, row * 74 + 5);
+                                    if (size == 64)
+                                    {
+                                        int seen = 0;
+                                        for (int y = 0; y < 40; y += 3) for (int x = 0; x < 64; x += 3) if (icon.GetPixel(x, y).A > 128) seen++;
+                                        Check(report, ref failures, hero.Name + ", state " + c + ": the tray icon shows the picture", seen > 20, seen + " pixels");
+                                    }
+                                }
+                            }
+                            row++;
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-tray.png"), ImageFormat.Png);
+                }
+
+                // the pictures of each hero as they are handed out: six for the floating battery, six for the tray
+                using (Bitmap sheet = new Bitmap(6 * (Assets.BodyCell + Assets.FaceCell + 12) + 10, heroes.Count * (Assets.BodyCell + 10) + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x4A, 0x6F, 0xA5));
+                    for (int h = 0; h < heroes.Count; h++)
+                    {
+                        for (int c = 0; c < 6; c++)
+                        {
+                            int x = 10 + c * (Assets.BodyCell + Assets.FaceCell + 12), y = 10 + h * (Assets.BodyCell + 10);
+                            using (Bitmap body = Assets.Body(heroes[h], c))
+                            using (Bitmap face = Assets.Face(heroes[h], c))
+                            {
+                                g.DrawImageUnscaled(body, x, y);
+                                g.DrawImageUnscaled(face, x + Assets.BodyCell + 4, y + 4);
+                                Check(report, ref failures, heroes[h].Name + ", state " + c + ": the sticker has its white edge and stays inside its picture",
+                                    body.GetPixel(0, 0).A == 0 && body.GetPixel(Assets.BodyCell - 1, Assets.BodyCell - 1).A == 0 && Whites(body) > 150, Whites(body) + " white pixels");
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-cells.png"), ImageFormat.Png);
+                }
+
+                // the floating battery in every state
+                float k = 1.5f;
+                int sw = (int)Math.Ceiling(Painter.SceneW * k), sh = (int)Math.Ceiling(Painter.SceneH * k);
+                using (Bitmap sheet = new Bitmap((sw + 10) * 3 + 10, (sh + 10) * 2 * heroes.Count + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x4A, 0x6F, 0xA5));
+                    for (int h = 0; h < heroes.Count; h++)
+                    {
+                        for (int c = 0; c < 6; c++)
+                        {
+                            using (Bitmap scene = Painter.Scene(heroes[h], states[c], c % 2 == 0 ? "auto" : "hero", k))
+                            {
+                                g.DrawImageUnscaled(scene, 10 + (c % 3) * (sw + 10), 10 + (h * 2 + c / 3) * (sh + 10));
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-floating.png"), ImageFormat.Png);
+                }
+
+                // the card
+                Size cardSize = new Size(450, 444);
+                using (Bitmap sheet = new Bitmap((cardSize.Width + 10) * heroes.Count + 10, cardSize.Height + 20, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x22, 0x22, 0x22));
+                    for (int h = 0; h < heroes.Count; h++)
+                    {
+                        using (Bitmap one = new Bitmap(cardSize.Width, cardSize.Height, PixelFormat.Format32bppArgb))
+                        {
+                            using (Graphics cg = Graphics.FromImage(one)) Painter.Card(cg, cardSize, heroes[h], states[(h * 3 + 1) % 6], "auto");
+                            g.DrawImageUnscaled(one, 10 + h * (cardSize.Width + 10), 10);
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-card.png"), ImageFormat.Png);
+                }
+
+                // the taskbar battery on a dark and a light taskbar
+                using (Bitmap sheet = new Bitmap(6 * 130 + 20, heroes.Count * 2 * 58 + 10, PixelFormat.Format32bppArgb))
+                using (Graphics g = Graphics.FromImage(sheet))
+                {
+                    g.Clear(Color.FromArgb(0x70, 0x70, 0x70));
+                    Color[] bars = { Color.FromArgb(0x1C, 0x1C, 0x1C), Color.FromArgb(0xF3, 0xF3, 0xF3) };
+                    for (int h = 0; h < heroes.Count; h++)
+                    {
+                        for (int b = 0; b < 2; b++)
+                        {
+                            int y = 10 + (h * 2 + b) * 58;
+                            using (SolidBrush strip = new SolidBrush(bars[b])) g.FillRectangle(strip, 0, y, sheet.Width, 48);
+                            for (int c = 0; c < 6; c++)
+                            {
+                                using (Bitmap wide = Painter.TaskbarBadge(new Size(66, 48), heroes[h], states[c], "auto", bars[b]))
+                                using (Bitmap narrow = Painter.TaskbarBadge(new Size(28, 48), heroes[h], states[c], "auto", bars[b]))
+                                {
+                                    g.DrawImageUnscaled(wide, 12 + c * 130, y);
+                                    g.DrawImageUnscaled(narrow, 12 + c * 130 + 80, y);
+                                }
+                            }
+                        }
+                    }
+                    sheet.Save(Path.Combine(folder, "pictures-badge.png"), ImageFormat.Png);
+                }
+            }
+            finally
+            {
+                foreach (Hero hero in heroes)
+                {
+                    Forget(hero.Id);
+                    if (hero.Pixels != null) hero.Pixels.Dispose();
+                }
+            }
+            return failures;
         }
     }
 
@@ -2210,6 +3425,7 @@ namespace Voltlings
             }
             foreach (string pack in packs)
             {
+                if (pack == Pictures.Pack) continue; // they have a menu of their own, below
                 ToolStripMenuItem packItem = new ToolStripMenuItem(PackTitle(pack));
                 packItem.DropDown.ImageScalingSize = imageSize;
                 foreach (Hero h in Assets.Heroes)
@@ -2228,6 +3444,36 @@ namespace Voltlings
                 }
                 menu.Items.Add(packItem);
             }
+
+            // the person's own pictures, and the way to add one
+            ToolStripMenuItem mine = new ToolStripMenuItem("My pictures");
+            mine.DropDown.ImageScalingSize = imageSize;
+            foreach (Hero h in Assets.Heroes)
+            {
+                if (!h.IsPicture) continue;
+                Hero chosen = h;
+                ToolStripMenuItem item = new ToolStripMenuItem(MenuText(h.Name), Thumb(h));
+                item.Checked = h.Id == settings.Hero;
+                item.Click += delegate
+                {
+                    settings.Hero = chosen.Id;
+                    settings.Save();
+                    Refresh(true);
+                };
+                mine.DropDownItems.Add(item);
+            }
+            if (mine.DropDownItems.Count > 0) mine.DropDownItems.Add(new ToolStripSeparator());
+            ToolStripMenuItem addItem = new ToolStripMenuItem("Add a picture...");
+            addItem.Click += delegate { AddPictures(); };
+            mine.DropDownItems.Add(addItem);
+            Hero current = CurrentHero();
+            if (current.IsPicture)
+            {
+                ToolStripMenuItem removeItem = new ToolStripMenuItem("Remove \"" + MenuText(current.Name) + "\"");
+                removeItem.Click += delegate { RemovePicture(current); };
+                mine.DropDownItems.Add(removeItem);
+            }
+            menu.Items.Add(mine);
 
             ToolStripMenuItem colours = new ToolStripMenuItem("Fill colour");
             foreach (string[] pair in Palettes)
@@ -2367,6 +3613,72 @@ namespace Voltlings
             menu.Items.Add(exit);
         }
 
+        // ---- my pictures ----
+
+        // A name the person made up may hold "&", which a menu would take for a shortcut key.
+        private static string MenuText(string name)
+        {
+            return name.Replace("&", "&&");
+        }
+
+        // The person picks one or more picture files. Each becomes a hero, and the first one is put to use.
+        private void AddPictures()
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = "Add a picture";
+                dialog.Filter = "Pictures|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff|All files|*.*";
+                dialog.Multiselect = true;
+                if (dialog.ShowDialog() != DialogResult.OK) return;
+
+                Hero first = null;
+                List<string> trouble = new List<string>();
+                foreach (string file in dialog.FileNames)
+                {
+                    try
+                    {
+                        Hero added = Pictures.Add(file);
+                        if (first == null) first = added;
+                    }
+                    catch (InvalidOperationException full)
+                    {
+                        trouble.Add(full.Message);
+                        break;
+                    }
+                    catch (Exception ex)
+                    {
+                        Log.Write(ex);
+                        trouble.Add("\"" + Path.GetFileName(file) + "\" could not be read as a picture. Try a PNG or JPEG file.");
+                    }
+                }
+                if (first != null)
+                {
+                    settings.Hero = first.Id;
+                    settings.Save();
+                    Refresh(true);
+                }
+                if (trouble.Count > 0) MessageBox.Show(string.Join("\n", trouble.ToArray()), "Voltlings", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private void RemovePicture(Hero hero)
+        {
+            if (MessageBox.Show("Remove \"" + hero.Name + "\" from your pictures?", "Voltlings", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            Image thumb;
+            if (thumbs.TryGetValue(hero.Id, out thumb))
+            {
+                thumbs.Remove(hero.Id);
+                thumb.Dispose();
+            }
+            Pictures.Remove(hero);
+            if (settings.Hero == hero.Id)
+            {
+                settings.Hero = Assets.Heroes[0].Id;
+                settings.Save();
+            }
+            Refresh(true);
+        }
+
         private void ToggleCoverLock()
         {
             settings.CoverLocked = !settings.CoverLocked;
@@ -2409,6 +3721,28 @@ namespace Voltlings
             b.HasBattery = true;
             b.SecondsLeft = plugged ? -1 : (int)(level * 4 * 3600);
             return b;
+        }
+
+        // Makes heroes of picture files (or of two samples), checks them and draws them into `folder`.
+        // Returns how many checks failed; what was checked is in picture-tests.txt.
+        public static int PictureTest(string folder, string[] files)
+        {
+            Directory.CreateDirectory(folder);
+            Assets.Load();
+            List<string> checks = new List<string>();
+            int failed;
+            try
+            {
+                failed = Pictures.SelfTest(folder, files, checks);
+            }
+            catch (Exception ex)
+            {
+                failed = 1;
+                checks.Add("FAIL  " + ex);
+            }
+            checks.Insert(0, failed == 0 ? "all checks passed" : failed + " check(s) FAILED");
+            File.WriteAllLines(Path.Combine(folder, "picture-tests.txt"), checks.ToArray());
+            return failed;
         }
 
         public static int Run(string folder)
@@ -2552,6 +3886,9 @@ namespace Voltlings
                 checks.Insert(0, failed == 0 ? "all checks passed" : failed + " check(s) FAILED");
                 File.WriteAllLines(Path.Combine(folder, "pick-tests.txt"), checks.ToArray());
 
+                // a picture of the person's own as a hero: two samples, checked and drawn
+                failed += PictureTest(folder, null);
+
                 // what this machine reports
                 Battery now = Power.Read();
                 PowerStatus status = SystemInformation.PowerStatus;
@@ -2661,6 +3998,12 @@ namespace Voltlings
             Application.SetCompatibleTextRenderingDefault(false);
 
             if (args.Length >= 2 && args[0] == "--render-test") return RenderTest.Run(args[1]);
+            if (args.Length >= 2 && args[0] == "--picture-test")
+            {
+                string[] files = new string[args.Length - 2];
+                Array.Copy(args, 2, files, 0, files.Length);
+                return RenderTest.PictureTest(args[1], files) == 0 ? 0 : 2;
+            }
             if (args.Length >= 2 && args[0] == "--taskbar-info")
             {
                 Taskbar.Dump(args[1]);
@@ -2678,6 +4021,7 @@ namespace Voltlings
                 try
                 {
                     Assets.Load();
+                    Pictures.Load();
                     Application.Run(new TrayApp(demo));
                 }
                 catch (Exception ex)

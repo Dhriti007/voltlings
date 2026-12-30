@@ -65,17 +65,17 @@ const LAYOUTS = {
     };
   },
 
-  // Hero peeks over the top of the battery, paws on the edge.
+  // Hero peeks over the top of the battery, paws on the edge. (A picture has no paws.)
   peek({ hero, heroShapes, level, color, pct }) {
     const dy = 67 - hero.faceY;
+    const paws = hero.paws === false ? [] : [inked(ell(60, 88.5, 6.5, 5), hero.skin, 3), inked(ell(100, 88.5, 6.5, 5), hero.skin, 3)];
     return {
       w: 170,
       h: 156,
       shapes: [
         ...place(heroShapes, 30, dy, 1),
         ...cell(12, 88, 136, 56, level, color),
-        inked(ell(60, 88.5, 6.5, 5), hero.skin, 3),
-        inked(ell(100, 88.5, 6.5, 5), hero.skin, 3),
+        ...paws,
         ...numberShapes(pct + '%', 80, 116, 24, { outlineWidth: 5 }),
       ],
     };
@@ -148,18 +148,29 @@ export function heroScene(heroId, state = { level: 0.6, charging: false, mood: '
   return { w: 100, h: 100, shapes: keyline ? sticker(shapes, pad) : shapes };
 }
 
+// How a hero is framed in a small square icon: which point of its 100 x 100 box goes
+// where, and how far it is zoomed in. `bar` leaves room underneath for a level bar.
+// A drawn hero shows its face. A picture shows the part its owner chose (`focus`),
+// which is the whole picture unless they say otherwise.
+export function iconFrame(hero, bar = false) {
+  if (hero.focus) return { zoom: (bar ? 73 : 100) / hero.focus.size, x: hero.focus.x, y: hero.focus.y, at: bar ? 36.5 : 50 };
+  return { zoom: bar ? 1.38 : 1.62, x: 50, y: hero.faceY, at: bar ? 38 : 47 };
+}
+
+// The hero's shapes as they sit in a small icon of 100 x 100.
+export function inIcon(hero, state = UNKNOWN, bar = false) {
+  const f = iconFrame(hero, bar);
+  return place(drawHero(hero, { ...state, icon: true }, { bolt: false }), 50 - f.zoom * f.x, f.at - f.zoom * f.y, f.zoom);
+}
+
 // The toolbar icon: the hero's face, zoomed in. With `bar` it also carries a level bar
 // (used when the number badge is switched off).
 export function iconScene(settings, battery, { bar = false } = {}) {
   const hero = heroById(settings.hero);
-  if (isHidden(battery)) {
-    return { w: 100, h: 100, shapes: place(drawHero(hero, UNKNOWN, { bolt: false }), 50 - 1.62 * 50, 47 - 1.62 * hero.faceY, 1.62) };
-  }
+  if (isHidden(battery)) return { w: 100, h: 100, shapes: inIcon(hero, UNKNOWN, false) };
   const level = clamp(battery.level);
   const state = { level, charging: !!battery.charging, mood: moodOf({ level, charging: battery.charging }) };
-  const zoom = bar ? 1.38 : 1.62;
-  const faceAt = bar ? 38 : 47;
-  const shapes = place(drawHero(hero, state, { bolt: false }), 50 - zoom * 50, faceAt - zoom * hero.faceY, zoom);
+  const shapes = inIcon(hero, state, bar);
   if (bar) {
     const color = fillColor(battery, settings.palette, hero);
     shapes.push(fill(rrect(1, 74, 98, 25, 10), INK));

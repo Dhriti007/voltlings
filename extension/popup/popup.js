@@ -1,11 +1,13 @@
 // The popup: shows the live battery with the chosen hero and saves every choice
 // straight away. The background script picks the changes up from storage.
 
-import { HEROES, PACKS, heroById } from '../lib/cast.js';
+import { HEROES, PACKS, MY_PACK, heroById } from '../lib/cast.js';
 import { buildScene, heroScene, describe, percent, isHidden, STYLES, PALETTES, LEVEL_COLORS } from '../lib/scenes.js';
 import { toSVG } from '../lib/shapes.js';
-import { loadSettings, saveSettings, WIDGET_ORIGINS } from '../lib/settings.js';
+import { loadSettings, saveSettings, DEFAULTS, WIDGET_ORIGINS } from '../lib/settings.js';
 import { browserName, batteryHiddenBy } from '../lib/browser.js';
+import { loadPictures, usePicture, addPicture } from '../lib/picture-store.js';
+import { mineTiles, mineNote, whyNot, picturesIn, editPicture } from '../lib/picture-ui.js';
 
 // Where the popup sends people when their browser hides the battery level.
 const HIDDEN_HELP = 'https://dhriti007.github.io/voltlings/#brave';
@@ -17,6 +19,14 @@ let settings;
 let live = { level: 1, charging: true, chargingTime: null, dischargingTime: null };
 let tryLevel = null; // 0..1 while the "Try a charge level" slider is in use
 let pack; // which hero pack the roster shows
+
+// The popup can also be open as a page in a tab. Pictures are added there.
+let inTab = false;
+try {
+  inTab = !!(await chrome.tabs.getCurrent());
+} catch {
+  // then it is the popup
+}
 
 const shown = () => (tryLevel == null ? live : { level: tryLevel, charging: false, chargingTime: null, dischargingTime: null });
 
@@ -54,21 +64,32 @@ function renderStage(pop = false) {
 }
 
 function renderPacks() {
-  $('packs').innerHTML = PACKS.map(
+  $('packs').innerHTML = [...PACKS, MY_PACK].map(
     (p) => `<label><input type="radio" name="pack" value="${p.id}"><span>${p.name}</span></label>`
   ).join('');
   check('pack', pack);
 }
 
 function renderRoster() {
-  $('roster').innerHTML = HEROES.filter((h) => h.pack === pack).map(
-    (h) => `
+  const mine = pack === MY_PACK.id;
+  $('roster').classList.toggle('mine-pack', mine);
+  $('roster').innerHTML = mine
+    ? mineTiles()
+    : HEROES.filter((h) => h.pack === pack).map(
+        (h) => `
     <label class="tile" style="--tile:${h.stage}" title="${h.name}: ${h.power}">
       <input type="radio" name="hero" value="${h.id}" aria-label="${h.name}, ${h.power}">
       <span class="tile-art">${toSVG(heroScene(h.id, undefined, { pad: 4 }))}</span>
     </label>`
-  ).join('');
+      ).join('');
   check('hero', settings.hero);
+  say(mine ? mineNote('this computer') || (inTab ? 'You can also drop pictures on this page, or paste one.' : '') : '');
+}
+
+// The line under the hero picker.
+function say(text) {
+  $('mineNote').textContent = text;
+  $('mineNote').hidden = !text;
 }
 
 function renderStyles() {
@@ -126,12 +147,91 @@ function update(patch, { pop = false } = {}) {
   renderAll(pop);
 }
 
+// ---------- my pictures ----------
+
+// A picture's pixels are read when it is picked, not before (see lib/picture-store.js).
+async function choose(hero) {
+  await usePicture(hero);
+  update({ hero }, { pop: true });
+  check('hero', hero);
+}
+
+// The background script draws the toolbar icon. It reads a picture again when this changes.
+const tellBackground = () => chrome.storage.local.set({ picturesAt: Date.now() }).catch(() => {});
+
+function pickFiles() {
+  if (inTab) return $('pictureFile').click();
+  // The browser's "choose a file" window takes the focus away, and a popup that loses
+  // the focus closes: on some systems before a file is picked. A tab stays.
+  chrome.tabs.create({ url: chrome.runtime.getURL('popup/popup.html') + '?pack=' + MY_PACK.id });
+  window.close();
+}
+
+async function addFiles(files) {
+  if (!files.length) return;
+  pack = MY_PACK.id;
+  check('pack', pack);
+  $('roster').classList.add('busy');
+  let first = null;
+  const trouble = [];
+  for (const file of files) {
+    try {
+      const id = await addPicture(file);
+      first = first || id;
+    } catch (err) {
+      trouble.push(whyNot(err, file.name));
+      if (err.why !== 'unreadable') break; // full, or nowhere to save: the next file would fare the same
+    }
+  }
+  $('roster').classList.remove('busy');
+  if (first) {
+    await tellBackground();
+    renderRoster();
+    await choose(first);
+  } else {
+    renderRoster();
+  }
+  if (trouble.length) say(trouble[0] + (trouble.length > 1 ? ` ${trouble.length - 1} more could not be added either.` : ''));
+}
+
+async function changePicture(id) {
+  if (settings.hero !== id) await choose(id);
+  editPicture(id, async (what) => {
+    if (what === 'removed' && settings.hero === id) update({ hero: DEFAULTS.hero }, { pop: true });
+    await tellBackground();
+    renderRoster();
+    renderAll();
+  });
+}
+
 function listen() {
   $('packs').addEventListener('change', (e) => {
     pack = e.target.value;
     renderRoster();
   });
-  $('roster').addEventListener('change', (e) => update({ hero: e.target.value }, { pop: true }));
+  $('roster').addEventListener('change', (e) => choose(e.target.value));
+  $('roster').addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    if ('add' in button.dataset) pickFiles();
+    if (button.dataset.edit) changePicture(button.dataset.edit);
+  });
+  $('pictureFile').addEventListener('change', (e) => {
+    const files = [...e.target.files];
+    e.target.value = ''; // so that the same file can be picked again
+    addFiles(files);
+  });
+  if (inTab) {
+    document.addEventListener('dragover', (e) => e.preventDefault());
+    document.addEventListener('drop', (e) => {
+      e.preventDefault();
+      addFiles(picturesIn(e.dataTransfer));
+    });
+    document.addEventListener('paste', (e) => {
+      if (e.target.closest && e.target.closest('input[type=text]')) return; // text being pasted into a name
+      addFiles(picturesIn(e.clipboardData));
+    });
+  }
   $('styles').addEventListener('change', (e) => update({ style: e.target.value }, { pop: true }));
   $('swatches').addEventListener('change', (e) => update({ palette: e.target.value }));
   $('sizes').addEventListener('change', (e) => update({ widgetSize: e.target.value }));
@@ -183,6 +283,21 @@ function listen() {
       syncSwitches();
     }
   });
+
+  // Voltlings is open twice (the popup, and a tab for adding pictures): follow the other one.
+  let following = Promise.resolve();
+  chrome.storage.onChanged.addListener((changes, area) => {
+    const hero = area === 'sync' && changes.hero && changes.hero.newValue;
+    const pictures = area === 'local' && 'picturesAt' in changes;
+    if (!pictures && (!hero || hero === settings.hero)) return;
+    following = following.then(async () => {
+      if (pictures) await loadPictures();
+      if (hero) settings.hero = hero;
+      await usePicture(settings.hero);
+      renderRoster();
+      renderAll();
+    });
+  });
 }
 
 // ---------- battery ----------
@@ -227,8 +342,11 @@ function watchBattery() {
 
 // ---------- start ----------
 
+await loadPictures();
 settings = await loadSettings();
-pack = heroById(settings.hero).pack;
+await usePicture(settings.hero);
+pack = params.get('pack') === MY_PACK.id ? MY_PACK.id : heroById(settings.hero).pack;
+document.documentElement.classList.toggle('page', inTab);
 watchBattery();
 renderPacks();
 renderRoster();

@@ -27,6 +27,18 @@ HOW TO USE IT
   Voltlings with Windows.
 - Click the hero under the ^ arrow for the battery card.
 
+YOUR OWN PICTURE AS THE HERO
+- In the menu, choose "My pictures", then "Add a picture...", and pick a PNG,
+  JPEG, BMP, GIF or TIFF file. You can pick several at once.
+- A plain background (a drawing on white paper, say) is taken away, and the
+  picture gets a white sticker edge. A photo keeps its background and gets
+  round corners.
+- A picture cannot change its face. It gets sparkles when the battery is
+  nearly full and a drop of sweat when it is low, and it loses its colour when
+  the battery is nearly out.
+- To take one away again, pick it, then choose "My pictures" > Remove.
+- Your pictures stay on this computer, in %AppData%\Voltlings\pictures.
+
 IF THE HERO IS NOT ON THE BATTERY ICON
 Voltlings asks Windows where its battery icon is. This works by itself on
 Windows 11 in English. If it can't find the icon, after half a minute the hero

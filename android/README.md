@@ -18,7 +18,9 @@ is packed into the app when it is built.
 | `Maker.java` | whose Android it is: Samsung, Xiaomi (Redmi, POCO), realme, Motorola, Google |
 | `Fit.java`, `Looks.java` | which look has room, and how it is drawn |
 | `MainActivity.java` | the screen, and what its page can ask the phone |
+| `Pictures.java` | keeps the pictures a person added ("My pictures"), so they can be drawn on the icon |
 | `tools/make-assets.mjs` | turns the heroes into `heroes.txt`; run it when a hero changes |
+| `tools/sign.html` | signs the app with the release key: open it in a browser, on your own computer |
 | `tests/phone.mjs` | uses the app on a (virtual) phone and takes pictures |
 | `installer/` | puts the app on a phone from Windows, over USB, with the steps for each maker |
 | `release/` | the signed app of the current release |
@@ -32,7 +34,14 @@ Needs JDK 17 and the Android SDK (platform 36).
 
 The result, `app/build/outputs/apk/release/app-release-unsigned.apk`, still has to be signed. Every
 update must be signed with the same key, or phones refuse it. The key is not in this repository
-and is never given to GitHub:
+and is never given to GitHub.
+
+The easy way: open `tools/sign.html` in Chrome or Edge on the computer that has the key, choose the
+unsigned app and `voltlings-release.jks`, and type the key's password. It saves
+`voltlings-android.apk`. The page cannot go online, so the key and the password stay on that
+computer, and it refuses every key but the release key.
+
+With the Android SDK:
 
     zipalign -p 4 app-release-unsigned.apk aligned.apk
     apksigner sign --ks voltlings-release.jks --out voltlings-android.apk aligned.apk
@@ -46,6 +55,19 @@ and is never given to GitHub:
 3. Sign it as above and put it at `release/voltlings-android.apk`. Commit that.
 4. The release workflow packs it with `installer/` into `Voltlings-Android.zip`. It checks the
    version and that the release key signed it.
+
+## My pictures
+
+A person can add any picture in the app's page, and it becomes a hero like the drawn ones. The
+page does the work, with the same code as the phone web app (`extension/lib/pictures.js`): it
+takes a plain background away, gives the picture a white sticker edge and keeps it. The hero on
+the battery icon is drawn without the page, so the page hands every picture over, and
+`Pictures.java` keeps a copy in the app's own files: three small PNG files and a few lines in
+the form of `heroes.txt`.
+
+The pictures are picked in the phone's own picker (`ACTION_GET_CONTENT`). That needs no
+permission: the app can read exactly what was picked. The page then reads each picked file from
+an address inside the app, `/picked/...`, the same way it reads its own files.
 
 ## Phone makers
 

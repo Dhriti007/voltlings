@@ -116,6 +116,53 @@ function sheet(name, parts) {
   magick(...parts.flatMap(([label, file]) => ['(', file, '-scale', '200%', '-gravity', 'West', '-background', '#777', '-splice', '260x0', '-pointsize', '26', '-fill', 'white', '-annotate', '+10+0', label, ')']), '-background', '#777', '-append', join(out, `${name}.png`));
 }
 
+// ---------- other apps' screens ----------
+
+/** The app that is in front. */
+const front = () => sh('dumpsys activity activities | grep -m1 -i -E "topResumedActivity|mResumedActivity|ResumedActivity"');
+
+/**
+ * A finger on the glass. The `input tap` of Android 11 does not say that it is a finger, and the file list
+ * of Android's picker listens to nothing else, so there the emulator touches its screen itself.
+ */
+function finger(x, y) {
+  if (Number(sh('getprop ro.build.version.sdk')) > 30) return void sh(`input tap ${x} ${y}`);
+  for (const down of ['1', '0']) {
+    adb('emu', 'event', 'mouse', String(x), String(y), '0', down);
+    execFileSync('sleep', ['0.1']);
+  }
+}
+
+/** Taps on the first thing on the screen whose words or description match. Returns those words, or null. */
+let screenXml = '';
+function tapNow(words) {
+  for (const [node] of screenXml.matchAll(/<node [^>]*>/g)) {
+    const said = [node.match(/ text="([^"]*)"/)?.[1], node.match(/ content-desc="([^"]*)"/)?.[1]].find((t) => t && words.test(t));
+    const at = said && node.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/)?.slice(1).map(Number);
+    if (!at) continue;
+    finger(Math.round((at[0] + at[2]) / 2), Math.round((at[1] + at[3]) / 2));
+    return said;
+  }
+  return null;
+}
+
+/** The same, with some patience, and in any app. */
+async function tapOn(words, tries = 5) {
+  for (let i = 0; i < tries; i++) {
+    sh('uiautomator dump /sdcard/screen.xml');
+    screenXml = sh('cat /sdcard/screen.xml');
+    // Google's virtual phones lack a part that their System UI wants at a nearly empty battery.
+    // It then "keeps stopping", and says so on top of everything.
+    if (/keeps stopping|has stopped|isn.t responding/i.test(screenXml)) tapNow(/^(close app|wait|ok)$/i);
+    else {
+      const said = tapNow(words);
+      if (said) return said;
+    }
+    await sleep(1500);
+  }
+  return null;
+}
+
 // ---------- the page inside the app ----------
 
 async function openPage() {
@@ -185,6 +232,12 @@ for (let since = Date.now(), last = '', end = Date.now() + 240_000; Date.now() <
   if (now !== last) since = Date.now();
   last = now;
 }
+
+// a picture among the phone's files, to be picked later on: a blue star on white
+magick('-size', '360x360', 'xc:white', '-fill', '#1971c2', '-draw', 'polygon 180,30 222,135 335,140 246,210 277,320 180,257 83,320 114,210 25,140 138,135', '/tmp/blue-star.png');
+sh('mkdir -p /sdcard/Download');
+adb('push', '/tmp/blue-star.png', '/sdcard/Download/blue-star.png');
+sh('content call --uri content://media --method scan_volume --arg external_primary');
 
 adb('install', '-r', apk);
 check('it installs', sh(`pm list packages ${APP}`).includes(APP), sh(`pm list packages ${APP}`));
@@ -315,6 +368,104 @@ if (page) {
     await page.click('input[name=style][value=halo]');
   }
   check('the page follows the choice', (await page.text('#spotTitle')) === 'Mocha is on your battery icon', await page.text('#spotTitle'));
+
+  // a picture of the person's own: an orange dot on white paper, dropped on the page
+  await page.run(`(async () => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: 240, height: 240 });
+    const c = canvas.getContext('2d');
+    c.fillStyle = '#ffffff';
+    c.fillRect(0, 0, 240, 240);
+    c.fillStyle = '#e8590c';
+    c.beginPath();
+    c.arc(120, 120, 90, 0, 7);
+    c.fill();
+    const blob = await new Promise((done) => canvas.toBlob(done, 'image/png'));
+    const dropped = new DataTransfer();
+    dropped.items.add(new File([blob], 'orange dot.png', { type: 'image/png' }));
+    document.dispatchEvent(new DragEvent('drop', { dataTransfer: dropped, bubbles: true, cancelable: true }));
+  })()`);
+  for (let i = 0; i < 40 && (await page.text('#heroName')) !== 'Orange dot'; i++) await sleep(500);
+  await sleep(1200);
+  const kept = await page.run('Object.keys(JSON.parse(VoltlingsAndroid.pictures())).join(" ")');
+  check('a picture becomes a hero', (await page.text('#heroName')) === 'Orange dot' && (await page.text('#spotTitle')) === 'Orange dot is on your battery icon', `${await page.text('#heroName')} / ${await page.text('#mineNote')}`);
+  check('the phone keeps a copy of it', /^pic-[a-z0-9]+$/.test(kept), kept);
+  d = details();
+  check('and it is the hero on the battery icon', d.state === 'on' && new RegExp(`^ *hero: ${kept}$`, 'm').test(d.text), d.text);
+  const own = [];
+  // (Not nearly empty again: Google's virtual phones with Android 13 and 15 lose their status bar for a while then.)
+  for (const [level, charging] of [[92, false], [64, false], [35, false]]) {
+    battery(level, charging);
+    const start = Date.now();
+    while (!details().text.includes(`battery: ${level}`) && Date.now() - start < 20_000) await sleep(200);
+    await sleep(700);
+    shot(`look-picture-${level}`, { full: false });
+    own.push([`a picture, ${level}%`, join(out, `look-picture-${level}-bar.png`)]);
+  }
+  sheet('08-own-picture', own);
+  battery(64);
+  // the app ends, and the hero is drawn again without the page
+  sh(`kill -9 $(pidof ${APP})`);
+  await sleep(1500);
+  d = await until('on', 20_000);
+  check('ended by the system: the picture is back on the icon by itself', d.state === 'on' && d.showing && new RegExp(`^ *hero: ${kept}$`, 'm').test(d.text), d.text);
+  if (words.trim()) {
+    // the new service has to be told again to behave as on another maker's phone
+    sh(`dumpsys activity service ${APP}/.HeroService ${words}`);
+    await sleep(1500);
+    await until('on', 8000);
+  }
+  await openApp();
+  page.close();
+  page = await openPage();
+  check('the page is there again', !!page);
+  check('and it still has the picture', (await page.text('#heroName')) === 'Orange dot', await page.text('#heroName'));
+
+  // another one, picked in the phone's own picker: "+" on the page, then a tap on the picture
+  await page.click('#roster [data-add]');
+  await sleep(4500);
+  shot('08-picker', { bar: false });
+  const PICTURE = /blue-star|^photo taken|^image taken/i, back = () => /voltlings/i.test(front());
+  let inPicker = await tapOn(PICTURE, 3);
+  for (let i = 0; i < 3; i++) {
+    await sleep(2200);
+    if (back()) break;
+    shot(`08-picker-${i + 1}`, { bar: false });
+    // some pickers want the choice confirmed
+    if (await tapOn(/^(add|done|select|open)( \(\d+\))?$/i, 1)) continue;
+    // the recent pictures may not have it yet, or not react: go to the folder it is in
+    if (!(await tapOn(/^show roots$/i, 1))) continue;
+    await sleep(1500);
+    await tapOn(/^downloads?$/i, 2);
+    await sleep(2500);
+    inPicker = (await tapOn(PICTURE, 2)) || inPicker;
+  }
+  if (inPicker && back()) {
+    for (let i = 0; i < 30 && (await page.text('#heroName')) === 'Orange dot'; i++) await sleep(500);
+    await sleep(1200);
+    const all = await page.run('Object.keys(JSON.parse(VoltlingsAndroid.pictures())).length');
+    check("a picture from the phone's own picker becomes a hero", /^(Blue star|My picture)$/.test(await page.text('#heroName')) && all === 2, `${await page.text('#heroName')} / ${await page.text('#mineNote')} / ${all} pictures / picked: ${inPicker}`);
+    shot('08-picked');
+  } else {
+    log(`NOTE  this phone's picker ${inPicker ? 'did not let go of' : 'does not show'} the test's picture (08-picker*.jpg, picker.xml)`);
+    shot('08-picker-last', { bar: false });
+    keep('picker.xml', screenXml);
+    for (let i = 0; i < 3 && !/voltlings/i.test(front()); i++) {
+      sh('input keyevent KEYCODE_BACK');
+      await sleep(1200);
+    }
+  }
+  // reading the screen stops accessibility services for a moment: wait for ours
+  d = await until('on', 15_000);
+  if (words.trim()) {
+    sh(`dumpsys activity service ${APP}/.HeroService ${words}`);
+    await sleep(1500);
+    await until('on', 8000);
+  }
+  // back to a drawn hero for the rest
+  await page.click('input[name=pack][value="everyday"]');
+  await page.click('input[name=hero][value="mocha"]');
+  await sleep(900);
+  check('back to a drawn hero', (await page.text('#spotTitle')) === 'Mocha is on your battery icon' && /^ *hero: mocha$/m.test(details().text), details().text);
 
   // fine-tuning
   const before = details();

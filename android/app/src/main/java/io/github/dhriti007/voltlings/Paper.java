@@ -26,4 +26,7 @@ interface Paper {
 
     /** Part of a circle's edge, in degrees clockwise from 12 o'clock, with round ends. */
     void arc(float cx, float cy, float r, float from, float sweep, int colour, float width);
+
+    /** A picture file, stretched over a rectangle. Nothing is drawn when the file cannot be read. */
+    void image(String file, float x, float y, float w, float h, float opacity);
 }

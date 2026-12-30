@@ -4,13 +4,37 @@
 //   { d, fill, stroke, sw, op, tf: [tx, ty, scale], under, noKey }
 // The same list can be turned into SVG markup (popup), painted on a canvas
 // (toolbar icon, drawn in the service worker) or rebuilt with DOM calls
-// (the floating widget on web pages). No images, no fonts, no clipping needed.
+// (the floating widget on web pages). No fonts, no clipping needed.
+//
+// The drawn heroes need no images either. A picture that somebody added themselves
+// (see pictures.js) is the one exception. It is a shape of its own kind, a rectangle
+// with an image in it:
+//   { img, x, y, w, h, op, tf, noKey, key: { img, x, y, w, h } }
+// `img` is only a name. The pixels are kept in a list beside the drawings (setImage
+// below), so a drawing stays plain data that can be saved, compared and passed on.
+// `key` is the picture's white sticker edge, an image of its own.
 
 import { GLYPHS, GLYPH_META } from './digits.js';
 
 export const INK = '#1F1B2E';
 
 const n = (v) => +(+v).toFixed(2);
+
+// ---------- pictures ----------
+
+// name -> { url, bitmap }. SVG needs the address, a canvas needs the decoded picture;
+// a script only loads what it draws with. A picture that is not there (yet) is left
+// out of the drawing, and nothing else goes wrong.
+const IMAGES = new Map();
+
+export const getImage = (name) => IMAGES.get(name);
+
+export function setImage(name, entry) {
+  if (entry) IMAGES.set(name, { ...IMAGES.get(name), ...entry });
+  else IMAGES.delete(name);
+}
+
+export const hasImages = (scene) => scene.shapes.some((sh) => sh.img);
 
 // ---------- path builders ----------
 
@@ -76,8 +100,10 @@ export function place(shapes, tx, ty, s = 1) {
 // stays readable on any background (dark stage, any web page).
 export function sticker(shapes, pad = 5, color = '#FFFFFF') {
   const key = shapes
-    .filter((sh) => !sh.noKey)
+    .filter((sh) => !sh.noKey && (!sh.img || sh.key))
     .map((sh) => {
+      // A picture cannot be made wider like an outline can. It brings its own white edge.
+      if (sh.img) return sh.tf ? { ...sh.key, tf: sh.tf } : { ...sh.key };
       const s = sh.tf ? sh.tf[2] : 1;
       const out = { d: sh.d, stroke: color, sw: (sh.stroke ? sh.sw || 0 : 0) + (2 * pad) / s };
       if (sh.fill) out.fill = color;
@@ -127,7 +153,10 @@ export function textOn(bg) {
 
 // ---------- renderers ----------
 
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 function pathTag(sh) {
+  if (sh.img) return imageTag(sh);
   let a = `d="${sh.d}" fill="${sh.fill || 'none'}"`;
   if (sh.stroke) a += ` stroke="${sh.stroke}" stroke-width="${n(sh.sw || 1)}"`;
   if (sh.op != null && sh.op < 1) a += ` opacity="${sh.op}"`;
@@ -136,7 +165,14 @@ function pathTag(sh) {
   return `<path ${a}/>`;
 }
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function imageTag(sh) {
+  const image = IMAGES.get(sh.img);
+  if (!image || !image.url) return '';
+  let a = `href="${esc(image.url)}" x="${n(sh.x)}" y="${n(sh.y)}" width="${n(sh.w)}" height="${n(sh.h)}" preserveAspectRatio="none"`;
+  if (sh.op != null && sh.op < 1) a += ` opacity="${sh.op}"`;
+  if (sh.tf) a += ` transform="translate(${sh.tf[0]} ${sh.tf[1]}) scale(${sh.tf[2]})"`;
+  return `<image ${a}/>`;
+}
 
 export function toSVG(scene, { label, className } = {}) {
   const a11y = label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"';
@@ -160,6 +196,12 @@ export function paint(ctx, scene, scale = 1) {
       ctx.scale(sh.tf[2], sh.tf[2]);
     }
     ctx.globalAlpha = sh.op ?? 1;
+    if (sh.img) {
+      const image = IMAGES.get(sh.img);
+      if (image && image.bitmap) ctx.drawImage(image.bitmap, sh.x, sh.y, sh.w, sh.h);
+      ctx.restore();
+      continue;
+    }
     const p = new Path2D(sh.d);
     const doFill = () => {
       if (sh.fill) {

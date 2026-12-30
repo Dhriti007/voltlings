@@ -17,6 +17,14 @@
 //   frame|0 1 2 3 ...                            shapes of that hero's next frame, back to front
 //   peek|0 1 2 3 ...                             the same with lowered arms (only where it differs)
 // Flags: u = the outline goes under the fill, k = leave out of the white sticker edge.
+//
+// A picture that somebody adds in the app is a hero too. The app's page writes a few lines
+// of the same kind for it (heroText in app/app.js), and the app keeps them with the picture
+// (Pictures.java). Two things are different there. A shape may be a picture file:
+//   image|file|opacity|x|y|scale|flags|left|top|width|height|edge file|left|top|width|height
+// where the second file is the picture's white sticker edge. And the hero line goes on:
+//   hero|...|face y|face x|how much of the box a portrait shows|0 for "no paws"
+// This file here has neither.
 
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';

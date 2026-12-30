@@ -22,7 +22,26 @@ export const PACKS = [
 
 export const HEROES = [...SOURCES, ...EVERYDAY];
 
-export const heroById = (id) => HEROES.find((h) => h.id === id) || HEROES[0];
+// Pictures that people add themselves (see pictures.js) are heroes too. They are
+// not in HEROES: they are kept on the person's own device, differ from one device
+// to the next, and come and go while a page is open. Whoever loads them puts the
+// list here, and everything that asks for a hero by its id finds them.
+export const MY_PACK = { id: 'mine', name: 'My pictures' };
+
+let mine = [];
+
+export const myHeroes = () => mine;
+
+export function setMyHeroes(list) {
+  mine = list;
+}
+
+const find = (id) => HEROES.find((h) => h.id === id) || mine.find((h) => h.id === id);
+
+export const knowsHero = (id) => !!find(id);
+
+// A picture that is not on this device (it was added on another one) gives way to the first hero.
+export const heroById = (id) => find(id) || HEROES[0];
 
 // A hero in its 100 x 100 box, with a small bolt beside it while charging.
 export function drawHero(hero, state, { bolt = true } = {}) {

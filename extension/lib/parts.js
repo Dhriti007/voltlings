@@ -26,7 +26,7 @@ export const feet = (color, y = 89, dx = 10, rx = 8, ry = 5) => [
 export const hands = (color, y, x = 21, r = 5.5) => [inked(circ(x, y, r), color, 3), inked(circ(100 - x, y, r), color, 3)];
 
 export const BOLT = 'M2,-11 L-7,2 L-1,2 L-3,11 L7,-3 L1,-3 Z';
-const DROP = 'M0,-6 C3,-2 4.5,1 4.5,3 A4.5,4.5 0 1 1 -4.5,3 C-4.5,1 -3,-2 0,-6 Z';
+export const DROP = 'M0,-6 C3,-2 4.5,1 4.5,3 A4.5,4.5 0 1 1 -4.5,3 C-4.5,1 -3,-2 0,-6 Z';
 
 function eye(mood, ex, { light = false, k = 1 } = {}) {
   const c = light ? '#FFFFFF' : INK;

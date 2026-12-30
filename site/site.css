@@ -569,6 +569,7 @@ figcaption p {
 
 /* ---------- the Android app ---------- */
 
+.own,
 .android {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
@@ -576,6 +577,7 @@ figcaption p {
   align-items: start;
 }
 
+.own p,
 .android p {
   max-width: 38em;
   margin-top: 0;
@@ -843,6 +845,7 @@ footer a {
   }
 
   .where,
+  .own,
   .windows,
   .android,
   .phones {

@@ -62,6 +62,12 @@ jobs:
           keytool -genkeypair -keystore /tmp/test.jks -storepass throwaway -alias test -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
           "$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)/apksigner" sign --ks /tmp/test.jks --ks-pass pass:throwaway --out out/voltlings-test.apk out/build/voltlings-unsigned.apk
 
+      # android/tools/sign.html signs the releases, on the computer that has the real key.
+      - name: The signing page signs it so that Android accepts it
+        run: |
+          node android/tests/sign.mjs out/build/voltlings-unsigned.apk /tmp/test.jks throwaway /tmp/signed.apk
+          "$(ls -d "$ANDROID_HOME"/build-tools/3* | sort -V | tail -1)/apksigner" verify --verbose --min-sdk-version 26 /tmp/signed.apk
+
       - uses: actions/upload-artifact@v7
         if: always()
         with:

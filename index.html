@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Voltlings: battery heroes for your browser, taskbar and phone</title>
-  <meta name="description" content="Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains.">
+  <meta name="description" content="Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains. Pick one of 24 heroes or use a picture of your own.">
   <link rel="icon" href="extension/icons/icon48.png">
   <link rel="stylesheet" href="site/site.css">
 </head>
@@ -13,6 +13,7 @@
     <div class="bar">
       <a class="wordmark" href="./">Voltlings</a>
       <nav>
+        <a href="#pictures">Your picture</a>
         <a href="#windows">Windows</a>
         <a href="#android">Android</a>
         <a href="#install">Browsers</a>
@@ -25,7 +26,7 @@
     <div class="hero">
       <div class="pitch">
         <h1>Your battery, with a face.</h1>
-        <p class="lede">Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains.</p>
+        <p class="lede">Voltlings puts a small hero in your browser toolbar, on your Windows taskbar and on your phone. It shows how much charge is left, and its face changes as the battery drains. Pick one of 24, or use a picture of your own.</p>
         <div class="actions">
           <a class="btn primary" id="store" hidden>Add to Chrome</a>
           <a class="btn primary" id="download" href="#install">Download for Chrome</a>
@@ -61,7 +62,7 @@
           <img src="site/img/popup-everyday.png" width="1280" height="960" alt="The Voltlings popup: the hero Mocha on the left with a five-block health bar at 85%, and the hero picker, battery shapes and fill colours on the right.">
           <figcaption>
             <h3>The popup</h3>
-            <p>Pick from 24 heroes in two packs, four battery shapes and seven fill colours. It also tells you roughly how long the charge will last.</p>
+            <p>Pick from 24 heroes in two packs, or add <a href="#pictures">a picture of your own</a>. Choose from four battery shapes and seven fill colours. It also tells you roughly how long the charge will last.</p>
           </figcaption>
         </figure>
 
@@ -87,6 +88,26 @@
             <p>Switch on the floating battery and drag it wherever you like. It is off until you ask for it.</p>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="pictures">
+      <h2>Your own picture as the hero</h2>
+      <div class="own">
+        <figure class="statusbars">
+          <img src="site/img/own-picture.png" width="870" height="1050" alt="Above, a drawing of a small teal creature with a leaf on its head, on white paper. Below, the same creature without the paper: it has a white sticker edge and looks over the top of a battery at 78%.">
+        </figure>
+        <div>
+          <p>New: any picture can be your battery hero. A drawing, a photo, a logo.</p>
+          <ol class="steps">
+            <li>In the hero picker, choose <strong>My pictures</strong> and press <strong>+</strong>. In the Windows app, right-click the hero, then <strong>My pictures</strong> and <strong>Add a picture...</strong></li>
+            <li>Voltlings trims the picture and makes it fit every battery shape. A plain background, like white paper, is taken away.</li>
+            <li>The picture gets a white sticker edge. It shows the mood with signs: a bolt while charging, sparkles when nearly full, a drop of sweat when low, and it turns grey when almost empty.</li>
+          </ol>
+          <p><a class="btn solid" href="app/">Try it with a picture</a></p>
+          <p class="fine">The button opens the phone web app, which works in any browser. The browser extension, the Windows app and the Android app have it from version 0.7.0.</p>
+          <p class="fine">Your pictures stay on the device you add them on. They are not uploaded and not synced.</p>
+        </div>
       </div>
     </section>
 
@@ -123,7 +144,7 @@
           <figcaption class="fine">Screenshots from a virtual phone with Android 17. Top: Android's own icon.</figcaption>
         </figure>
         <div>
-          <p>New: the Voltlings app for Android puts your hero on the phone's own battery icon, at the top of the screen, in every app. It follows the real charge, and steps aside for notifications, full-screen videos and Android's green camera sign.</p>
+          <p>The Voltlings app for Android puts your hero on the phone's own battery icon, at the top of the screen, in every app. It follows the real charge, and steps aside for notifications, full-screen videos and Android's green camera sign.</p>
           <p>It is made for Samsung, Xiaomi, Redmi, POCO, realme and Motorola phones with Android 8 or newer, and should run on most others.</p>
           <ol class="steps">
             <li><a id="downloadAndroid" href="#android">Download the zip</a> on a Windows PC and unzip it.</li>
@@ -133,7 +154,7 @@
           </ol>
           <p class="fine">Why a cable? Voltlings is not in the Play Store, and in some countries, India among them, Google Play Protect blocks apps like this one when they are installed straight on the phone. Over the cable it is allowed.</p>
           <p class="fine">Android does not let any app replace its battery icon, so the hero is drawn on top of it and covers it. For that it needs the Accessibility permission, the one screen readers use. Voltlings only asks where the battery icon is. It does not read your apps, your messages or what you type, and it cannot go online. Some banking apps do not open while any app has this permission, so the app has a switch to give it back for a while.</p>
-          <p class="fine">This is the first version. It is tested on virtual phones with Android 11 to 17, not yet on real ones. <a data-issues hidden>Tell us how it runs on yours.</a></p>
+          <p class="fine">It is tested on virtual phones with Android 11 to 17, not yet on real ones. <a data-issues hidden>Tell us how it runs on yours.</a></p>
         </div>
       </div>
     </section>
@@ -199,7 +220,7 @@
 
     <section class="private">
       <h2>Nothing leaves your device</h2>
-      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere: in the browser, on Windows and on your phone. The floating battery reads nothing from the pages it sits on, and the Android app asks its one question, where the battery icon is, and nothing else. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
+      <p>Voltlings reads one thing, your battery level, and draws it. It collects nothing and sends nothing anywhere: in the browser, on Windows and on your phone. Pictures you add stay on your device. The floating battery reads nothing from the pages it sits on, and the Android app asks its one question, where the battery icon is, and nothing else. The <a href="privacy.html">privacy page</a> lists every permission and why it is there.</p>
     </section>
   </main>
 
