@@ -1,6 +1,6 @@
 # Voltlings: battery heroes
 
-Voltlings shows your battery with a small hero: in the browser toolbar, on the Windows taskbar and on your phone. There are 24 original heroes, and their faces change as the charge drops.
+Voltlings shows your battery with a small hero: in the browser toolbar, on the Windows taskbar and on your phone. There are 24 original heroes, and their faces change as the charge drops. You can also add any picture of your own and use that as your hero.
 
 **Website and live demo:** https://dhriti007.github.io/voltlings/
 
@@ -12,14 +12,17 @@ Voltlings shows your battery with a small hero: in the browser toolbar, on the W
 - **Popup:** pick a hero, a battery shape and a fill colour, and see how long the charge will last.
 - **Floating battery (optional):** a small draggable battery on web pages. Off by default.
 - **Windows taskbar app:** the hero sits on the Windows battery icon in the taskbar, with a level bar and the percentage, plus a floating battery on the desktop.
-- **Android app (new):** the hero sits on the phone's own battery icon, at the top of the screen, in every app.
+- **Android app:** the hero sits on the phone's own battery icon, at the top of the screen, in every app.
 - **Phone web app:** the same heroes on Android phones and iPhones. Add it to the home screen and it works without a connection. It has a full-screen view for a phone on its charger.
-- **Private:** it collects nothing and sends nothing anywhere. See [privacy.html](privacy.html).
+- **Your own pictures (new):** add any picture from your device and it becomes a hero, in the extension, the phone app, the Android app and the Windows app. See [Use your own picture](#use-your-own-picture).
+- **Private:** it collects nothing and sends nothing anywhere. Pictures you add stay on your device. See [privacy.html](privacy.html).
 
 The heroes come in two packs:
 
 - **Power sources:** twelve creatures, each a different kind of power (a lemon battery, a potato battery, the sun, a firefly, and so on).
 - **Everyday heroes:** twelve caped people, each powered by something ordinary (pedal power, a power nap, a coffee kick, a strong signal, and so on).
+
+A third pack, **My pictures**, holds the pictures you add yourself. It is empty until you add one, and it is different on every device.
 
 ## Where it works
 
@@ -86,7 +89,7 @@ What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when t
 
 ## Install the Android app
 
-The Android app puts your hero on the phone's own battery icon: at the top of the screen, in every app. It is the first version. It is tested on virtual phones with Android 11 to 17, not yet on real ones, so please [tell us](../../issues) how it runs on yours.
+The Android app puts your hero on the phone's own battery icon: at the top of the screen, in every app. It is tested on virtual phones with Android 11 to 17, not yet on real ones, so please [tell us](../../issues) how it runs on yours.
 
 You need a Windows PC and a USB cable once, for the install:
 
@@ -149,6 +152,38 @@ https://dhriti007.github.io/voltlings/app/#hero=mocha&style=peek&color=grape&lev
 
 To show the plugged-in face too, add a second **Get Battery Level** action set to **Is Charging**, then an **If** action on its result with an **Open URLs** action in each half: the link ending in `&charging=1&level=` in the first, and the usual link in the second.
 
+## Use your own picture
+
+Any picture can be your hero: a drawing, a photo, a logo. Open the hero picker, choose **My pictures** and add one. The phone web app always has the newest version; the extension, the Windows app and the Android app can do this from version 0.7.0.
+
+![The Voltlings popup with a drawing as the hero: a small teal creature beside a battery at 78%, and the My pictures pack with a plus to add more](site/img/popup-my-pictures.png)
+
+| Where | How to add a picture |
+| --- | --- |
+| Browser extension | Popup > **My pictures** > **+**. This opens Voltlings in a tab, because a popup closes as soon as the browser's file window opens. There, click **+**, drop pictures on the page, or paste one. |
+| Phone web app | **My pictures** > **+**, then pick from your photos or files. |
+| Android app | The same, in the app. The picture then also sits on the phone's battery icon. |
+| Windows app | Right-click the hero > **My pictures** > **Add a picture...** |
+
+What happens to the picture:
+
+- **Scaled to fit.** The empty space around the subject is cut off, and the picture is made to fit the hero's place in every battery shape and icon size.
+- **A plain background is taken away.** A drawing on white paper, or a thing on a one-colour backdrop, is cut out along its outline. The same colour inside the subject stays. A photo keeps its background and gets round corners. In the extension and the phone app you can put the background back: tap the pencil on the picture.
+- **A white sticker edge**, like the drawn heroes have, so it can be seen on any background.
+- **Moods.** A picture cannot change its face. It gets a bolt while charging, sparkles at 80% and up, a drop of sweat at 20% and under, and it loses its colour at 10% and under.
+- **A close-up for small icons.** A small icon shows the whole picture. With the pencil you can choose a part of it instead, a face for example. (Not in the Windows app yet.)
+- **A name** made from the file's name, which you can change with the pencil. A name that a camera made up, like `IMG_20261230_101500`, is not used: the picture is then called My picture.
+
+The pictures stay on the device you added them on. They are not part of the choices a browser syncs, they are never sent anywhere, and they are not in this repository. If a hero you picked on one computer is a picture, another computer of yours shows Citro until you pick a hero there. Voltlings keeps up to 60 pictures per device.
+
+Where they are kept:
+
+| | |
+| --- | --- |
+| Extension and phone web app | In the browser's own storage for the extension or the site (IndexedDB). Removing the extension, or clearing the site's data, removes them. |
+| Android app | In the app's own storage. Uninstalling the app removes them. |
+| Windows app | As PNG files in `%AppData%\Voltlings\pictures`. |
+
 ## Moods
 
 | Battery | Face |
@@ -174,6 +209,9 @@ extension/            the extension itself (this folder is what gets installed)
   lib/pack-sources.js   pack 1, "Power sources"
   lib/pack-everyday.js  pack 2, "Everyday heroes"
   lib/cast.js           the list of packs and heroes
+  lib/pictures.js       any picture as a hero: cutting out, sticker edge, colours, moods
+  lib/picture-store.js  keeps people's pictures on their device and gets them ready for drawing
+  lib/picture-ui.js     the "My pictures" tiles and the small window for changing a picture
   lib/scenes.js         battery styles, colours, toolbar icon, status wording
   lib/digits.js         outlines of 0-9 and % (generated from the Titan One font)
   popup/                the popup window
@@ -194,6 +232,7 @@ windows/              the Windows taskbar app (C#, one small exe)
   Program.cs            the whole app
   assets/               hero pictures, made from the extension's drawing code
   tools/make-assets.mjs remakes those pictures after you change or add heroes
+tests/                checks of the drawing code that run in Node (node tests/pictures.mjs)
 index.html, site/     the project website, with a live demo that uses the extension's code
 site/img/phone-qr.svg QR code that opens the phone app
 privacy.html          the privacy policy
@@ -201,7 +240,7 @@ store/                text and images for the Chrome Web Store listing
 .github/workflows/    builds the zip files for each release; builds and tests the Windows and Android apps
 ```
 
-All drawings are plain lists of vector paths, so the same hero can be drawn as SVG in the popup, on a canvas for the toolbar icon, and with DOM calls on web pages. There are no image files to manage.
+All drawings are plain lists of vector paths, so the same hero can be drawn as SVG in the popup, on a canvas for the toolbar icon, and with DOM calls on web pages. There are no image files to manage. The one exception is a picture that somebody adds themselves: it is a shape with an image in it, and its pixels are kept on that person's device (see `lib/pictures.js`).
 
 ## Work on it
 
@@ -215,6 +254,8 @@ Add `&hidden=Brave` to see what the popup says in a browser that hides the batte
 To preview the website and the phone app, serve this folder with any static web server, for example `python3 -m http.server`, and open the address it prints. The phone app is at `/app/`. To see it the way an iPhone Shortcut opens it, add a link ending such as `/app/#hero=mocha&style=peek&level=37`.
 
 The phone app keeps a copy of its files for offline use. When you add a file to `extension/lib/`, add it to the `CORE` list in `app/sw.js` as well.
+
+To check the code that turns a picture into a hero, run `node tests/pictures.mjs`. It needs nothing but Node.
 
 ### Add your own hero
 
@@ -247,7 +288,7 @@ With JDK 17 and the Android SDK: `cd android && ./gradlew assembleRelease`. Ever
 ### Release a new version
 
 1. Change `"version"` in `extension/manifest.json`.
-2. If the Android app changed: give it the same version in `android/app/build.gradle` (and a higher `versionCode`), take the tested unsigned app from the `ci-android` branch, sign it with the release key and put it at `android/release/voltlings-android.apk`.
+2. If the Android app changed: give it the same version in `android/app/build.gradle` (and a higher `versionCode`), take the tested unsigned app from the `ci-android` branch, sign it with the release key (`android/tools/sign.html` does that in your browser) and put it at `android/release/voltlings-android.apk`.
 3. Say what is new in `.github/release-notes.md`.
 4. Commit, tag the commit with the same number, and push the tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
@@ -264,6 +305,8 @@ The website and the phone app are not part of a release. They are live a minute 
 | `alarms` | Checks once a minute that the icon is still current. |
 | `scripting` | Adds the floating battery to pages, only after you switch it on. |
 | Access to web pages (optional) | Asked for only when you switch on the floating battery, and given back when you switch it off. |
+
+Adding your own pictures needs no permission anywhere: you pick the files yourself, and Voltlings only gets what you picked.
 
 The Android app asks for no permission in its manifest. It works through an accessibility service, which you switch on yourself in the phone's settings. It uses it to find the battery icon in the status bar and to draw on top of it.
 

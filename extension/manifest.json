@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Voltlings: battery heroes",
   "short_name": "Voltlings",
-  "version": "0.6.0",
-  "description": "Twenty-four small heroes show your laptop battery in the toolbar. Their faces change as the charge drops.",
+  "version": "0.7.0",
+  "description": "Twenty-four small heroes, or a picture of your own, show your battery in the toolbar. They change as the charge drops.",
   "minimum_chrome_version": "120",
   "icons": {
     "16": "icons/icon16.png",

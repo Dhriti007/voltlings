@@ -13,10 +13,12 @@
 //
 // Nothing is sent anywhere. Choices are kept in this browser's own storage.
 
-import { HEROES, PACKS, heroById } from '../extension/lib/cast.js';
+import { HEROES, PACKS, MY_PACK, heroById, knowsHero, myHeroes, drawHero } from '../extension/lib/cast.js';
 import { buildScene, heroScene, iconScene, describe, percent, STYLES, PALETTES, LEVEL_COLORS } from '../extension/lib/scenes.js';
 import { toSVG, paint, place, fill, rrect } from '../extension/lib/shapes.js';
 import { browserName, batteryHiddenBy, isApplePhoneOrTablet, isAndroid } from '../extension/lib/browser.js';
+import { loadPictures, usePicture, addPicture, exportPicture, pictureInfo } from '../extension/lib/picture-store.js';
+import { mineTiles, mineNote, whyNot, picturesIn, editPicture } from '../extension/lib/picture-ui.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -27,7 +29,7 @@ const SAVED = 'voltlings.choices';
 const HANDED = 'voltlings.handedIn';
 
 const valid = {
-  hero: (v) => HEROES.some((h) => h.id === v),
+  hero: (v) => knowsHero(v),
   style: (v) => STYLES.some((s) => s.id === v),
   palette: (v) => PALETTES.some((p) => p.id === v),
 };
@@ -63,7 +65,7 @@ function keep(store, key, value) {
 // Inside the Android app, the phone's helper. Everywhere else there is none.
 const phone = window.VoltlingsAndroid;
 
-let settings = { ...DEFAULTS, ...clean(phone ? JSON.parse(phone.state()) : recall('localStorage', SAVED)) };
+let settings = { ...DEFAULTS }; // the saved ones are read in start()
 let pack; // which hero pack the roster shows
 let live = null; // the browser's own reading, kept current by events
 let handed = null; // { level, charging, at } from a Shortcut
@@ -260,23 +262,33 @@ function renderTab(battery, words) {
 }
 
 function renderPacks() {
-  $('packs').innerHTML = PACKS.map(
+  $('packs').innerHTML = [...PACKS, MY_PACK].map(
     (p) => `<label><input type="radio" name="pack" value="${p.id}"><span>${p.name}</span></label>`
   ).join('');
   check('pack', pack);
 }
 
 function renderRoster() {
-  $('roster').innerHTML = HEROES.filter((h) => h.pack === pack)
-    .map(
-      (h) => `
+  const mine = pack === MY_PACK.id;
+  $('roster').innerHTML = mine
+    ? mineTiles()
+    : HEROES.filter((h) => h.pack === pack)
+        .map(
+          (h) => `
     <label class="tile" style="--tile:${h.stage}">
       <input type="radio" name="hero" value="${h.id}" aria-label="${h.name}, ${h.power}">
       <span class="tile-art">${toSVG(heroScene(h.id, undefined, { pad: 4 }))}</span>
     </label>`
-    )
-    .join('');
+        )
+        .join('');
   check('hero', settings.hero);
+  say(mine ? mineNote(HERE) : '');
+}
+
+// The line under the hero picker.
+function say(text) {
+  $('mineNote').textContent = text;
+  $('mineNote').hidden = !text;
 }
 
 function renderStyles() {
@@ -360,12 +372,87 @@ function update(patch, { pop = false } = {}) {
   renderSpot();
 }
 
+// ---------- my pictures ----------
+
+// What a picture's owner calls the thing in their hand.
+const HERE = phone || isAndroid() ? 'this phone' : isApplePhoneOrTablet() ? `this ${DEVICE}` : 'this computer';
+
+// A picture's pixels are read when it is picked, not before. The tab's icon and the
+// Home Screen picture are painted on a canvas, so the decoded picture is wanted too.
+async function choose(hero) {
+  await usePicture(hero, { paint: true });
+  update({ hero }, { pop: true });
+  check('hero', hero);
+}
+
+async function addFiles(files) {
+  if (!files.length) return;
+  pack = MY_PACK.id;
+  check('pack', pack);
+  $('roster').classList.add('busy');
+  let first = null;
+  const trouble = [];
+  for (const file of files) {
+    try {
+      const id = await addPicture(file);
+      first = first || id;
+      await givePhone(id);
+    } catch (err) {
+      trouble.push(whyNot(err, file.name));
+      if (err.why !== 'unreadable') break; // full, or nowhere to save: the next file would fare the same
+    }
+  }
+  $('roster').classList.remove('busy');
+  renderRoster();
+  if (first) await choose(first);
+  if (trouble.length) say(trouble[0] + (trouble.length > 1 ? ` ${trouble.length - 1} more could not be added either.` : ''));
+}
+
+async function changePicture(id) {
+  if (settings.hero !== id) await choose(id);
+  editPicture(id, async (what) => {
+    if (what === 'removed') {
+      if (phone && phone.forget) phone.forget(id);
+      if (settings.hero === id) update({ hero: DEFAULTS.hero }, { pop: true });
+    } else {
+      await usePicture(id, { paint: true });
+      await givePhone(id);
+    }
+    lastIcon = '';
+    renderRoster();
+    renderAll();
+    renderSpot();
+  });
+}
+
 function listen() {
   $('packs').addEventListener('change', (e) => {
     pack = e.target.value;
     renderRoster();
   });
-  $('roster').addEventListener('change', (e) => update({ hero: e.target.value }, { pop: true }));
+  $('roster').addEventListener('change', (e) => choose(e.target.value));
+  $('roster').addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    // Inside the Android app the phone's own picker is asked (see voltlingsPicked below).
+    if ('add' in button.dataset) phone && phone.choose ? phone.choose() : $('pictureFile').click();
+    if (button.dataset.edit) changePicture(button.dataset.edit);
+  });
+  $('pictureFile').addEventListener('change', (e) => {
+    const files = [...e.target.files];
+    e.target.value = ''; // so that the same file can be picked again
+    addFiles(files);
+  });
+  // On a computer, pictures can be dropped on the page or pasted.
+  document.addEventListener('dragover', (e) => e.preventDefault());
+  document.addEventListener('drop', (e) => {
+    e.preventDefault();
+    addFiles(picturesIn(e.dataTransfer));
+  });
+  document.addEventListener('paste', (e) => {
+    if (e.target.closest && e.target.closest('input[type=text]')) return; // text being pasted into a name
+    addFiles(picturesIn(e.clipboardData));
+  });
   $('styles').addEventListener('change', (e) => update({ style: e.target.value }, { pop: true }));
   $('swatches').addEventListener('change', (e) => update({ palette: e.target.value }));
 
@@ -396,9 +483,10 @@ function listen() {
   $('installBtn').addEventListener('click', install);
 
   // A Shortcut may open a fresh link in a tab that is already showing Voltlings.
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', async () => {
     const before = handed;
     readLink();
+    await usePicture(settings.hero, { paint: true });
     pack = heroById(settings.hero).pack;
     check('pack', pack);
     renderRoster();
@@ -698,6 +786,70 @@ const MAKERS = {
   },
 };
 
+// ---- pictures on the battery icon ----
+//
+// The app draws the hero on the battery icon by itself, also while this page is closed.
+// So it gets its own copy of every picture: three small PNG files (the picture, the
+// picture without its colours, its white edge) and a few lines of text that say how
+// the hero is drawn in each mood. The text has the same form as the app's heroes.txt
+// (see android/tools/make-assets.mjs), with one more kind of line for a picture.
+
+// The same six frames as in heroes.txt.
+const FRAMES = [
+  { mood: 'charging', level: 0.6, charging: true },
+  { mood: 'pumped', level: 0.92, charging: false },
+  { mood: 'ok', level: 0.65, charging: false },
+  { mood: 'ok', level: 0.35, charging: false },
+  { mood: 'worried', level: 0.16, charging: false },
+  { mood: 'drained', level: 0.05, charging: false },
+];
+
+function heroText(hero) {
+  const lines = [];
+  const known = new Map();
+  const numberOf = (sh) => {
+    const [x, y, s] = sh.tf || [0, 0, 1];
+    const flags = (sh.under ? 'u' : '') + (sh.noKey ? 'k' : '');
+    const file = (name) => name.split('/')[1] + '.png';
+    const line = sh.img
+      ? ['image', file(sh.img), sh.op ?? '', x, y, s, flags, sh.x, sh.y, sh.w, sh.h, file(sh.key.img), sh.key.x, sh.key.y, sh.key.w, sh.key.h].join('|')
+      : ['shape', sh.fill || '', sh.stroke || '', sh.stroke ? sh.sw || 1 : '', sh.op ?? '', x, y, s, flags, sh.d].join('|');
+    if (!known.has(line)) {
+      known.set(line, lines.length);
+      lines.push(line);
+    }
+    return known.get(line);
+  };
+  const frames = FRAMES.map((f) => 'frame|' + drawHero(hero, f, { bolt: false }).map(numberOf).join(' '));
+  // after the usual fields: where the face is across, how much of the box a portrait shows, and no paws
+  const who = ['hero', hero.id, hero.name, hero.power, hero.pack, hero.stage, hero.color, hero.skin, hero.faceY, hero.focus.x, hero.focus.size, 0].join('|');
+  return [...lines, who, ...frames].join('\n') + '\n';
+}
+
+// Changes whenever the app's copy of a picture would come out differently.
+const stampOf = (id) => JSON.stringify(pictureInfo(id));
+
+function base64(bytes) {
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(text);
+}
+
+async function givePhone(id) {
+  if (!phone || !phone.picture) return;
+  const files = await exportPicture(id);
+  if (!files) return;
+  phone.picture(JSON.stringify({ id, stamp: stampOf(id), text: heroText(heroById(id)), plain: base64(files.plain), grey: base64(files.grey), edge: base64(files.edge) }));
+}
+
+// When the page opens: the app's copies are brought in line with the pictures kept here.
+async function syncPhone() {
+  if (!phone || !phone.pictures) return;
+  const has = JSON.parse(phone.pictures());
+  for (const id of Object.keys(has)) if (!knowsHero(id)) phone.forget(id);
+  for (const hero of myHeroes()) if (has[hero.id] !== stampOf(hero.id)) await givePhone(hero.id);
+}
+
 const TUNE = { size: [80, 160], dx: [-40, 40], dy: [-20, 20] };
 
 function tune(patch) {
@@ -731,6 +883,25 @@ function listenToPhone() {
   };
   window.voltlingsBack = () => stand(false);
 
+  // The person has chosen pictures in the phone's own picker. The app says where this
+  // page can read each one: an address inside the app, like the page's own files.
+  window.voltlingsPicked = async (list) => {
+    const files = [];
+    const lost = [];
+    for (const { url, name } of list) {
+      try {
+        const answer = await fetch(url);
+        if (!answer.ok) throw new Error(String(answer.status));
+        const blob = await answer.blob();
+        files.push(new File([blob], name || 'picture', { type: blob.type }));
+      } catch {
+        lost.push(name);
+      }
+    }
+    await addFiles(files);
+    if (lost.length && !files.length) say(whyNot(null, lost[0]));
+  };
+
   $('spotShown').addEventListener('change', (e) => {
     phone.save(JSON.stringify({ shown: e.target.checked }));
     window.voltlingsChanged();
@@ -763,23 +934,34 @@ function listenToPhone() {
 
 // ---------- start ----------
 
-if (phone) {
-  document.body.classList.add('droid');
-  askPhone();
-  listenToPhone();
-  renderSpot();
-}
-handed = recall('sessionStorage', HANDED);
-if (!handed || typeof handed.level !== 'number' || typeof handed.at !== 'number') handed = null;
-readLink();
-pack = heroById(settings.hero).pack;
+// A function, because the web engine of a phone that is not kept up to date knows no `await` outside of one.
+async function start() {
+  // The pictures that were added on this device are heroes too (see lib/picture-store.js).
+  // They are read first, so that a saved choice or a link may name one of them.
+  await loadPictures();
+  settings = { ...DEFAULTS, ...clean(phone ? JSON.parse(phone.state()) : recall('localStorage', SAVED)) };
 
-renderPacks();
-renderRoster();
-restSlider();
-renderAll();
-listen();
-watchBattery();
+  if (phone) {
+    document.body.classList.add('droid');
+    askPhone();
+    listenToPhone();
+    renderSpot();
+  }
+  handed = recall('sessionStorage', HANDED);
+  if (!handed || typeof handed.level !== 'number' || typeof handed.at !== 'number') handed = null;
+  readLink();
+  await usePicture(settings.hero, { paint: true });
+  pack = heroById(settings.hero).pack;
+  if (phone) syncPhone().catch(() => {});
+
+  renderPacks();
+  renderRoster();
+  restSlider();
+  renderAll();
+  listen();
+  watchBattery();
+}
+start();
 
 // Offline support. Needs https (or localhost while working on it). The Android app has every file inside.
 if (!phone && 'serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {

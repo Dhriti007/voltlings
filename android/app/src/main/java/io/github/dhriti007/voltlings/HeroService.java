@@ -191,6 +191,7 @@ public final class HeroService extends AccessibilityService {
             Log.e(TAG, "The heroes could not be read", e);
             return;
         }
+        Pictures.readInto(cast, this); // the pictures the person added in the app's page are heroes too
         choices = Choices.load(this);
         SharedPreferences store = Choices.store(this);
         tellsIcon = store.getBoolean("phone.icon", false);
@@ -471,6 +472,7 @@ public final class HeroService extends AccessibilityService {
 
     private final SharedPreferences.OnSharedPreferenceChangeListener onChoice = (store, key) -> {
         if (key != null && key.startsWith("phone.")) return; // what was learned about this phone, see remember()
+        if (Pictures.CHANGED.equals(key)) Pictures.readInto(cast, this); // a picture came, changed or went
         choices = Choices.load(this);
         main.removeCallbacks(quickLook);
         main.post(quickLook);
@@ -871,6 +873,8 @@ public final class HeroService extends AccessibilityService {
             Screen s = new Screen(display);
             b.append("screen: ").append(s.width).append('x').append(s.height).append(", bar ").append(s.bar).append(", corner ").append(s.corner).append(", density ").append(s.density).append('\n');
         }
+        // A hero that is a picture of the person's own has a made-up name of letters and digits ("pic-...").
+        b.append("hero: ").append(choices.hero).append(cast.hero(choices.hero).id.equals(choices.hero) ? "" : ", which is not kept here: the first hero is shown").append('\n');
         if (fit != null) {
             b.append("look: ").append(fit.look).append(" for ").append(choices.style).append(", size ").append(choices.size).append(", nudged ").append(choices.dx).append(' ').append(choices.dy).append('\n');
             if (view != null) {

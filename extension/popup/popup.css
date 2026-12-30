@@ -258,6 +258,306 @@ legend {
   color: var(--ink);
 }
 
+/* ---------- my pictures ---------- */
+
+/* A tile with a picture somebody added: the same tile, plus a small button to change it. */
+.mine {
+  position: relative;
+}
+
+.tile-art img {
+  display: block;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.tile-edit {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.tile-edit svg {
+  width: 11px;
+  height: 11px;
+}
+
+.mine:hover .tile-edit,
+.mine:has(input:checked) .tile-edit,
+.tile-edit:focus-visible {
+  opacity: 1;
+}
+
+.tile-edit:focus-visible,
+.tile.add:focus-visible .tile-art {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The tile that adds a picture. */
+.tile.add {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  background: none;
+}
+
+.tile.add:focus-visible {
+  outline: none;
+}
+
+.tile.add .tile-art {
+  border: 2px dashed #c9c5d9;
+  color: var(--soft);
+  background: none;
+}
+
+.tile.add:hover .tile-art {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--mist);
+}
+
+.tile.add svg {
+  width: 42%;
+  height: 42%;
+}
+
+/* Many pictures: the list scrolls, the popup keeps its height. The padding leaves
+   room for the small buttons and the battery caps, which reach past their tiles. */
+.roster.mine-pack {
+  max-height: 200px;
+  margin: -5px -7px -5px 0;
+  padding: 5px 7px 5px 0;
+  overflow-y: auto;
+}
+
+.roster.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#mineNote {
+  margin: 8px 0 0;
+}
+
+/* The small window for changing a picture. */
+.pic-editor {
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.pic-editor::backdrop {
+  background: rgb(31 27 46 / 0.5);
+}
+
+.pic-editor .big {
+  margin: 0 0 12px;
+  font: 400 22px/1 'Titan One', 'Gabarito', sans-serif;
+}
+
+.pic-body {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 14px;
+}
+
+.pic-editor.busy .pic-body {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pic-view {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.17), transparent 62%), var(--stage);
+  touch-action: none;
+  user-select: none;
+}
+
+.pic-view.near {
+  cursor: grab;
+}
+
+.pic-view svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pic-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pic-field {
+  display: block;
+}
+
+.pic-field span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.pic-field input[type='text'] {
+  width: 100%;
+  padding: 6px 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 9px;
+  font: inherit;
+  color: inherit;
+}
+
+.pic-field input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pic-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pic-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--mist);
+}
+
+.pic-icon svg {
+  display: block;
+  overflow: hidden;
+}
+
+.pic-icon.big {
+  width: 52px;
+  height: 52px;
+}
+
+.pic-icon.big svg {
+  width: 44px;
+  height: 44px;
+}
+
+.pic-icon.dark {
+  width: 36px;
+  height: 36px;
+  background: #2b2a33;
+}
+
+.pic-icon.dark svg {
+  width: 24px;
+  height: 24px;
+}
+
+.pic-icon.small {
+  width: 28px;
+  height: 28px;
+}
+
+.pic-icon.small svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pic-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--soft);
+}
+
+.pic-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.pic-check[hidden] {
+  display: none;
+}
+
+.pic-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pic-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.pic-actions button {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pic-remove {
+  border: 1.5px solid var(--line);
+  color: #b3261e;
+  background: #fff;
+}
+
+.pic-done {
+  border: 0;
+  color: #fff;
+  background: var(--ink);
+}
+
+.pic-editor :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Opened in a tab (that is where a picture can be chosen): the popup as a card. */
+html.page {
+  min-height: 100%;
+  background: var(--ink);
+}
+
+html.page body {
+  margin: 40px auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.4);
+}
+
 .swatches {
   display: flex;
   gap: 9px;

@@ -263,11 +263,13 @@ body::before {
   color: var(--soft);
 }
 
+/* With three packs the switch no longer fits beside the heading on a phone: it moves to a line of its own. */
 .group-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-bottom: 10px;
 }
 
@@ -279,6 +281,7 @@ body::before {
 
 .pills {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -306,7 +309,14 @@ body::before {
   border-radius: 999px;
   font-size: 15px;
   line-height: 1.3;
+  white-space: nowrap;
   background: var(--mist);
+}
+
+@media (max-width: 430px) {
+  .pills span {
+    padding-inline: 11px;
+  }
 }
 
 .pills input:checked + span {
@@ -404,6 +414,299 @@ body::before {
 .tile input:checked ~ .tile-name {
   font-weight: 700;
   color: var(--ink);
+}
+
+/* my pictures */
+
+/* A tile with a picture somebody added: the same tile, plus a small button to change it. */
+.mine {
+  position: relative;
+}
+
+.tile-art img {
+  display: block;
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+/* The button shows on the chosen picture. Its touch area is bigger than the dot that is drawn. */
+.tile-edit {
+  position: absolute;
+  top: -13px;
+  right: -13px;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  background: none;
+  cursor: pointer;
+}
+
+.tile-edit::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  bottom: 9px;
+  left: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.tile-edit svg {
+  position: relative;
+  width: 14px;
+  height: 14px;
+}
+
+.mine:has(input:checked) .tile-edit {
+  display: grid;
+}
+
+/* A browser that cannot tell which picture is chosen shows the button on all of them. */
+@supports not selector(:has(*)) {
+  .tile-edit {
+    display: grid;
+  }
+}
+
+.tile-edit:focus-visible {
+  outline: none;
+}
+
+.tile-edit:focus-visible::before {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The tile that adds a picture. */
+.tile.add {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tile.add:focus-visible {
+  outline: none;
+}
+
+.tile.add:focus-visible .tile-art {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.tile.add .tile-art {
+  border: 2.5px dashed #c9c5d9;
+  color: var(--soft);
+  background: none;
+}
+
+.tile.add svg {
+  width: 44%;
+  height: 44%;
+}
+
+.roster.busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+#mineNote {
+  max-width: 34em;
+  margin-top: 12px;
+}
+
+/* The small window for changing a picture. */
+.pic-editor {
+  width: min(92vw, 560px);
+}
+
+.pic-body {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.pic-editor.busy .pic-body {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.pic-view {
+  justify-self: center;
+  width: min(100%, 230px);
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.17), transparent 62%), var(--stage);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pic-view.near {
+  cursor: grab;
+}
+
+.pic-view svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pic-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pic-field {
+  display: block;
+}
+
+.pic-field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.pic-field input[type='text'] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 3px solid var(--ink);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.pic-field input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pic-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pic-icon {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--mist);
+}
+
+.pic-icon svg {
+  display: block;
+  overflow: hidden;
+}
+
+.pic-icon.big {
+  width: 60px;
+  height: 60px;
+}
+
+.pic-icon.big svg {
+  width: 50px;
+  height: 50px;
+}
+
+.pic-icon.dark {
+  width: 42px;
+  height: 42px;
+  background: #2b2a33;
+}
+
+.pic-icon.dark svg {
+  width: 28px;
+  height: 28px;
+}
+
+.pic-icon.small {
+  width: 30px;
+  height: 30px;
+}
+
+.pic-icon.small svg {
+  width: 18px;
+  height: 18px;
+}
+
+dialog .pic-hint {
+  margin: 0;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.pic-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.pic-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.pic-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pic-actions .pic-done {
+  min-height: 50px;
+  padding: 0 26px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.pic-actions .pic-remove {
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #b3261e;
+  background: none;
+  cursor: pointer;
+}
+
+@media (min-width: 560px) {
+  .pic-body {
+    grid-template-columns: 210px 1fr;
+    align-items: start;
+  }
 }
 
 /* fill colours */

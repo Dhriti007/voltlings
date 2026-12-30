@@ -4,6 +4,11 @@
 // It reads nothing from the page. The background script puts a ready-made drawing
 // (a list of vector paths) in extension storage; this script only shows it, lets
 // the person drag it, and remembers where they left it.
+//
+// When the hero is a picture that the person added, the drawing comes as one
+// finished picture instead (see widgetView in background.js). It is put on a canvas
+// straight from its bytes. Nothing is loaded from an address, so a page that is
+// strict about where its pictures come from cannot stand in the way.
 
 (() => {
   if (window.top !== window || window.__voltlingsWidget) return;
@@ -15,6 +20,8 @@
 
   let host = null;
   let svg = null;
+  let canvas = null;
+  let painted = null; // the finished picture that is on the canvas now
   let view = null;
   let pos = { right: 20, bottom: 20 };
   let hiddenHere = false;
@@ -45,7 +52,8 @@
         filter: drop-shadow(0 2px 5px rgb(20 16 40 / 0.28));
       }
       :host(.dragging) { cursor: grabbing; }
-      svg { display: block; pointer-events: none; }
+      svg, canvas { display: block; pointer-events: none; }
+      [hidden] { display: none; }
       button {
         all: initial;
         position: absolute;
@@ -72,6 +80,11 @@
     svg.setAttribute('stroke-linecap', 'round');
     svg.setAttribute('stroke-linejoin', 'round');
 
+    canvas = document.createElement('canvas');
+    canvas.setAttribute('role', 'img');
+    canvas.hidden = true;
+    painted = null;
+
     const close = document.createElement('button');
     close.type = 'button';
     close.textContent = '\u00d7';
@@ -83,7 +96,7 @@
       remove();
     });
 
-    root.append(svg, close);
+    root.append(svg, canvas, close);
     enableDrag();
     document.documentElement.append(host);
   }
@@ -92,19 +105,46 @@
     if (host) host.remove();
     host = null;
     svg = null;
+    canvas = null;
+  }
+
+  // A finished picture, as base64 text of a PNG file.
+  function paint(png) {
+    if (png === painted) return;
+    painted = png;
+    const onto = canvas;
+    const bytes = Uint8Array.from(atob(png), (c) => c.charCodeAt(0));
+    createImageBitmap(new Blob([bytes], { type: 'image/png' }))
+      .then((picture) => {
+        if (onto !== canvas || png !== painted) return; // a newer one has come in the meantime
+        onto.width = picture.width;
+        onto.height = picture.height;
+        onto.getContext('2d').drawImage(picture, 0, 0);
+      })
+      .catch(() => {
+        painted = null;
+      });
   }
 
   function draw() {
     if (!view || hiddenHere || document.fullscreenElement) return remove();
     if (!host) build();
 
-    svg.setAttribute('viewBox', `0 0 ${view.w} ${view.h}`);
-    svg.setAttribute('aria-label', view.title || 'Battery');
     const k = SIZES[view.size] || SIZES.m;
-    svg.style.width = `${Math.round(view.w * k)}px`;
-    svg.style.height = `${Math.round(view.h * k)}px`;
+    const shown = view.png ? canvas : svg;
+    svg.hidden = shown !== svg;
+    canvas.hidden = shown !== canvas;
+    shown.setAttribute('aria-label', view.title || 'Battery');
+    shown.style.width = `${Math.round(view.w * k)}px`;
+    shown.style.height = `${Math.round(view.h * k)}px`;
     host.title = view.title || '';
 
+    if (view.png) {
+      paint(view.png);
+      return moveTo(pos);
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${view.w} ${view.h}`);
     svg.replaceChildren(
       ...view.shapes.map((sh) => {
         const p = document.createElementNS(SVG, 'path');

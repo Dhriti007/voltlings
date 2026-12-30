@@ -4,7 +4,8 @@
 import { loadSettings, saveSettings, WIDGET_ORIGINS } from './lib/settings.js';
 import { buildScene, iconScene, describe } from './lib/scenes.js';
 import { heroById } from './lib/cast.js';
-import { paint } from './lib/shapes.js';
+import { paint, hasImages } from './lib/shapes.js';
+import { usePicture, forgetPictures } from './lib/picture-store.js';
 
 const WIDGET_SCRIPT = 'voltlings-widget';
 const TICK = 'voltlings-tick';
@@ -38,6 +39,23 @@ function iconPixels(scene, size) {
   return ctx.getImageData(0, 0, size, size);
 }
 
+// What the floating battery on web pages gets to show. A drawing is a list of
+// outlines, and the page script draws those itself. A drawing with somebody's own
+// picture in it is painted here instead and handed over as one finished picture:
+// the page script cannot read the picture store, and a web page may not let it load
+// a picture from an address. Painted at twice the largest size, so it stays sharp.
+const WIDGET_PIXELS = 1.64;
+
+async function widgetView(scene, extras) {
+  if (!hasImages(scene)) return { ...scene, ...extras };
+  const canvas = new OffscreenCanvas(Math.ceil(scene.w * WIDGET_PIXELS), Math.ceil(scene.h * WIDGET_PIXELS));
+  paint(canvas.getContext('2d'), scene, WIDGET_PIXELS);
+  const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: 'image/png' })).arrayBuffer());
+  let text = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { w: scene.w, h: scene.h, png: btoa(text), ...extras };
+}
+
 async function syncWidgetScript(settings) {
   const allowed = await chrome.permissions.contains(WIDGET_ORIGINS);
   const registered = (await chrome.scripting.getRegisteredContentScripts({ ids: [WIDGET_SCRIPT] })).length > 0;
@@ -60,6 +78,10 @@ async function refresh() {
   const widgetOn = await syncWidgetScript(settings);
   if (!battery) return;
 
+  // The hero may be a picture that the person added. Its pixels are read once, and
+  // again after the popup says that pictures have changed (see the storage listener).
+  await usePicture(settings.hero, { paint: true });
+
   const hero = heroById(settings.hero);
   const words = describe(battery, hero);
   const icon = iconScene(settings, battery, { bar: !settings.badge });
@@ -71,7 +93,7 @@ async function refresh() {
     chrome.action.setBadgeBackgroundColor({ color: words.badge.color }),
     chrome.action.setBadgeTextColor({ color: words.badge.textColor }),
     chrome.storage.local.set({
-      widgetView: widgetOn ? { ...buildScene(settings, battery), title: words.title, size: settings.widgetSize } : null,
+      widgetView: widgetOn ? await widgetView(buildScene(settings, battery), { title: words.title, size: settings.widgetSize }) : null,
     }),
   ]);
 }
@@ -108,7 +130,9 @@ chrome.runtime.onMessage.addListener((msg) => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === 'sync' || (area === 'local' && 'widget' in changes)) refreshSoon();
+  // A picture was added, changed or removed in the popup: read it afresh.
+  if (area === 'local' && 'picturesAt' in changes) forgetPictures();
+  if (area === 'sync' || (area === 'local' && ('widget' in changes || 'picturesAt' in changes))) refreshSoon();
 });
 
 const coversWidget = (perms) => (perms.origins || []).some((o) => WIDGET_ORIGINS.origins.includes(o));

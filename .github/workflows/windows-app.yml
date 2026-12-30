@@ -31,19 +31,23 @@ jobs:
           $p = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--render-test', 'renders' -Wait -PassThru
           if (Test-Path renders\error.txt) { Get-Content renders\error.txt }
           if (Test-Path renders\pick-tests.txt) { Get-Content renders\pick-tests.txt }
+          if (Test-Path renders\picture-tests.txt) { Get-Content renders\picture-tests.txt }
           if ($p.ExitCode -ne 0) { throw "The render test failed with exit code $($p.ExitCode)." }
           Get-ChildItem renders | Format-Table Name, Length
           Get-Content renders\info.txt
 
       # Runs the app the way a person would. This machine has no battery, so the app is told to
-      # sit on the Network icon instead of the battery icon. Five things are tried in a row:
+      # sit on the Network icon instead of the battery icon. Six things are tried in a row:
       #   1. the previous release is running and the new build is started: it must take over;
       #   2. the new build finds the icon by itself (screen.png);
       #   3. the new build is started again, set to "place it by hand": the copy from step 2
       #      must hand over, and the battery waits at its first-guess spot (screen-byhand.png);
       #      it is then dragged with the mouse and locked from its menu;
       #   4. once more on the clock, a wide item with text in it (screen-wide.png);
-      #   5. the taskbar is switched to dark while the app runs (screen-dark.png).
+      #   5. the taskbar is switched to dark while the app runs (screen-dark.png);
+      #   6. a picture of one's own is added from the menu, through Windows' own file window
+      #      (screen-own-picture.png). It must still be there after a new start, and it is then
+      #      removed from the menu.
       - name: Run the app and take screenshots
         shell: pwsh
         continue-on-error: true
@@ -149,6 +153,86 @@ jobs:
             Shot 'screen-dark.png'
             $notes += "third copy still running on the dark taskbar: $(-not $third.HasExited)"
           } catch { $notes += "could not switch to a dark taskbar: $_" }
+
+          # 6. a picture of one's own, added the way a person does it
+          try {
+            Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+            $root = [System.Windows.Automation.AutomationElement]::RootElement
+            function Find($name, $seconds = 6) {
+              $named = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, $name)
+              for ($i = 0; $i -lt $seconds * 2; $i++) {
+                $found = $root.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $named)
+                if ($found) { return $found }
+                Start-Sleep -Milliseconds 500
+              }
+              return $null
+            }
+            function ClickAt($px, $py, $down = 2, $up = 4) {
+              [Win.Probe]::SetCursorPos($px, $py) | Out-Null; Start-Sleep -Milliseconds 400
+              [Win.Probe]::mouse_event($down, 0, 0, 0, [UIntPtr]::Zero); [Win.Probe]::mouse_event($up, 0, 0, 0, [UIntPtr]::Zero)
+              Start-Sleep -Milliseconds 900
+            }
+            function ClickOn($element) {
+              $r = $element.Current.BoundingRectangle
+              ClickAt ([int]($r.X + $r.Width / 2)) ([int]($r.Y + $r.Height / 2))
+            }
+            function Hero() { ((Get-Content "$env:APPDATA\Voltlings\settings.txt") -match '^hero=') -join ', ' }
+            function Pictures() { (Get-Content "$env:APPDATA\Voltlings\pictures.txt" -ErrorAction SilentlyContinue) -join ' / ' }
+
+            # the picture: a round creature on white paper, drawn here
+            $b = New-Object System.Drawing.Bitmap 420, 420
+            $g = [System.Drawing.Graphics]::FromImage($b)
+            $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+            $g.Clear([System.Drawing.Color]::White)
+            $ink = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(27, 23, 48)), 12
+            $g.FillEllipse([System.Drawing.Brushes]::DarkOrange, 80, 100, 260, 250); $g.DrawEllipse($ink, 80, 100, 260, 250)
+            foreach ($eye in 140, 230) {
+              $g.FillEllipse([System.Drawing.Brushes]::White, $eye, 170, 56, 66); $g.DrawEllipse($ink, $eye, 170, 56, 66)
+              $g.FillEllipse([System.Drawing.Brushes]::Black, $eye + 18, 192, 22, 28)
+            }
+            $g.DrawArc($ink, 170, 230, 80, 60, 20, 140)
+            $b.Save("$PWD\marmalade.png"); $g.Dispose(); $b.Dispose()
+
+            Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverManual=1"
+            Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverLocked=0"
+            Add-Content "$env:APPDATA\Voltlings\settings.txt" "coverRight=286"
+            $fourth = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
+            Start-Sleep -Seconds 7
+            $bar = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $x = $bar.Right - 286 + 15; $y = $bar.Bottom - 24
+            ClickAt $x $y 8 16
+            $mine = Find 'My pictures'
+            $notes += "the menu has My pictures: $([bool]$mine)"
+            ClickOn $mine
+            $add = Find 'Add a picture...'
+            Shot 'screen-my-pictures-menu.png'
+            ClickOn $add
+            $window = Find 'Add a picture' 12
+            $notes += "Add a picture opens Windows' file window: $([bool]$window)"
+            Start-Sleep -Seconds 1
+            Shot 'screen-add-picture.png'
+            [System.Windows.Forms.SendKeys]::SendWait("$PWD\marmalade.png")
+            Start-Sleep -Milliseconds 700
+            [System.Windows.Forms.SendKeys]::SendWait('{ENTER}')
+            Start-Sleep -Seconds 4
+            $notes += "after picking the file: $(Hero); pictures: $(Pictures)"
+            Shot 'screen-own-picture.png'
+
+            $fifth = Start-Process -FilePath build\Voltlings.exe -ArgumentList '--demo' -PassThru
+            Start-Sleep -Seconds 7
+            $notes += "after a new start: still running: $(-not $fifth.HasExited); $(Hero)"
+            Shot 'screen-own-picture-again.png'
+            ClickAt $x $y 8 16
+            ClickOn (Find 'My pictures')
+            $remove = Find 'Remove "Marmalade"'
+            $notes += "the menu offers to remove it: $([bool]$remove)"
+            ClickOn $remove
+            Start-Sleep -Seconds 1
+            Shot 'screen-remove-picture.png'
+            [System.Windows.Forms.SendKeys]::SendWait('%y')
+            Start-Sleep -Seconds 3
+            $notes += "after removing it: $(Hero); pictures: $(Pictures); files left: $((Get-ChildItem "$env:APPDATA\Voltlings\pictures" -ErrorAction SilentlyContinue | Measure-Object).Count); still running: $(-not $fifth.HasExited)"
+          } catch { $notes += "could not finish the own-picture test: $_" }
 
           $notes | Out-File renders\run.txt
           $notes

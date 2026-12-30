@@ -16,12 +16,20 @@ final class Cast {
     static final int INK = 0xFF1F1B2E;
     static final int WHITE = 0xFFFFFFFF;
 
-    /** One outline with its paint. A colour of 0 means "none". */
+    /**
+     * One outline with its paint. A colour of 0 means "none".
+     *
+     * A hero that is a picture somebody added (see Pictures) has a shape of another kind: a
+     * rectangle with a picture file in it. Then `d` is null, `image` is the file, and `edge` is a
+     * second file with the picture's white sticker edge, which lies a little wider around it.
+     */
     static final class Shape {
         final String d;
         final int fill, stroke;
         final float width, opacity, x, y, scale;
         final boolean under, noKey;
+        final String image, edge;
+        final float ix, iy, iw, ih, ex, ey, ew, eh;
 
         Shape(String[] f) {
             fill = colour(f[1]);
@@ -34,6 +42,37 @@ final class Cast {
             under = f[8].indexOf('u') >= 0;
             noKey = f[8].indexOf('k') >= 0;
             d = f[9];
+            image = edge = null;
+            ix = iy = iw = ih = ex = ey = ew = eh = 0;
+        }
+
+        /** image|file|opacity|x|y|scale|flags|left|top|width|height|edge file|left|top|width|height */
+        Shape(String[] f, String folder) throws IOException {
+            d = null;
+            fill = stroke = 0;
+            width = 0;
+            opacity = f[2].isEmpty() ? 1 : Float.parseFloat(f[2]);
+            x = Float.parseFloat(f[3]);
+            y = Float.parseFloat(f[4]);
+            scale = Float.parseFloat(f[5]);
+            under = false;
+            noKey = f[6].indexOf('k') >= 0;
+            image = folder + "/" + file(f[1]);
+            ix = Float.parseFloat(f[7]);
+            iy = Float.parseFloat(f[8]);
+            iw = Float.parseFloat(f[9]);
+            ih = Float.parseFloat(f[10]);
+            edge = folder + "/" + file(f[11]);
+            ex = Float.parseFloat(f[12]);
+            ey = Float.parseFloat(f[13]);
+            ew = Float.parseFloat(f[14]);
+            eh = Float.parseFloat(f[15]);
+        }
+
+        /** Only the three files a picture is kept as may be named, so no line can point anywhere else. */
+        private static String file(String name) throws IOException {
+            if (name.equals("plain.png") || name.equals("grey.png") || name.equals("edge.png")) return name;
+            throw new IOException("not a picture's file: " + name);
         }
     }
 
@@ -41,6 +80,13 @@ final class Cast {
         final String id, name, power, pack;
         final int stage, colour, skin;
         final float faceY;
+        /**
+         * Only a picture says these three (see Pictures): where its face is from left to right,
+         * how much of the 100 x 100 box a portrait shows (0: as close as the look likes), and
+         * that it has no paws to put on the battery's edge.
+         */
+        final float faceX, span;
+        final boolean paws;
         final List<Shape[]> frames = new ArrayList<>();
         final List<Shape[]> peeks = new ArrayList<>();
 
@@ -53,6 +99,9 @@ final class Cast {
             colour = Cast.colour(f[6]);
             skin = Cast.colour(f[7]);
             faceY = Float.parseFloat(f[8]);
+            faceX = f.length > 9 ? Float.parseFloat(f[9]) : 50;
+            span = f.length > 10 ? Float.parseFloat(f[10]) : 0;
+            paws = f.length <= 11 || !f[11].equals("0");
         }
 
         /** The hero's shapes in a 100 x 100 box. `peek` lowers raised arms, for looking over an edge. */
@@ -79,6 +128,16 @@ final class Cast {
 
     static Cast read(Reader source) throws IOException {
         Cast cast = new Cast();
+        cast.add(source, null);
+        if (cast.heroes.isEmpty() || cast.bolt == null) throw new IOException("heroes.txt is incomplete");
+        return cast;
+    }
+
+    /**
+     * Reads heroes in. `folder` is where the picture files are that "image" lines name; the
+     * app's own heroes.txt has no such lines and no folder.
+     */
+    void add(Reader source, String folder) throws IOException {
         List<Shape> shapes = new ArrayList<>();
         Hero hero = null;
         BufferedReader in = new BufferedReader(source);
@@ -87,24 +146,29 @@ final class Cast {
             String[] f = line.split("\\|", -1);
             switch (f[0]) {
                 case "meta":
-                    cast.digitHeight = Float.parseFloat(f[1]);
-                    cast.digitTop = Float.parseFloat(f[2]);
+                    digitHeight = Float.parseFloat(f[1]);
+                    digitTop = Float.parseFloat(f[2]);
                     break;
                 case "glyph":
-                    cast.glyphs.put(f[1].charAt(0), new Glyph(Float.parseFloat(f[2]), f[3]));
+                    glyphs.put(f[1].charAt(0), new Glyph(Float.parseFloat(f[2]), f[3]));
                     break;
                 case "bolt":
-                    cast.bolt = f[1];
+                    bolt = f[1];
                     break;
                 case "shape":
                     shapes.add(new Shape(f));
                     break;
+                case "image":
+                    if (folder == null) throw new IOException("a picture without a folder");
+                    shapes.add(new Shape(f, folder));
+                    break;
                 case "hero":
                     hero = new Hero(f);
-                    cast.heroes.add(hero);
+                    heroes.add(hero);
                     break;
                 case "frame":
                 case "peek":
+                    if (hero == null) throw new IOException("a frame without a hero");
                     String[] numbers = f[1].split(" ");
                     Shape[] frame = new Shape[numbers.length];
                     for (int i = 0; i < numbers.length; i++) frame[i] = shapes.get(Integer.parseInt(numbers[i]));
@@ -114,8 +178,11 @@ final class Cast {
                     break; // from a newer version
             }
         }
-        if (cast.heroes.isEmpty() || cast.bolt == null) throw new IOException("heroes.txt is incomplete");
-        return cast;
+    }
+
+    /** Takes the pictures out again, before they are read afresh. */
+    void forgetPictures() {
+        for (int i = heroes.size() - 1; i >= 0; i--) if (Pictures.PACK.equals(heroes.get(i).pack)) heroes.remove(i);
     }
 
     Hero hero(String id) {

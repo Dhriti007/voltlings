@@ -10,7 +10,7 @@ Voltlings: battery heroes
 
 **Summary** (comes from the manifest, 132 characters at most)
 
-Twenty-four small heroes show your laptop battery in the toolbar. Their faces change as the charge drops.
+Twenty-four small heroes, or a picture of your own, show your battery in the toolbar. They change as the charge drops.
 
 **Description**
 
@@ -21,6 +21,7 @@ Pick a hero and it moves into your toolbar. Its face shows how the battery is do
 
 WHAT YOU GET
 - 24 original heroes in two packs. Power sources: a lemon battery, a potato battery, the sun, a firefly, a volcano and more. Everyday heroes: caped people powered by pedal power, a power nap, a coffee kick and more.
+- Your own pictures: add any picture from your computer and it becomes a hero. A plain background is taken away, and the picture gets a white sticker edge. It stays on your computer.
 - Four battery shapes: Sidekick, Peekaboo, Halo and Health bar.
 - Seven fill colours, including one that follows the charge from green to amber to red.
 - Time left on battery, or time until full, when your computer reports it.
@@ -28,7 +29,7 @@ WHAT YOU GET
 - A "Try a charge level" slider, so you can see every mood without draining your battery.
 
 PRIVATE BY DESIGN
-Voltlings collects nothing and makes no network requests. The floating battery reads nothing from the pages it sits on.
+Voltlings collects nothing and makes no network requests. The floating battery reads nothing from the pages it sits on. Pictures you add are kept in the extension's own storage on your computer and go nowhere.
 
 GOOD TO KNOW
 - Voltlings lives in the browser toolbar. An extension cannot replace the battery icon in the Windows taskbar or the macOS menu bar.
@@ -44,7 +45,7 @@ GOOD TO KNOW
 
 | Slot | File |
 | --- | --- |
-| Screenshots, 1280 x 800 | `screenshot-1-pick-a-hero.png` to `screenshot-5-floating-battery.png` |
+| Screenshots, 1280 x 800 (five at most) | `screenshot-1-pick-a-hero.png`, `screenshot-6-your-own-picture.png`, `screenshot-2-moods.png`, `screenshot-3-heroes.png` and `screenshot-5-floating-battery.png` |
 | Small promo tile, 440 x 280 | `promo-small-440x280.png` |
 | Marquee promo tile, 1400 x 560 | `promo-marquee-1400x560.png` |
 
@@ -63,14 +64,14 @@ Shows the device's battery level in the browser toolbar, in the extension's popu
 | Permission | Justification |
 | --- | --- |
 | offscreen | The extension's service worker cannot call navigator.getBattery(). An offscreen document, created with the BATTERY_STATUS reason, reads the battery level and charging state and passes them to the service worker. |
-| storage | Saves the user's choices (hero, battery shape, fill colour, switches), the latest battery reading and the position of the floating battery. |
+| storage | Saves the user's choices (hero, battery shape, fill colour, switches), the latest battery reading and the position of the floating battery. (Pictures that the user adds as heroes are kept in the extension's own IndexedDB, which needs no permission.) |
 | alarms | A one-minute alarm checks that the offscreen document is still open and refreshes the toolbar icon. |
 | scripting | Registers and injects the content script that draws the optional floating battery, only after the user switches the feature on and grants the optional host permission. |
 | Host permission (optional, `*://*/*`) | Requested at runtime only when the user switches on "Floating battery on web pages". Used only to draw the battery widget on top of pages. The content script reads nothing from the page. The permission is removed when the user switches the feature off. |
 
 **Remote code:** No, I am not using remote code.
 
-**Data usage:** tick none of the data types. Voltlings does not collect or use user data.
+**Data usage:** tick none of the data types. Voltlings does not collect or use user data. A picture that the user adds as a hero is a file they pick themselves; it is processed and stored on their device only and is never transmitted.
 
 Tick all three certifications (no selling of data, no unrelated use, no use for creditworthiness or lending).
 
@@ -94,7 +95,7 @@ What differs from the Chrome Web Store:
 | Extension Store logo (required, square) | `edge-logo-300x300.png` |
 | Small promotional tile, 440 x 280 | `promo-small-440x280.png` |
 | Large promotional tile, 1400 x 560 | `promo-marquee-1400x560.png` |
-| Screenshots (six at most) | The same five, 1280 x 800 |
+| Screenshots (six at most) | The same five and `screenshot-4-toolbar.png`, 1280 x 800 |
 | Search terms (optional, seven at most) | battery, battery level, battery indicator, laptop battery, toolbar battery, cute battery |
 | Website URL | `https://dhriti007.github.io/voltlings/` |
 | Privacy policy URL | `https://dhriti007.github.io/voltlings/privacy.html` |

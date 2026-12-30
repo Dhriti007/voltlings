@@ -11,12 +11,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.BatteryManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.View;
@@ -39,8 +41,11 @@ import android.widget.Toast;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -63,6 +68,12 @@ public final class MainActivity extends Activity {
     private boolean full;
     private Object back; // the back-gesture handler while the hero is full screen (Android 13+)
     private volatile int[] covered = new int[4]; // by the phone's bars and camera hole: top, right, bottom, left, in pixels
+
+    // Adding a picture: the phone's own picker is open, and what the person chose in it last.
+    private static final int CHOOSE = 1;
+    private boolean choosing;
+    private volatile int round;
+    private volatile Uri[] picked = new Uri[0];
 
     @SuppressLint("SetJavaScriptEnabled") // the only pages it can load are the ones inside the app
     @Override
@@ -130,7 +141,7 @@ public final class MainActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        web.postDelayed(close, 3 * 60_000);
+        if (!choosing) web.postDelayed(close, 3 * 60_000); // not while the person looks for a picture
     }
 
     @Override
@@ -162,6 +173,76 @@ public final class MainActivity extends Activity {
     /** Tells the page to look again. */
     private void changed() {
         web.evaluateJavascript("window.voltlingsChanged && voltlingsChanged()", null);
+    }
+
+    // ---------- adding a picture ----------
+    //
+    // The person picks pictures in the phone's own picker, which needs no permission: the app
+    // gets to read exactly what was picked, and nothing else. The page is then told an address
+    // inside the app for each picture (see Pages), reads it there and makes a hero of it.
+
+    private void choosePictures() {
+        Intent pick = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*").putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        try {
+            choosing = true;
+            startActivityForResult(pick, CHOOSE);
+        } catch (RuntimeException e) {
+            choosing = false;
+            Log.w(TAG, "Nothing on this phone picks a picture", e);
+            Toast.makeText(this, "No app on this phone can pick a picture.", Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != CHOOSE) return;
+        choosing = false;
+        if (result != RESULT_OK || data == null) return;
+        List<Uri> chosen = new ArrayList<>();
+        ClipData several = data.getClipData();
+        if (several != null) {
+            for (int i = 0; i < several.getItemCount(); i++) if (several.getItemAt(i).getUri() != null) chosen.add(several.getItemAt(i).getUri());
+        } else if (data.getData() != null) {
+            chosen.add(data.getData());
+        }
+        if (chosen.isEmpty()) return;
+        picked = chosen.toArray(new Uri[0]);
+        round++;
+        JSONArray list = new JSONArray();
+        try {
+            for (int i = 0; i < picked.length; i++) list.put(new JSONObject().put("url", "/picked/" + round + "/" + i).put("name", nameOf(picked[i])));
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+        web.evaluateJavascript("window.voltlingsPicked && voltlingsPicked(" + list + ")", null);
+    }
+
+    /** The file's name as the picker shows it. The page makes the hero's name of it. */
+    private String nameOf(Uri picture) {
+        try (Cursor c = getContentResolver().query(picture, new String[] {OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) return c.getString(0);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "No name for " + picture, e);
+        }
+        return "Picture";
+    }
+
+    /** A picture the person has just picked, for the page to read: /picked/[round]/[which]. */
+    private WebResourceResponse pickedPicture(String path) {
+        try {
+            String[] parts = path.split("/");
+            Uri[] now = picked;
+            if (parts.length == 4 && Integer.parseInt(parts[2]) == round) {
+                Uri picture = now[Integer.parseInt(parts[3])];
+                String type = getContentResolver().getType(picture);
+                InputStream file = getContentResolver().openInputStream(picture);
+                if (file != null) return new WebResourceResponse(type == null ? "application/octet-stream" : type, null, 200, "OK", Collections.singletonMap("Cache-Control", "no-store"), file);
+            }
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "The picked picture could not be opened: " + path, e);
+        }
+        return null;
     }
 
     // ---------- the window ----------
@@ -232,7 +313,10 @@ public final class MainActivity extends Activity {
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri url = request.getUrl();
             String path = url.getPath();
-            if (HOST.equals(url.getHost()) && path != null && !path.contains("..")) {
+            if (HOST.equals(url.getHost()) && path != null && path.startsWith("/picked/")) {
+                WebResourceResponse picture = pickedPicture(path);
+                if (picture != null) return picture;
+            } else if (HOST.equals(url.getHost()) && path != null && !path.contains("..")) {
                 try {
                     InputStream file = getAssets().open("web" + path);
                     return new WebResourceResponse(typeOf(path), "utf-8", 200, "OK", Collections.singletonMap("Cache-Control", "no-store"), file);
@@ -361,6 +445,33 @@ public final class MainActivity extends Activity {
         @JavascriptInterface
         public void full(boolean on) {
             runOnUiThread(() -> setFull(on));
+        }
+
+        /** Opens the phone's picker for pictures. The page hears of the choice through voltlingsPicked(). */
+        @JavascriptInterface
+        public void choose() {
+            runOnUiThread(MainActivity.this::choosePictures);
+        }
+
+        /** Keeps a picture the page has made a hero of, so it can be drawn on the battery icon. See Pictures. */
+        @JavascriptInterface
+        public void picture(String json) {
+            try {
+                Pictures.keep(MainActivity.this, json);
+            } catch (IOException | JSONException | RuntimeException e) {
+                Log.w(TAG, "Could not keep a picture", e);
+            }
+        }
+
+        @JavascriptInterface
+        public void forget(String id) {
+            Pictures.forget(MainActivity.this, id);
+        }
+
+        /** Which pictures are kept, and in which state: {id: stamp}, as JSON. */
+        @JavascriptInterface
+        public String pictures() {
+            return Pictures.stamps(MainActivity.this);
         }
 
         /** Takes the hero off and gives the permission back, for apps that don't like it. */

@@ -1,10 +1,14 @@
 package io.github.dhriti007.voltlings;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import java.io.File;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** Draws on an Android canvas. */
@@ -15,6 +19,17 @@ final class CanvasPaper implements Paper {
     private final Path clip = new Path();
     /** Outlines that were read before; a redraw uses the same ones again. */
     private final Map<String, Path> outlines = new HashMap<>();
+    /**
+     * Picture files that were read before: the last few that were drawn, each under its name and
+     * the time it was written, so a picture that was changed is read again.
+     */
+    private final Map<String, Bitmap> pictures = new LinkedHashMap<String, Bitmap>(8, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Bitmap> eldest) {
+            return size() > 6;
+        }
+    };
+    private final Paint smooth = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private Canvas canvas;
 
     CanvasPaper() {
@@ -102,6 +117,28 @@ final class CanvasPaper implements Paper {
         }
         box.set(cx - r, cy - r, cx + r, cy + r);
         canvas.drawArc(box, from - 90, sweep, false, line(colour, width, 1));
+    }
+
+    @Override
+    public void image(String file, float x, float y, float w, float h, float opacity) {
+        Bitmap picture = picture(file);
+        if (picture == null) return;
+        box.set(x, y, x + w, y + h);
+        smooth.setAlpha(Math.round(255 * opacity));
+        canvas.drawBitmap(picture, null, box, smooth);
+    }
+
+    private Bitmap picture(String file) {
+        File f = new File(file);
+        String key = file + "@" + f.lastModified();
+        Bitmap picture = pictures.get(key);
+        if (picture == null && f.isFile()) {
+            picture = BitmapFactory.decodeFile(file);
+            if (picture == null) return null;
+            picture.setHasMipMap(true); // it is drawn much smaller than it is
+            pictures.put(key, picture);
+        }
+        return picture;
     }
 
     private Paint fill(int colour, float opacity) {

@@ -109,9 +109,11 @@ final class Looks {
         p.box(x0 + cw - 0.5f, cy - 2.6f, CAP + 0.4f, 5.2f, 1, INK, 0, 0);
         p.box(x0 + LINE / 2, y0 + LINE / 2, cw - LINE, ch - LINE, 4.4f, WHITE, INK, LINE);
         if (percent > 2) p.box(x0 + LINE * 1.55f, y0 + LINE * 1.55f, Math.max(2.4f, (cw - LINE * 3.1f) * percent / 100f), ch - LINE * 3.1f, 2.5f, colour, 0, 0);
-        float paw = Math.min(cw * 0.27f, 34 * zoom);
-        p.oval(cx - paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
-        p.oval(cx + paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
+        if (hero.paws) {
+            float paw = Math.min(cw * 0.27f, 34 * zoom);
+            p.oval(cx - paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
+            p.oval(cx + paw, y0 + 0.7f, 2.2f, 1.7f, hero.skin, INK, 1);
+        }
         float shift = charging ? -2.6f : 0;
         number(t, cx + shift, cy + 0.7f, 8.8f, cw - 5 + shift * 2, 2.2f);
         if (charging) bolt(x0 + cw - 4.6f, cy + 0.6f, 0.42f);
@@ -180,10 +182,18 @@ final class Looks {
 
     // ---------- pieces ----------
 
-    /** The hero's face, filling a circle of radius r (clip first). */
+    /**
+     * The hero's face, filling a circle of radius r (clip first). A drawn hero is shown as close
+     * as the look likes. A picture shows the part its owner chose, which may be all of it.
+     */
     private void portrait(float cx, float cy, float r, float close) {
-        float zoom = r * 2 / 100 * close;
         p.box(cx - r * 4, cy - r * 4, r * 8, r * 8, 0, hero.stage, 0, 0);
+        if (hero.span > 0) {
+            float zoom = r * 2 / hero.span;
+            shapes(hero.frame(percent, charging, false), cx - hero.faceX * zoom, cy - hero.faceY * zoom, zoom, 0);
+            return;
+        }
+        float zoom = r * 2 / 100 * close;
         shapes(hero.frame(percent, charging, false), cx - 50 * zoom, cy + r * 0.08f - hero.faceY * zoom, zoom, 0);
     }
 
@@ -192,7 +202,16 @@ final class Looks {
         for (Cast.Shape s : list) {
             p.save();
             p.move(x + s.x * zoom, y + s.y * zoom, zoom * s.scale, zoom * s.scale);
-            if (edge == 0) {
+            if (s.image != null) {
+                if (edge == 0) {
+                    p.image(s.image, s.ix, s.iy, s.iw, s.ih, s.opacity);
+                } else if (!s.noKey) {
+                    // A picture's white edge is a picture too, made 5 units wide. Here the edge is
+                    // thinner, so it is drawn a little smaller around the same middle.
+                    float full = s.ix - s.ex, part = full * Math.min(1, edge / (zoom * s.scale) / 5);
+                    p.image(s.edge, s.ix - part, s.iy - part, s.iw + 2 * part, s.ih + 2 * part, 1);
+                }
+            } else if (edge == 0) {
                 p.path(s.d, s.fill, s.stroke, s.width, s.opacity, s.under);
             } else if (!s.noKey) {
                 p.path(s.d, s.fill == 0 ? 0 : WHITE, WHITE, (s.stroke == 0 ? 0 : s.width) + 2 * edge / (zoom * s.scale), 1, false);

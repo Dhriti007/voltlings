@@ -76,6 +76,9 @@ and most other phones.
    Your hero is on the battery icon. Go back to Voltlings to pick another
    hero, battery or colour. The icon changes at once.
 
+   To use a picture of your own as the hero: under "Hero" choose My pictures,
+   tap + and pick a photo or a drawing. It stays on your phone.
+
    Is the switch grey? Tap it once. Then open the tip "Is the switch grey?"
    in Voltlings. It takes you to the page where you allow it.
 
@@ -124,8 +127,11 @@ GOOD TO KNOW
    copy voltlings-android.apk to the phone and open it there. The switch in
    step 3 is grey then: the tip "Is the switch grey?" in Voltlings helps.
 
- - This is the first version. It is tested on virtual phones with Android 11
-   to 17, not yet on real ones. Tell us how it runs on yours.
+ - To update Voltlings: download the new zip, connect the phone and do step 2
+   again. Your choices and your pictures stay.
+
+ - It is tested on virtual phones with Android 11 to 17, not yet on real ones.
+   Tell us how it runs on yours.
 
  - To remove it: hold its icon and tap Uninstall, like any app.
 

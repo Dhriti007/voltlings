@@ -1,0 +1,237 @@
+<!doctype html>
+<!--
+  Signs the Android app with the release key, on the computer of whoever holds that key.
+
+  Open this file in Chrome or Edge (double-click it), choose the unsigned app and the key, and type
+  the key's password. The page makes voltlings-android.apk. It cannot go online: the policy below
+  allows no connection of any kind, so neither the key nor the password can leave the computer.
+
+  It does what "apksigner sign" does, with APK Signature Scheme v2 (Android 7 and newer; the app
+  needs Android 8). android/tests/sign.mjs runs the same code, and the "Android app" workflow
+  checks the result with Google's own apksigner.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Sign the Voltlings app</title>
+<style>
+  :root { --ink: #1f1b2e; --soft: #5d5870; --mist: #f1f0f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 48px 20px; background: #5b3fd9; color: var(--ink); font: 17px/1.5 system-ui, 'Segoe UI', sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 30px 34px 34px; border: 3px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 8px 8px 0 var(--ink); }
+  h1 { margin: 0 0 6px; font-size: 28px; line-height: 1.15; }
+  p { margin: 0 0 14px; }
+  .soft { color: var(--soft); font-size: 15px; }
+  label { display: block; margin: 20px 0 6px; font-weight: 700; }
+  input { width: 100%; padding: 11px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--mist); color: inherit; font: inherit; }
+  button { margin-top: 24px; padding: 13px 26px; border: 3px solid var(--ink); border-radius: 14px; background: #ffd84a; color: inherit; font-family: inherit; font-size: 18px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #1877e6; outline-offset: 2px; }
+  #said { margin: 22px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--mist); white-space: pre-line; }
+  #said.good { background: #dcf5e7; }
+  #said.bad { background: #ffe3e1; }
+  #said:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sign the Voltlings app</h1>
+  <p id="what">Phones only accept an update that is signed with the same key as the app they have.</p>
+  <p class="soft">Everything happens on this computer. This page cannot go online, so your key and its password stay here.</p>
+  <form id="form">
+    <div id="pickApp"><label for="app">The unsigned app (voltlings-unsigned.apk)</label><input id="app" type="file" accept=".apk"></div>
+    <label for="key">Your release key (voltlings-release.jks)</label><input id="key" type="file" required>
+    <label for="word">The key's password</label><input id="word" type="password" autocomplete="off" required>
+    <button id="go">Sign the app</button>
+  </form>
+  <p id="said" role="status"></p>
+</main>
+
+<script id="signing">
+// ---------- small tools for bytes ----------
+const u32 = (n) => { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n, true); return b; };
+const u64 = (n) => { const b = new Uint8Array(8); new DataView(b.buffer).setBigUint64(0, BigInt(n), true); return b; };
+const join = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; };
+const sized = (...parts) => { const all = join(...parts); return join(u32(all.length), all); }; // with its length in front
+const sha = async (kind, ...parts) => new Uint8Array(await crypto.subtle.digest(kind, join(...parts)));
+const hex = (b) => [...b].map((v) => v.toString(16).padStart(2, '0')).join('');
+const problem = (why) => Object.assign(new Error(why), { why });
+
+// ---------- reading the key ----------
+// A key file made by Java's keytool: PKCS #12 (the usual kind since Java 9) or the older JKS.
+
+// One element of DER: { tag, body, all, kids() }
+function der(bytes, at = 0) {
+  let size = bytes[at + 1], from = at + 2;
+  if (size & 0x80) { const n = size & 0x7f; size = 0; for (let i = 0; i < n; i++) size = size * 256 + bytes[from++]; }
+  const end = from + size;
+  if (!(end <= bytes.length)) throw problem('format');
+  const body = bytes.subarray(from, end);
+  return { tag: bytes[at], body, all: bytes.subarray(at, end), end, kids() { const out = []; for (let p = 0; p < body.length;) { const k = der(body, p); out.push(k); p = k.end; } return out; } };
+}
+const oid = (e) => { const b = e.body, out = [Math.floor(b[0] / 40), b[0] % 40]; for (let i = 1, v = 0; i < b.length; i++) { v = v * 128 + (b[i] & 0x7f); if (!(b[i] & 0x80)) { out.push(v); v = 0; } } return out.join('.'); };
+const number = (e) => e.body.reduce((n, b) => n * 256 + b, 0);
+
+// Opens what was locked with a password the way today's keytool does it: PBKDF2 and AES-256.
+async function unlock(how, locked, password) {
+  const [name, choices] = how.kids();
+  if (oid(name) !== '1.2.840.113549.1.5.13') throw problem('old');
+  const [derive, cipher] = choices.kids();
+  const [salt, rounds, ...rest] = derive.kids()[1].kids();
+  const prf = rest.find((e) => e.tag === 0x30), hash = prf ? { '1.2.840.113549.2.9': 'SHA-256', '1.2.840.113549.2.10': 'SHA-384', '1.2.840.113549.2.11': 'SHA-512' }[oid(prf.kids()[0])] || 'SHA-1' : 'SHA-1';
+  const [kind, iv] = cipher.kids(), bits = { '2.16.840.1.101.3.4.1.2': 128, '2.16.840.1.101.3.4.1.42': 256 }[oid(kind)];
+  if (!bits) throw problem('old');
+  const word = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash, salt: salt.body, iterations: number(rounds) }, word, { name: 'AES-CBC', length: bits }, false, ['decrypt']);
+  try {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: iv.body }, key, locked));
+  } catch {
+    throw problem('password');
+  }
+}
+
+async function readPkcs12(file, password) {
+  const inside = (info) => info.kids()[1].kids()[0]; // the content of a ContentInfo
+  const found = { keys: [], certs: [] };
+  for (const info of der(inside(der(file).kids()[1]).body).kids()) {
+    let bags;
+    if (oid(info.kids()[0]) === '1.2.840.113549.1.7.6') {
+      const [, how, locked] = inside(info).kids()[1].kids();
+      bags = der(await unlock(how, locked.body, password));
+    } else bags = der(inside(info).body);
+    for (const bag of bags.kids()) {
+      const [kind, value] = bag.kids(), v = value.kids()[0];
+      if (oid(kind) === '1.2.840.113549.1.12.10.1.2') { const [how, locked] = v.kids(); found.keys.push(await unlock(how, locked.body, password)); }
+      if (oid(kind) === '1.2.840.113549.1.12.10.1.1') found.keys.push(v.all);
+      if (oid(kind) === '1.2.840.113549.1.12.10.1.3') found.certs.push(v.kids()[1].kids()[0].body);
+    }
+  }
+  return found;
+}
+
+async function readJks(file, password) {
+  const view = new DataView(file.buffer, file.byteOffset, file.length), found = { keys: [], certs: [] };
+  let at = 12;
+  const text = () => { const n = view.getUint16(at); at += 2 + n; }, block = () => { const n = view.getUint32(at); at += 4; const b = file.subarray(at, at + n); at += n; return b; };
+  const word = new Uint8Array(password.length * 2);
+  for (let i = 0; i < password.length; i++) { word[2 * i] = password.charCodeAt(i) >> 8; word[2 * i + 1] = password.charCodeAt(i) & 255; }
+  for (let left = view.getUint32(8); left > 0; left--) {
+    const kind = view.getUint32(at); at += 4; text(); at += 8;
+    if (kind === 1) {
+      // Java's own lock for a key: a stream of SHA-1 values made of the password
+      const locked = der(block()).kids()[1].body, salt = locked.subarray(0, 20), body = locked.subarray(20, locked.length - 20), key = new Uint8Array(body.length);
+      for (let i = 0, last = salt; i < body.length; i += 20) { last = await sha('SHA-1', word, last); for (let k = 0; k < 20 && i + k < body.length; k++) key[i + k] = body[i + k] ^ last[k]; }
+      if (hex(await sha('SHA-1', word, key)) !== hex(locked.subarray(locked.length - 20))) throw problem('password');
+      found.keys.push(key);
+    }
+    for (let certs = kind === 1 ? view.getUint32((at += 4) - 4) : 1; certs > 0; certs--) { text(); const c = block(); if (kind === 1) found.certs.push(c); }
+  }
+  return found;
+}
+
+// The private key, its certificate and the certificate's SHA-256 fingerprint.
+async function readKey(file, password) {
+  let found;
+  try {
+    found = new DataView(file.buffer, file.byteOffset).getUint32(0) === 0xfeedfeed ? await readJks(file, password) : await readPkcs12(file, password);
+  } catch (e) {
+    throw e.why ? e : problem('format');
+  }
+  for (const pkcs8 of found.keys) {
+    const algorithm = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' };
+    let key;
+    try { key = await crypto.subtle.importKey('pkcs8', pkcs8, algorithm, true, ['sign']); } catch { throw problem('kind'); }
+    const { kty, n, e } = await crypto.subtle.exportKey('jwk', key);
+    const open = new Uint8Array(await crypto.subtle.exportKey('spki', await crypto.subtle.importKey('jwk', { kty, n, e }, algorithm, true, ['verify'])));
+    const cert = found.certs.find((c) => hex(c).includes(hex(open))); // the certificate that holds this key's public half
+    if (cert) return { key, open, cert, fingerprint: hex(await sha('SHA-256', cert)) };
+  }
+  throw problem('format');
+}
+
+// ---------- signing the app ----------
+
+const MAGIC = new TextEncoder().encode('APK Sig Block 42');
+
+// An app is a zip: its files, then a list of them, then a short end that says where the list starts.
+function parts(apk) {
+  const view = new DataView(apk.buffer, apk.byteOffset, apk.length);
+  let end = apk.length - 22;
+  while (end >= 0 && !(view.getUint32(end, true) === 0x06054b50 && end + 22 + view.getUint16(end + 20, true) === apk.length)) end--;
+  if (end < 0) throw problem('app');
+  const list = view.getUint32(end + 16, true);
+  let files = list;
+  // an app that is signed already has its signature right before the list: take it out
+  if (list > 32 && hex(apk.subarray(list - 16, list)) === hex(MAGIC)) files = list - 8 - Number(view.getBigUint64(list - 24, true));
+  return { files: apk.subarray(0, files), list: apk.subarray(list, end), end: apk.slice(end) };
+}
+
+async function signApp(apk, { key, open, cert }) {
+  const { files, list, end } = parts(apk);
+  const startOfList = new DataView(end.buffer);
+  startOfList.setUint32(16, files.length, true); // what is signed is the app as if there were no signature in it
+
+  // every megabyte of the three parts gets a digest, and all of them together one more
+  const pieces = [];
+  for (const part of [files, list, end]) for (let at = 0; at < part.length; at += 1 << 20) { const piece = part.subarray(at, at + (1 << 20)); pieces.push(await sha('SHA-256', Uint8Array.of(0xa5), u32(piece.length), piece)); }
+  const digest = await sha('SHA-256', Uint8Array.of(0x5a), u32(pieces.length), ...pieces);
+
+  const RSA_SHA256 = u32(0x0103);
+  const signed = join(sized(sized(RSA_SHA256, sized(digest))), sized(sized(cert)), sized());
+  const signature = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', key, signed));
+  const signer = join(sized(signed), sized(sized(RSA_SHA256, sized(signature))), sized(open));
+  const scheme2 = join(u32(0x7109871a), sized(sized(signer)));
+  const size = u64(8 + scheme2.length + 8 + 16);
+  const block = join(size, u64(scheme2.length), scheme2, size, MAGIC);
+
+  startOfList.setUint32(16, files.length + block.length, true);
+  return join(files, block, list, end);
+}
+</script>
+
+<script>
+// The public fingerprint of the Voltlings release key, the same as in .github/workflows/release.yml.
+const RELEASE_KEY = '6a117a14357309a912e87fc8b42dd288ae50c994c6aec03db42c582ce9a596a5';
+const WHY = {
+  password: 'The password does not open this key. Try it again.',
+  format: 'This file could not be read as a key. Choose voltlings-release.jks.',
+  old: 'This key is locked in an old way that this page cannot open. Use apksigner instead (see android/README.md).',
+  kind: 'This is not an RSA key, so it is not the Voltlings release key.',
+  other: 'This is a key, but not the Voltlings release key. Phones that have Voltlings would refuse the update.',
+  app: 'This file is not an Android app. Choose voltlings-unsigned.apk.',
+};
+const $ = (id) => document.getElementById(id);
+const inside = $('packed'); // the app itself, when it was packed into this page
+if (inside) {
+  $('pickApp').hidden = true;
+  $('what').textContent = `${inside.dataset.name} is ready in this page. Phones only accept the update when it is signed with your release key.`;
+}
+const bytesOf = async (file) => new Uint8Array(await file.arrayBuffer());
+const say = (text, kind = '') => { $('said').textContent = text; $('said').className = kind; };
+
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('go').disabled = true;
+  say('Signing...');
+  try {
+    if (!inside && !$('app').files[0]) throw problem('app');
+    const app = inside ? Uint8Array.from(atob(inside.textContent.trim()), (c) => c.charCodeAt(0)) : await bytesOf($('app').files[0]);
+    const key = await readKey(await bytesOf($('key').files[0]), $('word').value);
+    if (key.fingerprint !== RELEASE_KEY) throw problem('other');
+    const done = await signApp(app, key);
+    const link = Object.assign(document.createElement('a'), { download: 'voltlings-android.apk', href: URL.createObjectURL(new Blob([done], { type: 'application/vnd.android.package-archive' })) });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    $('word').value = '';
+    say('Done. voltlings-android.apk is in your Downloads folder, signed with the Voltlings release key.', 'good');
+  } catch (error) {
+    say(WHY[error.why] || `Something went wrong: ${error.message}`, 'bad');
+  }
+  $('go').disabled = false;
+});
+</script>
+</body>
+</html>
