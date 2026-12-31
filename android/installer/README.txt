@@ -111,10 +111,13 @@ GOOD TO KNOW
  - Some banking apps do not open while any app has this permission.
    In Voltlings, tap "A banking app won't open?" and switch it off for a while.
 
- - The hero steps aside by itself when you open notifications, in full screen,
-   when you plug in the charger, and when Android shows its green camera or
-   microphone sign. On Samsung, Xiaomi, realme and Motorola it waits a few
-   seconds longer, to be sure that the phone's own animation is over.
+ - When you pull the notification panel down, the hero moves onto the battery
+   icon in that panel, if your phone shows one there.
+
+ - The hero steps aside by itself in full screen, when you plug in the
+   charger, and when Android shows its green camera or microphone sign.
+   On Samsung, Xiaomi, realme and Motorola it waits a few seconds longer,
+   to be sure that the phone's own animation is over.
 
  - Not sitting right on the icon? In Voltlings open "Fine-tune the spot".
    "Copy the details" there copies what we need to fix it for your model.

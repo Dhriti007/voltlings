@@ -52,8 +52,10 @@ import java.util.Set;
  * exactly on top of the icon and covers it. Touches go through to the phone.
  *
  * What this service looks at: only windows that belong to the system's own status bar, to find
- * out where the battery icon is, the way a screen reader would. It never opens the content of an
- * app, and the app has no permission to use the internet.
+ * out where the battery icon is, the way a screen reader would. That includes the top rows of
+ * the notification panel while it is open, because many phones show the battery icon there a
+ * second time, and the hero belongs on that one too. It never opens the content of an app, and
+ * the app has no permission to use the internet.
  */
 public final class HeroService extends AccessibilityService {
     private static final String TAG = "Voltlings";
@@ -98,8 +100,33 @@ public final class HeroService extends AccessibilityService {
     private Finder.Found found, lastFound;
     /** The status bar's window is there and in view, whether or not a battery was found in it. */
     private boolean barSeen;
-    private boolean panelOpen;
-    private long tallSince;
+    /**
+     * A window of the system as tall as the screen is in front, and whether that means an open panel
+     * (notifications, quick settings, a menu): it does unless a status bar in a window of its own
+     * still shows its battery icon. Some phones keep such a tall window there all the time.
+     */
+    private boolean tallSeen, panelOpen;
+    /** The tall window in front is not the status bar's own: nothing is known about what it shows. */
+    private boolean tallForeign;
+    /** The system's windows as they were last sorted out (see Windows): the status bar's, a panel, and what lies over it. */
+    private Windows<Item> stack = new Windows<>(new ArrayList<>(), 1, 1, 1, false);
+
+    // An open panel (notifications, quick settings) shows a battery icon of its own on many phones,
+    // in another place than the status bar's. The hero goes onto that one while the panel is open.
+    /** The panel's icon where it was first seen standing, since when, and the same once the hero is on it. */
+    private Finder.Found panelSpot, inPanel;
+    private long panelSince;
+    /**
+     * How often a panel that shows no battery (yet) is still asked again, how often its icon was asked
+     * the quick way, and how often its top rows were written down for the details since it opened.
+     */
+    private int panelAsks, panelPolls, panelNotes;
+    /** What the panel's icon is doing, and what the last open panel had in its top rows: for the details. */
+    private String panelWord, panelNote;
+    private long panelNoteAt;
+    private final Runnable panelLook = () -> look(false), panelSearch = () -> look(true);
+    /** How long the last look took. */
+    private long lookTook;
 
     // What was learned about this phone; kept, see remember().
     /** It says where its battery icon is. */
@@ -108,8 +135,6 @@ public final class HeroService extends AccessibilityService {
     private boolean tellsBar;
     /** It said neither, and the hero was placed by hand. */
     private boolean placed;
-    /** It keeps a tall window of its own over everything, so a tall window is not an open panel. */
-    private boolean tallAlways;
     /** Asked the plain way, it has an item with the battery's exact name. */
     private boolean named;
     /**
@@ -197,7 +222,6 @@ public final class HeroService extends AccessibilityService {
         tellsIcon = store.getBoolean("phone.icon", false);
         tellsBar = store.getBoolean("phone.bar", false);
         placed = store.getBoolean("phone.placed", false);
-        tallAlways = store.getBoolean("phone.tall", false);
         named = store.getBoolean("phone.named", false);
         if (store.getBoolean("phone.deep", false)) askForAll(true);
         store.registerOnSharedPreferenceChangeListener(onChoice);
@@ -513,9 +537,15 @@ public final class HeroService extends AccessibilityService {
             // would keep the service switched off, so this look is skipped; the next one comes soon.
             Log.w(TAG, "This look did not work", e);
             trouble = e.toString();
+            // The hero may be on a panel's icon that nobody asks about any more: ask again.
+            if (panelSpot != null || inPanel != null) {
+                main.removeCallbacks(panelSearch);
+                main.postDelayed(panelSearch, 250);
+            }
         }
         looks++;
-        lookTime += SystemClock.uptimeMillis() - lookedAt;
+        lookTook = SystemClock.uptimeMillis() - lookedAt;
+        lookTime += lookTook;
         if (!was.equals(state)) tell();
         if (Build.VERSION.SDK_INT >= 31 && Build.VERSION.SDK_INT <= 32 && !main.hasCallbacks(barsQuestion)) main.postDelayed(barsQuestion, 1500);
     }
@@ -528,17 +558,25 @@ public final class HeroService extends AccessibilityService {
         if (OLD_NEWS) noteBars();
         if (!choices.shown) {
             state = "hidden";
+            leavePanel();
             hide();
         } else if (display == null || display.getState() != Display.STATE_ON || lookedAt < asideUntil || OLD_NEWS && barWordGood && barHidden) {
             // Screen off, or the always-on display (nothing may burn in), or an animation is playing,
             // or an app has the whole screen (Android 12, where the list of windows can be old).
             state = "aside";
+            leavePanel();
             hide();
         } else {
             Screen s = new Screen(display);
             boolean settling = lookedAt < unsettledUntil;
-            boolean all = thorough || !sure || settling;
+            // (While the hero follows a panel's icon, it looks often: then the bar is not gone through each time.)
+            boolean all = thorough || settling || !sure && panelSpot == null;
             found = find(s, all);
+            // A tall window in front, and no status bar of its own with its icon on show: a panel is open.
+            // The panel may show a battery icon of its own.
+            panelOpen = tallSeen && found == null;
+            if (panelOpen) inPanel = findInPanel(s, thorough);
+            else leavePanel();
             boolean unlocked = keyguard == null || !keyguard.isKeyguardLocked();
             if (found != null && found.exact) {
                 unnamedSince = 0;
@@ -581,14 +619,6 @@ public final class HeroService extends AccessibilityService {
                 moved = null;
             }
             sure = found != null;
-            // An open panel takes the focus away from the page below it. One that leaves it with this app's
-            // own page is no panel.
-            if (!panelOpen || !MainActivity.underTheBar) tallSince = 0;
-            else if (tallSince == 0) tallSince = lookedAt;
-            else if (lookedAt - tallSince > 900) {
-                remember("phone.tall", tallAlways = true);
-                lookSoon();
-            }
             if (barSeen && !tellsBar) remember("phone.bar", tellsBar = true);
             if (found != null && !settling) {
                 settled = found;
@@ -610,6 +640,10 @@ public final class HeroService extends AccessibilityService {
                 blinksLeft = 6;
                 state = "on";
                 show(s, found);
+            } else if (inPanel != null) {
+                // On the icon that the open panel shows in its own rows.
+                state = "on";
+                show(s, inPanel);
             } else if (gone && lookedAt - missingSince >= patience) {
                 // This phone does not say where its icon is (or no longer, after an update).
                 // Wait where it was last, or where most phones have it; the page asks to move the hero.
@@ -618,7 +652,8 @@ public final class HeroService extends AccessibilityService {
                 if (!placed) remember("phone.placed", placed = true);
                 show(s, lastFound != null && lastFound.right <= s.width ? lastFound : s.usualSpot());
             } else {
-                // Full screen, or a panel in front: the icon is not on show, so neither is the hero.
+                // Full screen, or a panel in front that shows no battery icon of its own (or is still
+                // sliding): no icon is on show, so neither is the hero.
                 state = "aside";
                 hide();
                 if (gone) main.postDelayed(lastLook, patience - (lookedAt - missingSince) + 20);
@@ -628,15 +663,114 @@ public final class HeroService extends AccessibilityService {
 
     private Finder.Found find(Screen s, boolean thorough) {
         List<Item> roots = roots(s);
-        if (panelOpen || roots.isEmpty()) return null;
+        // With a tall window in front, the status bar's icon is only on show in a window of its own
+        // that is still listed: Android leaves out windows that are covered.
+        List<Item> where = tallSeen ? stack.bars : roots;
+        if (tallForeign || where.isEmpty()) return null;
         if (!thorough && lastFound != null && lastFound.node != null) {
             AccessibilityNodeInfo known = ((Item) lastFound.node).node;
             if (known.refresh()) {
                 Item now = new Item(known);
                 if (Finder.inBar(now, s.bar, s.width)) return lastFound.movedTo(now);
             }
+            if (tallSeen && panelSpot != null) return null;
         }
-        return Finder.find(roots, battery.percent, s.bar, s.width);
+        return Finder.find(where, battery.percent, s.bar, s.width);
+    }
+
+    /**
+     * The battery icon that the open panel shows in its own top rows, once it stands still there.
+     * A panel slides open and shut, and its rows move when it grows into the quick settings: while
+     * the icon is on its way, there is no place for the hero. So the icon has to be found in the
+     * same place twice, and while the hero is on it, it is asked again a few times a second, which
+     * is one short question to the status bar.
+     */
+    private Finder.Found findInPanel(Screen s, boolean thorough) {
+        main.removeCallbacks(panelLook);
+        main.removeCallbacks(panelSearch);
+        Finder.Found now = null;
+        List<Item> panels = stack.panels;
+        if (panels.isEmpty()) {
+            panelWord = "not the status bar's own";
+        } else {
+            int reach = Finder.reach(s.bar, s.density);
+            // The quick way: ask the icon itself. Every now and then the whole strip, in case something lies over it.
+            if (!thorough && panelSpot != null && panelSpot.node != null && ++panelPolls % 12 != 0) {
+                AccessibilityNodeInfo known = ((Item) panelSpot.node).node;
+                if (known.refresh()) {
+                    Item item = new Item(known);
+                    if (Finder.inPanel(item, s.bar, s.width, reach, s.density)) now = panelSpot.movedTo(item);
+                }
+            }
+            boolean searched = now == null;
+            if (searched) now = Finder.findInPanel(panels, battery.percent, s.bar, s.width, reach, s.density);
+            panelWord = now == null ? "no battery icon in its top rows" : now.toString();
+            if (now != null && stack.overlaid(now)) {
+                panelWord += ", under another window";
+                now = null;
+            }
+            if (searched) notePanel(s, panels, reach);
+        }
+        if (now == null) {
+            panelSpot = null;
+            // A panel can fill in its rows a moment after it has opened. Not asked for ever, though:
+            // the power menu is a panel too, and has no battery.
+            if (!panels.isEmpty() && panelAsks > 0) {
+                panelAsks--;
+                main.postDelayed(panelSearch, 700);
+            }
+            return null;
+        }
+        boolean stands = panelSpot != null && (now.at(panelSpot) || inPanel != null && now.grewAt(panelSpot, s.density));
+        if (!stands) {
+            // New here, or it has moved: the panel is sliding.
+            panelSpot = now;
+            panelSince = lookedAt;
+            panelWord += ", not standing yet";
+        } else {
+            // While a panel settles, things come and go beside its icon. The hero keeps to the least
+            // room it was given there, so that it does not grow and shrink.
+            now.gapLeft = panelSpot.gapLeft = least(now.gapLeft, panelSpot.gapLeft);
+            now.gapRight = panelSpot.gapRight = least(now.gapRight, panelSpot.gapRight);
+            if (!now.at(panelSpot)) panelSpot = now; // its number got another digit
+        }
+        // Asked again soon: when the panel is shut, its icon is the first thing to move, and Android says
+        // nothing until the panel is gone. Less often once it has stood for a long time, and never more
+        // than a third of the time, however slow the phone is.
+        long stood = lookedAt - panelSince;
+        main.postDelayed(panelLook, Math.max(stood < 30_000 ? 120 : stood < 120_000 ? 300 : 1000, Math.min(600, lookTook * 3)));
+        if (lookedAt - panelSince >= 100) return now;
+        if (stands) panelWord += ", only just";
+        return null;
+    }
+
+    /** The smaller of two gaps, where -1 says that nothing is there at all. */
+    private static int least(int a, int b) {
+        return a < 0 ? b : b < 0 ? a : Math.min(a, b);
+    }
+
+    /** No panel is open (any more). */
+    private void leavePanel() {
+        if (panelSpot == null && inPanel == null && panelAsks == 8 && panelNotes == 0) return;
+        panelSpot = inPanel = null;
+        panelAsks = 8;
+        panelPolls = panelNotes = 0;
+        main.removeCallbacks(panelLook);
+        main.removeCallbacks(panelSearch);
+    }
+
+    /**
+     * Keeps what the top rows of the open panel look like, for the details: when the hero does not
+     * find a panel's icon, the panel is shut again by the time someone can copy them. Only names
+     * and places are kept, never what an item says.
+     */
+    private void notePanel(Screen s, List<Item> panels, int reach) {
+        // When it opens, a few times while it settles, and now and then after that.
+        long since = lookedAt - panelNoteAt;
+        if (panelNotes > 0 && (since < 900 || panelNotes >= 4 && since < 5000)) return;
+        panelNotes++;
+        panelNoteAt = lookedAt;
+        panelNote = panelWord + "; reach " + reach + "\n" + Finder.list(panels, Finder.cutOfPanel(s.bar, reach), false);
     }
 
     /** Asks Android for every item of a window, or only for those meant for screen readers. */
@@ -649,28 +783,25 @@ public final class HeroService extends AccessibilityService {
         deep = all;
     }
 
-    /** The windows of the system at the top of the screen. */
+    /** The status bar's own windows at the top of the screen. Sorts out all windows of the system on the way (see Windows). */
     private List<Item> roots(Screen s) {
-        List<Item> roots = new ArrayList<>();
-        panelOpen = barSeen = false;
-        boolean locked = keyguard != null && keyguard.isKeyguardLocked();
+        List<Windows.Win<Item>> wins = new ArrayList<>();
         Rect r = new Rect();
-        // Android lists the windows from the one in front to the one at the back.
         for (AccessibilityWindowInfo w : getWindows()) {
             if (w.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) continue; // apps, keyboards: none of our business
             w.getBoundsInScreen(r);
-            // Not the navigation bar (which stands upright when the phone lies on its side) or the volume slider.
-            if (r.top > s.bar || r.width() < s.width / 2) continue;
-            AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot(); // 0: only this one item
-            boolean ours = root != null && SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
-            // A panel over everything: notifications, quick settings, the power menu. On some phones a panel
-            // belongs to another part of the system; then it counts while it lies in front of the bar.
-            if (!locked && !tallAlways && r.height() > s.height * 0.6f && (ours || !barSeen)) panelOpen = true;
-            if (!ours) continue;
-            if (r.height() <= s.bar * 1.7f) barSeen = true;
-            roots.add(new Item(root));
+            Item item = null;
+            if (Windows.atTop(r.left, r.top, r.right, s.bar, s.width)) {
+                AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot(); // 0: only this one item
+                if (root != null && SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()))) item = new Item(root);
+            }
+            wins.add(new Windows.Win<>(r.left, r.top, r.right, r.bottom, item));
         }
-        return roots;
+        stack = new Windows<>(wins, s.bar, s.width, s.height, keyguard != null && keyguard.isKeyguardLocked());
+        tallSeen = stack.tallSeen;
+        tallForeign = stack.tallForeign;
+        barSeen = stack.barSeen;
+        return stack.roots;
     }
 
     /** An item of the status bar, as the finder wants to see it. */
@@ -798,10 +929,12 @@ public final class HeroService extends AccessibilityService {
         around.corner = s.corner / d;
         around.gapLeft = f.gapLeft < 0 ? -1 : f.gapLeft / d;
         around.gapRight = f.gapRight < 0 ? -1 : f.gapRight / d;
+        // A panel's icon has a row of its own further down. The hero is drawn there as it is in the bar.
+        around.down = f.panel ? Fit.stripTop((f.top + f.bottom) / 2f / d, around.bar) : 0;
         // While the camera or the microphone is in use, a green or orange sign is somewhere near.
         // The hero then keeps to the icon's own place.
         if (!cameras.isEmpty() || microphone || call) around.gapLeft = around.gapRight = 0;
-        fit = Fit.plan(f.left / d, f.top / d, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
+        fit = Fit.plan(f.left / d, f.top / d - around.down, (f.right - f.left) / d, (f.bottom - f.top) / d, around, choices.style, choices.size, choices.dx, choices.dy);
 
         if (!fit.look.equals(shownLook)) {
             shownLook = fit.look;
@@ -809,10 +942,10 @@ public final class HeroService extends AccessibilityService {
         }
 
         // Whole pixels for the window; the drawing is told where the window really starts.
-        int x = (int) Math.floor(fit.winX * d), y = (int) Math.floor(fit.winY * d);
-        int w = (int) Math.ceil((fit.winX + fit.winW) * d) - x, h = (int) Math.ceil((fit.winY + fit.winH) * d) - y;
+        int x = (int) Math.floor(fit.winX * d), y = (int) Math.floor((fit.winY + fit.down) * d);
+        int w = (int) Math.ceil((fit.winX + fit.winW) * d) - x, h = (int) Math.ceil((fit.winY + fit.down + fit.winH) * d) - y;
         fit.winX = x / d;
-        fit.winY = y / d;
+        fit.winY = y / d - fit.down;
 
         if (view == null) {
             view = new HeroView(this, cast);
@@ -867,7 +1000,8 @@ public final class HeroService extends AccessibilityService {
         if (live != this) return b.append("not running\n").toString();
         if (trouble != null) b.append("trouble: ").append(trouble).append('\n');
         b.append("icon: ").append(found == null ? "not in view" : found.toString()).append(tellsIcon ? "" : ", never found").append(deep ? ", all items asked" : "").append('\n');
-        b.append("panel open: ").append(panelOpen).append(tallAlways ? " (tall windows ignored)" : "").append(", bar seen: ").append(barSeen).append(statusBarHidden() ? ", Android says the bar is hidden" : "").append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
+        if (panelOpen || inPanel != null) b.append("panel icon: ").append(inPanel != null ? inPanel.toString() : panelWord == null ? "not looked for" : panelWord).append('\n');
+        b.append("panel open: ").append(panelOpen).append(tallSeen && !panelOpen ? " (a tall window, but the bar's icon is on show)" : tallForeign ? " (not the status bar's own)" : "").append(", bar seen: ").append(barSeen).append(statusBarHidden() ? ", Android says the bar is hidden" : "").append(cameras.isEmpty() ? "" : ", camera in use").append(microphone ? ", microphone in use" : "").append(call ? ", in a call" : "").append('\n');
         Display display = displays.getDisplay(Display.DEFAULT_DISPLAY);
         if (display != null) {
             Screen s = new Screen(display);
@@ -887,13 +1021,37 @@ public final class HeroService extends AccessibilityService {
         if (display != null) {
             Screen s = new Screen(display);
             try {
-                b.append("in the bar:\n").append(Finder.list(roots(s), s.bar, words));
+                List<Item> all = roots(s);
+                int reach = Finder.reach(s.bar, s.density);
+                if (panelOpen && !stack.panels.isEmpty()) b.append("in the panel:\n").append(Finder.list(stack.panels, Finder.cutOfPanel(s.bar, reach), words));
+                else b.append("in the bar:\n").append(Finder.list(all, Finder.cutOfBar(s.bar), words));
+                b.append("windows of the system, front to back:").append(windowsWord(s)).append('\n');
             } catch (RuntimeException e) {
                 b.append(e).append('\n');
             }
         }
+        if (panelNote != null) b.append("the last open panel, ").append((SystemClock.uptimeMillis() - panelNoteAt) / 1000).append(" s ago: ").append(panelNote);
         b.append("battery: ").append(battery.percent).append(battery.charging ? ", charging" : battery.plugged ? ", plugged in" : "").append('\n');
         return b.toString();
+    }
+
+    /** Where the system's own windows are, and which of them are the status bar's. Apps' windows are only counted. */
+    private String windowsWord(Screen s) {
+        StringBuilder b = new StringBuilder();
+        Rect r = new Rect();
+        int others = 0;
+        for (AccessibilityWindowInfo w : getWindows()) {
+            if (w.getType() != AccessibilityWindowInfo.TYPE_SYSTEM) {
+                others++;
+                continue;
+            }
+            w.getBoundsInScreen(r);
+            AccessibilityNodeInfo root = Build.VERSION.SDK_INT >= 33 ? w.getRoot(0) : w.getRoot();
+            boolean ours = root != null && SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
+            b.append(" [").append(r.left).append(',').append(r.top).append("][").append(r.right).append(',').append(r.bottom).append(']').append(ours ? "" : root == null ? " empty" : " other");
+            if (r.height() > s.height * 0.6f && r.top <= s.bar && r.width() >= s.width / 2) b.append(" tall");
+        }
+        return b.append(others == 0 ? "" : "; and " + others + " of apps").toString();
     }
 
     /** Like "0.6.0 (601)": the number in brackets tells two builds of one version apart. */

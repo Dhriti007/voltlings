@@ -6,7 +6,8 @@ Android does not let an app change the battery icon. An accessibility service ma
 status bar, though, so that is what this app is: it asks the status bar where its battery is, the
 way a screen reader would, and draws the hero in a small see-through window right on top of it.
 Touches go through. It looks only at the windows of the system's own status bar, never into apps,
-and it has no permission to use the internet.
+and it has no permission to use the internet. The notification panel is one of those windows: while
+it is open, the hero is on the battery icon that the panel shows in its own top rows.
 
 The app's screen is the phone web app from [`../app`](../app), drawn by the extension's own code. It
 is packed into the app when it is built.
@@ -14,7 +15,8 @@ is packed into the app when it is built.
 | | |
 |---|---|
 | `app/src/main/java/.../HeroService.java` | when to show the hero, and where |
-| `Finder.java` | recognises the battery icon among the items of the status bar |
+| `Finder.java` | recognises the battery icon among the items of the status bar, and in the top rows of an open panel |
+| `Windows.java` | sorts out the system's windows: the status bar's, an open panel, and what lies over it |
 | `Maker.java` | whose Android it is: Samsung, Xiaomi (Redmi, POCO), realme, Motorola, Google |
 | `Fit.java`, `Looks.java` | how much room the icon leaves, and how each battery shape is drawn in it |
 | `MainActivity.java` | the screen, and what its page can ask the phone |
@@ -22,6 +24,7 @@ is packed into the app when it is built.
 | `tools/make-assets.mjs` | turns the heroes into `heroes.txt`; run it when a hero changes |
 | `tools/sign.html` | signs the app with the release key: open it in a browser, on your own computer |
 | `tests/phone.mjs` | uses the app on a (virtual) phone and takes pictures |
+| `tests/FinderTest.java` | checks without a phone how the icon is found, in bars and panels as phones list them, and which window is a panel |
 | `installer/` | puts the app on a phone from Windows, over USB, with the steps for each maker |
 | `release/` | the signed app of the current release |
 
@@ -83,6 +86,38 @@ way everywhere. What differs:
 
 The page in the app and the installer use each maker's own names for the settings, and say how to
 stop the phone from closing the app (Xiaomi and realme do that a lot).
+
+## The notification panel
+
+An open panel (notifications, quick settings) is a window of the status bar as tall as the screen,
+in front of everything. The status bar's own icons are not on show then. Many phones show the
+battery icon a second time in the panel's top rows, and not all in the same place: Google's phones
+have it where the status bar has it at first, and two rows further down once the quick settings are
+open; Samsung's have it one row under the status bar's. Android 11 shows none in its open quick
+settings.
+
+A tall window (`Windows.java`) counts as an open panel while no status bar in a window of its own
+still shows its battery icon. Android leaves a covered status bar out of its list of windows, so
+that says whether the bar is on show. (Before, the app took a tall window that left the focus with
+its own page for a window that is always there, and remembered that for good. On Android 16 and 17
+an open panel does leave the focus there, so that guess is gone.)
+
+So while a panel is open, `Finder.findInPanel` looks for the icon in the panel's top rows only
+(`Finder.reach` says how far down those go), and the hero is drawn on it:
+
+- The panel slides, and its rows move when it grows into the quick settings. The icon has to be
+  found in the same place twice before the hero is shown, and while the hero is on it, the icon is
+  asked again about eight times a second (one short question). When it moves, the hero is away
+  until it stands again.
+- `Fit` draws the hero in a strip as high as the status bar that has the icon in its middle
+  (`Fit.down`), so every battery shape looks there as it does in the status bar.
+- An icon that has more than its number beside it ("1 day, 3 hr left", wider than `Finder.widest`)
+  is left alone: that is for reading. So is one that another window of the system lies over, like a
+  menu.
+- A panel that shows no battery icon gets no hero, as before.
+
+`tests/FinderTest.java` has panels as phones list them. To add a phone's panel: open and close the
+panel on that phone, then **Copy the details** in the app. The last lines are the panel's top rows.
 
 ## Android 12
 

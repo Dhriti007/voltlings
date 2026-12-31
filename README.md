@@ -108,8 +108,9 @@ Xiaomi, Redmi, POCO and realme phones close apps to save battery. The app has a 
 Android does not let any app replace its battery icon. An accessibility service may draw above the status bar, though, so that is what the app is:
 
 - **Finding the icon:** it asks the status bar for its items, the way a screen reader does. Google, Samsung, Xiaomi, realme and Motorola all name the battery icon `com.android.systemui:id/battery`. Xiaomi keeps that name away from screen readers, so there the app asks for all items.
-- **Covering the icon:** the hero is drawn in a small see-through window exactly on top of it. Touches go through. Which look fits (a face with a battery beside it, or a ring around the face) depends on how much room the phone leaves.
-- **Staying out of the way:** the hero steps aside for the notification panel, full-screen apps, the phone's own charging animation, and the green sign for camera and microphone.
+- **Covering the icon:** the hero is drawn in a small see-through window exactly on top of it. Touches go through. Each battery shape is fitted to the room the phone leaves around the icon.
+- **In the notification panel:** an open panel covers the status bar, and many phones show the battery icon once more in the panel's own top rows. Google's phones have it in the status bar's place at first and two rows further down in the quick settings; Samsung's have it one row down. The hero moves onto that icon. It waits until the panel has stopped sliding, and it stays away where a panel shows no battery icon, or has a sentence beside it ("1 day, 3 hr left").
+- **Staying out of the way:** the hero steps aside for full-screen apps, the phone's own charging animation, and the green sign for camera and microphone.
 - **If the icon can't be found:** the hero waits where this maker's phones usually have it, and the app asks you to move it into place with **Fine-tune the spot**.
 
 The app has no permission to use the internet. Some banking apps refuse to open while any app has the Accessibility permission; the app has a switch that gives it back for a while. More about the code is in [android/README.md](android/README.md).
@@ -324,7 +325,7 @@ The website and the phone app are not part of a release. They are live a minute 
 
 Adding your own pictures needs no permission anywhere: you pick the files yourself, and Voltlings only gets what you picked.
 
-The Android app asks for no permission in its manifest. It works through an accessibility service, which you switch on yourself in the phone's settings. It uses it to find the battery icon in the status bar and to draw on top of it.
+The Android app asks for no permission in its manifest. It works through an accessibility service, which you switch on yourself in the phone's settings. It uses it to find the battery icon in the status bar, and in the notification panel while that is open, and to draw on top of it.
 
 ## Credits
 

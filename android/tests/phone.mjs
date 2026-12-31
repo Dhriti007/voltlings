@@ -65,17 +65,24 @@ function details() {
     how: text.match(/icon: (.*?) \[/)?.[1] || null,
     icon: box(text.match(/icon: .*?\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]/)),
     window: box(text.match(/ is (-?\d+),(-?\d+), (\d+)x(\d+)/)),
+    // the battery icon that an open panel shows in its own rows, once the hero is on it
+    panelIcon: box(text.match(/panel icon: by [^[\n]*\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\] gaps -?\d+ -?\d+$/m)),
+    panelOpen: /panel open: true/.test(text),
     showing: / showing$/m.test(text),
     asked: text.match(/asked (-?\d+),(-?\d+)/)?.slice(1).map(Number),
   };
 }
 
 async function until(state, ms = 6000) {
+  return untilThat((d) => d.state === state, ms);
+}
+
+async function untilThat(is, ms = 6000) {
   const end = Date.now() + ms;
   let d;
   do {
     d = details();
-    if (d.state === state) return d;
+    if (is(d)) return d;
     await sleep(250);
   } while (Date.now() < end);
   return d;
@@ -107,11 +114,24 @@ const magick = (...args) => execFileSync('convert', args, { stdio: ['ignore', 'p
 const differ = (a, b) => Number(String(spawnSync('compare', ['-metric', 'AE', '-fuzz', '12%', a, b, 'null:']).stderr).trim().split(/[\s(]/)[0]) || 0;
 
 let barHeight = 80;
-/** The whole screen at half size, and the right end of the status bar at full size. */
-function shot(name, { bar = true, full = true } = {}) {
+/** The whole screen at half size, and the right end of the status bar at full size (`tall`: further down than the bar). */
+function shot(name, { bar = true, full = true, tall = 0 } = {}) {
   capture('/tmp/screen.png');
   if (full) magick('/tmp/screen.png', '-resize', '50%', '-quality', '82', join(out, `${name}.jpg`));
-  if (bar) magick('/tmp/screen.png', '-gravity', 'NorthEast', '-crop', `480x${Math.round(barHeight * 1.25)}+0+0`, '+repage', join(out, `${name}-bar.png`));
+  if (bar) magick('/tmp/screen.png', '-gravity', 'NorthEast', '-crop', `480x${Math.round(Math.max(barHeight * 1.25, tall))}+0+0`, '+repage', join(out, `${name}-bar.png`));
+}
+
+/** How many pixels of the last picture of the screen have the colour of the hero's outline, in a box [x, y, wide, high]. */
+function ink([x, y, w, h]) {
+  const count = spawnSync('convert', ['/tmp/screen.png', '-crop', `${w}x${h}+${x}+${Math.max(0, y)}`, '+repage', '-alpha', 'off', '-fuzz', '3%', '-fill', 'white', '+opaque', '#1F1B2E', '-fill', 'black', '-opaque', '#1F1B2E', '-colorspace', 'Gray', '-format', '%[fx:round((1-mean)*w*h)]', 'info:']);
+  return Number(String(count.stdout).trim()) || 0;
+}
+
+/** Does the hero's window lie over this icon? An icon's box can be as tall as its whole row: then the icon is in its middle. */
+function covers(window, icon) {
+  if (!window || !icon) return false;
+  const middle = (icon[1] + icon[3]) / 2, half = Math.min((icon[3] - icon[1]) / 2, 0.045 * dpi);
+  return window[0] <= icon[0] && window[0] + window[2] >= icon[2] && window[1] <= middle - half && window[1] + window[3] >= middle + half;
 }
 
 /** Several status bars under each other, with their names. */
@@ -219,6 +239,10 @@ const home = async () => {
 const root = sh('true') === '' && (() => { try { return adb('root'); } catch (e) { return String(e.stdout || e); } })();
 adb('wait-for-device');
 const model = `Android ${sh('getprop ro.build.version.release')} (API ${sh('getprop ro.build.version.sdk')}), ${sh('getprop ro.product.model')}, ${sh('wm size')}, ${sh('wm density')}`;
+const sdk = Number(sh('getprop ro.build.version.sdk'));
+const dpi = Number(sh('wm density').match(/(\d+)\s*$/)?.[1]) || 420;
+/** How far down the top rows of an open panel reach (as in Finder.reach), and a bar more: for the pictures. */
+const panelRows = () => Math.round(Math.max(barHeight * 2.6, barHeight + (64 * dpi) / 160) + barHeight);
 log(`# ${model}\n# adb root: ${String(root).trim()}, WebView ${sh('dumpsys webviewupdate').match(/Current WebView package.*: \((.*)\)/)?.[1] || 'unknown'}\n`);
 
 sh('settings put global stay_on_while_plugged_in 0; settings put system screen_off_timeout 1800000; settings put secure immersive_mode_confirmations confirmed; svc power stayon true');
@@ -354,7 +378,7 @@ if (page) {
 
   // Every battery shape must show as itself, whatever room this phone's icon leaves.
   const looks = [["the phone's own", join(out, 'own-icon-bar.png')]];
-  const shown = [];
+  const shown = [], inPanel = [], onPanel = [];
   for (const [hero, style, palette] of [['citro', 'sidekick', 'auto'], ['citro', 'peek', 'auto'], ['citro', 'halo', 'auto'], ['citro', 'health', 'auto'], ['mocha', 'sidekick', 'grape'], ['mocha', 'peek', 'hero'], ['mocha', 'halo', 'auto'], ['mocha', 'health', 'pink']]) {
     const pack = await page.run(`import('../extension/lib/cast.js').then((m) => m.heroById('${hero}').pack)`);
     await page.click(`input[name=pack][value="${pack}"]`);
@@ -367,9 +391,24 @@ if (page) {
     if (!new RegExp(`look: ${style} for ${style},`).test(d.text)) shown.push('WRONG');
     shot(`look-${hero}-${style}`, { full: false });
     looks.push([`${hero} ${style}`, join(out, `look-${hero}-${style}-bar.png`)]);
+    // ... and in the open notification panel, on the battery icon that the panel shows itself
+    if (hero === 'citro' || style === 'health') {
+      sh('cmd statusbar expand-notifications');
+      await untilThat((x) => x.state === 'on' && !!x.panelIcon, 5000);
+      await sleep(500);
+      d = details(); // (asked again: its window needs a moment to get to its new place)
+      shot(`panel-${hero}-${style}`, { full: false, tall: panelRows() });
+      inPanel.push([`${hero} ${style}`, join(out, `panel-${hero}-${style}-bar.png`)]);
+      onPanel.push(`${style}: ${d.state}, ${d.text.match(/panel icon: .*/)?.[0]}, ink ${d.window ? ink(d.window) : 0}`);
+      if (!(d.state === 'on' && d.showing && covers(d.window, d.panelIcon) && ink(d.window) > 40)) onPanel.push('WRONG');
+      sh('cmd statusbar collapse');
+      await untilThat((x) => !x.panelOpen && x.state === 'on', 5000);
+    }
   }
   sheet('08-looks', looks);
+  sheet('08-looks-in-the-panel', inPanel);
   check('every battery shape shows as itself', !shown.includes('WRONG'), shown.join('\n'));
+  check("and each one is drawn on the notification panel's own battery icon", !onPanel.includes('WRONG'), onPanel.join('\n'));
   // ... and not only by name: the four pictures on the icon are four different pictures
   const four = ['sidekick', 'peek', 'halo', 'health'].map((style) => join(out, `look-citro-${style}-bar.png`));
   const apart = four.flatMap((a, i) => four.slice(i + 1).map((b) => differ(a, b)));
@@ -530,18 +569,53 @@ shot('12-light-background');
 check('over a light app: on the icon', details().state === 'on', details().text);
 await home();
 
+// The notification panel. Its top rows show a battery icon of their own, in another place than
+// the status bar's on many phones. The hero goes onto that one, and is never drawn where no icon is.
+const closed = details();
 sh('cmd statusbar expand-notifications');
-d = await until('aside', 4000);
+let slid = '';
+const astray = [];
+for (let i = 0; i < 10; i++) {
+  const now = details();
+  slid += `\n===== ${i}\n${now.text}\n`;
+  if (now.showing && now.panelOpen && !now.panelIcon) astray.push(i);
+}
 await sleep(1500);
-shot('13-notifications');
-check('notifications open: the hero steps aside', details().state === 'aside', details().text);
+d = details();
+shot('13-notifications', { tall: panelRows() });
+log(`\nnotifications open: ${d.text}\n`);
+check("notifications open: the hero is on the panel's own battery icon", d.state === 'on' && d.showing && covers(d.window, d.panelIcon), d.text);
+check('and it is drawn there', ink(d.window || [0, 0, 1, 1]) > 40, `${ink(d.window || [0, 0, 1, 1])} pixels of its outline in ${d.window}`);
+const looksThen = d.looks;
+await sleep(3000);
+log(`        with the panel open: ${details().looks - looksThen} looks in 3 seconds, ${details().text.match(/\d+ ms each/)?.[0]}`);
 sh('cmd statusbar expand-settings');
-await sleep(2000);
-shot('14-quick-settings');
-check('quick settings open: still aside', details().state === 'aside', details().text);
+for (let i = 10; i < 18; i++) {
+  const now = details();
+  slid += `\n===== ${i}\n${now.text}\n`;
+  if (now.showing && now.panelOpen && !now.panelIcon) astray.push(i);
+}
+await sleep(1500);
+d = details();
+shot('14-quick-settings', { tall: panelRows() });
+log(`\nquick settings open: ${d.text}\n`);
+// Android 11 has no battery icon in its open quick settings, only the name of the network.
+if (sdk >= 31) {
+  check('quick settings open: on the battery icon they show', d.state === 'on' && d.showing && covers(d.window, d.panelIcon), d.text);
+  check('and it is drawn there', ink(d.window || [0, 0, 1, 1]) > 40, `${ink(d.window || [0, 0, 1, 1])} pixels of its outline in ${d.window}`);
+} else {
+  check('quick settings open: no battery icon in them, so the hero is away', d.state === 'aside' && !d.showing, d.text);
+}
 sh('cmd statusbar collapse');
-d = await until('on', 5000);
-check('closed again: it returns', d.state === 'on' && d.showing, d.text);
+for (let i = 18; i < 24; i++) {
+  const now = details();
+  slid += `\n===== ${i}\n${now.text}\n`;
+  if (now.showing && now.panelOpen && !now.panelIcon) astray.push(i);
+}
+keep('panel.txt', slid);
+check('while the panel slides, the hero is never drawn where no icon stands', astray.length === 0, `looks ${astray.join(' ')} of panel.txt`);
+d = await untilThat((x) => !x.panelOpen && x.state === 'on' && x.window[0] === x.asked[0] && x.window[1] === x.asked[1], 5000);
+check("closed again: it is back on the status bar's icon", d.state === 'on' && d.showing && !d.panelOpen && d.window[0] === closed.window[0] && d.window[1] === closed.window[1] && d.window[2] === closed.window[2], d.text);
 
 sh('input keyevent KEYCODE_SLEEP');
 await sleep(2500);
@@ -591,7 +665,6 @@ const [wide1, tall1] = sh('wm size').match(/(\d+)x(\d+)/).slice(1).map(Number);
 sh('am start -a android.media.action.STILL_IMAGE_CAMERA');
 for (let i = 0; i < 20 && !/camera/i.test(sh('dumpsys activity activities | grep -m3 -i -E "topResumedActivity|mResumedActivity|ResumedActivity"')); i++) await sleep(700);
 await sleep(4000);
-const sdk = Number(sh('getprop ro.build.version.sdk'));
 seen = '';
 let sign = [];
 // Its first question has a "Next" button: lower on a tall screen. A slow phone gets another try.
@@ -652,7 +725,7 @@ await sleep(6000);
 check('no longer in use: the hero has all its room again', !/in use/.test(details().text) && details().state === 'on', details().text);
 
 // another display size
-const density = Number(sh('wm density').match(/(\d+)\s*$/)[1]);
+const density = dpi;
 sh(`wm density ${Math.round(density * 1.15)}`);
 await sleep(4000);
 d = await until('on');
