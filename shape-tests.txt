@@ -1,0 +1,51 @@
+all checks passed
+PASS  the four shapes are four different tray icons at 16 pixels
+PASS  the four shapes are four different tray icons at 24 pixels
+PASS  the four shapes are four different tray icons at 32 pixels
+PASS  Halo at 16 pixels, 65%: the ring is full on the right and empty on the left
+PASS  Halo at 16 pixels, 15%: empty on the right too
+PASS  Halo at 16 pixels, 100%: full all round
+PASS  Halo at 32 pixels, 65%: the ring is full on the right and empty on the left
+PASS  Halo at 32 pixels, 15%: empty on the right too
+PASS  Halo at 32 pixels, 100%: full all round
+PASS  Halo at 48 pixels, 65%: the ring is full on the right and empty on the left
+PASS  Halo at 48 pixels, 15%: empty on the right too
+PASS  Halo at 48 pixels, 100%: full all round
+PASS  Health bar at 16 pixels, 100%: 5 of 5 blocks are full
+PASS  Health bar at 16 pixels, 60%: 3 of 5 blocks are full
+PASS  Health bar at 16 pixels, 20%: 1 of 5 blocks are full
+PASS  Health bar at 20 pixels, 100%: 5 of 5 blocks are full
+PASS  Health bar at 20 pixels, 60%: 3 of 5 blocks are full
+PASS  Health bar at 20 pixels, 20%: 1 of 5 blocks are full
+PASS  Health bar at 24 pixels, 100%: 5 of 5 blocks are full
+PASS  Health bar at 24 pixels, 60%: 3 of 5 blocks are full
+PASS  Health bar at 24 pixels, 20%: 1 of 5 blocks are full
+PASS  Health bar at 32 pixels, 100%: 5 of 5 blocks are full
+PASS  Health bar at 32 pixels, 60%: 3 of 5 blocks are full
+PASS  Health bar at 32 pixels, 20%: 1 of 5 blocks are full
+PASS  Health bar at 48 pixels, 100%: 5 of 5 blocks are full
+PASS  Health bar at 48 pixels, 60%: 3 of 5 blocks are full
+PASS  Health bar at 48 pixels, 20%: 1 of 5 blocks are full
+PASS  Peekaboo at 32 pixels, 35%: the small battery is part full
+PASS  Mocha lowers the cup to look over the battery, Citro stands as always
+PASS  the floating battery as Sidekick has its size and its sticker shape
+PASS  the floating battery as Peekaboo has its size and its sticker shape
+PASS  the floating battery as Halo has its size and its sticker shape
+PASS  the floating battery as Health bar has its size and its sticker shape
+PASS  the taskbar battery as Sidekick covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Peekaboo covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Halo covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Health bar covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Sidekick covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Peekaboo covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Halo covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Health bar covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Sidekick covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Peekaboo covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Halo covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Health bar covers the Windows icon (48 pixels high)
+PASS  the taskbar battery as Sidekick covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Peekaboo covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Halo covers the Windows icon (72 pixels high)
+PASS  the taskbar battery as Health bar covers the Windows icon (72 pixels high)
+PASS  a shape that is not known is shown as Sidekick

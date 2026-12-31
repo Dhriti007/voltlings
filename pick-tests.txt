@@ -1,0 +1,18 @@
+all checks passed
+PASS  English, own button, label and tooltip: found by name at x 1732, width 66
+PASS  English, own button, tooltip only: found by name at x 1732, width 66
+PASS  English, own button, label Power: found by name at x 1732, width 66
+PASS  English, no battery button (desktop PC): not found
+PASS  German, clock and bell: found by its place before the clock and its number at x 1732, width 66
+PASS  German, volume shows the same number: found by its place before the clock and its number at x 1732, width 66
+PASS  German, clock and bell in one button: found by its place before the clock and its number at x 1732, width 66
+PASS  German, number does not match: not found
+PASS  German, name without a number, the number beside the icon is listed: found by the number Windows shows beside it at x 1732, width 66
+PASS  English, older Windows 11, shared button: found by name, inside the button it shares with network and volume at x 1664, width 32
+PASS  English, shared button with the number shown: found by name, inside the button it shares with network and volume at x 1630, width 66
+PASS  build machine, looking for Network: found by name at x 854, width 28
+PASS  build machine, looking for Battery: not found
+PASS  build machine, another language: not found
+PASS  Windows 10 style: found by name at x 1724, width 24
+PASS  empty taskbar: not found
+PASS  reading numbers out of names

@@ -1,0 +1,12 @@
+hero=citro
+style=sidekick
+palette=auto
+widget=1
+widgetSize=m
+widgetX=-2147483648
+widgetY=-2147483648
+cover=1
+coverManual=1
+coverLocked=0
+coverRight=286
+coverWide=0

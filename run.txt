@@ -1,0 +1,23 @@
+previous release running before the new build starts: True
+previous release stopped by the new build: True
+new build still running after 10 seconds: True
+found automatically: a click on the hero at 868,744 lands in: explorer
+first copy handed over to the second: True
+second copy still running after 7 seconds: True
+by hand, before the drag: the hero at 893,744 belongs to: Voltlings; saved: coverManual=1
+after the drag: the hero at 753,744 belongs to: Voltlings; saved: coverManual=1, coverLocked=0, coverRight=286
+the menu offers to lock it: True
+after locking: a click on the hero at 753,744 lands in: explorer; saved: coverManual=1, coverLocked=1, coverRight=286
+third copy (on the clock) still running after 7 seconds: True
+third copy still running on the dark taskbar: True
+the menu has My pictures: True
+Add a picture opens Windows' file window: True
+after picking the file: hero=pic-qeds85wb; pictures: pic-qeds85wb|Marmalade|#0D5C8C|#EB8833
+after a new start: still running: True; hero=pic-qeds85wb
+the menu offers to remove it: True
+after removing it: hero=citro; pictures: ; files left: 0; still running: True
+the menu has Battery shape: True
+after choosing Halo: style=halo; still running: True
+after choosing Health bar: style=health; still running: True
+after choosing Peekaboo: style=peek; still running: True
+after choosing Sidekick: style=sidekick; still running: True

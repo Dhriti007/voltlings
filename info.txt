@@ -1,0 +1,14 @@
+heroes: 24
+os: Microsoft Windows NT 10.0.26100.0
+runtime: 4.0.30319.42000
+dpi: 96
+works in real screen pixels (dpi aware): True
+small icon: {Width=16, Height=16}
+battery percent raw: 1
+charge status: NoSystemBattery
+line status: Online
+seconds left: -1
+read as: level 1, plugged True, has battery False
+tooltip: Citro: 100%, plugged in
+headline: Citro is getting nervous. About 36 min left. Plug in soon.
+windows shows the percentage beside its icon: False

@@ -1,0 +1,46 @@
+all checks passed
+PASS  a plain background is taken away
+PASS  and the empty space around the subject too
+PASS  its corner is see-through
+PASS  its middle is still there
+PASS  white inside the subject stays
+PASS  a photo keeps its background
+PASS  and gets round corners
+PASS  a photo is read from its file whole, up to its edges
+PASS  and becomes the same hero
+PASS  the hero's colour comes from the picture
+PASS  names are made of file names
+PASS  a name that a camera or a chat made up is not used
+PASS  ids are told from other names
+PASS  On paper, state 0: the tray icon shows the picture
+PASS  On paper, state 1: the tray icon shows the picture
+PASS  On paper, state 2: the tray icon shows the picture
+PASS  On paper, state 3: the tray icon shows the picture
+PASS  On paper, state 4: the tray icon shows the picture
+PASS  On paper, state 5: the tray icon shows the picture
+PASS  Photo, state 0: the tray icon shows the picture
+PASS  Photo, state 1: the tray icon shows the picture
+PASS  Photo, state 2: the tray icon shows the picture
+PASS  Photo, state 3: the tray icon shows the picture
+PASS  Photo, state 4: the tray icon shows the picture
+PASS  Photo, state 5: the tray icon shows the picture
+PASS  On paper, state 0: the sticker has its white edge and stays inside its picture
+PASS  On paper, state 1: the sticker has its white edge and stays inside its picture
+PASS  On paper, state 2: the sticker has its white edge and stays inside its picture
+PASS  On paper, state 3: the sticker has its white edge and stays inside its picture
+PASS  On paper, state 4: the sticker has its white edge and stays inside its picture
+PASS  On paper, state 5: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 0: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 1: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 2: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 3: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 4: the sticker has its white edge and stays inside its picture
+PASS  Photo, state 5: the sticker has its white edge and stays inside its picture
+PASS  On paper as Sidekick: tray icon and floating battery are drawn
+PASS  On paper as Peekaboo: tray icon and floating battery are drawn
+PASS  On paper as Halo: tray icon and floating battery are drawn
+PASS  On paper as Health bar: tray icon and floating battery are drawn
+PASS  Photo as Sidekick: tray icon and floating battery are drawn
+PASS  Photo as Peekaboo: tray icon and floating battery are drawn
+PASS  Photo as Halo: tray icon and floating battery are drawn
+PASS  Photo as Health bar: tray icon and floating battery are drawn

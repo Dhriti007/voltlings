@@ -1,0 +1,73 @@
+taskbar showing: True, bounds: {X=0,Y=720,Width=1024,Height=48}
+screen: {X=0,Y=0,Width=1024,Height=768}, working area: {X=0,Y=0,Width=1024,Height=720}
+language: en-US, windows 10.0.26100.0
+
+what screen readers are shown: 19 items
+looking for "Network": found by name, at {X=854,Y=720,Width=28,Height=48}
+TrayNotifyWnd | id:  | box: 790,720 234x48 | name: 
+ReBarWindow32 | id: 40965 | box: 332,720 312x48 | name: 
+Windows.UI.Input.InputSite.WindowClass | id:  | box: 0,720 1024x48 | name: 
+Taskbar.TaskbarFrameAutomationPeer | id: TaskbarFrame | box: 0,720 1024x48 | name: 
+ToggleButton | id: StartButton | box: 287,720 45x48 | name: Start
+ToggleButton | id: SearchButton | box: 334,728 220x32 | name: Search
+TextBlock | id: SearchBoxTextBlock | box: 371,734 42x19 | name: Search
+ToggleButton | id: TaskViewButton | box: 556,720 44x48 | name: Task View
+Taskbar.TaskListButtonAutomationPeer | id: Appid: Microsoft.Windows.Explorer | box: 600,720 44x48 | name: File Explorer pinned
+Taskbar.TaskListButtonAutomationPeer | id: Appid: MSEdge | box: 644,720 44x48 | name: Microsoft Edge pinned
+Taskbar.TaskListButtonAutomationPeer | id: Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App | box: 688,720 44x48 | name: Terminal - 1 running window
+SystemTray.NormalButton | id: SystemTrayIcon | box: 790,720 32x48 | name: Show Hidden Icons
+SystemTray.NormalButton | id: NotifyItemIcon | box: 822,720 32x48 | name: Azure Arc
+Image | id:  | box: 830,736 16x16 | name: 
+SystemTray.AccentButton | id: SystemTrayIcon | box: 854,720 28x48 | name: Network Network / Internet access /  / Ethernet 4 / No internet access
+SystemTray.OmniButtonRight | id: SystemTrayIcon | box: 882,720 28x48 | name: Volume No audio device is installed
+SystemTray.OmniButtonLeft | id: SystemTrayIcon | box: 910,720 74x48 | name: Clock 11:02 AM / ‎12/‎31/‎2026
+SystemTray.OmniButtonRight | id: SystemTrayIcon | box: 984,720 28x48 | name: Notifications No new notifications (Do not disturb on)
+SystemTray.ShowDesktopButton | id: SystemTrayIcon | box: 1012,720 12x48 | name: Show Desktop
+
+everything: 46 items
+TrayNotifyWnd | id:  | box: 790,720 234x48 | name: 
+ReBarWindow32 | id: 40965 | box: 332,720 312x48 | name: 
+ | id:  | box: 334,720 310x40 | name: Rebar Band
+MSTaskSwWClass | id:  | box: 332,720 312x48 | name: Running applications
+Windows.UI.Composition.DesktopWindowContentBridge | id:  | box: 0,720 1024x48 | name: DesktopWindowXamlSource
+Windows.UI.Input.InputSite.WindowClass | id:  | box: 0,720 1024x48 | name: 
+Taskbar.TaskbarFrameAutomationPeer | id: TaskbarFrame | box: 0,720 1024x48 | name: 
+ | id: TaskbarFrameRepeater | box: 287,720 445x48 | name: 
+ToggleButton | id: StartButton | box: 287,720 45x48 | name: Start
+Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer | id: Icon | box: 298,732 24x24 | name: 
+ToggleButton | id: SearchButton | box: 334,728 220x32 | name: Search
+Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer | id: Icon | box: 345,736 16x16 | name: 
+TextBlock | id: SearchBoxTextBlock | box: 371,734 42x19 | name: Search
+ToggleButton | id: TaskViewButton | box: 556,720 44x48 | name: Task View
+Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer | id: Icon | box: 566,732 24x24 | name: 
+Taskbar.TaskListButtonAutomationPeer | id: Appid: Microsoft.Windows.Explorer | box: 600,720 44x48 | name: File Explorer pinned
+Image | id: Icon | box: 610,732 24x24 | name: 
+Taskbar.TaskListButtonAutomationPeer | id: Appid: MSEdge | box: 644,720 44x48 | name: Microsoft Edge pinned
+Image | id: Icon | box: 654,732 24x24 | name: 
+Taskbar.TaskListButtonAutomationPeer | id: Appid: Microsoft.WindowsTerminal_8wekyb3d8bbwe!App | box: 688,720 44x48 | name: Terminal - 1 running window
+Image | id: Icon | box: 698,732 24x24 | name: 
+SystemTray.NormalButton | id: SystemTrayIcon | box: 790,720 32x48 | name: Show Hidden Icons
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 798,736 16x16 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+SystemTray.NormalButton | id: NotifyItemIcon | box: 822,720 32x48 | name: Azure Arc
+Image | id:  | box: 830,736 16x16 | name: 
+SystemTray.AccentButton | id: SystemTrayIcon | box: 854,720 28x48 | name: Network Network / Internet access /  / Ethernet 4 / No internet access
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 862,736 16x16 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+SystemTray.OmniButtonRight | id: SystemTrayIcon | box: 882,720 28x48 | name: Volume No audio device is installed
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 886,736 16x16 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+SystemTray.OmniButtonLeft | id: SystemTrayIcon | box: 910,720 74x48 | name: Clock 11:02 AM / ‎12/‎31/‎2026
+TextBlock | id: TimeInnerTextBlock | box: 918,727 63x16 | name: 11∶02 AM
+TextBlock | id: DateInnerTextBlock | box: 918,743 63x16 | name: ‎12/‎31/‎2026
+SystemTray.OmniButtonRight | id: SystemTrayIcon | box: 984,720 28x48 | name: Notifications No new notifications (Do not disturb on)
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 988,736 16x16 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+SystemTray.ShowDesktopButton | id: SystemTrayIcon | box: 1012,720 12x48 | name: Show Desktop
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
+TextBlock | id: InnerTextBlock | box: 0,0 0x0 | name: 
