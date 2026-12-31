@@ -1,0 +1,1113 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 67, 52 ms each
+    icon: not in view
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83] empty; and 1 of apps
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 68, 54 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:08 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 0 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 70, 55 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 72, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 53 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 111, 37 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388] "Wi-Fi,AndroidWifi"
+        - [219,256][351,388] "Bluetooth."
+        - [388,256][520,388] "Do Not Disturb."
+        - [557,256][689,388] "Flashlight"
+        - [726,256][858,388] "Auto-rotate screen"
+        - [895,256][1027,388] "Battery Saver"
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217] "Wifi signal full."
+       mobile_combo [867,173][908,217] "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 112, 39 ms each
+    icon: not in view
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 39 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132] "11:09 AM"
+      carrier_group [846,132][1025,264]
+       carrier1 [846,132][1025,264]
+        mobile_signal [846,177][887,218] "Phone three bars., "
+        qs_carrier_text [898,176][1025,220]
+      quick_qs_status_icons [55,132][1025,256] hidden
+       date [55,173][229,217] hidden
+       wifi_combo [819,173][867,217] hidden "Wifi signal full."
+       mobile_combo [867,173][908,217] hidden "Phone three bars."
+       batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+      quick_settings_panel [11,132][1069,1228]
+       slider [11,264][1069,396]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 1 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 118, 40 ms each
+    icon: not in view
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      header [11,0][1069,-19] hidden
+       quick_status_bar_system_icons [55,0][1025,-353] hidden
+        clock [55,0][187,-353] hidden "11:09 AM"
+       quick_qs_panel [11,0][1069,-19] hidden
+        - [50,0][1030,-97] hidden
+         - [50,0][182,-97] hidden "Wi-Fi,AndroidWifi"
+         - [219,0][351,-97] hidden "Bluetooth."
+         - [388,0][520,-97] hidden "Do Not Disturb."
+         - [557,0][689,-97] hidden "Flashlight"
+         - [726,0][858,-97] hidden "Auto-rotate screen"
+         - [895,0][1027,-97] hidden "Battery Saver"
+       quick_qs_status_icons [55,0][1025,-229] hidden
+        date [55,0][229,-268] hidden
+        wifi_combo [819,0][867,-268] hidden "Wifi signal full."
+        mobile_combo [867,0][908,-268] hidden "Phone three bars."
+        batteryRemainingIcon [925,0][1025,-268] hidden "Battery 64 percent."
+      manage_text [22,0][229,86] hidden "Manage"
+      dismiss_text [854,0][1058,86] hidden "Clear all notifications."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] empty tall; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 119, 40 ms each
+    icon: not in view
+    panel icon: not the status bar's own
+    panel open: true (not the status bar's own), bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] empty tall; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 119, 40 ms each
+    icon: not in view
+    panel icon: not the status bar's own
+    panel open: true (not the status bar's own), bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] empty tall; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 120, 40 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:09 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 120, 40 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:09 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 120, 40 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:09 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 4 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_status_bar_system_icons [55,0][1025,132]
+       clock [55,3][187,132]
+      quick_qs_panel [11,256][1069,466]
+       - [50,256][1030,388]
+        - [50,256][182,388]
+        - [219,256][351,388]
+        - [388,256][520,388]
+        - [557,256][689,388]
+        - [726,256][858,388]
+        - [895,256][1027,388]
+      quick_qs_status_icons [55,132][1025,256]
+       date [55,173][229,217]
+       wifi_combo [819,173][867,217]
+       mobile_combo [867,173][908,217]
+       batteryRemainingIcon [925,173][1025,217]
+    battery: 64

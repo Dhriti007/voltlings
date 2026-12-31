@@ -1,0 +1,328 @@
+
+===== 2.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: aside, looks: 19, 56 ms each
+    icon: not in view
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 911,0, is 911,0, 118x71, away
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [750,2][977,60] hidden
+          mobile_combo [758,2][819,60] hidden "T-Mobile, three bars."
+          wifi_signal [827,15][870,47] hidden "Wifi signal full."
+          - [886,14][966,48] hidden
+           - [886,14][966,48]
+            battery [886,14][966,48]
+             - [886,14][949,48] "Battery charging, 45 percent."
+     compose_view [913,14][993,48]
+      - [913,14][993,48]
+       - [913,14][993,48]
+        - [913,14][976,48] ""
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 3.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: aside, looks: 21, 51 ms each
+    icon: not in view
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 911,0, is 911,0, 118x71, away
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [750,2][977,60] hidden
+          mobile_combo [758,2][819,60] hidden "T-Mobile, three bars."
+          wifi_signal [827,15][870,47] hidden "Wifi signal full."
+          - [886,14][966,48] hidden
+           - [886,14][966,48]
+            battery [886,14][966,48]
+             - [886,14][949,48] "Battery charging, 45 percent."
+     compose_view [913,14][993,48]
+      - [913,14][993,48]
+       - [913,14][993,48]
+        - [913,14][976,48] ""
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 5.0 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 23, 67 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 5.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 23, 67 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 6.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 24, 64 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 7.8 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 24, 64 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 8.7 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 24, 64 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 9.6 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 25, 62 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 10.5 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 25, 62 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:07 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging
+
+===== 11.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 567cb20 pid=4634 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 17 (37), Voltlings 0.7.0 (701)
+    state: on, looks: 25, 62 ms each
+    icon: by name [925,14][1005,48] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 63, corner 0, density 2.625
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 901,0, is 901,0, 128x71, showing
+    in the bar:
+    - [0,0][1080,63]
+     - [0,0][1080,63]
+      - [0,0][1080,63]
+       - [0,0][1080,63] hidden
+        status_bar [0,0][1080,63]
+         status_bar_start_side_content [11,0][205,63]
+          clock [11,2][147,60] "11:08 AM"
+          - [147,0][205,63] "Android System notification: "
+          - [147,0][147,63] hidden
+           - [147,0][147,0] hidden
+         system_icons [789,2][1016,60]
+          mobile_combo [797,2][858,60] "T-Mobile, three bars."
+          wifi_signal [866,15][909,47] "Wifi signal full."
+          - [925,14][1005,48]
+           - [925,14][1005,48]
+            battery [925,14][1005,48]
+             - [925,14][988,48] "Battery charging, 45 percent."
+    windows of the system, front to back: [0,0][1080,63]; and 1 of apps
+    battery: 45, charging

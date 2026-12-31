@@ -1,0 +1,60 @@
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+/buildbot/src/googleplex-android/emu-37-3-release/hardware/google/gfxstream/host/gl/glestranslator/gles_v2/gles_v30_imp.cpp:internal_glFenceSync:465 error invalid GLESv2 context version
+ERROR        | Failed to create EGL fence sync: 12288
+INFO         | Boot completed in 52326 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+INFO         | Boot completed in 25672 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+WARNING      | adb command '/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell cmd overlay list ' failed: 'error: closed'

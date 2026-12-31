@@ -1,0 +1,636 @@
+# Android 11 (API 30), sdk_gphone_x86_64, Physical size: 1080x2280, Physical density: 440
+# adb root: restarting adbd as root, WebView com.google.android.webview, 83.0.4103.106
+
+PASS  it installs
+PASS  it asks for no permission at all
+PASS  the page is there
+PASS  it asks to put the hero on the icon
+PASS  it has the phone's own reading
+PASS  the button opens the Accessibility settings
+
+as on another maker's phone: all-items careful
+
+
+SERVICE io.github.dhriti007.voltlings/.HeroService 1437814 pid=5728
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 9, 4 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][193,83] "11:07 AM"
+          notification_icon_area [193,3][540,83]
+           notification_icon_area_inner [193,3][540,83]
+            notificationIcons [193,3][540,83]
+             - [193,10][254,76] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone three bars."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery 64 percent."
+           - [982,25][1003,61]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 64
+
+PASS  the details name the version of the app
+PASS  all items of the bar are asked for
+PASS  it keeps more distance
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+PASS  the window is where it should be
+PASS  the window covers the whole icon
+PASS  100%: the hero knows it
+PASS  92%: the hero knows it
+PASS  64%: the hero knows it
+PASS  35%: the hero knows it
+PASS  16%: the hero knows it
+PASS  5%: the hero knows it
+PASS  plugging in: it stays away until an animation is surely over
+PASS  the phone's own charging animation is left alone
+PASS  charging: the hero is back on the icon
+PASS  the page says it is on
+PASS  the switch takes the hero away
+PASS  and brings it back
+PASS  every battery shape shows as itself
+PASS  and each one is drawn on the notification panel's own battery icon
+PASS  and the four shapes look different on the icon
+PASS  the page does not say that a shape has no room
+PASS  the page follows the choice
+PASS  a picture becomes a hero
+PASS  the phone keeps a copy of it
+PASS  and it is the hero on the battery icon
+PASS  ended by the system: the picture is back on the icon by itself
+PASS  the page is there again
+PASS  and it still has the picture
+PASS  a picture from the phone's own picker becomes a hero
+PASS  back to a drawn hero
+PASS  fine-tuning moves the hero
+
+in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 25, 5 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    battery: 64
+
+PASS  full screen: the hero steps aside
+PASS  back: it returns
+PASS  back closed only the full screen
+
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 35, 12 ms each, careful
+    icon: by name [2050,3][2071,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 2280x1080, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 2035,0, is 2035,0, 75x92, showing
+    in the bar:
+    - [0,0][2280,83]
+     status_bar_container [0,0][2148,83]
+      status_bar [0,0][2148,83]
+       status_bar_contents [55,0][2093,83]
+        - [77,3][1074,83]
+         status_bar_left_side [77,3][1074,83]
+          clock [77,3][193,83] "11:08 AM"
+          notification_icon_area [193,3][1074,83]
+           notification_icon_area_inner [193,3][1074,83]
+            notificationIcons [193,3][1074,83]
+             - [193,3][254,83] "Android System notification: Configure physical keyboard"
+             - [254,10][315,76] "Android System notification: Serial console enabled"
+        system_icon_area [1074,3][2071,83]
+         system_icons [1074,3][2071,83]
+          statusIcons [1074,3][2050,83]
+           wifi_combo [1944,12][1992,73] "Wifi signal full."
+            wifi_group [1951,12][1992,73]
+             wifi_combo [1951,22][1992,63]
+              wifi_signal [1951,22][1992,63]
+           mobile_combo [1992,12][2033,73] "Phone three bars."
+            mobile_group [1992,12][2033,73]
+             - [1992,22][2033,63]
+              mobile_signal [1992,22][2033,63]
+          battery [2050,3][2071,83] "Battery 64 percent."
+           - [2050,25][2071,61]
+        centered_icon_area [1074,3][1074,83] hidden
+         center_icon_area_inner [1074,3][1074,83] hidden
+          centeredIcon [1074,3][1074,83] hidden
+    windows of the system, front to back: [2148,0][2282,1082] [0,0][2282,85]; and 1 of apps
+    battery: 64
+
+PASS  on its side: on the icon, or no status bar
+PASS  upright again: on the icon
+PASS  over a light app: on the icon
+
+notifications open: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 78, 52 ms each, careful
+    icon: not in view, all items asked
+    panel icon: by a similar name [925,173][1025,217] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,466]
+         quick_settings_status_bar_background [0,0][1080,132]
+         quick_settings_gradient_view [0,132][1080,466]
+         header [11,0][1069,466]
+          quick_status_bar_system_icons [55,0][1025,132]
+           clock [55,3][187,132] "11:08 AM"
+          quick_qs_panel [11,256][1069,466]
+           - [50,256][1030,388]
+            - [50,256][182,388] "Wi-Fi,AndroidWifi"
+             - [50,256][182,388]
+              - [50,289][182,355]
+               - [83,289][149,355]
+                - [83,289][149,355]
+               - [190,289][182,355] hidden
+               - [190,289][182,355] hidden
+              - [55,261][176,382]
+            - [219,256][351,388] "Bluetooth."
+             - [219,256][351,388]
+              - [219,289][351,355]
+               icon [219,289][351,355]
+              - [224,261][345,382]
+            - [388,256][520,388] "Do Not Disturb."
+             - [388,256][520,388]
+              - [388,289][520,355]
+               icon [388,289][520,355]
+              - [393,261][514,382]
+            - [557,256][689,388] "Flashlight"
+             - [557,256][689,388]
+              - [557,289][689,355]
+               icon [557,289][689,355]
+              - [562,261][683,382]
+            - [726,256][858,388] "Auto-rotate screen"
+             - [726,256][858,388]
+              - [726,289][858,355]
+               icon [726,289][858,355]
+              - [731,261][852,382]
+            - [895,256][1027,388] "Battery Saver"
+             - [895,256][1027,388]
+              - [895,289][1027,355]
+               icon [895,289][1027,355]
+              - [900,261][1021,382]
+          quick_qs_status_icons [55,132][1025,256]
+           date [55,173][229,217]
+           statusIcons [229,173][925,217]
+            wifi_combo [819,173][867,217] "Wifi signal full."
+             wifi_group [826,173][867,217]
+              wifi_combo [826,175][867,216]
+               wifi_signal [826,175][867,216]
+            mobile_combo [867,173][908,217] "Phone three bars."
+             mobile_group [867,173][908,217]
+              - [867,175][908,216]
+               mobile_signal [867,175][908,216]
+           batteryRemainingIcon [925,173][1025,217] "Battery 64 percent."
+            - [925,177][946,213]
+            battery_percentage_view [946,173][1019,217]
+         expanded_qs_scroll_view [11,0][1069,344]
+         quick_settings_background [11,132][1069,466]
+       notification_stack_scroller [0,0][1080,2060]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 0 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+ scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,466]
+         quick_settings_status_bar_background [0,0][1080,132]
+         quick_settings_gradient_view [0,132][1080,466]
+         header [11,0][1069,466]
+          quick_status_bar_system_icons [55,0][1025,132]
+           clock [55,3][187,132]
+          quick_qs_panel [11,256][1069,466]
+           - [50,256][1030,388]
+            - [50,256][182,388]
+             - [50,256][182,388]
+              - [50,289][182,355]
+               - [83,289][149,355]
+                - [83,289][149,355]
+               - [190,289][182,355] hidden
+               - [190,289][182,355] hidden
+              - [55,261][176,382]
+            - [219,256][351,388]
+             - [219,256][351,388]
+              - [219,289][351,355]
+               icon [219,289][351,355]
+              - [224,261][345,382]
+            - [388,256][520,388]
+             - [388,256][520,388]
+              - [388,289][520,355]
+               icon [388,289][520,355]
+              - [393,261][514,382]
+            - [557,256][689,388]
+             - [557,256][689,388]
+              - [557,289][689,355]
+               icon [557,289][689,355]
+              - [562,261][683,382]
+            - [726,256][858,388]
+             - [726,256][858,388]
+              - [726,289][858,355]
+               icon [726,289][858,355]
+              - [731,261][852,382]
+            - [895,256][1027,388]
+             - [895,256][1027,388]
+              - [895,289][1027,355]
+               icon [895,289][1027,355]
+              - [900,261][1021,382]
+          quick_qs_status_icons [55,132][1025,256]
+           date [55,173][229,217]
+           statusIcons [229,173][925,217]
+            wifi_combo [819,173][867,217]
+             wifi_group [826,173][867,217]
+              wifi_combo [826,175][867,216]
+               wifi_signal [826,175][867,216]
+            mobile_combo [867,173][908,217]
+             mobile_group [867,173][908,217]
+              - [867,175][908,216]
+               mobile_signal [867,175][908,216]
+           batteryRemainingIcon [925,173][1025,217]
+            - [925,177][946,213]
+            battery_percentage_view [946,173][1019,217]
+         expanded_qs_scroll_view [11,0][1069,344]
+         quick_settings_background [11,132][1069,466]
+       notification_stack_scroller [0,0][1080,2060]
+    battery: 64
+
+PASS  notifications open: the hero is on the panel's own battery icon
+PASS  and it is drawn there
+        with the panel open: 29 looks in 3 seconds, 38 ms each
+
+quick settings open: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 113, 38 ms each, careful
+    icon: not in view, all items asked
+    panel icon: no battery icon in its top rows
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 900,148, is 900,148, 150x97, away
+    in the panel:
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,1228]
+         quick_settings_status_bar_background [0,0][1080,132]
+         quick_settings_gradient_view [0,132][1080,479]
+         header [11,0][1069,466]
+          quick_status_bar_system_icons [55,0][1025,132]
+           clock [55,3][187,132] "11:08 AM"
+          header_text_container [55,132][1025,264]
+           status_container [55,132][758,264]
+           carrier_group [846,132][1025,264]
+            carrier1 [846,132][1025,264]
+             mobile_combo [846,174][887,221]
+              - [846,174][846,221] hidden
+              - [846,177][887,218]
+               mobile_signal [846,177][887,218] "Phone three bars., "
+             qs_carrier_text [898,176][1025,220]
+          quick_qs_status_icons [55,132][1025,256] hidden
+           date [55,173][229,217] hidden
+           statusIcons [229,173][925,217] hidden
+            wifi_combo [819,173][867,217] hidden "Wifi signal full."
+             wifi_group [826,173][867,217] hidden
+              wifi_combo [826,175][867,216] hidden
+               wifi_signal [826,175][867,216] hidden
+            mobile_combo [867,173][908,217] hidden "Phone three bars."
+             mobile_group [867,173][908,217] hidden
+              - [867,175][908,216] hidden
+               mobile_signal [867,175][908,216] hidden
+           batteryRemainingIcon [925,173][1025,217] hidden "Battery 64 percent."
+            - [925,177][946,213] hidden
+            battery_percentage_view [946,173][1019,217] hidden
+         quick_settings_background [11,132][1069,1228]
+         expanded_qs_scroll_view [11,132][1069,1228]
+          quick_settings_panel [11,132][1069,1228]
+           - [11,264][1069,396]
+            brightness_slider [11,264][1069,396] "Display brightness"
+             slider [11,264][1069,396]
+       notification_stack_scroller [0,0][1080,2060]
+        - [11,1528][1069,1327] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 3 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,466]
+         quick_settings_status_bar_background [0,0][1080,132]
+         quick_settings_gradient_view [0,132][1080,466]
+         header [11,0][1069,466]
+          quick_status_bar_system_icons [55,0][1025,132]
+           clock [55,3][187,132]
+          quick_qs_panel [11,256][1069,466]
+           - [50,256][1030,388]
+            - [50,256][182,388]
+             - [50,256][182,388]
+              - [50,289][182,355]
+               - [83,289][149,355]
+                - [83,289][149,355]
+               - [190,289][182,355] hidden
+               - [190,289][182,355] hidden
+              - [55,261][176,382]
+            - [219,256][351,388]
+             - [219,256][351,388]
+              - [219,289][351,355]
+               icon [219,289][351,355]
+              - [224,261][345,382]
+            - [388,256][520,388]
+             - [388,256][520,388]
+              - [388,289][520,355]
+               icon [388,289][520,355]
+              - [393,261][514,382]
+            - [557,256][689,388]
+             - [557,256][689,388]
+              - [557,289][689,355]
+               icon [557,289][689,355]
+              - [562,261][683,382]
+            - [726,256][858,388]
+             - [726,256][858,388]
+              - [726,289][858,355]
+               icon [726,289][858,355]
+              - [731,261][852,382]
+            - [895,256][1027,388]
+             - [895,256][1027,388]
+              - [895,289][1027,355]
+               icon [895,289][1027,355]
+              - [900,261][1021,382]
+          quick_qs_status_icons [55,132][1025,256]
+           date [55,173][229,217]
+           statusIcons [229,173][925,217]
+            wifi_combo [819,173][867,217]
+             wifi_group [826,173][867,217]
+              wifi_combo [826,175][867,216]
+               wifi_signal [826,175][867,216]
+            mobile_combo [867,173][908,217]
+             mobile_group [867,173][908,217]
+              - [867,175][908,216]
+               mobile_signal [867,175][908,216]
+           batteryRemainingIcon [925,173][1025,217]
+            - [925,177][946,213]
+            battery_percentage_view [946,173][1019,217]
+         expanded_qs_scroll_view [11,0][1069,344]
+         quick_settings_background [11,132][1069,466]
+       notification_stack_scroller [0,0][1080,2060]
+    battery: 64
+
+PASS  quick settings open: no battery icon in them, so the hero is away
+PASS  while the panel slides, the hero is never drawn where no icon stands
+PASS  closed again: it is back on the status bar's icon
+PASS  screen off: the hero is away
+PASS  screen on again: it is on the icon
+
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 152, 34 ms each, careful
+    icon: by name [993,0][1014,110] gaps 0 -1, all items asked
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 978,0, is 978,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,0] hidden
+         quick_settings_status_bar_background [0,0][1080,-334] hidden
+         quick_settings_gradient_view [0,0][1080,0]
+         qs_drag_handle_view [432,0][647,0] hidden
+          - [476,0][603,-14] hidden
+         expanded_qs_scroll_view [11,0][1069,0] hidden
+         quick_settings_background [11,0][1069,0] hidden
+       notification_stack_scroller [0,0][1080,2060]
+       keyguard_header [0,0][1080,110]
+        keyguard_carrier_text [99,0][843,110]
+        status_icon_area [843,0][1025,110]
+         system_icons_container [887,0][1025,110]
+          system_icons [887,0][1014,110]
+           statusIcons [887,0][993,110]
+            wifi_combo [887,24][935,85] "Wifi signal full."
+             wifi_group [894,24][935,85]
+              wifi_combo [894,34][935,75]
+               wifi_signal [894,34][935,75]
+            mobile_combo [935,24][976,85] "Phone three bars."
+             mobile_group [935,24][976,85]
+              - [935,34][976,75]
+               mobile_signal [935,34][976,75]
+           battery [993,0][1014,110] "Battery 64 percent."
+            - [993,37][1014,73]
+      keyguard_bottom_area [0,0][1080,2280]
+       preview_container [0,0][1080,2280]
+       overlay_container [0,0][1080,2280]
+     lock_icon_container [482,66][598,345]
+      lock_icon [482,121][598,237] "Unlock"
+    windows of the system, front to back: [0,0][1080,2280] tall
+    the last open panel, 20 s ago: by a similar name [925,173][1025,217] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      notification_container_parent [0,0][1080,2280]
+       - [0,0][1080,2148]
+       qs_frame [0,0][1080,2148]
+        quick_settings_container [0,0][1080,466]
+         quick_settings_status_bar_background [0,0][1080,132]
+         quick_settings_gradient_view [0,132][1080,466]
+         header [11,0][1069,466]
+          quick_status_bar_system_icons [55,0][1025,132]
+           clock [55,3][187,132]
+          quick_qs_panel [11,256][1069,466]
+           - [50,256][1030,388]
+            - [50,256][182,388]
+             - [50,256][182,388]
+              - [50,289][182,355]
+               - [83,289][149,355]
+                - [83,289][149,355]
+               - [190,289][182,355] hidden
+               - [190,289][182,355] hidden
+              - [55,261][176,382]
+            - [219,256][351,388]
+             - [219,256][351,388]
+              - [219,289][351,355]
+               icon [219,289][351,355]
+              - [224,261][345,382]
+            - [388,256][520,388]
+             - [388,256][520,388]
+              - [388,289][520,355]
+               icon [388,289][520,355]
+              - [393,261][514,382]
+            - [557,256][689,388]
+             - [557,256][689,388]
+              - [557,289][689,355]
+               icon [557,289][689,355]
+              - [562,261][683,382]
+            - [726,256][858,388]
+             - [726,256][858,388]
+              - [726,289][858,355]
+               icon [726,289][858,355]
+              - [731,261][852,382]
+            - [895,256][1027,388]
+             - [895,256][1027,388]
+              - [895,289][1027,355]
+               icon [895,289][1027,355]
+              - [900,261][1021,382]
+          quick_qs_status_icons [55,132][1025,256]
+           date [55,173][229,217]
+           statusIcons [229,173][925,217]
+            wifi_combo [819,173][867,217]
+             wifi_group [826,173][867,217]
+              wifi_combo [826,175][867,216]
+               wifi_signal [826,175][867,216]
+            mobile_combo [867,173][908,217]
+             mobile_group [867,173][908,217]
+              - [867,175][908,216]
+               mobile_signal [867,175][908,216]
+           batteryRemainingIcon [925,173][1025,217]
+            - [925,177][946,213]
+            battery_percentage_view [946,173][1019,217]
+         expanded_qs_scroll_view [11,0][1069,344]
+         quick_settings_background [11,132][1069,466]
+       notification_stack_scroller [0,0][1080,2060]
+    battery: 64
+
+PASS  lock screen: on the icon
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 173, 38 ms each, careful
+    icon: by name [898,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 883,0, is 883,0, 145x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [55,0][1025,83]
+        - [77,3][540,83]
+         status_bar_left_side [77,3][540,83]
+          clock [77,3][193,83] "11:09 AM"
+          notification_icon_area [193,3][540,83]
+           notification_icon_area_inner [193,3][540,83]
+            notificationIcons [193,3][540,83]
+             - [193,3][254,83] "Android System notification: Configure physical keyboard"
+             - [254,3][315,83] "Android System notification: Serial console enabled"
+        system_icon_area [540,3][1003,83]
+         system_icons [540,3][1003,83]
+          statusIcons [540,3][898,83]
+           wifi_combo [792,12][840,73] "Wifi signal full."
+            wifi_group [799,12][840,73]
+             wifi_combo [799,22][840,63]
+              wifi_signal [799,22][840,63]
+           mobile_combo [840,12][881,73] "Phone three bars."
+            mobile_group [840,12][881,73]
+             - [840,22][881,63]
+              mobile_signal [840,22][881,63]
+          battery [898,3][1003,83] "Battery 64 percent."
+           - [898,25][919,61]
+           battery_percentage_view [919,3][1003,83]
+        centered_icon_area [540,3][540,83] hidden
+         center_icon_area_inner [540,3][540,83] hidden
+          centeredIcon [540,3][540,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 5 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+    battery: 64
+
+PASS  percentage on: the hero covers icon and number
+PASS  percentage off: it follows back
+PASS  the green sign is never covered
+
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 175e218 pid=6706
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 196, 37 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 33 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+     scrim_behind [0,0][1080,2280]
+     scrim_in_front [0,0][1080,2280]
+    battery: 64
+
+PASS  the green sign in a web page is never covered
+PASS  no longer in use: the hero has all its room again
+PASS  bigger display size: on the icon
+        (this phone keeps its icon, so there was nothing to try)
+PASS  the icon is back: the hero is on it again
+PASS  nothing went wrong on the way
+PASS  at rest it does nothing
+        looks: 255, 54 ms each, careful; memory TOTAL   104157    55460    42652        0   104157    49283    34227    10872
+PASS  ended by the system: it comes back by itself
+PASS  no crashes
+PASS  after a restart of the phone: on the icon, without opening the app
+PASS  and it still asks for all items
+        memory without the app's page: TOTAL    19785    15176       24        0    19785    24196    16833     3238
+
+all passed

@@ -1,0 +1,242 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 239, 67 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128] hidden
+           clock [50,43][175,86] hidden "11:10 AM"
+           notification_icon_area [175,1][233,128] hidden
+            notificationIcons [175,1][233,128] hidden
+             - [175,1][233,128] hidden "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+       notification_lights_out [50,0][108,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera."
+       icons_container [880,32][1027,95]
+        - [932,42][974,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 17 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 248, 64 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128] hidden
+           clock [50,43][175,86] hidden "11:10 AM"
+           notification_icon_area [175,1][233,128] hidden
+            notificationIcons [175,1][233,128] hidden
+             - [175,1][233,128] hidden "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+       notification_lights_out [50,0][108,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera."
+       icons_container [880,32][1027,95]
+        - [932,42][974,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 18 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 256, 62 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 20 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 262, 61 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 21 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 262, 61 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 22 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 24 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 25 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 26 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 27 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 29 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 30 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 30718c5 pid=5917 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 264, 60 ms each, careful
+    icon: not in view, all items asked
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    the last open panel, 31 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64

@@ -1,0 +1,1122 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 71, 58 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+    windows of the system, front to back: [0,0][1080,2400] tall
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 72, 59 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 961,0, 81x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 73, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 74, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 74, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 74, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 74, 58 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 75, 57 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 75, 57 ms each
+    icon: not in view
+    panel icon: by a similar name [926,42][1027,85] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286] "Internet,AndroidWifi"
+     - [550,128][1037,286] "Bluetooth."
+     - [42,307][529,465] "Flashlight"
+     - [550,307][1037,465] "Modes. No active modes"
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126] "11:09 AM"
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82] "Wifi signal full."
+       mobile_combo [871,34][910,92] "T-Mobile, signal full."
+       batteryRemainingIcon [926,42][1027,85] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 0 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 113, 43 ms each
+    icon: not in view
+    panel icon: by a similar name [926,43][1027,86] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x136, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2409][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 114, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x137, away
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 114, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x137, away
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 114, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x137, away
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: aside, looks: 114, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1, not standing yet
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 902,0, is 902,0, 149x137, away
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 115, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 913,214, is 913,214, 149x142, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 115, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 913,214, is 913,214, 149x142, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 116, 42 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 913,214, is 913,214, 149x142, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+      header_label [53,2442][207,2316] hidden
+     keyguard_long_press [0,0][1080,2400]
+     quick_settings_panel [42,128][1038,1735]
+      slider [42,359][1038,485]
+     split_shade_status_bar [0,0][1080,315]
+      carrier_group [42,126][1038,252]
+       carrier1 [884,126][1038,252]
+        mobile_carrier_text [884,163][1027,214]
+      clock [42,27][368,315] "11:09 AM"
+      date [42,252][238,315]
+      hover_system_icons_container [836,252][1038,315]
+       wifi_signal [843,263][882,302] "Wifi signal full."
+       mobile_combo [882,254][921,312] "T-Mobile, three bars."
+       batteryRemainingIcon [937,262][1038,305] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2400] tall
+    the last open panel, 1 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 128, 47 ms each
+    icon: not in view
+    panel icon: by a similar name [937,262][1038,305] gaps 16 -1
+    panel open: true, bar seen: false
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 913,214, is 913,214, 149x142, showing
+    in the panel:
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+     - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 129, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      status_bar_start_side_content [50,1][233,128]
+       clock [50,43][175,86] "11:10 AM"
+       - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "T-Mobile, three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+ - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 130, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      status_bar_start_side_content [50,1][233,128]
+       clock [50,43][175,86] "11:10 AM"
+       - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "T-Mobile, three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+ - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 131, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      status_bar_start_side_content [50,1][233,128]
+       clock [50,43][175,86] "11:10 AM"
+       - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "T-Mobile, three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+ - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 131, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      status_bar_start_side_content [50,1][233,128]
+       clock [50,43][175,86] "11:10 AM"
+       - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "T-Mobile, three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+ - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService 34669d0 pid=6028 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 16 (36), Voltlings 0.7.0 (701)
+    state: on, looks: 131, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      status_bar_start_side_content [50,1][233,128]
+       clock [50,43][175,86] "11:10 AM"
+       - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "T-Mobile, three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 7 s ago: by a similar name [926,42][1027,85] gaps 16 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     notification_stack_scroller [0,0][1080,2316]
+     keyguard_long_press [0,0][1080,2400]
+     - [42,128][529,286]
+ - [550,128][1037,286]
+     - [42,307][529,465]
+     - [550,307][1037,465]
+     split_shade_status_bar [0,0][1080,315]
+      clock [50,0][177,126]
+      date [198,29][198,92] hidden
+      carrier_group [558,0][1038,126] hidden
+       carrier1 [884,0][1038,126] hidden
+        mobile_carrier_text [884,37][1027,88] hidden
+      hover_system_icons_container [825,32][1027,95]
+       wifi_signal [832,43][871,82]
+       mobile_combo [871,34][910,92]
+       batteryRemainingIcon [926,42][1027,85]
+    battery: 64

@@ -1,0 +1,430 @@
+
+===== 1.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 29, 44 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 1.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 30, 43 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 2.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 30, 43 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 2.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 32, 40 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 3.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 33, 39 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 3.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 33, 39 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, away
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 4.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 36, 36 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 4.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 38, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 5.4 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 39, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging
+
+===== 5.9 s
+SERVICE io.github.dhriti007.voltlings/.HeroService 2942e1e pid=6441 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 39, 34 ms each, careful
+    icon: by name [982,3][1003,83] gaps 0 -1, all items asked
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 967,0, is 967,0, 75x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar_launch_animation_container [0,0][1080,83]
+     status_bar_container [0,0][1080,83]
+      status_bar [0,0][1080,83]
+       status_bar_contents [0,0][1025,83]
+        - [22,3][512,83]
+         status_bar_left_side [22,3][512,83]
+          clock [22,3][138,83] "11:07 AM"
+          notification_icon_area [138,3][512,83]
+           notification_icon_area_inner [138,3][512,83]
+            notificationIcons [138,3][512,83]
+             - [138,3][199,83] "Android System notification: Serial console enabled"
+        system_icon_area [512,3][1003,83]
+         system_icons [512,3][1003,83]
+          statusIcons [512,3][982,83]
+           wifi_combo [876,12][924,73] "Wifi signal full."
+            wifi_group [883,12][924,73]
+             wifi_combo [883,22][924,63]
+              wifi_signal [883,22][924,63]
+           mobile_combo [924,12][965,73] "Phone signal full."
+            mobile_group [924,12][965,73]
+             - [924,22][965,63]
+              mobile_signal [924,22][965,63]
+          battery [982,3][1003,83] "Battery charging, 45 percent."
+           - [982,25][1003,61]
+        centered_icon_area [512,3][512,83] hidden
+         center_icon_area_inner [512,3][512,83] hidden
+          centeredIcon [512,3][512,83] hidden
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 45, charging

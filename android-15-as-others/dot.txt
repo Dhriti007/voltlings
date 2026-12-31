@@ -1,0 +1,1594 @@
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 301, 65 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+       icons_container [880,32][1027,95]
+        - [906,42][948,84]
+        - [959,42][1001,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 57 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 307, 63 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+       icons_container [880,32][1027,95]
+        - [906,42][948,84]
+        - [959,42][1001,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 58 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 308, 63 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+       icons_container [880,32][1027,95]
+        - [906,42][948,84]
+        - [959,42][1001,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 58 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 311, 63 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+     container [0,0][1080,128]
+      privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+       icons_container [880,32][1027,95]
+        - [906,42][948,84]
+        - [959,42][1001,84]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 59 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 313, 62 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 60 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 315, 62 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 72x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 61 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 317, 62 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 62 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 321, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 62 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 322, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 63 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 323, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 64 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 64 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 65 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 66 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 67 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 67 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 68 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 69 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 24
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 69 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64
+
+===== 25
+SERVICE io.github.dhriti007.voltlings/.HeroService 5ce33fd pid=5566 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 325, 61 ms each, careful
+    icon: by name [985,47][1005,81] gaps 0 -1, all items asked
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar_launch_animation_container [0,0][1080,128]
+     container [0,0][1080,128]
+     status_bar_container [0,0][1080,128]
+      status_bar [0,0][1080,128]
+       status_bar_contents [50,0][1027,128]
+        status_bar_start_side_container [50,1][474,128]
+         status_bar_start_side_content [50,1][233,128]
+          status_bar_start_side_except_heads_up [50,1][233,128]
+           clock [50,43][175,86] "11:10 AM"
+           notification_icon_area [175,1][233,128]
+            notificationIcons [175,1][233,128]
+             - [175,1][233,128] "Android System notification: "
+        cutout_space_view [474,1][592,128]
+        status_bar_end_side_container [592,1][1016,128]
+         status_bar_end_side_content [876,1][1016,128]
+          system_icons [876,35][1016,93]
+           statusIcons [884,35][985,93]
+            wifi_combo [884,35][930,93]
+             wifi_group [891,35][930,93]
+              wifi_combo [891,44][930,83]
+               wifi_signal [891,44][930,83] "Wifi signal full."
+            - [884,64][884,64] hidden
+            mobile_combo [930,35][969,93] "Phone three bars."
+             mobile_group [930,35][969,93]
+              - [930,44][969,83]
+               mobile_signal [930,44][969,83]
+           battery [985,47][1005,81] "Battery 64 percent."
+            - [985,47][1005,81]
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 70 s ago: by a similar name [937,262][1038,305] gaps 0 -1; reach 333
+    legacy_window_root [0,0][1080,2400]
+     scrim_behind [0,0][1080,2400]
+     scrim_notifications [0,0][1080,2400]
+     light_reveal_scrim [0,0][1080,2400]
+     scrim_in_front [0,0][1080,2400]
+     shared_notification_container [0,0][1080,2400]
+     notification_panel [0,0][1080,2400]
+      keyguard_long_press [0,0][1080,2400]
+      notification_container_parent [0,0][1080,2400]
+       - [0,0][1080,2400]
+       qs_frame [0,0][1080,2400]
+        quick_settings_container [0,0][1080,2400]
+         expanded_qs_scroll_view [42,0][1038,1735]
+          quick_settings_panel [42,128][1038,1735]
+           brightness_slider [42,317][1038,527]
+            slider [42,359][1038,485]
+         header [42,0][1038,528]
+       notification_stack_scroller [0,0][1080,2316]
+       split_shade_status_bar [0,0][1080,315]
+        privacy_container [1027,0][1027,126] hidden
+        carrier_group [42,126][1038,252]
+         carrier1 [884,126][1038,252]
+          carrier_combo [884,163][1038,214]
+           mobile_carrier_text [884,163][1027,214]
+        clock [42,27][368,315]
+        date [42,252][238,315]
+        shade_header_system_icons [238,252][1038,315]
+         hover_system_icons_container [836,252][1038,315]
+          statusIcons [836,254][937,312]
+           wifi_combo [836,254][882,312]
+            wifi_group [843,254][882,312]
+             wifi_combo [843,263][882,302]
+              wifi_signal [843,263][882,302]
+           - [836,283][836,283] hidden
+           mobile_combo [882,254][921,312]
+            mobile_group [882,254][921,312]
+             - [882,263][921,302]
+              mobile_signal [882,263][921,302]
+          batteryRemainingIcon [937,262][1038,305]
+           - [937,261][957,295]
+     keyguard_message_area_container [0,128][1080,2400]
+    battery: 64

@@ -1,0 +1,410 @@
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 273, 49 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+     privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 34 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 281, 47 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+     privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 34 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 282, 47 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+     privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 35 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 12
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 285, 47 ms each
+    icon: not in view
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+     privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 35 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 13
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 288, 46 ms each
+    icon: not in view
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+     privacy_chip [880,32][1027,95] "Applications are using your camera and microphone."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 36 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 14
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: aside, looks: 289, 46 ms each
+    icon: not in view
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 961,0, is 961,0, 81x136, away
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone signal full."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 37 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 15
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 291, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 38 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 292, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 38 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 293, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 39 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 293, 46 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 39 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 294, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 40 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 294, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 40 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 295, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 41 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 295, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 42 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 296, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 42 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 24
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 296, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 43 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64
+
+===== 25
+SERVICE io.github.dhriti007.voltlings/.HeroService e70f572 pid=5483 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 15 (35), Voltlings 0.7.0 (701)
+    state: on, looks: 296, 45 ms each
+    icon: by name [985,47][1005,81] gaps 16 -1
+    panel open: false, bar seen: true, camera in use, microphone in use
+    screen: 1080x2400, bar 128, corner 28, density 2.625
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 970,0, is 970,0, 51x136, showing
+    in the bar:
+    - [0,0][1080,128]
+     status_bar [0,0][1080,128]
+      clock [50,43][175,86] "11:10 AM"
+      - [175,1][233,128] "Android System notification: "
+      system_icons [876,35][1016,93]
+       wifi_signal [891,44][930,83] "Wifi signal full."
+       mobile_combo [930,35][969,93] "Phone three bars."
+       battery [985,47][1005,81] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,128]; and 1 of apps
+    the last open panel, 44 s ago: no battery icon in its top rows; reach 333
+    legacy_window_root [0,0][1080,2400]
+    battery: 64

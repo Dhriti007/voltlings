@@ -1,0 +1,327 @@
+# Android 12 (API 31), sdk_gphone64_x86_64, Physical size: 1080x2280, Physical density: 440
+# adb root: restarting adbd as root, WebView com.google.android.webview, 91.0.4472.114
+
+PASS  it installs
+PASS  it asks for no permission at all
+PASS  the page is there
+PASS  it asks to put the hero on the icon
+PASS  it has the phone's own reading
+PASS  the button opens the Accessibility settings
+
+SERVICE io.github.dhriti007.voltlings/.HeroService ecec22a pid=6286 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 6, 26 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: citro
+    look: sidekick for sidekick, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [22,3][138,83] "11:07 AM"
+      - [138,3][199,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone signal full."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    battery: 64
+
+PASS  the details name the version of the app
+PASS  only the items for screen readers are asked for
+PASS  the hero is on the icon
+PASS  the icon was found by its name
+PASS  the window is where it should be
+PASS  the window covers the whole icon
+PASS  100%: the hero knows it
+PASS  92%: the hero knows it
+PASS  64%: the hero knows it
+PASS  35%: the hero knows it
+PASS  16%: the hero knows it
+PASS  5%: the hero knows it
+PASS  the phone's own charging animation is left alone
+PASS  charging: the hero is back on the icon
+PASS  the page says it is on
+PASS  the switch takes the hero away
+PASS  and brings it back
+PASS  every battery shape shows as itself
+PASS  and each one is drawn on the notification panel's own battery icon
+PASS  and the four shapes look different on the icon
+PASS  the page does not say that a shape has no room
+PASS  the page follows the choice
+PASS  a picture becomes a hero
+PASS  the phone keeps a copy of it
+PASS  and it is the hero on the battery icon
+PASS  ended by the system: the picture is back on the icon by itself
+PASS  the page is there again
+PASS  and it still has the picture
+PASS  a picture from the phone's own picker becomes a hero
+PASS  back to a drawn hero
+PASS  fine-tuning moves the hero
+
+in full screen: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 28, 9 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back:; and 1 of apps
+    battery: 64
+
+PASS  full screen: the hero steps aside
+PASS  back: it returns
+PASS  back closed only the full screen
+
+on its side: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 43, 23 ms each
+    icon: by name [2050,3][2071,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 2280x1080, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 2025,0, is 2025,0, 85x92, showing
+    in the bar:
+    - [0,0][2280,83]
+     status_bar [0,0][2148,83]
+      clock [22,3][138,83] "11:09 AM"
+      - [138,3][199,83] "Android System notification: Configure physical keyboard"
+      - [199,3][260,83] "Android System notification: Serial console enabled"
+      wifi_combo [1944,12][1992,73] "Wifi signal full."
+      mobile_combo [1992,12][2033,73] "Phone signal full."
+      battery [2050,3][2071,83] "Battery 64 percent."
+    windows of the system, front to back: [2148,0][2280,1080] [0,0][2280,83]; and 1 of apps
+    battery: 64
+
+PASS  on its side: on the icon, or no status bar
+PASS  upright again: on the icon
+PASS  over a light app: on the icon
+
+notifications open: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 86, 61 ms each
+    icon: not in view
+    panel icon: by a similar name [923,0][1036,132] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 898,19, is 898,19, 163x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_qs_status_icons [44,0][1036,132]
+       clock [44,0][176,132] hidden "11:09 AM"
+       carrier_group [198,0][817,132] hidden
+        carrier1 [656,0][817,132] hidden
+         qs_carrier_text [656,39][806,92] hidden
+       wifi_combo [817,35][865,96] "Wifi signal full."
+       mobile_combo [865,35][906,96] "Phone signal full."
+       batteryRemainingIcon [923,0][1036,132] "Battery 64 percent."
+      quick_qs_panel [44,176][1036,594]
+       - [44,176][1036,528]
+        - [44,176][529,341] "Internet,AndroidWifi"
+         tile_label [171,232][311,285]
+         app_label [171,285][376,285] hidden
+        - [551,176][1036,341] "Bluetooth."
+         tile_label [678,232][849,285]
+         app_label [678,285][728,285] hidden
+      quick_status_bar_date_privacy [44,0][1036,132]
+       date [44,39][254,92]
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 0 s ago: by a similar name [923,0][1036,132] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_qs_status_icons [44,0][1036,132]
+       clock [44,0][176,132] hidden
+       carrier_group [198,0][817,132] hidden
+        carrier1 [656,0][817,132] hidden
+         qs_carrier_text [656,39][806,92] hidden
+       wifi_combo [817,35][865,96]
+       mobile_combo [865,35][906,96]
+       batteryRemainingIcon [923,0][1036,132]
+      quick_qs_panel [44,176][1036,594]
+       - [44,176][1036,528]
+        - [44,176][529,341]
+         tile_label [171,232][311,285]
+         app_label [171,285][376,285] hidden
+        - [551,176][1036,341]
+         tile_label [678,232][849,285]
+         app_label [678,285][728,285] hidden
+      quick_status_bar_date_privacy [44,0][1036,132]
+       date [44,39][254,92]
+    battery: 64
+
+PASS  notifications open: the hero is on the panel's own battery icon
+PASS  and it is drawn there
+        with the panel open: 28 looks in 3 seconds, 47 ms each
+
+quick settings open: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 127, 51 ms each
+    icon: not in view
+    panel icon: by a similar name [923,132][1036,264] gaps 17 -1
+    panel open: true, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 898,151, is 898,151, 163x97, showing
+    in the panel:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_settings_panel [44,132][1036,1760]
+       slider [44,286][1036,418]
+      quick_qs_status_icons [44,132][1036,264]
+       clock [44,132][176,264] "11:09 AM"
+       carrier_group [198,132][817,264]
+        carrier1 [656,132][817,264]
+         qs_carrier_text [656,171][806,224]
+       wifi_combo [817,167][865,228] "Wifi signal full."
+       mobile_combo [865,167][906,228] "Phone signal full."
+       batteryRemainingIcon [923,132][1036,264] "Battery 64 percent."
+      quick_status_bar_date_privacy [44,0][1036,132]
+       date [44,39][254,92]
+      manage_text [88,3128][339,2060] hidden "Manage"
+      dismiss_text [744,3128][992,2060] hidden "Clear all notifications."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,2280] tall
+    the last open panel, 6 s ago: by a similar name [923,0][1036,132] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_qs_status_icons [44,0][1036,132]
+       clock [44,0][176,132] hidden
+       carrier_group [198,0][817,132] hidden
+        carrier1 [656,0][817,132] hidden
+         qs_carrier_text [656,39][806,92] hidden
+       wifi_combo [817,35][865,96]
+       mobile_combo [865,35][906,96]
+       batteryRemainingIcon [923,0][1036,132]
+      quick_qs_panel [44,176][1036,594]
+       - [44,176][1036,528]
+        - [44,176][529,341]
+         tile_label [171,232][311,285]
+         app_label [171,285][376,285] hidden
+        - [551,176][1036,341]
+         tile_label [678,232][849,285]
+         app_label [678,285][728,285] hidden
+      quick_status_bar_date_privacy [44,0][1036,132]
+       date [44,39][254,92]
+    battery: 64
+
+PASS  quick settings open: on the battery icon they show
+PASS  and it is drawn there
+PASS  while the panel slides, the hero is never drawn where no icon stands
+PASS  closed again: it is back on the status bar's icon
+PASS  screen off: the hero is away
+PASS  screen on again: it is on the icon
+
+lock screen: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 162, 55 ms each
+    icon: by name [982,0][1003,110] gaps 17 -1
+    panel open: false, bar seen: false
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      keyguard_carrier_text [99,0][832,110]
+      wifi_combo [876,24][924,85] "Wifi signal full."
+      mobile_combo [924,24][965,85] "Phone signal full."
+      battery [982,0][1003,110] "Battery 64 percent."
+    windows of the system, front to back: [0,0][1080,2280] tall
+    the last open panel, 15 s ago: by a similar name [923,132][1036,264] gaps 17 -1; reach 259
+    - [0,0][1080,2280]
+     notification_panel [0,0][1080,2280]
+      quick_settings_panel [44,132][1036,1760]
+       slider [44,286][1036,418]
+      quick_qs_status_icons [44,132][1036,264]
+       clock [44,132][176,264]
+       carrier_group [198,132][817,264]
+        carrier1 [656,132][817,264]
+         qs_carrier_text [656,171][806,224]
+       wifi_combo [817,167][865,228]
+       mobile_combo [865,167][906,228]
+       batteryRemainingIcon [923,132][1036,264]
+      quick_status_bar_date_privacy [44,0][1036,132]
+       date [44,39][254,92]
+      manage_text [88,3128][339,2060] hidden
+      dismiss_text [744,3128][992,2060] hidden
+    battery: 64
+
+PASS  lock screen: on the icon
+PASS  unlocked: it is on the icon
+
+with a percentage beside the icon: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: on, looks: 184, 62 ms each
+    icon: by name [898,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 873,0, is 873,0, 155x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [792,12][840,73] "Wifi signal full."
+      mobile_combo [840,12][881,73] "Phone signal full."
+      battery [898,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 5 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+PASS  percentage on: the hero covers icon and number
+PASS  percentage off: it follows back
+PASS  the green sign is never covered
+
+in the camera: SERVICE io.github.dhriti007.voltlings/.HeroService 507eb39 pid=7287 user=0
+  Client:
+    Google sdk_gphone64_x86_64, Android 12 (31), Voltlings 0.7.0 (701)
+    state: aside, looks: 265, 50 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden, camera in use
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 30 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+PASS  it knows that the camera is in use
+PASS  the green sign in a web page is never covered
+PASS  camera and microphone in a web page: it knows
+PASS  no longer in use: the hero has all its room again
+PASS  bigger display size: on the icon
+        (this phone keeps its icon, so there was nothing to try)
+PASS  the icon is back: the hero is on it again
+PASS  nothing went wrong on the way
+PASS  it never asked for more than the items for screen readers
+PASS  at rest it does nothing
+        looks: 365, 56 ms each; memory TOTAL    85381    52628     9612        0   230052    35158    25234     4912
+PASS  ended by the system: it comes back by itself
+PASS  no crashes
+PASS  after a restart of the phone: on the icon, without opening the app
+        memory without the app's page: TOTAL    17996    14800       20        0   121828    24903    16586     3678
+
+all passed

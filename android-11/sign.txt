@@ -1,0 +1,204 @@
+
+===== 0
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 189, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 15 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 1
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 17 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 2
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 18 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 3
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 19 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 4
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 20 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 5
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 21 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 6
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 22 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 7
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 24 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 8
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 25 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 9
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 27 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 10
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 28 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 11
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: aside, looks: 190, 41 ms each
+    icon: not in view
+    panel open: false, bar seen: false, Android says the bar is hidden
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, away
+    in the bar:
+    windows of the system, front to back: [0,2148][1080,2280]; and 1 of apps
+    the last open panel, 30 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64

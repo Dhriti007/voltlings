@@ -1,0 +1,250 @@
+
+===== 16
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 42 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 17
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 43 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 18
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 43 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 19
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 44 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 20
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 44 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 21
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 45 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 22
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 46 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 23
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 46 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 24
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 47 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
+
+===== 25
+SERVICE io.github.dhriti007.voltlings/.HeroService bae0ece pid=7071
+  Client:
+    Google sdk_gphone_x86_64, Android 11 (30), Voltlings 0.7.0 (701)
+    state: on, looks: 209, 44 ms each
+    icon: by name [982,3][1003,83] gaps 17 -1
+    panel open: false, bar seen: true
+    screen: 1080x2280, bar 83, corner 0, density 2.75
+    hero: mocha
+    look: halo for halo, size 100, nudged 0.0 0.0
+    window: asked 957,0, is 957,0, 85x92, showing
+    in the bar:
+    - [0,0][1080,83]
+     status_bar [0,0][1080,83]
+      clock [77,3][193,83] "11:10 AM"
+      - [193,3][254,83] "Android System notification: Configure physical keyboard"
+      - [254,3][315,83] "Android System notification: Serial console enabled"
+      wifi_combo [876,12][924,73] "Wifi signal full."
+      mobile_combo [924,12][965,73] "Phone three bars."
+      battery [982,3][1003,83] "Battery 64 percent."
+    windows of the system, front to back: [0,2148][1080,2280] [0,0][1080,83]; and 1 of apps
+    the last open panel, 47 s ago: no battery icon in its top rows; reach 259
+    - [0,0][1080,2280]
+    battery: 64
