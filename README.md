@@ -90,7 +90,7 @@ What was found is noted in `%AppData%\Voltlings\taskbar.txt`, which helps when t
 
 ## Install the Android app
 
-The Android app puts your hero on the phone's own battery icon: at the top of the screen, in every app. It is tested on virtual phones with Android 11 to 17, not yet on real ones, so please [tell us](../../issues) how it runs on yours.
+The Android app puts your hero on the phone's own battery icon: at the top of the screen, in every app. It is tested on virtual phones with Android 11 to 17, and it runs on a real Samsung phone, where the hero also shows in the open notification panel. Phones of other makers are not tried yet, so please [tell us](../../issues) how it runs on yours.
 
 You need a Windows PC and a USB cable once, for the install:
 
