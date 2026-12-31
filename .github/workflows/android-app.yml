@@ -41,6 +41,15 @@ jobs:
           node tests/pictures.mjs
           node tests/shapes.mjs
 
+      # How the battery icon is found, in status bars and open panels as phones list them, and which
+      # window counts as an open panel. Plain Java.
+      - name: Check how the icon is found
+        run: |
+          mkdir -p /tmp/finder
+          at=android/app/src/main/java/io/github/dhriti007/voltlings
+          "$JAVA_HOME_17_X64/bin/javac" -d /tmp/finder $at/Finder.java $at/Fit.java $at/Windows.java android/tests/FinderTest.java
+          "$JAVA_HOME_17_X64/bin/java" -cp /tmp/finder io.github.dhriti007.voltlings.FinderTest
+
       - name: The artwork is up to date
         run: |
           node android/tools/make-assets.mjs
@@ -170,7 +179,7 @@ jobs:
           if [ -d all/build/build ]; then cp -r all/build/build "$new/"; else cp -r all/build "$new/"; fi
           for r in all/results-*; do [ -d "$r" ] && cp -r "$r"/* "$new/"; done
           # The single strips are all in the sheets that were made of them.
-          find "$new" \( -name 'mood-*-bar.png' -o -name 'plug-*-bar.png' -o -name 'look-*-bar.png' -o -name 'sign-*-bar.png' -o -name 'dot-*-bar.png' \) -delete
+          find "$new" \( -name 'mood-*-bar.png' -o -name 'plug-*-bar.png' -o -name 'look-*-bar.png' -o -name 'panel-*-bar.png' -o -name 'sign-*-bar.png' -o -name 'dot-*-bar.png' \) -delete
           echo "commit ${{ github.sha }} on ${{ github.ref_name }}, build: ${{ needs.build.result }}, phones: ${{ needs.phones.result }}, installer: ${{ needs.installer.result }}" > "$new/run.txt"
           # One commit that replaces the last one: the pictures of old runs are not kept.
           cd "$new"

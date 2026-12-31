@@ -44,9 +44,9 @@
 
     <h2>The Android app</h2>
     <p>The Android app asks Android for the battery level and whether the phone is plugged in. It has no permission to use the internet, so it cannot send anything anywhere. Your choices, and what it has learned about where your phone keeps its battery icon, are saved in the app's own storage on the phone.</p>
-    <p>Android does not let an app replace the battery icon. To draw the hero on top of it, Voltlings uses Android's Accessibility permission, the one screen readers use, and you switch it on yourself in the phone's settings. With it, Voltlings asks which windows are on the screen and where, and it asks the phone's own status bar for its items: their names in the system, their places and their short descriptions, such as "Battery 62 percent". That is how it finds the battery icon. The icon of a notification can carry that notification's title in its description; Voltlings only checks each description for the battery, keeps none of them, and has no way to send them. It does not look into your apps: not at what they show, your messages or what you type.</p>
+    <p>Android does not let an app replace the battery icon. To draw the hero on top of it, Voltlings uses Android's Accessibility permission, the one screen readers use, and you switch it on yourself in the phone's settings. With it, Voltlings asks which windows are on the screen and where, and it asks the phone's own status bar for its items: their names in the system, their places and their short descriptions, such as "Battery 62 percent". While the notification panel is open, it asks the top rows of that panel in the same way, because many phones show the battery icon there a second time. That is how it finds the battery icon. The icon of a notification can carry that notification's title in its description; Voltlings only checks each description for the battery, keeps none of them, and has no way to send them. It does not look into your apps: not at what they show, your messages or what you type.</p>
     <p>Android also tells every app when a camera or the microphone is in use, not by which app. Voltlings listens for that, only to keep clear of the green sign that Android shows in the same corner.</p>
-    <p>The button <strong>Copy the details</strong> puts a short text on your clipboard: the phone's model, its Android version, and the names and places of the items in the status bar. It is there for when the hero does not sit right, and nothing happens with it unless you paste it somewhere yourself.</p>
+    <p>The button <strong>Copy the details</strong> puts a short text on your clipboard: the phone's model, its Android version, the names and places of the items in the status bar and in the top rows of the notification panel, and where the system's own windows are on the screen. It is there for when the hero does not sit right, and nothing happens with it unless you paste it somewhere yourself.</p>
 
     <h2>Browser permissions</h2>
     <table>
@@ -61,7 +61,7 @@
     <h2>Android permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why it is needed</th></tr>
-      <tr><td>Accessibility service (you switch it on in the phone's settings)</td><td>Finds the battery icon in the status bar and draws the hero on top of it. Switching it off there takes the hero away.</td></tr>
+      <tr><td>Accessibility service (you switch it on in the phone's settings)</td><td>Finds the battery icon in the status bar, and in the notification panel while that is open, and draws the hero on top of it. Switching it off there takes the hero away.</td></tr>
       <tr><td>Nothing else</td><td>The app asks for no other permission: not for the internet, your files, your location or your contacts.</td></tr>
     </table>
 

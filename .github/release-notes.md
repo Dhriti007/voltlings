@@ -11,6 +11,15 @@ Any picture can now be your battery hero: a drawing, a photo, a logo.
 
 The drawn heroes are unchanged.
 
+## Fixed: the hero stays on the battery icon when you pull the notification panel down
+
+On Android, the hero used to go away while the notification panel was open, and the panel showed the phone's plain battery icon.
+
+- The hero now moves onto the battery icon that the panel shows in its own top rows. It looks for that icon where a panel has it in another place than the status bar, too: Google's phones have it two rows further down once the quick settings are open, Samsung's one row down.
+- It waits until the panel has stopped sliding, so it is never drawn beside the icon.
+- Where a panel shows no battery icon, the hero waits until the panel is closed, as before.
+- Tried on Google's Android 11 to 17. Other makers build their panels differently: if the hero does not get onto the icon in yours, open and close the panel, tap **Copy the details** under **Fine-tune the spot** in the app, and send them to us.
+
 ## Fixed: the battery shape you pick now shows everywhere
 
 Halo, Health bar and the other shapes used to show in the popup only. On the small icons they were left out, or another shape was shown in their place.
